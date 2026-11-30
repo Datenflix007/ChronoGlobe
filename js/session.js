@@ -83,7 +83,16 @@
       oeffentlich: function (code) { return rpc('get_session_public', { p_code: code }); },
       lehrerStand: function (code, tok) { return rpc('teacher_snapshot', { p_code: code, p_token: tok }); },
       senden: function (code, tok, st, modus) { return rpc('teacher_update_state', { p_code: code, p_token: tok, p_state: st, p_modus: modus || 'state' }); },
-      rechteSetzen: function (code, tok, r, mit, ui) { return rpc('teacher_update_rechte', { p_code: code, p_token: tok, p_rechte: r, p_fenster_mitsenden: mit, p_schueler_ui: ui || null }); },
+      rechteSetzen: function (code, tok, r, mit, ui) {
+        /* Ältere produktive Datenbanken kennen nur die vier Kernparameter. Die
+           Schüleransicht wird deshalb nur bei ihrer eigenen Änderung mitgesendet;
+           Zeit, Globus, Reiche und Routen bleiben so auch vor der Migration
+           sofort bedienbar. Die neue SQL-Funktion akzeptiert den ausgelassenen
+           optionalen Parameter ebenfalls. */
+        var p = { p_code: code, p_token: tok, p_rechte: r, p_fenster_mitsenden: mit };
+        if (ui !== undefined) p.p_schueler_ui = ui;
+        return rpc('teacher_update_rechte', p);
+      },
       offenSetzen: function (code, tok, offen) { return rpc('set_session_open', { p_code: code, p_token: tok, p_is_open: offen }); },
       beenden: function (code, tok) { return rpc('delete_session', { p_code: code, p_token: tok }); },
       /* privater Kanal: nur lesen + Anwesenheit. Schlägt das mit dem Publishable Key fehl, einmal anonym anmelden
@@ -302,8 +311,10 @@
     var tbUi = window.CG && CG.tafelbild && CG.tafelbild.schueler_ui;
     L.ui = uiNorm(o.schueler_ui || tbUi);
     S.lehrer = L;
-    S.rechteSenden = function () { return WEG.rechteSetzen(SITZ.code, SITZ.token, L.rechte, L.mitsenden, L.ui); };
-    if (!o.schueler_ui && tbUi) S.rechteSenden();
+    S.rechteSenden = function (schuelerUiAendern) {
+      return WEG.rechteSetzen(SITZ.code, SITZ.token, L.rechte, L.mitsenden, schuelerUiAendern ? L.ui : undefined);
+    };
+    if (!o.schueler_ui && tbUi) S.rechteSenden(true);
     // Fortsetzen nach Reload: gespeicherten Lehrerzustand übernehmen
     if (o.state && o.state.v) CGL.applyState(o.state, { quelle: 'tafelbild' });
     lehrerMenu(L);
@@ -423,12 +434,12 @@
     ui.appendChild(el('p', 'hint', 'Was die Schüler:innen auf ihren Geräten sehen. Freigeschaltete Filter wirken nur auf dem eigenen Gerät; deine Filter gelten weiter für alle.'));
     Object.keys(UI_TXT).forEach(function (k) {
       var l = el('label', 'cg-check'), c = el('input'); c.type = 'checkbox'; c.checked = !!L.ui[k]; c.dataset.ui = k;
-      c.addEventListener('change', function () { L.ui[k] = c.checked; S.rechteSenden(); });
+      c.addEventListener('change', function () { L.ui[k] = c.checked; S.rechteSenden(true); });
       l.appendChild(c); l.appendChild(document.createTextNode(' ' + UI_TXT[k])); ui.appendChild(l);
     });
     var std = el('button', 'small', 'Standard (kein Menü)'); std.type = 'button';
     std.addEventListener('click', function () {
-      L.ui = uiNorm(null); ui.querySelectorAll('input[data-ui]').forEach(function (c) { c.checked = !!L.ui[c.dataset.ui]; }); S.rechteSenden();
+      L.ui = uiNorm(null); ui.querySelectorAll('input[data-ui]').forEach(function (c) { c.checked = !!L.ui[c.dataset.ui]; }); S.rechteSenden(true);
     });
     ui.appendChild(std);
     sec.appendChild(ui);
