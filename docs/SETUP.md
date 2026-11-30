@@ -12,7 +12,10 @@ Freies Nutzen und Tafelbilder brauchen nichts davon. Supabase ist nur für Live-
 
 1. Im Dashboard **SQL Editor** öffnen.
 2. Den gesamten Inhalt von `sql/schema.sql` einfügen und **Run** ausführen. Das Skript darf mehrfach laufen.
-   - **Nach einem Update von ChronoGlobe** das Skript erneut ausführen. Es ergänzt fehlende Spalten und Funktionen, z. B. `schueler_ui` für „Schüleransicht anpassen“. Bestehende Sessions bleiben erhalten.
+   - **Nach einem Update von ChronoGlobe** das Skript erneut vollständig ausführen. Es ist eine idempotente Migration: Fehlende Spalten und Funktionen werden ergänzt, bestehende Sessions bleiben erhalten.
+   - Besonders wichtig für „Schüleransicht anpassen“: Die Migration ergänzt `schueler_ui` und ersetzt die frühere Vier-Parameter-RPC `teacher_update_rechte(p_code, p_token, p_rechte, p_fenster_mitsenden)` durch die aktuelle Fünf-Parameter-Variante mit optionalem `p_schueler_ui`.
+   - Nicht nur einzelne `create function`-Blöcke kopieren. Die vollständige Datei räumt die alte Funktionssignatur auf, aktualisiert Snapshots und Rechte-Broadcasts, vergibt die Ausführungsrechte und fordert PostgREST mit `notify pgrst, 'reload schema'` zum Neuladen des Schemas auf.
+   - Die vier Kernrechte (Zeit, Globus, Reiche, Routen) bleiben im aktuellen Browser auch mit einer alten Vier-Parameter-RPC bedienbar. Das ist nur eine Übergangskompatibilität; für die konfigurierbare Schüleransicht muss die Migration trotzdem erfolgt sein.
    - Es legt die Tabelle `cg_sessions` an.
    - Es legt die RPCs an: `create_session`, `get_session_public`, `teacher_snapshot`, `teacher_update_state`, `teacher_update_rechte`, `set_session_open`, `delete_session`, `cleanup_old_sessions`.
    - Es legt die Realtime-Richtlinien an.
@@ -50,17 +53,42 @@ Die automatischen Tests (`tests/test_session.py`) laufen über den lokalen Über
 1. `index.html` öffnen. Die Bereiche „Session erstellen“ und „Session beitreten“ zeigen kein „Supabase nicht eingerichtet“ mehr.
 2. Eine Session starten und „Als Lehrkraft öffnen“.
 3. In einem zweiten Browser bzw. am Handy den QR-Code scannen. Die Statusanzeige oben muss **„live“** zeigen, nicht „Abfrage alle 3 s“.
-4. Bei der Lehrkraft:
-   - die Zeitleiste ziehen; bei Schüler:innen läuft sie mit;
-   - die Teilnehmerzahl steigt.
-5. **Gegenprobe Sicherheit:** In der Browser-Konsole des Schülergeräts versuchen, selbst zu senden. Das darf nichts bewirken:
+4. Bei der Lehrkraft zunächst die Zeitleiste ziehen; bei Schüler:innen läuft sie mit, und die Teilnehmerzahl steigt.
+5. Danach alle vier Schülerrechte gezielt prüfen. Für jedes Recht erst auf **„selbst bedienen“** schalten, die lokale Aktion am Schülergerät ausführen und danach wieder auf **„Lehreransicht“** schalten:
+   - **Zeitriegel:** Schieber, ±10 oder Pfeiltasten ändern nur das Schülerjahr. Nach „Zur Lehreransicht zurück“ folgt es wieder der Lehrkraft.
+   - **Globus drehen/zoomen:** Ziehen oder Zoomen verändert nur die Schülerkamera. „Aktuelle Ansicht für alle“ setzt sie trotzdem für alle Geräte.
+   - **Reiche anklicken:** Ein Klick auf ein Reich öffnet die Schriftrolle nur auf dem Schülergerät.
+   - **Routen, Orte, Gesandtschaften, Schülertexte:** Eine Infokarte bzw. ein Text öffnet sich nur auf dem Schülergerät.
+6. Unter **„Schüleransicht anpassen“** mindestens einen Schalter ändern, zum Beispiel „Ebenen-Schalter“ aktivieren und „Infokarten“ deaktivieren. Prüfen, ob die Ansicht am Schülergerät sofort folgt, nach einem Reload erhalten bleibt und ein nachträglich beitretendes Gerät sie ebenfalls bekommt.
+7. **Gegenprobe Sicherheit:** In der Browser-Konsole des Schülergeräts versuchen, selbst zu senden. Das darf nichts bewirken:
 
    ```js
    const ch = db.channel('cg:' + '<kanal-uuid aus get_session_public>', { config: { private: true } });
    ch.subscribe(s => s === 'SUBSCRIBED' && ch.send({ type: 'broadcast', event: 'state', payload: { state: { jahr: 1 } } }));
    ```
 
-6. Session beenden. Die Schüleransicht zeigt „Session beendet“.
+8. Session beenden. Die Schüleransicht zeigt „Session beendet“.
+
+### Fehlerbild bei einer unvollständigen Schema-Migration
+
+Die lokalen Tests prüfen nur `?sync=lokal`; sie können deshalb eine
+veraltete produktive Supabase-RPC nicht entdecken. Wenn ein Klick im
+Lehrermenü keine Freigabe auf dem Schülergerät auslöst, im Netzwerk- oder
+Konsolenprotokoll aber ein `PGRST202` mit
+`teacher_update_rechte` und `p_schueler_ui` steht, ist die Datenbank noch
+auf der alten Funktionssignatur.
+
+Dann:
+
+1. Nicht den Publishable Key ersetzen und keine RLS-Regeln abschwächen.
+2. Den **vollständigen** aktuellen Inhalt von `sql/schema.sql` im SQL Editor
+   erneut ausführen.
+3. Die Live-Prüfung mit einer neuen Lehrer- und Schüleransicht wiederholen.
+
+Eine Antwort `401` oder `42501` bei einem absichtlich falschen
+Lehrer-Token bedeutet dagegen lediglich, dass die RPC gefunden und der Zugriff
+korrekt abgewiesen wurde. Für einen Funktionsnachweis immer mit einer echten,
+anschließend beendeten Test-Session prüfen.
 
 **Rückfall B (Anonymous Sign-ins):**
 - Zeigt die Statusanzeige dauerhaft „Abfrage alle 3 s“, darf die Rolle `anon` in diesem Projekt keinen privaten Kanal abonnieren. Die Sessions funktionieren dann trotzdem, nur mit Verzögerung.

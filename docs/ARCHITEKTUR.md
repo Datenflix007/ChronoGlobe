@@ -125,9 +125,123 @@ Der gesamte sichtbare Zustand ist ein serialisierbares Objekt:
 | `state` | Zustand, seq | folgen, soweit nicht selbst abgewichen |
 | `fokus` | Zustand, seq | Kamera für alle, auch bei „selbst bedienen“ |
 | `zurueck` | Zustand, seq | „Alle zurück zu meiner Ansicht“: alles wie bei der Lehrkraft |
-| `rechte` | Rechte, `fenster_mitsenden` | Rechte sofort anwenden |
+| `rechte` | Rechte, `fenster_mitsenden`, `schueler_ui` | Rechte und freigegebene Bedienelemente sofort anwenden |
 | `offen` | `is_open` | nur Information |
 | `beendet` | – | Hinweis „Session beendet“, Kanal schließen |
+
+### Rechte-Transport und Datenbankvertrag
+
+Die vier Schülerrechte sind **kein Teil** des sichtbaren Zustands aus
+`ChronoGlobe.getState()`. Sie werden getrennt gespeichert und übertragen.
+Das ist wichtig: Ein Kameraflug, ein Jahreswechsel oder ein geöffnetes Fenster
+gehört zum Zustand; die Frage, ob Schüler:innen diese Bedienung selbst auslösen
+dürfen, gehört zum Rechtevertrag. Deshalb darf eine Änderung an den Rechten nie
+über `teacher_update_state` „mitgeschickt“ werden.
+
+Alle Änderungen an Rechten, „Fenster mitsenden“ und der konfigurierbaren
+Schüleransicht laufen über genau eine RPC:
+
+```text
+teacher_update_rechte(
+  p_code text,
+  p_token text,
+  p_rechte jsonb,
+  p_fenster_mitsenden boolean,
+  p_schueler_ui jsonb default null
+)
+```
+
+Die ersten vier Parameter bilden den stabilen Kernvertrag. `p_rechte` ist
+dabei immer ein vollständiges Objekt mit genau diesen vier Schlüsseln:
+`zeit`, `globus`, `reiche` und `routen`. Teilobjekte oder zusätzliche
+Schlüssel lehnt `cg_rechte_ok` ab. Das Lehrer-Token wird ausschließlich zur
+Autorisierung verwendet; es ist nicht Bestandteil einer Kanalnachricht.
+
+| Bedienung im Lehrermenü | Anfrage an `teacher_update_rechte` | Gespeicherte Daten | Wirkung bei Schüler:innen |
+|---|---|---|---|
+| Eine der vier Freigaben umstellen | die vier Kernparameter | `rechte` | `DARF(recht)`, Globus-Steuerung und die lokalen Abweichungen werden sofort angepasst |
+| „Geöffnete Fenster mitsenden“ umstellen | die vier Kernparameter | `fenster_mitsenden` | künftige Fensterstände werden mitgesendet bzw. lokal belassen |
+| Ein Schalter unter „Schüleransicht anpassen“ | vier Kernparameter plus `p_schueler_ui` | `schueler_ui` | die Klassen `cg-ui-*` und `DARF('ui:<teil>')` werden sofort neu gesetzt |
+| Voreinstellung aus `tafelbild.json` übernehmen | wie Schüleransicht, mit vollständigem UI-Objekt | `schueler_ui` | Nachzügler und Reload sehen dieselbe Lehrervorgabe |
+
+Die Datenbank aktualisiert `rechte`, `fenster_mitsenden` und bei vorhandenem
+fünften Parameter `schueler_ui` in einem Schritt. Danach ruft sie
+`realtime.send` mit dem Ereignis `rechte` auf. Dessen Nutzlast enthält
+immer alle drei Werte. Fällt Realtime aus, liefern `get_session_public` und
+`teacher_snapshot` dieselben Werte beim nächsten Abruf; ein Schülergerät
+braucht deshalb keinen eigenen Sonderweg für Rechte.
+
+#### Optionaler fünfter Parameter und Rückwärtskompatibilität
+
+Die Schüleransicht wurde später als die vier Kernrechte ergänzt. Ältere
+installierte Datenbanken kennen daher nur diese Signatur:
+
+```text
+teacher_update_rechte(p_code, p_token, p_rechte, p_fenster_mitsenden)
+```
+
+Der Browser sendet `p_schueler_ui` deshalb **nur**, wenn die
+Schüleransicht selbst geändert oder eine Tafelbild-Voreinstellung erstmals
+gespeichert wird. Bei Zeit, Globus, Reichen, Routen und „Fenster mitsenden“
+bleibt der fünfte JSON-Parameter weg.
+
+Das ist absichtlich kein zufälliger Fallback:
+
+- Eine ältere Datenbank versteht die Vier-Parameter-Anfrage weiterhin.
+- Die aktuelle Datenbank akzeptiert sie ebenfalls, weil
+  `p_schueler_ui jsonb default null` definiert ist.
+- In der aktuellen Funktion erhält `coalesce(p_schueler_ui, schueler_ui)`
+  eine bereits gespeicherte Schüleransicht, wenn kein neuer UI-Wert geliefert
+  wurde.
+- Nur die Zusatzfunktion „Schüleransicht anpassen“ benötigt zwingend die
+  aktuelle Fünf-Parameter-RPC und die Spalte `schueler_ui`.
+
+Damit bleiben die vier didaktischen Kernfreigaben verfügbar, falls ein
+Frontend bereits veröffentlicht wurde, die Datenbankmigration aber noch nicht
+gelaufen ist. Diese Schutzschicht ersetzt die Migration nicht: Ohne aktuelles
+Schema kann die zusätzliche Schüleransicht nicht zuverlässig gespeichert,
+an Nachzügler weitergegeben oder nach einem Reload wiederhergestellt werden.
+
+#### Migration, Veröffentlichung und Fehlersuche
+
+Frontend und Datenbank bilden bei Live-Sessions eine gemeinsame Schnittstelle.
+Ein Code-Deploy ist daher erst vollständig, wenn die zugehörige
+`sql/schema.sql` im Supabase-Projekt gelaufen ist.
+
+Die vollständige, idempotente `sql/schema.sql` erledigt für diesen Vertrag
+alle nötigen Schritte:
+
+1. Sie ergänzt die Spalte `schueler_ui`, falls sie noch fehlt.
+2. Sie entfernt die alte Vier-Parameter-Funktion ausdrücklich, damit nicht
+   zwei gleichnamige RPCs mit unterschiedlichem Verhalten bestehen.
+3. Sie erstellt die Fünf-Parameter-Funktion mit dem optionalen Default neu.
+4. Sie liefert `schueler_ui` in öffentlichen und Lehrer-Snapshots mit,
+   sendet ihn im `rechte`-Ereignis und vergibt das Ausführungsrecht für die
+   neue Signatur.
+5. `notify pgrst, 'reload schema'` aktualisiert anschließend den
+   PostgREST-Schemacache.
+
+Empfohlene Reihenfolge für einen Release mit Session- oder Schemaänderung:
+
+1. Quellcode und `sql/schema.sql` gemeinsam prüfen.
+2. Die vollständige SQL-Datei im Supabase SQL Editor ausführen; sie darf
+   wiederholt werden und erhält bestehene Sessions.
+3. Nach Änderungen an `js/`, `css/`, `data/`, `vendor/`,
+   Tafelbildern oder diesen Dokumenten `python tools/version_setzen.py`
+   ausführen. GitHub Pages cached Dateien bis zu zehn Minuten; die
+   Inhalts-Hashes verhindern eine Mischung aus altem Browser-Code und neuem
+   Daten- oder Schemavertrag.
+4. Frontend veröffentlichen und eine echte Lehrer-/Schüler-Session prüfen.
+
+Ein Fehler `PGRST202`, dessen Text
+`teacher_update_rechte` und `p_schueler_ui` nennt, bedeutet nicht, dass
+ein Lehrer-Schlüssel falsch ist: PostgREST findet die Fünf-Parameter-Signatur
+im Datenbankschema nicht. Dann die vollständige `sql/schema.sql` erneut
+ausführen, statt nur im Browser neu zu laden oder einen API-Schlüssel zu
+tauschen. Dagegen zeigt eine absichtlich mit falschem Lehrer-Token ausgelöste
+`401`/`42501)-Antwort lediglich, dass die passende Funktion aufgelöst
+wurde und die Autorisierung sie korrekt abweist; sie ist kein erfolgreicher
+Schreibtest.
 
 ### Weltbilder (`WB` in `js/app.js`, `data/weltbilder/`, `build_weltbilder.py`)
 
@@ -187,6 +301,12 @@ Der gesamte sichtbare Zustand ist ein serialisierbares Objekt:
 - Öffnet oder schließt die Lehrkraft ein Fenster und ist „Fenster mitsenden“ an, passiert das bei allen, auch bei „selbst bedienen“.
 - Die Lehrerhinweise werden nie mitgesendet.
 - Sobald Schüler:innen abweichen, erscheint „Zur Lehreransicht zurück“.
+- Die vier Rechte sind unabhängig von der Sichtbarkeit des Schülermenüs. Ein
+  ausgeblendetes Menü macht also weder den Zeitriegel noch den Globus
+  bedienbar; maßgeblich bleibt allein der Wert in `rechte`.
+- Umgekehrt ist `schueler_ui` keine fünfte Bedienfreigabe: Es steuert nur,
+  welche lokalen Schalter sichtbar sind. Welche Aktion diese Schalter auslösen
+  dürfen, entscheidet weiterhin `zeit`, `globus`, `reiche` oder `routen`.
 
 **Umsetzung der Sperren:**
 - `DARF(recht)` in `js/app.js` sperrt eigene Eingaben in `setYear`, `togglePlay`, `openMap`, allen Infokarten und der Warenübersicht.
@@ -207,7 +327,16 @@ Im Lehrermenü legt die Lehrkraft fest, welche Bedienelemente die Schüler:innen
 
 - **Standard = bisheriges Verhalten:** kein Menü, keine Suche. „Standard (kein Menü)“ im Lehrermenü stellt das wieder her. Ansicht, Fokus-Knöpfe, „Automatisch drehen“ und „Mein Standort“ bleiben für Schüler:innen immer ausgeblendet.
 - **Lokale Filter:** Ein Schülergerät mit freigeschalteter Reiche-Liste bzw. freigeschalteten Ebenen behält seine eigene Einstellung je Schalter, solange die Lehrkraft diesen Wert nicht neu setzt. Stellt die Lehrkraft denselben Schalter um, gilt ihr Wert wieder für alle (gleiches Muster wie bei den Fenstern). „Alle zurück zu meiner Ansicht“ und „Zur Lehreransicht zurück“ setzen alle lokalen Filter zurück. Wird ein Teil wieder abgeschaltet, folgen die Geräte sofort der Lehrkraft.
-- **Speicherung und Übertragung:** Spalte `schueler_ui` (jsonb) neben `rechte`. `teacher_update_rechte` nimmt sie als fünften, optionalen Parameter (`null` = unverändert) und sendet sie mit dem Ereignis `rechte`. `get_session_public` und `teacher_snapshot` liefern sie mit; Nachzügler und Reload bekommen so sofort die aktuelle Ansicht. `cg_schueler_ui_ok` lässt nur die fünf Schlüssel mit `true`/`false` zu.
+- **Speicherung und Übertragung:** Spalte `schueler_ui` (jsonb) neben
+  `rechte`. Eine Änderung der Schüleransicht sendet ihr vollständiges Objekt
+  als fünften, optionalen Parameter an `teacher_update_rechte`; bei allen
+  vier Kernrechten bleibt der Parameter weg. Der SQL-Default `null` lässt
+  den gespeicherten UI-Wert unverändert. Das Ereignis `rechte`,
+  `get_session_public` und `teacher_snapshot` liefern ihn anschließend mit;
+  Nachzügler und Reload bekommen so dieselbe Ansicht. `cg_schueler_ui_ok`
+  lässt nur die fünf Schlüssel mit `true`/`false` zu. Der vollständige
+  RPC-Vertrag und die Upgrade-Regeln stehen oben unter
+  „Rechte-Transport und Datenbankvertrag“.
 - **Voreinstellung pro Tafelbild:** `schueler_ui` in `tafelbild.json` (siehe `docs/TAFELBILD_ERSTELLEN.md`). Sie gilt, solange die Lehrkraft in dieser Session noch nichts verstellt hat.
 - **Datenschutz unverändert:** Schülergeräte schreiben nichts in die Datenbank; ihre lokalen Filter verlassen das Gerät nicht.
 - Umsetzung: `js/session.js` (Lehrermenü, `anwenden` mit `FILTER`), Klassen `cg-ui-*` auf `<html>` und die Regeln in `css/style.css`; Abschnitte des Menüs sind mit `ps-ansicht`, `ps-reiche` und `ps-ebenen` markiert.
