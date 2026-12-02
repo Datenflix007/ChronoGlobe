@@ -44,7 +44,7 @@
   /* Linien: Grundstrich und darüber fließende Lichtpunkte */
   function pfade(daten) {
     g.pathsData(daten).pathPoints('pts').pathPointLat(function (p) { return p[1]; }).pathPointLng(function (p) { return p[0]; })
-      .pathPointAlt(0.008).pathColor('c').pathStroke('w')
+      .pathPointAlt(0.022).pathColor('c').pathStroke('w')   // Höhe: über den gestaffelten Flächen (bis 0,017)
       .pathDashLength(function (d) { return d.dash[0]; }).pathDashGap(function (d) { return d.dash[1]; })
       .pathDashAnimateTime(function (d) { return ruhig ? 0 : d.t; }).pathTransitionDuration(0);
   }
@@ -93,11 +93,12 @@
      ineinander über. „Heute“: Staaten mit Neonrand, Seekabel, Flugzeuge, Schiffe, Raketenstarts und Satelliten. */
   var ZEIT = [   // lng = Längengrad der Blickmitte, ab dem das Jahr gilt; begriff gilt bis zum nächsten Stützpunkt
     { lng: 116, jahr: 117, begriff: 'Rom und Han' },
-    { lng: 96, jahr: 300, begriff: 'Spätantike' },
-    { lng: 82, jahr: 395, begriff: 'Reichsteilung' },
-    { lng: 66, jahr: 476, begriff: 'Ende Westroms' },
-    { lng: 48, jahr: 632, begriff: 'Islamische Expansion' },
-    { lng: 28, jahr: 768, begriff: 'Karl der Große' },
+    { lng: 86, jahr: 300, begriff: 'Spätantike' },
+    { lng: 70, jahr: 375, begriff: 'Völkerwanderung' },   // Wanderungswege als fließende Linien (bis um 570); Europa links im Blick
+    { lng: 58, jahr: 395, begriff: 'Reichsteilung' },
+    { lng: 48, jahr: 476, begriff: 'Ende Westroms' },
+    { lng: 40, jahr: 632, begriff: 'Islamische Expansion' },   // Blick auf Mekka
+    { lng: 24, jahr: 768, begriff: 'Karl der Große' },
     { lng: 12, jahr: 1000, begriff: 'Hochmittelalter' },
     { lng: -4, jahr: 1250, begriff: 'Spätmittelalter' },
     { lng: -18, jahr: 1492, begriff: 'Kolonialisierung' },   // Blick auf den Atlantik: Amerika links, Afrika rechts
@@ -139,6 +140,55 @@
 
     /* --- Flächen mit weicher Überblendung (Schlüssel → Fläche mit Deckkraft a und Ziel z) --- */
     var FL = {}, liste = [], stilNeu = true, stufeHoehe = 0;
+    /* Islamische Expansion: Radius (km) des Kreises um Mekka, in dem die Fläche des Kalifats sichtbar ist. Gerundet an
+       den Eroberungen: Arabien bis 634, Syrien/Irak 636–638, Ägypten und Persien 642–651, Maghreb, Spanien und Indus bis 711–720.
+       Ab 760 ganze Flächen. Die Phasen selbst (Grenzen) kommen unverändert aus data/mittelalter_reiche.json. */
+    var MEKKA = [39.83, 21.42], RADIUS = [[632, 250], [634, 1400], [638, 1900], [642, 2500], [651, 3300], [661, 3500], [698, 4200], [711, 5200], [720, 5800], [760, 7000]];
+    function mekkaRadius(J) {
+      if (J < RADIUS[0][0] || J >= RADIUS[RADIUS.length - 1][0]) return null;
+      for (var i = 0; i < RADIUS.length - 1; i++) if (J < RADIUS[i + 1][0]) return RADIUS[i][1] + (J - RADIUS[i][0]) / (RADIUS[i + 1][0] - RADIUS[i][0]) * (RADIUS[i + 1][1] - RADIUS[i][1]);
+    }
+    /* Fläche mit einem Kreis (Radius in km) um Mekka schneiden: mittabstandstreue Projektion um Mekka (dort ist der Kreis
+       ein echter Kreis), Sutherland-Hodgman gegen ein 72-Eck, zurückrechnen. */
+    var RK = Math.PI / 180;
+    function hin(p) {
+      var f1 = MEKKA[1] * RK, l1 = MEKKA[0] * RK, f2 = p[1] * RK, dl = p[0] * RK - l1;
+      var d = Math.acos(Math.max(-1, Math.min(1, Math.sin(f1) * Math.sin(f2) + Math.cos(f1) * Math.cos(f2) * Math.cos(dl))));
+      var b = Math.atan2(Math.sin(dl) * Math.cos(f2), Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl));
+      return [d * Math.sin(b), d * Math.cos(b)];
+    }
+    function zurueck(q) {
+      var d = Math.sqrt(q[0] * q[0] + q[1] * q[1]), b = Math.atan2(q[0], q[1]), f1 = MEKKA[1] * RK, l1 = MEKKA[0] * RK;
+      var f2 = Math.asin(Math.sin(f1) * Math.cos(d) + Math.cos(f1) * Math.sin(d) * Math.cos(b));
+      var l2 = l1 + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(f1), Math.cos(d) - Math.sin(f1) * Math.sin(f2));
+      return [Math.round(l2 / RK * 100) / 100, Math.round(f2 / RK * 100) / 100];
+    }
+    function kreisSchnitt(geo, km) {
+      var r = km / 6371, K = [];
+      for (var i = 0; i < 72; i++) { var a = i / 72 * 2 * Math.PI; K.push([r * Math.sin(a), r * Math.cos(a)]); }   // im Uhrzeigersinn
+      function ring(rg) {
+        var out = rg.map(hin);
+        for (var k = 0; k < K.length && out.length; k++) {
+          var A = K[k], B = K[(k + 1) % K.length], ein = out; out = [];
+          var innen = function (P) { return (B[0] - A[0]) * (P[1] - A[1]) - (B[1] - A[1]) * (P[0] - A[0]) <= 0; };
+          var schnitt = function (P, Q) {
+            var x1 = P[0], y1 = P[1], x2 = Q[0], y2 = Q[1], x3 = A[0], y3 = A[1], x4 = B[0], y4 = B[1];
+            var n = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4); if (!n) return P;
+            var t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / n; return [x1 + t * (x2 - x1), y1 + t * (y2 - y1)];
+          };
+          for (var j = 0; j < ein.length; j++) {
+            var P = ein[j], Q = ein[(j + 1) % ein.length];
+            if (innen(Q)) { if (!innen(P)) out.push(schnitt(P, Q)); out.push(Q); }
+            else if (innen(P)) out.push(schnitt(P, Q));
+          }
+        }
+        if (out.length < 3) return null;
+        out = out.map(zurueck); out.push(out[0]); return out;
+      }
+      var polys = geo.type === 'MultiPolygon' ? geo.coordinates : [geo.coordinates], neu = [];
+      polys.forEach(function (pl) { var a = ring(pl[0]); if (a) neu.push([a]); });   // Löcher spielen hier keine Rolle
+      return neu.length ? { type: 'MultiPolygon', coordinates: neu } : null;
+    }
     function flaechenIm(J) {
       var out = [];
       if (J >= 1453 && KOL) {   // Kolonialreiche mit Mutterland (data/kolonialreiche.json)
@@ -148,7 +198,14 @@
       if (J < 481 || !MA) D.regionen.forEach(function (f) { var p = f.properties; if (f.geometry && p.von <= J && J < p.bis) out.push(['d' + p.id, f, D.meta[p.reich]]); });
       else {
         if (!MA.__reiche) { MA.__reiche = {}; MA.regionen.forEach(function (f) { MA.__reiche[f.properties.reich] = 1; }); }
-        MA.regionen.forEach(function (f) { var p = f.properties; if (f.geometry && p.von <= J && J < p.bis) out.push(['m' + p.id, f, MA.meta[p.reich] || D.meta[p.reich]]); });
+        MA.regionen.forEach(function (f) {
+          var p = f.properties; if (!f.geometry || !(p.von <= J && J < p.bis)) return;
+          var r = p.reich === 'kalifat' ? mekkaRadius(J) : null;
+          if (r === null) { out.push(['m' + p.id, f, MA.meta[p.reich] || D.meta[p.reich]]); return; }
+          // Islamische Expansion: Phase des Kalifats, beschnitten mit einem von Mekka aus wachsenden Kreis (alle 4 Jahre neu)
+          var schritt = Math.floor(J / 4), g = kreisSchnitt(f.geometry, mekkaRadius(schritt * 4 + 2));
+          if (g) out.push(['mk' + p.id + '-' + schritt, { geometry: g, properties: p }, MA.meta[p.reich], false, true]);   // sofort wechseln
+        });
         D.regionen.forEach(function (f) { var p = f.properties; if (f.geometry && !MA.__reiche[p.reich] && p.von <= J && J < p.bis) out.push(['d' + p.id, f, D.meta[p.reich]]); });
       }
       return out;
@@ -162,7 +219,7 @@
           // eigene Höhe je Fläche, neuere über älteren: Beim Überblenden liegen alte und neue Fläche sonst exakt
           // übereinander, und die Grafikkarte wechselt beim Drehen ständig, welche vorne ist (Flackern, Streifen)
           stufeHoehe = (stufeHoehe + 1) % 24;
-          x = FL[e[0]] = { geometry: e[1].geometry, properties: e[1].properties, a: 0, neon: !!e[3], hoch: (e[3] ? 0.003 : 0.006) + stufeHoehe * 0.00045 };
+          x = FL[e[0]] = { geometry: e[1].geometry, properties: e[1].properties, a: e[4] ? 1 : 0, sofort: !!e[4], neon: !!e[3], hoch: (e[3] ? 0.003 : 0.006) + stufeHoehe * 0.00045 };
           neu = true;
         }
         x.farbe = typeof e[2] === 'string' ? e[2] : (e[2] && e[2].farbe) || '#8899aa';
@@ -177,6 +234,7 @@
       var bewegt = false, weg = false;
       liste.forEach(function (x) {
         if (x.a === x.z) return;
+        if (x.sofort) { x.a = x.z; bewegt = true; if (x.a === 0) weg = true; return; }   // Expansionsstufen: ohne Überblendung
         // schnell ein (0,3 s), langsamer aus (0,8 s): kurzlebige Flächen (z. B. Phasen des Kalifats) gehen ineinander über
         x.a = x.a < x.z ? Math.min(x.z, x.a + dt / 300) : Math.max(x.z, x.a - dt / 800); bewegt = true;
         if (x.a === 0 && x.z === 0) weg = true;
@@ -203,9 +261,20 @@
 
     /* --- Linien: Handelswege der Antike, Seekabel heute --- */
     var linienArt = '';
-    function linien(art) {
+    function wanderungenIm(J) {   // Wege der Völkerwanderung (data/reiche.json), sichtbar von Beginn bis 30 Jahre nach dem Ende
+      return (D.wanderungen || []).filter(function (w) { return J >= 300 && w.von <= J && J <= w.bis + 30; });
+    }
+    function linien(art, liste) {
       if (art === linienArt) return; linienArt = art;
       if (art === 'handel') { pfade(handelswege(H)); return; }
+      if (art.indexOf('wanderung') === 0) {
+        var out = [];
+        liste.forEach(function (w, i) {
+          out.push({ pts: w.pfad, c: rgba(w.farbe || '#e8c27a', 0.95), w: 3.2, dash: [1, 0], t: 0 });
+          out.push({ pts: w.pfad, c: 'rgba(255,250,235,1)', w: 2.0, dash: [0.07, 0.05], t: 2200 + (i % 3) * 300 });   // fließt in Zugrichtung
+        });
+        pfade(out); return;
+      }
       if (art !== 'kabel') { pfade([]); return; }
       var farben = {}; (KABEL.legende || []).forEach(function (t) { farben[t.id] = t.farbe; });
       var out = [];
@@ -331,7 +400,10 @@
       if (z.jahr !== jahr) {
         heute = false; jahr = z.jahr;
         ziele(flaechenIm(z.jahr), 1);
-        linien(z.jahr < 300 ? 'handel' : '');
+        var wl = wanderungenIm(z.jahr);
+        if (z.jahr < 300) linien('handel');
+        else if (wl.length) linien('wanderung:' + wl.map(function (w) { return D.wanderungen.indexOf(w); }).join(','), wl);
+        else linien('');
         g.atmosphereColor('#6fb1ff'); g.htmlElementsData([]);
       }
     }
