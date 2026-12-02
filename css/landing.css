@@ -23,7 +23,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .held-globus{-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 71%);mask-image:radial-gradient(circle,#000 62%,transparent 71%)}
 .held-text{position:relative;z-index:1;max-width:620px;display:flex;flex-direction:column;gap:18px}
 /* Zeitreise auf dem Kopf-Globus (js/landing-globus.js): Jahr und Satz unter dem Globus */
-.zeitreise-band{--gw:min(760px,70vw);position:absolute;z-index:1;right:calc(var(--gw) / 2 - 120px);top:calc(50% + var(--gw) * .335);transform:translateX(50%);
+.zeitreise-band{--gw:min(760px,70vw);position:absolute;overflow:hidden;z-index:1;right:calc(var(--gw) / 2 - 120px);top:calc(50% + var(--gw) * .335);transform:translateX(50%);
   width:min(400px,calc(var(--gw) * .62));display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;pointer-events:none;
   padding:10px 18px 9px;border-radius:16px;background:rgba(8,14,24,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   box-shadow:0 10px 30px rgba(0,0,0,.35)}
@@ -31,6 +31,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .zeitreise-band span{font-size:13.5px;line-height:1.4;color:#d6e2ef}
 .zeitreise-band small{font-size:10.5px;color:#8fa2b8}
+.zeitreise-band em{position:absolute;left:0;bottom:0;height:2px;width:0;border-radius:0 2px 2px 0;background:linear-gradient(90deg,#5cc2ff,#a78bfa);opacity:.8}
 .zeitreise-band i{display:flex;gap:6px;margin-top:4px}
 .zeitreise-band u{display:block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .4s,transform .4s}
 .zeitreise-band u.an{background:#a78bfa;transform:scale(1.35);box-shadow:0 0 8px #a78bfa}

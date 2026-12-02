@@ -93,6 +93,12 @@
     { jahr: 'heute', titel: 'Heute', text: 'Rund 200 Staaten – verbunden durch Seekabel für Telefon und Internet', blick: { lat: 38, lng: -25, altitude: 2.3 }, dauer: 10000, heute: true,
       quelle: 'Staaten: Natural Earth · Seekabel: © OpenStreetMap-Mitwirkende (ODbL) und eigene Zusammenstellung' }
   ];
+  /* Zeitschritt nach Drehung: Jedes Bild gehört zu einem Abschnitt der Umdrehung (Längengrad der Blickmitte).
+     Der Globus dreht nach Westen (Längengrad nimmt ab); beim Überschreiten einer Grenze wechselt das Bild – auch,
+     wenn man den Globus selbst dreht. Gewichtet: Die fünf historischen Bilder liegen auf der Eurasien-Seite (je 34°),
+     „Heute“ bekommt den Rest der Umdrehung (Atlantik, Amerika, Pazifik). Grenzen = östlicher Rand jedes Abschnitts. */
+  var OSTRAND = 110, BREITE = [34, 34, 34, 34, 34];   // Abschnitte 117, 395, 476, 800, um 1200; der Rest ist „Heute“
+  var DREHUNG = 0.85;                                  // OrbitControls.autoRotateSpeed; eine Umdrehung ≈ 70 s
   function zeitreise() {
     var band = document.createElement('div'); band.className = 'zeitreise-band'; band.setAttribute('aria-hidden', 'true');
     var bJahr = document.createElement('b'), bText = document.createElement('span'), punkte = document.createElement('i'), bQuelle = document.createElement('small');
@@ -131,7 +137,7 @@
       bJahr.textContent = b.titel; bText.textContent = b.text; bQuelle.textContent = b.quelle || ''; bQuelle.hidden = !b.quelle;
       [].forEach.call(punkte.children, function (u, k) { u.className = k === i ? 'an' : ''; });
       band.classList.remove('neu'); void band.offsetWidth; band.classList.add('neu');
-      g.pointOfView(b.blick, ruhig ? 0 : 2200);
+      if (ruhig) g.pointOfView(b.blick, 0);   // ohne Drehung: Blick springt auf das Bild
       if (b.heute) {
         var hue = 0;
         var staaten = STAATEN.features.map(function (f, k) { hue = (k * 137.508) % 360; return { geometry: f.geometry, properties: f.properties, __farbe: 'hsla(' + hue.toFixed(0) + ',55%,62%,0.34)' }; });
@@ -161,15 +167,43 @@
       g.polygonsData(flaechen);
       pfade(b.wege ? handelswege(H) : []);
     }
-    function weiter() {
-      var i = (nr + 1) % BILDER.length;
-      (i === 0 ? basis : nachladen()).then(function () { zeige(i); clearTimeout(uhr); uhr = setTimeout(weiter, BILDER[i].dauer + (ruhig ? 3000 : 0)); })
-        .catch(function (e) { console.warn(e); });
+    /* Bild und Fortschritt (0–1) im Abschnitt zum Längengrad der Blickmitte */
+    function abschnitt(lng) {
+      var ab = (OSTRAND - lng + 720) % 360;   // Grad westlich des Ostrands
+      for (var i = 0; i < BREITE.length; i++) { if (ab < BREITE[i]) return { i: i, f: ab / BREITE[i] }; ab -= BREITE[i]; }
+      return { i: BILDER.length - 1, f: ab / (360 - BREITE.reduce(function (s, x) { return s + x; }, 0)) };
     }
-    basis.then(function () { weiter(); nachladen(); }).catch(function (e) { console.warn(e); });
-    document.addEventListener('visibilitychange', function () {   // im Hintergrund-Tab anhalten
-      if (document.hidden) { clearTimeout(uhr); uhr = 0; } else if (!uhr && nr >= 0) uhr = setTimeout(weiter, 1500);
-    });
+    var ziel = -1;
+    function wechsel(i) {
+      ziel = i;
+      (i === 0 ? basis : nachladen()).then(function () { if (ziel === i && nr !== i) zeige(i); }).catch(function (e) { console.warn(e); });
+    }
+    /* Drehrichtung: Das Bild soll vorwärts laufen, also nach Westen drehen. Die Richtung von autoRotate hängt von
+       der Kamera ab; nach dem ersten Stück Drehung wird sie geprüft und bei Bedarf umgekehrt. */
+    var letzte = null, start = null, gedreht = false, fort = document.createElement('em');
+    band.appendChild(fort);
+    function takt() {
+      requestAnimationFrame(takt);
+      var lng = g.pointOfView().lng;
+      if (!gedreht && !ruhig) {
+        if (start === null) start = lng;
+        var d = ((lng - start + 540) % 360) - 180;
+        if (Math.abs(d) > 1.5) { gedreht = true; if (d > 0) c.autoRotateSpeed = -c.autoRotateSpeed; }
+      }
+      if (letzte !== null && Math.abs(lng - letzte) < 0.05) return;   // kaum bewegt: nichts zu tun
+      letzte = lng;
+      var a = abschnitt(lng);
+      fort.style.width = (a.f * 100).toFixed(1) + '%';
+      if (a.i !== ziel) wechsel(a.i);
+    }
+    if (ruhig) {   // „Bewegung reduzieren“: keine Drehung, Bilder wechseln langsam nach Zeit
+      var weiter = function () { var i = (nr + 1) % BILDER.length; wechsel(i); uhr = setTimeout(weiter, BILDER[i].dauer + 3000); };
+      basis.then(function () { weiter(); nachladen(); }).catch(function (e) { console.warn(e); });
+      return;
+    }
+    c.autoRotateSpeed = DREHUNG;
+    g.pointOfView({ lat: 30, lng: OSTRAND - 3, altitude: 2.25 }, 0);   // Start im ersten Abschnitt (117 n. Chr.)
+    basis.then(function () { nachladen(); takt(); }).catch(function (e) { console.warn(e); });
   }
 
   if (DARSTELLUNG === 'klassisch') klassisch(); else zeitreise();
