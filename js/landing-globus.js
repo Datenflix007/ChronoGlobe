@@ -1,7 +1,7 @@
 /* ChronoGlobe · Landingpage: lebender Globus im Kopfbereich (rein dekorativ).
    Zwei Darstellungen, umschaltbar über DARSTELLUNG (unten) oder zum Ausprobieren über die Adresse:
-     index.html?globus=zeitreise   – Zeitreise: Rom und Han 117 n. Chr. → Teilung und Zerfall Roms (395, 476) →
-                                      Mittelalter angedeutet (800, um 1200) → heutige Staaten mit den Seekabeln
+     index.html?globus=zeitreise   – Zeitreise beim Drehen: 117 bis 1453 n. Chr. stetig auf der Eurasien-Seite (Zerfall
+                                      Roms, islamische Expansion, Mittelalter), dann „Heute“ mit Staaten, Seekabeln und Verkehr
      index.html?globus=klassisch   – bisherige Darstellung: Römisches Reich und Han-Reich um 117 n. Chr. mit Handelswegen
    Lädt nur Dateien dieses Servers. Bei „Bewegung reduzieren“ dreht der Globus nicht und die Bilder wechseln ohne Übergang. */
 (function () {
@@ -35,6 +35,7 @@
   })();
   groesse();
   window.addEventListener('resize', groesse);
+  g.polygonCapCurvatureResolution(1);   // fein unterteilt, damit große flache Flächen (z. B. Arabien) nicht in die Kugel einsinken
   var c = g.controls();
   c.enableZoom = false; c.enablePan = false; c.autoRotate = !ruhig; c.autoRotateSpeed = 0.55;
   g.pointOfView({ lat: 30, lng: 60, altitude: 2.25 }, 0);
@@ -83,129 +84,274 @@
     }).catch(function (e) { console.warn(e); });
   }
 
-  /* ---------- Zeitreise ---------- */
-  var BILDER = [
-    { jahr: 117, titel: '117 n. Chr.', text: 'Rom und Han auf dem Höhepunkt, verbunden über Seidenstraße und Indischen Ozean', blick: { lat: 30, lng: 60, altitude: 2.25 }, dauer: 7000, wege: true },
-    { jahr: 395, titel: '395', text: 'Das Römische Reich wird in West und Ost geteilt', blick: { lat: 42, lng: 14, altitude: 1.95 }, dauer: 5200, rom: true },
-    { jahr: 476, titel: '476', text: 'Das Weströmische Reich zerfällt, germanische Königreiche entstehen', blick: { lat: 44, lng: 8, altitude: 1.9 }, dauer: 5800, rom: true },
-    { jahr: 800, titel: '800', text: 'Mittelalter: Frankenreich, Byzanz und das Kalifat', blick: { lat: 42, lng: 18, altitude: 2.0 }, dauer: 5400, ma: true },
-    { jahr: 1200, titel: 'um 1200', text: 'Heiliges Römisches Reich, Frankreich, England, Byzanz – Europa formt sich neu', blick: { lat: 45, lng: 20, altitude: 2.05 }, dauer: 5400, ma: true },
-    { jahr: 'heute', titel: 'Heute', text: 'Rund 200 Staaten – verbunden durch Seekabel für Telefon und Internet', blick: { lat: 38, lng: -25, altitude: 2.3 }, dauer: 10000, heute: true,
-      quelle: 'Staaten: Natural Earth · Seekabel: © OpenStreetMap-Mitwirkende (ODbL) und eigene Zusammenstellung' }
+  /* ---------- Zeitreise ----------
+     Das Jahr läuft stetig mit der Drehung: Der Längengrad der Blickmitte bestimmt es über die Stützpunkte in ZEIT
+     (dazwischen linear). Der Globus dreht nach Westen; dreht man ihn von Hand, läuft die Zeit mit – auch rückwärts.
+     Auf der Eurasien-Seite vergehen 117 bis 1453 n. Chr., der Rest der Umdrehung (Atlantik, Amerika, Pazifik) ist „Heute“.
+     Reichsgebiete blenden weich ein und aus: Rom schrumpft Provinz für Provinz, die Flächen des Kalifats gehen
+     ineinander über. „Heute“: Staaten mit Neonrand, Seekabel, Flugzeuge, Schiffe, Raketenstarts und Satelliten. */
+  var ZEIT = [   // lng = Längengrad der Blickmitte, ab dem das Jahr gilt; begriff gilt bis zum nächsten Stützpunkt
+    { lng: 112, jahr: 117, begriff: 'Rom und Han' },
+    { lng: 90, jahr: 300, begriff: 'Spätantike' },
+    { lng: 74, jahr: 395, begriff: 'Reichsteilung' },
+    { lng: 56, jahr: 476, begriff: 'Ende Westroms' },
+    { lng: 36, jahr: 632, begriff: 'Islamische Expansion' },
+    { lng: 12, jahr: 768, begriff: 'Karl der Große' },
+    { lng: -8, jahr: 1000, begriff: 'Hochmittelalter' },
+    { lng: -32, jahr: 1250, begriff: 'Spätmittelalter' },
+    { lng: -54, jahr: 1453, begriff: 'Fall Konstantinopels' },
+    { lng: -68, jahr: 1453, begriff: null }   // Ende der Geschichte; danach „Heute“ (Amerika, Pazifik)
   ];
-  /* Zeitschritt nach Drehung: Jedes Bild gehört zu einem Abschnitt der Umdrehung (Längengrad der Blickmitte).
-     Der Globus dreht nach Westen (Längengrad nimmt ab); beim Überschreiten einer Grenze wechselt das Bild – auch,
-     wenn man den Globus selbst dreht. Gewichtet: Die fünf historischen Bilder liegen auf der Eurasien-Seite (je 34°),
-     „Heute“ bekommt den Rest der Umdrehung (Atlantik, Amerika, Pazifik). Grenzen = östlicher Rand jedes Abschnitts. */
-  var OSTRAND = 110, BREITE = [34, 34, 34, 34, 34];   // Abschnitte 117, 395, 476, 800, um 1200; der Rest ist „Heute“
-  var DREHUNG = 0.85;                                  // OrbitControls.autoRotateSpeed; eine Umdrehung ≈ 70 s
+  var DREHUNG = 1.15;  // OrbitControls.autoRotateSpeed; eine Umdrehung ≈ 52 s (bei 60 Bildern/s), Geschichte ≈ 28 s
+  var QUELLE_HEUTE = 'Staaten: Natural Earth · Seekabel: © OpenStreetMap-Mitwirkende (ODbL) und eigene Zusammenstellung';
+
   function zeitreise() {
     var band = document.createElement('div'); band.className = 'zeitreise-band'; band.setAttribute('aria-hidden', 'true');
-    var bJahr = document.createElement('b'), bText = document.createElement('span'), punkte = document.createElement('i'), bQuelle = document.createElement('small');
-    BILDER.forEach(function () { punkte.appendChild(document.createElement('u')); });
-    band.appendChild(bJahr); band.appendChild(bText); band.appendChild(bQuelle); band.appendChild(punkte);
+    var zeile = document.createElement('b'), punkte = document.createElement('i'), bQuelle = document.createElement('small'), fort = document.createElement('em');
+    var STUFEN = ZEIT.filter(function (z) { return z.begriff; }).concat([{ begriff: 'Heute' }]);
+    STUFEN.forEach(function () { punkte.appendChild(document.createElement('u')); });
+    band.appendChild(zeile); band.appendChild(punkte); band.appendChild(bQuelle); band.appendChild(fort);
     (box.parentNode || document.body).appendChild(band);
 
     var D = null, H = null, MA = null, STAATEN = null, KABEL = null;
     var basis = Promise.all([json('data/reiche.json'), json('data/handel.json')]).then(function (x) { D = x[0]; H = x[1]; });
-    var spaeter = null;   // Mittelalter, Staaten und Kabel erst nach dem ersten Bild laden
-    function nachladen() {
-      if (!spaeter) spaeter = Promise.all([json('data/mittelalter_reiche.json'), json('data/staaten_heute.json'), json('data/netze/kabel.json')])
-        .then(function (x) { MA = x[0]; STAATEN = x[1]; KABEL = x[2]; });
-      return spaeter;
-    }
+    var spaeter = basis.then(function () { return Promise.all([json('data/mittelalter_reiche.json'), json('data/staaten_heute.json'), json('data/netze/kabel.json')]); })
+      .then(function (x) { MA = x[0]; STAATEN = x[1]; KABEL = x[2]; });
     function rgba(hex, a) {
       var n = parseInt((hex || '#888888').slice(1), 16);
-      return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+      return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a.toFixed(3) + ')';
     }
-    function reicheIm(J) {
-      var quellen = J >= 481 && MA ? [MA] : [D];
-      if (J >= 481 && MA) quellen.push({ regionen: D.regionen.filter(function (f) { return !MA.meta[f.properties.reich]; }), meta: D.meta });
+
+    /* --- Zeit aus dem Längengrad --- */
+    function zeitBei(lng) {   // { jahr, stufe, f (Fortschritt im Begriff), heute }
+      var ab = function (l) { return (ZEIT[0].lng - l + 720) % 360; };   // Grad westlich des ersten Stützpunkts
+      var x = ab(lng), letzte = ab(ZEIT[ZEIT.length - 1].lng);
+      if (x >= letzte) return { heute: true, stufe: STUFEN.length - 1, f: (x - letzte) / (360 - letzte) };
+      for (var i = 0; i < ZEIT.length - 1; i++) {
+        var a = ab(ZEIT[i].lng), b = ab(ZEIT[i + 1].lng);
+        if (x < b) { var t = (x - a) / (b - a); return { jahr: Math.round(ZEIT[i].jahr + t * (ZEIT[i + 1].jahr - ZEIT[i].jahr)), stufe: i, f: t }; }
+      }
+    }
+    function jahrText(j) { return j < 1000 ? j + ' n. Chr.' : String(j); }
+
+    /* --- Flächen mit weicher Überblendung (Schlüssel → Fläche mit Deckkraft a und Ziel z) --- */
+    var FL = {}, liste = [], stilNeu = true;
+    function flaechenIm(J) {
       var out = [];
-      quellen.forEach(function (q) {
-        q.regionen.forEach(function (f) {
-          var p = f.properties; if (!f.geometry || !(p.von <= J && J < p.bis)) return;
-          var m = q.meta[p.reich] || D.meta[p.reich] || {};
-          out.push({ geometry: f.geometry, properties: p, __farbe: m.farbe, __rom: p.reich === 'rom' });
-        });
-      });
+      if (J < 481 || !MA) D.regionen.forEach(function (f) { var p = f.properties; if (f.geometry && p.von <= J && J < p.bis) out.push(['d' + p.id, f, D.meta[p.reich]]); });
+      else {
+        if (!MA.__reiche) { MA.__reiche = {}; MA.regionen.forEach(function (f) { MA.__reiche[f.properties.reich] = 1; }); }
+        MA.regionen.forEach(function (f) { var p = f.properties; if (f.geometry && p.von <= J && J < p.bis) out.push(['m' + p.id, f, MA.meta[p.reich] || D.meta[p.reich]]); });
+        D.regionen.forEach(function (f) { var p = f.properties; if (f.geometry && !MA.__reiche[p.reich] && p.von <= J && J < p.bis) out.push(['d' + p.id, f, D.meta[p.reich]]); });
+      }
       return out;
     }
-    var nr = -1, uhr = 0;
-    function zeige(i) {
-      var b = BILDER[i]; nr = i;
-      bJahr.textContent = b.titel; bText.textContent = b.text; bQuelle.textContent = b.quelle || ''; bQuelle.hidden = !b.quelle;
-      [].forEach.call(punkte.children, function (u, k) { u.className = k === i ? 'an' : ''; });
-      band.classList.remove('neu'); void band.offsetWidth; band.classList.add('neu');
-      if (ruhig) g.pointOfView(b.blick, 0);   // ohne Drehung: Blick springt auf das Bild
-      if (b.heute) {
-        var hue = 0;
-        var staaten = STAATEN.features.map(function (f, k) { hue = (k * 137.508) % 360; return { geometry: f.geometry, properties: f.properties, __farbe: 'hsla(' + hue.toFixed(0) + ',55%,62%,0.34)' }; });
-        flaechenStil(function (f) { return f.__farbe; });
-        g.polygonStrokeColor(function () { return 'rgba(235,242,255,0.55)'; });
-        g.polygonsData(staaten);
-        var farben = {}; (KABEL.legende || []).forEach(function (t) { farben[t.id] = t.farbe; });
-        var linien = [];
-        KABEL.linien.forEach(function (l) {
-          if (l.bis < KABEL.datierung.bis) return;   // nur heute bestehende Kabel
-          var f = farben[l.typ] || '#c48cff', lang = l.km >= 400;
-          l.teile.forEach(function (t) {
-            linien.push({ pts: t, c: l.jahr_unbekannt ? 'rgba(170,185,205,0.55)' : rgba(f, l.ende_offen && l.typ !== 'fiber' ? 0.45 : 0.95), w: lang ? 1.6 : 0.9, dash: [1, 0], t: 0 });
-            if (lang && !l.jahr_unbekannt) linien.push({ pts: t, c: 'rgba(255,255,255,0.9)', w: 1.1, dash: [0.03, 0.12], t: 5200 + (t.length % 7) * 500 });
-          });
+    function ziele(eintraege, deck) {   // eintraege: [schluessel, feature, meta|farbe]; alle übrigen ausblenden
+      var neu = false, da = {};
+      eintraege.forEach(function (e) {
+        da[e[0]] = 1;
+        var x = FL[e[0]];
+        if (!x) { x = FL[e[0]] = { geometry: e[1].geometry, properties: e[1].properties, a: 0, neon: !!e[3] }; neu = true; }
+        x.farbe = typeof e[2] === 'string' ? e[2] : (e[2] && e[2].farbe) || '#8899aa';
+        x.z = typeof deck === 'function' ? deck(e) : deck;
+      });
+      Object.keys(FL).forEach(function (k) { if (!da[k]) FL[k].z = 0; });
+      if (neu) { liste = Object.keys(FL).map(function (k) { return FL[k]; }); g.polygonsData(liste); stilNeu = true; }
+    }
+    var letzteBlende = 0, letzteFarbe = 0, puls = 0;
+    function blenden(jetzt) {
+      var dt = Math.min(200, jetzt - (letzteBlende || jetzt)); letzteBlende = jetzt; puls = jetzt / 1000;
+      var bewegt = false, weg = false;
+      liste.forEach(function (x) {
+        if (x.a === x.z) return;
+        // schnell ein (0,3 s), langsamer aus (0,8 s): kurzlebige Flächen (z. B. Phasen des Kalifats) gehen ineinander über
+        x.a = x.a < x.z ? Math.min(x.z, x.a + dt / 300) : Math.max(x.z, x.a - dt / 800); bewegt = true;
+        if (x.a === 0 && x.z === 0) weg = true;
+      });
+      if (weg) {
+        Object.keys(FL).forEach(function (k) { if (FL[k].a === 0 && FL[k].z === 0) delete FL[k]; });
+        liste = Object.keys(FL).map(function (k) { return FL[k]; }); g.polygonsData(liste);
+      }
+      var neon = liste.some(function (x) { return x.neon && x.a > 0; });
+      if (bewegt || stilNeu || neon) {   // Neon pulsiert ständig; Farben höchstens etwa 15-mal je Sekunde neu
+        if (!stilNeu && jetzt - letzteFarbe < 66) return;
+        stilNeu = false; letzteFarbe = jetzt;
+        g.polygonCapColor(function (x) {
+          if (x.neon) { var h = (x.hue + puls * 25) % 360; return 'hsla(' + h.toFixed(0) + ',95%,58%,' + (0.16 * x.a).toFixed(3) + ')'; }
+          return rgba(x.farbe, 0.74 * x.a);
+        }).polygonStrokeColor(function (x) {
+          if (x.neon) { var h = (x.hue + puls * 25) % 360, l = 62 + 10 * Math.sin(puls * 2.4 + x.hue); return 'hsla(' + h.toFixed(0) + ',100%,' + l.toFixed(0) + '%,' + (0.95 * x.a).toFixed(3) + ')'; }
+          return 'rgba(30,10,5,' + (0.4 * x.a).toFixed(3) + ')';
+        }).polygonSideColor(function (x) { return x.neon ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,' + (0.12 * x.a).toFixed(3) + ')'; });
+      }
+    }
+    g.polygonGeoJsonGeometry(function (f) { return f.geometry; }).polygonAltitude(function (x) { return x.neon ? 0.004 : 0.007; })
+      .polygonsTransitionDuration(ruhig ? 0 : 900);
+
+    /* --- Linien: Handelswege der Antike, Seekabel heute --- */
+    var linienArt = '';
+    function linien(art) {
+      if (art === linienArt) return; linienArt = art;
+      if (art === 'handel') { pfade(handelswege(H)); return; }
+      if (art !== 'kabel') { pfade([]); return; }
+      var farben = {}; (KABEL.legende || []).forEach(function (t) { farben[t.id] = t.farbe; });
+      var out = [];
+      KABEL.linien.forEach(function (l) {
+        if (l.bis < KABEL.datierung.bis) return;   // nur heute bestehende Kabel
+        var f = farben[l.typ] || '#c48cff', lang = l.km >= 400;
+        l.teile.forEach(function (t) {
+          out.push({ pts: t, c: l.jahr_unbekannt ? 'rgba(170,185,205,0.5)' : rgba(f, l.ende_offen && l.typ !== 'fiber' ? 0.45 : 0.9), w: lang ? 1.4 : 0.8, dash: [1, 0], t: 0 });
+          if (lang && !l.jahr_unbekannt) out.push({ pts: t, c: 'rgba(255,255,255,0.9)', w: 1.0, dash: [0.03, 0.12], t: 5200 + (t.length % 7) * 500 });
         });
-        pfade(linien);
+      });
+      pfade(out);
+    }
+
+    /* --- Verkehr heute: Flugzeuge, Schiffe, Raketen, Satelliten (Symbole, schematisch) --- */
+    var R = Math.PI / 180;
+    function gk(a, b, t) {   // Punkt auf dem Großkreis von a nach b ([lng, lat]) bei t
+      var l1 = a[0] * R, p1 = a[1] * R, l2 = b[0] * R, p2 = b[1] * R;
+      var d = 2 * Math.asin(Math.sqrt(Math.pow(Math.sin((p2 - p1) / 2), 2) + Math.cos(p1) * Math.cos(p2) * Math.pow(Math.sin((l2 - l1) / 2), 2)));
+      if (d < 1e-9) return a;
+      var A = Math.sin((1 - t) * d) / Math.sin(d), B = Math.sin(t * d) / Math.sin(d);
+      var x = A * Math.cos(p1) * Math.cos(l1) + B * Math.cos(p2) * Math.cos(l2), y = A * Math.cos(p1) * Math.sin(l1) + B * Math.cos(p2) * Math.sin(l2), z = A * Math.sin(p1) + B * Math.sin(p2);
+      return [Math.atan2(y, x) / R, Math.atan2(z, Math.sqrt(x * x + y * y)) / R];
+    }
+    function zugPunkt(weg, t) {   // Punkt auf einem Weg aus mehreren Stationen (gleichmäßig nach Abschnitten)
+      var n = weg.length - 1, s = Math.max(0, Math.min(n - 1e-6, t * n)), i = Math.floor(s);
+      return gk(weg[i], weg[i + 1], s - i);
+    }
+    var FLUG = [[[8.57, 50.03], [-73.78, 40.64]], [[-0.45, 51.47], [103.99, 1.36]], [[55.36, 25.25], [151.18, -33.94]], [[-118.41, 33.94], [139.78, 35.55]],
+      [[-46.47, -23.43], [-9.13, 38.77]], [[28.24, -26.14], [51.61, 25.27]], [[116.6, 40.08], [-122.38, 37.62]], [[2.55, 49.01], [-43.25, -22.81]],
+      [[-79.63, 43.68], [-0.45, 51.47]], [[77.1, 28.56], [8.57, 50.03]]];
+    var SEE = [   // Schifffahrtswege (Stationen im Meer), schematisch
+      { typ: 'fracht', weg: [[121.9, 30.6], [117, 18], [104.3, 1.2], [95.5, 6.2], [80.5, 5.5], [60, 12.5], [43.4, 12.6], [38.5, 20], [32.6, 29.6], [28, 34], [15, 37], [-5.6, 35.95], [-10, 40], [-6, 47.5], [4, 51.9]] },
+      { typ: 'fracht', weg: [[121.9, 30.6], [150, 38], [-160, 45], [-118.3, 33.7]] },
+      { typ: 'fracht', weg: [[-74, 40.5], [-75, 33], [-79.9, 9.4], [-82, 5], [-110, 15], [-118.3, 33.7]] },
+      { typ: 'fracht', weg: [[4, 51.9], [-5.5, 49], [-30, 40], [-74, 40.5]] },
+      { typ: 'faehre', weg: [[1.33, 51.1], [1.85, 50.97]] }, { typ: 'faehre', weg: [[10.2, 54.4], [10.7, 59.85]] },
+      { typ: 'faehre', weg: [[24.96, 60.16], [24.75, 59.45]] }, { typ: 'faehre', weg: [[139.7, 35.4], [129.4, 34.0]] }, { typ: 'faehre', weg: [[-123.1, 49.2], [-123.4, 48.4]] }];
+    var STARTPLATZ = [[-80.6, 28.5], [63.3, 45.9], [-52.8, 5.2], [100.3, 40.96], [130.97, 30.4]];
+    var SAT = [0, 1, 2, 3, 4, 5].map(function (i) { return { inkl: [51.6, 97, 55, 63, 28, 86][i], knoten: i * 61, phase: i * 0.37, dauer: [24, 31, 27, 35, 22, 29][i], hoehe: 0.16 + 0.03 * (i % 3) }; });
+    var VERKEHR = [];
+    var FLUGZEUG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M22 12c0-.8-.7-1.4-1.5-1.4H15L9.6 2H7.4l2.7 8.6H5.2L3.4 8H1.8l1.3 4-1.3 4h1.6l1.8-2.6h4.9L7.4 22h2.2l5.4-8.6h5.5c.8 0 1.5-.6 1.5-1.4z"/></svg>';
+    function symbol(art) {
+      // äußeres Element: Position setzt globe.gl (über transform); inneres: Drehung und Größe
+      var e = document.createElement('div'), i = document.createElement('div'); e.className = 'zr-pos'; i.className = 'zr-obj zr-' + art;
+      if (art === 'flug') i.innerHTML = FLUGZEUG; else i.textContent = { fracht: '🚢', faehre: '⛴️', rakete: '🚀', sat: '🛰️' }[art];
+      e.appendChild(i); e.__innen = i;
+      return e;
+    }
+    FLUG.forEach(function (f, i) { VERKEHR.push({ art: 'flug', a: f[0], b: f[1], dauer: 9 + (i % 4) * 1.5, phase: i * 0.13, el: symbol('flug') }); });
+    SEE.forEach(function (s, i) { VERKEHR.push({ art: s.typ, weg: s.weg, dauer: s.typ === 'faehre' ? 6 : 38 + i * 4, phase: i * 0.21, el: symbol(s.typ), hin: true }); });
+    SAT.forEach(function (s) { VERKEHR.push(Object.assign({ art: 'sat', el: symbol('sat') }, s)); });
+    var RAKETE = { art: 'rakete', el: symbol('rakete'), t0: -1, ort: null };
+    function verkehrStellen(sek, pov) {
+      var out = [];
+      VERKEHR.forEach(function (v) {
+        var p, alt = 0.005, groesse = 1, nach;
+        if (v.art === 'flug') {
+          var t = ((sek / v.dauer + v.phase) % 1); p = gk(v.a, v.b, t); nach = gk(v.a, v.b, Math.min(1, t + 0.01));
+          var h = Math.sin(Math.PI * t); alt = 0.01 + 0.09 * h; groesse = 0.55 + 0.75 * h;   // steigen und sinken: größer und kleiner
+        } else if (v.art === 'sat') {
+          var w = (sek / v.dauer + v.phase) * 2 * Math.PI, i = v.inkl * R;
+          var lat = Math.asin(Math.sin(i) * Math.sin(w)) / R, lng = (v.knoten + Math.atan2(Math.cos(i) * Math.sin(w), Math.cos(w)) / R + 540) % 360 - 180;
+          p = [lng, lat]; alt = v.hoehe; groesse = 0.9;
+        } else {
+          var u = (sek / v.dauer + v.phase) % 2, hin = u < 1, s = hin ? u : 2 - u;   // hin und zurück
+          var weg = v.weg; p = zugPunkt(weg, s); nach = zugPunkt(weg, Math.min(1, s + (hin ? 0.005 : -0.005)));
+          alt = 0.004; groesse = v.art === 'faehre' ? 0.7 : 0.85;
+        }
+        v.lng = p[0]; v.lat = p[1]; v.alt = alt; v.groesse = groesse; v.nach = nach;
+        out.push(v);
+      });
+      // Raketenstart: alle paar Sekunden an einem Startplatz, der gerade zu sehen ist
+      if (RAKETE.t0 < 0 || sek - RAKETE.t0 > 7) {
+        var sicht = STARTPLATZ.filter(function (s) { return Math.abs(((s[0] - pov.lng + 540) % 360) - 180) < 55; });
+        if (sicht.length) { RAKETE.ort = sicht[Math.floor(sek) % sicht.length]; RAKETE.t0 = sek; }
+      }
+      if (RAKETE.ort && sek - RAKETE.t0 < 4.5) {
+        var r = (sek - RAKETE.t0) / 4.5;
+        RAKETE.lng = RAKETE.ort[0] + 6 * r * r; RAKETE.lat = RAKETE.ort[1] + 2 * r * r; RAKETE.alt = 0.01 + 0.5 * r * r;
+        RAKETE.groesse = 1.1 - 0.6 * r; RAKETE.nach = null; RAKETE.el.__innen.style.opacity = r > 0.8 ? (1 - r) * 5 : 1;
+        out.push(RAKETE);
+      }
+      return out;
+    }
+    function verkehrDrehen(list) {   // Flugzeuge und Raketen zeigen in Flugrichtung (Bildschirmwinkel)
+      list.forEach(function (v) {
+        var dreh = 0;
+        if (v.nach && v.art === 'flug') {
+          var a = g.getScreenCoords(v.lat, v.lng, v.alt), b = g.getScreenCoords(v.nach[1], v.nach[0], v.alt);
+          dreh = Math.atan2(b.y - a.y, b.x - a.x) / R;   // Flugzeug-Symbol zeigt nach rechts
+        }
+        v.el.__innen.style.transform = 'translate(-50%,-50%) rotate(' + dreh.toFixed(0) + 'deg) scale(' + v.groesse.toFixed(2) + ')';
+      });
+    }
+    g.htmlLat('lat').htmlLng('lng').htmlAltitude('alt').htmlElement(function (v) { return v.el; }).htmlTransitionDuration(0);
+    if (g.htmlElementVisibilityModifier) g.htmlElementVisibilityModifier(function (el, sichtbar) { el.style.visibility = sichtbar ? '' : 'hidden'; });
+
+    /* --- Takt: Zeit aus der Drehung, Flächen, Linien, Verkehr --- */
+    var stufe = -1, jahr = null, heute = null, start = null, gedreht = false, letzteHtml = 0;
+    function anzeigen(z) {
+      var text = z.heute ? 'Heute – Staaten, Seekabel und Verkehr' : jahrText(z.jahr) + ' – ' + ZEIT[z.stufe].begriff;
+      if (zeile.textContent !== text) zeile.textContent = text;
+      if (z.stufe !== stufe) {
+        stufe = z.stufe;
+        [].forEach.call(punkte.children, function (u, k) { u.className = k === z.stufe ? 'an' : ''; });
+        band.classList.remove('neu'); void band.offsetWidth; band.classList.add('neu');
+        bQuelle.textContent = z.heute ? QUELLE_HEUTE : ''; bQuelle.hidden = !z.heute;
+      }
+      fort.style.width = (z.f * 100).toFixed(1) + '%';
+    }
+    function zustand(z) {
+      if (z.heute) {
+        if (heute !== true && STAATEN && KABEL) {
+          heute = true; jahr = null;
+          ziele(STAATEN.features.map(function (f, k) { return ['s' + k, f, '#ffffff', true]; }), 1);
+          liste.forEach(function (x, k) { if (x.neon && x.hue == null) x.hue = (k * 137.508) % 360; });
+          linien('kabel'); g.atmosphereColor('#b46bff');
+        }
         return;
       }
-      var flaechen = reicheIm(b.jahr);
-      flaechen.forEach(function (f) {
-        var hervor = (b.rom && f.__rom) || (b.jahr === 117 && (f.properties.reich === 'rom' || f.properties.reich === 'han'));
-        f.__cap = rgba(f.__farbe, hervor ? 0.7 : (b.rom ? 0.42 : 0.5));
-        f.__hoch = hervor ? 0.012 : 0.006;
-      });
-      flaechenStil(function (f) { return f.__cap; });
-      g.polygonsData(flaechen);
-      pfade(b.wege ? handelswege(H) : []);
+      if (z.jahr !== jahr) {
+        heute = false; jahr = z.jahr;
+        ziele(flaechenIm(z.jahr), 1);
+        linien(z.jahr < 300 ? 'handel' : '');
+        g.atmosphereColor('#6fb1ff'); g.htmlElementsData([]);
+      }
     }
-    /* Bild und Fortschritt (0–1) im Abschnitt zum Längengrad der Blickmitte */
-    function abschnitt(lng) {
-      var ab = (OSTRAND - lng + 720) % 360;   // Grad westlich des Ostrands
-      for (var i = 0; i < BREITE.length; i++) { if (ab < BREITE[i]) return { i: i, f: ab / BREITE[i] }; ab -= BREITE[i]; }
-      return { i: BILDER.length - 1, f: ab / (360 - BREITE.reduce(function (s, x) { return s + x; }, 0)) };
-    }
-    var ziel = -1;
-    function wechsel(i) {
-      ziel = i;
-      (i === 0 ? basis : nachladen()).then(function () { if (ziel === i && nr !== i) zeige(i); }).catch(function (e) { console.warn(e); });
-    }
-    /* Drehrichtung: Das Bild soll vorwärts laufen, also nach Westen drehen. Die Richtung von autoRotate hängt von
-       der Kamera ab; nach dem ersten Stück Drehung wird sie geprüft und bei Bedarf umgekehrt. */
-    var letzte = null, start = null, gedreht = false, fort = document.createElement('em');
-    band.appendChild(fort);
-    function takt() {
+    function takt(jetzt) {
       requestAnimationFrame(takt);
       var lng = g.pointOfView().lng;
-      if (!gedreht && !ruhig) {
+      if (!gedreht && !ruhig) {   // Drehrichtung prüfen: Die Zeit soll vorwärts laufen (nach Westen drehen)
         if (start === null) start = lng;
         var d = ((lng - start + 540) % 360) - 180;
         if (Math.abs(d) > 1.5) { gedreht = true; if (d > 0) c.autoRotateSpeed = -c.autoRotateSpeed; }
       }
-      if (letzte !== null && Math.abs(lng - letzte) < 0.05) return;   // kaum bewegt: nichts zu tun
-      letzte = lng;
-      var a = abschnitt(lng);
-      fort.style.width = (a.f * 100).toFixed(1) + '%';
-      if (a.i !== ziel) wechsel(a.i);
+      var z = zeitBei(lng);
+      if (z.heute || z.jahr >= 481) { if (!MA) return; }
+      anzeigen(z); zustand(z); blenden(jetzt);
+      if (heute && !ruhig && jetzt - letzteHtml > 33) {   // Verkehr mit etwa 30 Bildern/s
+        letzteHtml = jetzt;
+        var l = verkehrStellen(jetzt / 1000, g.pointOfView()); verkehrDrehen(l); g.htmlElementsData(l);
+      }
     }
-    if (ruhig) {   // „Bewegung reduzieren“: keine Drehung, Bilder wechseln langsam nach Zeit
-      var weiter = function () { var i = (nr + 1) % BILDER.length; wechsel(i); uhr = setTimeout(weiter, BILDER[i].dauer + 3000); };
-      basis.then(function () { weiter(); nachladen(); }).catch(function (e) { console.warn(e); });
+    if (ruhig) {   // „Bewegung reduzieren“: keine Drehung; der Blick springt alle 6 s zum nächsten Stützpunkt
+      var k = 0;
+      var weiter = function () {
+        var ziel = k < ZEIT.length - 1 ? ZEIT[k].lng : -120; k = (k + 1) % ZEIT.length;
+        g.pointOfView({ lat: 30, lng: ziel, altitude: 2.25 }, 0); setTimeout(weiter, 6000);
+      };
+      spaeter.then(function () { weiter(); requestAnimationFrame(takt); }).catch(function (e) { console.warn(e); });
       return;
     }
     c.autoRotateSpeed = DREHUNG;
-    g.pointOfView({ lat: 30, lng: OSTRAND - 3, altitude: 2.25 }, 0);   // Start im ersten Abschnitt (117 n. Chr.)
-    basis.then(function () { nachladen(); takt(); }).catch(function (e) { console.warn(e); });
+    g.pointOfView({ lat: 30, lng: ZEIT[0].lng - 1, altitude: 2.25 }, 0);
+    basis.then(function () { requestAnimationFrame(takt); }).catch(function (e) { console.warn(e); });
   }
 
+  window.__landingGlobus = { globus: g, steuerung: c };   // für Tests (tests/, Bildschirmfotos)
   if (DARSTELLUNG === 'klassisch') klassisch(); else zeitreise();
   setTimeout(function () { box.classList.add('da'); }, 150);
 })();

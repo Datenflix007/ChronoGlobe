@@ -2,10 +2,10 @@
    Inhalts-Hashes der per fetch geladenen Dateien: cgUrl(u) hängt ?v=<hash> an, damit nach einem Deploy
    keine veralteten Dateien aus dem Browser-Cache kommen. sw.js nutzt dieselbe Liste. */
 self.CG_VERSION = {
-  stand: "388096611b",
+  stand: "7cf5e39d8a",
   dateien: {
     "css/editor.css": "8c5f4caa33",
-    "css/landing.css": "978752d6fc",
+    "css/landing.css": "7d7d91d3a0",
     "css/quellen.css": "c09d90a377",
     "css/style.css": "28299585d0",
     "data/ebenen/archaeologische-funde.json": "a30fbf8217",
@@ -110,7 +110,7 @@ self.CG_VERSION = {
     "data/weltbilder/index.json": "0d98506165",
     "data/weltbilder/plinius.json": "007a101c16",
     "data/zhenghe.json": "a9eea009ab",
-    "docs/ARCHITEKTUR.md": "c77c8a4152",
+    "docs/ARCHITEKTUR.md": "ed7ed3e183",
     "docs/DATENQUELLEN.md": "a79f022ab3",
     "docs/EDITOR.md": "788ecdc442",
     "docs/GRUNDREGELN.md": "e05fde474d",
@@ -140,7 +140,7 @@ self.CG_VERSION = {
     "js/csp.js": "192c99afda",
     "js/editor.js": "f7b6044f33",
     "js/ki.js": "ffa9e0abb1",
-    "js/landing-globus.js": "28a5b837a6",
+    "js/landing-globus.js": "6edaca43dd",
     "js/landing.js": "6d38b35d60",
     "js/lehrkraft.js": "3c6443d053",
     "js/markdown.js": "83d7c9416c",

@@ -4,7 +4,7 @@
 
 | Adresse | Inhalt |
 |---|---|
-| `index.html` | Startseite: Freies Nutzen · Session erstellen · Session beitreten · Galerie. Kopf-Globus `js/landing-globus.js`: Zeitreise (Rom und Han 117 → Teilung und Zerfall Roms 395/476 → Mittelalter 800/um 1200 → heutige Staaten mit Seekabeln) oder bisherige Darstellung (Rom und Han 117). Die Zeitreise wechselt das Bild nach dem Längengrad der Blickmitte, also beim Drehen (auch von Hand): fünf historische Abschnitte zu je 34° auf der Eurasien-Seite, „Heute“ den Rest der Umdrehung (`OSTRAND`, `BREITE`, `DREHUNG`); umschalten über `DARSTELLUNG` am Anfang der Datei oder `index.html?globus=klassisch` bzw. `?globus=zeitreise` |
+| `index.html` | Startseite: Freies Nutzen · Session erstellen · Session beitreten · Galerie. Kopf-Globus `js/landing-globus.js`: Zeitreise beim Drehen – das Jahr folgt stetig dem Längengrad der Blickmitte (Stützpunkte `ZEIT`, 117 bis 1453 auf der Eurasien-Seite, dann „Heute“ mit Neon-Staaten, Seekabeln, Flugzeugen, Schiffen, Raketenstarts und Satelliten); Reichsflächen blenden weich ein und aus (`ziele`, `blenden`), Geschwindigkeit `DREHUNG`. Bisherige Darstellung (Rom und Han 117) über `DARSTELLUNG = 'klassisch'` am Anfang der Datei oder `index.html?globus=klassisch`; `window.__landingGlobus` für Tests |
 | `index.html?code=XXXXXX` | Link aus dem QR-Code; leitet sofort zum Beitritt weiter |
 | `app.html?modus=frei` | Freies Nutzen „Menschheitsgeschichte“: Kern mit vollem Menü, ohne Lehrerhinweise und Tafelbild-Vignetten |
 | `app.html?tafelbild=<id>` | ein Tafelbild aus `tafelbilder/<id>/` |
