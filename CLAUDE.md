@@ -21,6 +21,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
    - `python tests/test_regression.py "app.html?tafelbild=rom-zentrum-der-welt"`: Klickfolge gegen den gespeicherten Ausgangszustand.
      - Gewollte Verhaltensänderungen: Ausgangszustand vorher mit `--aufnehmen` neu speichern und die Änderung im Commit begründen.
    - `python tools/version_setzen.py`: Versionsangaben (`?v=`, `js/version.js`) nach jeder Änderung an `js/`, `css/`, `data/`, `vendor/` oder Tafelbild-Dateien aktualisieren.
+     - Leitet dabei auch `data/kern/` und `data/geo/` (Reichsflächen zum Nachladen) aus den Reichsdaten ab. Diese Dateien nie von Hand ändern.
    - Je nach Bereich zusätzlich:
      - `node tests/strassenzeit.test.js`
      - `python tests/test_strassen_browser.py`

@@ -14,8 +14,9 @@ importScripts('js/version.js');
 
 var V = self.CG_VERSION, DATEN = 'cg-daten', KACHELN = 'cg-kacheln', KACHEL_MAX = 4000;
 var SEITEN = ['./', 'index.html', 'app.html', 'quellen.html', 'lehrkraft.html', 'editor.html'];
-// Bei Bedarf geladene große Dateien (js/app.js NACHLADEN, Netze, Quellenseite) und Texturen: nicht beim Installieren
-var NICHT_START = /^(data\/(roemerstrassen|orbis_schiff|han_seidenstrasse|limes|sources|vignetten_demo)\.json|data\/netze\/(?!index\.json)|docs\/|img\/(?!icons\/favicon)|vendor\/supabase|tafelbilder\/.*\.(png|jpg|webp|md)$)/;
+// Bei Bedarf geladene große Dateien (js/app.js NACHLADEN, Netze, Reichsflächen data/geo/, Quellenseite), die
+// Quelldateien der frühen und mittelalterlichen Reiche (die App lädt data/kern/) und Texturen: nicht beim Installieren
+var NICHT_START = /^(data\/(roemerstrassen|orbis_schiff|han_seidenstrasse|limes|sources|vignetten_demo|fruehe_reiche|mittelalter_reiche)\.json|data\/netze\/(?!index\.json)|data\/geo\/|docs\/|img\/(?!icons\/favicon)|vendor\/supabase|tafelbilder\/.*\.(png|jpg|webp|md)$)/;
 
 function adresse(pfad) { return new URL(pfad, self.registration.scope).href; }
 function versioniert(pfad) { return adresse(self.cgUrl(pfad)); }

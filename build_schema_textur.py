@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Erzeugt img/earth-schematic.png: Globus-Textur für die schematische Ansicht (Plattkarte, 4096 x 2048).
+"""Erzeugt img/earth-schematic.webp (verlustfrei, PNG-Rückfall in img/fallback/): Globus-Textur für die schematische Ansicht (Plattkarte, 4096 x 2048).
 
 Quelle: world-atlas 2.0.2, land-50m.json (Natural Earth, gemeinfrei; world-atlas unter ISC-Lizenz).
 world-atlas ist Kugelgeometrie (einige Ringe überqueren die Datumsgrenze). Deshalb wird mit d3-geo
@@ -7,13 +7,14 @@ world-atlas ist Kugelgeometrie (einige Ringe überqueren die Datumsgrenze). Desh
 
     python build_schema_textur.py PFAD/land-50m.json
 
-Benötigt: playwright (pip install playwright) und Microsoft Edge oder Chromium.
+Benötigt: playwright und Pillow (pip install playwright pillow) sowie Microsoft Edge oder Chromium.
 """
 import asyncio, base64, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'land-50m.json')
-OUT = os.path.join(HERE, 'img', 'earth-schematic.png')
+OUT = os.path.join(HERE, 'img', 'earth-schematic.webp')
+RUECKFALL = os.path.join(HERE, 'img', 'fallback', 'earth-schematic.png')   # für Browser ohne WebP
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 
 # TopoJSON -> GeoJSON (Delta-Kodierung der Bögen auflösen; Ringe behalten ihre Kugel-Orientierung)
@@ -63,7 +64,12 @@ async def main():
         await pg.add_script_tag(path=os.path.join(HERE, 'vendor', 'd3.min.js'))
         url = await pg.evaluate(JS, [land, coast])
         await b.close()
-    open(OUT, 'wb').write(base64.b64decode(url.split(',', 1)[1]))
-    print('geschrieben:', OUT, os.path.getsize(OUT), 'Bytes')
+    png = base64.b64decode(url.split(',', 1)[1])
+    os.makedirs(os.path.dirname(RUECKFALL), exist_ok=True)
+    open(RUECKFALL, 'wb').write(png)
+    import io
+    from PIL import Image
+    Image.open(io.BytesIO(png)).convert('RGB').save(OUT, 'WEBP', lossless=True, method=6)
+    print('geschrieben:', OUT, os.path.getsize(OUT), 'Bytes; Rückfall:', RUECKFALL)
 
 asyncio.run(main())
