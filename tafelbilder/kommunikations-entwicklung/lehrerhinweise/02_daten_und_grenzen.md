@@ -4,7 +4,7 @@
 
 - **Eigene Zusammenstellung** wichtiger Kabel (`kuratiert/kabel.json` im Projekt), je Kabel mit Beleg aus der englischen Wikipedia. Die Ortslagen der Landepunkte sind mit Wikidata abgeglichen (`tools/kabel_pruefen.py`).
 - **Verläufe der Schlüsselkabel sind schematisch:** Großkreise zwischen den Landepunkten und einigen Wegpunkten im Meer. Die echte Kabeltrasse ist dort nicht dargestellt.
-- **Glasfaserkabel ab 1991 aus OpenStreetMap** (© OpenStreetMap-Mitwirkende, ODbL): 57 Kabel mit echtem Verlauf, soweit dort erfasst. Das Jahr stammt aus OpenStreetMap oder Wikidata.
+- **Kabel aus OpenStreetMap** (© OpenStreetMap-Mitwirkende, ODbL): 240 Kabel mit echtem Verlauf, soweit dort erfasst. 70 haben ein Jahr (aus OpenStreetMap, Wikidata oder Wikipedia). 170 haben keins: Sie erscheinen nur im heutigen Jahr, grau als „Jahr unbekannt“.
 - **Auswahl:** Gezeigt werden Schlüsselkabel und die in OpenStreetMap datierten Kabel, nicht alle Kabel. Um 1900 gab es weit mehr Telegrafenkabel, heute liegen weltweit mehrere Hundert Seekabel.
 - Angaben, die sich nicht eindeutig belegen ließen, sind in der Infokarte als **„Unsicher“** markiert.
 

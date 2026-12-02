@@ -17,7 +17,7 @@
     {
       "id": "kommunikation",
       "name": "Kommunikation",
-      "hinweis": "Nachrichtenwege, keine Handelsrouten. Farbe nach Technik; Schlüsselkabel schematisch, Glasfaserkabel ab 1991 mit Verlauf aus OpenStreetMap."
+      "hinweis": "Nachrichtenwege, keine Handelsrouten. Farbe nach Technik; Schlüsselkabel schematisch, alle übrigen mit Verlauf aus OpenStreetMap."
     }
   ],
   "netze": [
@@ -203,7 +203,7 @@
       "bis": 2026,
       "datierung": "jahrgenau",
       "farbe": "#c48cff",
-      "kurz": "Seekabel für Telegrafie, Telefon und Internet von 1851 bis heute: 88 Kabel",
+      "kurz": "Seekabel für Telegrafie, Telefon und Internet von 1851 bis heute: 271 Kabel",
       "lizenz": "ODbL",
       "quelle": "Eigene Zusammenstellung nach Wikipedia und Wikidata · Kabelverläufe © OpenStreetMap-Mitwirkende",
       "datei": "data/netze/kabel.json",
@@ -222,6 +222,11 @@
           "id": "fiber",
           "name": "Glasfaser",
           "farbe": "#c48cff"
+        },
+        {
+          "id": "unbekannt",
+          "name": "Jahr unbekannt",
+          "farbe": "#9aa7b8"
         }
       ]
     },

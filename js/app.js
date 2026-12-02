@@ -2561,15 +2561,20 @@
       var k = el('div', 'tk komm', m.name + (t ? ' · ' + t.name : '')); if (t) k.style.setProperty('--c', t.farbe); b.appendChild(k);
       var h = el('h3', null, l.name); h.id = 'tinfoTitle'; b.appendChild(h);
       if (l.meilenstein) b.appendChild(el('p', 'nk-meilenstein', l.meilenstein));
-      row(b, 'In Betrieb', l.ende_offen ? (l.typ === 'fiber' ? 'seit ' + l.von : 'ab ' + l.von + ' · Ende der Nutzung nicht belegt') : (l.von === l.bis ? l.von : l.von + ' bis ' + l.bis));
+      if (l.jahr_unbekannt) row(b, 'In Betrieb', 'Jahr unbekannt · in OpenStreetMap als heute vorhanden erfasst, aber ohne Baujahr. Deshalb nur im heutigen Bestand gezeigt.').classList.add('twarn');
+      else row(b, 'In Betrieb', l.ende_offen ? (l.typ === 'fiber' ? 'seit ' + l.von : 'ab ' + l.von + ' · Ende der Nutzung nicht belegt') : (l.von === l.bis ? l.von : l.von + ' bis ' + l.bis));
       var tt = t && (d.legende || []).filter(function (x) { return x.id === t.id; })[0];   // Erklärtext steht in der Netzdatei
-      if (tt && tt.text) row(b, 'Technik', tt.text);
+      if (tt && tt.text && !l.jahr_unbekannt) row(b, 'Technik', tt.text + (l.typ_abgeleitet ? ' (aus dem Baujahr abgeleitet)' : ''));
       if (l.landepunkte && l.landepunkte.length) row(b, 'Landepunkte', l.landepunkte.join(' – '));
-      if (l.km) row(b, 'Länge', 'rund ' + l.km.toLocaleString('de-DE') + ' km (schematischer Verlauf)');
+      if (l.km) row(b, 'Länge', 'rund ' + l.km.toLocaleString('de-DE') + ' km ' + (l.osm ? '(Verlauf nach OpenStreetMap, soweit dort erfasst)' : '(schematischer Verlauf)'));
       if (l.unsicher) row(b, 'Unsicher', l.notiz || 'Angaben nicht eindeutig belegt.').classList.add('twarn');
+      if (l.osm && l.quelle) row(b, 'Herkunft', l.quelle);
       if (d.hinweis) row(b, 'Darstellung', d.hinweis);
       var q = row(b, 'Belege', '');
-      (l.belege || []).forEach(function (u, i) { var a = el('a', null, decodeURIComponent(u.replace(/^.*\/wiki\//, '')).replace(/_/g, ' ')); a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (i) q.appendChild(document.createTextNode(' · ')); q.appendChild(a); });
+      (l.belege || []).forEach(function (u, i) {
+        var w = u.match(/openstreetmap\.org\/way\/(\d+)/), a = el('a', null, w ? 'OSM-Weg ' + w[1] : decodeURIComponent(u.replace(/^.*\/wiki\//, '')).replace(/_/g, ' '));
+        a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (i) q.appendChild(document.createTextNode(' · ')); q.appendChild(a);
+      });
       if (!(l.belege || []).length) q.textContent = l.quelle || '–';
       row(b, 'Daten', d.quelle.zitat + ' · ' + d.quelle.lizenz);
       var x = el('button', 'small tmore', 'Alle Quellen der Netze'); x.type = 'button'; x.addEventListener('click', function () { openNetzQuellen(); }); b.appendChild(x);
@@ -3235,7 +3240,7 @@
         if (d.netzlinie) {
           var nl = d.netzlinie, rz = nl.__reise;
           t.appendChild(el('b', null, (rz ? rz.reisender + ': ' : '') + (nl.name || d.netzM.name))); t.appendChild(el('br'));
-          t.appendChild(document.createTextNode(d.netzM.name + ' · ' + Netze.zeitText(nl) + (nl.post ? ' · staatliche Post' : nl.hadsch ? ' · Pilgerweg' : '') + (netzUnsicher(nl) ? ' · unsicher' : '') + ' · Klick für Infos'));
+          t.appendChild(document.createTextNode(d.netzM.name + ' · ' + (nl.jahr_unbekannt ? 'Jahr unbekannt' : nl.ende_offen && nl.typ ? 'ab ' + nl.von : Netze.zeitText(nl)) + (nl.post ? ' · staatliche Post' : nl.hadsch ? ' · Pilgerweg' : '') + (netzUnsicher(nl) ? ' · unsicher' : '') + ' · Klick für Infos'));
           return t.outerHTML;
         }
         if (d.strasse) {

@@ -14,7 +14,22 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = 'http://localhost:8765/'
 ok, fehl = 0, 0
-JAHRE = {1850: (0, 0), 1870: (9, 0), 1902: (17, 0), 1956: (19, 0), 1990: (22, 20), 2025: (82, 20)}   # (Kabel, davon blass); ab 1991 auch OpenStreetMap
+import json, time
+DATEN = json.load(open(os.path.join(ROOT, 'data', 'netze', 'kabel.json'), encoding='utf-8'))
+HEUTE = DATEN['datierung']['bis']
+BLASS = {t['id']: t.get('blass_ab') for t in DATEN['legende']}
+
+
+def erwartet(y):
+    """Unabhängig von js/netze.js aus der Datei berechnet: sichtbare Kabel, davon blass, Zahl der Teilstücke."""
+    L = [l for l in DATEN['linien'] if l['von'] <= y <= l['bis']]
+    blass = [l for l in L if l.get('ende_offen') and BLASS.get(l['typ']) is not None and y >= BLASS[l['typ']]]
+    return {l['id'] for l in L}, len(blass), sum(len(l['teile']) for l in L)
+
+
+JAHRE = {1850: (0, 0), 1870: (9, 0), 1902: (17, 0), 1956: (19, 0)}   # (Kabel, davon blass): eigene Auswahl, fest
+for y in (1990, 2025, HEUTE): JAHRE[y] = (len(erwartet(y)[0]), erwartet(y)[1])   # ab 1991 auch OpenStreetMap: aus der Datei
+VOLL = [1851, 1858, 1866, 1870, 1902, 1956, 1988, 1995, 2001, 2010, 2015, 2020, 2023, 2025, HEUTE]   # Vollständigkeit je Jahr
 
 
 def check(name, bed, info=''):
@@ -69,7 +84,7 @@ with sync_playwright() as p:
         check('Tafelbild %d: %d Kabel, davon %d blass' % (y, n, blass), z['kabel'] == n and z['blass'] == blass, z)
     z = jahr(T, 1990)
     check('Farbe nach Typ: 1990 Telefon und Glasfaser aktiv', z['farben'] == ['fiber'] or set(z['farben']) <= {'fiber', 'telephone'}, z['farben'])
-    check('Legende sichtbar mit drei Techniken', T.is_visible('#netzLegende') and T.locator('#netzLegende .nl-typ').count() == 4)
+    check('Legende sichtbar mit allen Typen', T.is_visible('#netzLegende') and T.locator('#netzLegende .nl-typ').count() == len(DATEN['legende']) + 1, T.locator('#netzLegende .nl-typ').count())
     check('Spur der Zeitleiste mit Meilensteinen', T.evaluate("[...document.querySelectorAll('.lane.netz-spur .mk')].map(m => +m.textContent)")[:3] == [1851, 1858, 1866])
     T.evaluate('ChronoGlobe.setState({ jahr: 1870 })'); T.wait_for_timeout(600)
     check('Infoband: Meilenstein 1870', 'Bombay' in T.inner_text('#cards .netz-karte'))
@@ -107,6 +122,27 @@ with sync_playwright() as p:
         z = jahr(F, y)
         check('Frei %d: %d Kabel, davon %d blass' % (y, n, blass), z['kabel'] == n and z['blass'] == blass, z)
     check('Frei: Legende und Spur', F.is_visible('#netzLegende') and F.locator('.lane.netz-spur').count() == 1)
+    # Vollständigkeit: in jedem Prüfjahr ist jedes Kabel der Datei gezeichnet, mit allen Teilstücken, und keins zu viel
+    fehlt_ges = []
+    for y in VOLL:
+        F.evaluate('ChronoGlobe.setState({ jahr: %d, drehen: false })' % y); F.wait_for_timeout(500)
+        ids, _, teile = erwartet(y)
+        g = F.evaluate("(() => { const k = window.__tafelbild.globe.pathsData().filter(d => d.netzM && d.netzM.id === 'kabel'); return [k.map(d => d.netzlinie.id), k.length]; })()")
+        fehlt, zuviel = ids - set(g[0]), set(g[0]) - ids
+        if fehlt or zuviel or g[1] != teile: fehlt_ges.append((y, sorted(fehlt)[:3], sorted(zuviel)[:3], g[1], teile))
+    check('Vollständig: alle Kabel mit allen Teilstücken in %d Prüfjahren (heute: %d Kabel)' % (len(VOLL), len(erwartet(HEUTE)[0])), not fehlt_ges, fehlt_ges[:3])
+    F.evaluate('ChronoGlobe.setState({ jahr: %d, drehen: false })' % HEUTE); F.wait_for_timeout(500)
+    u = [l for l in DATEN['linien'] if l.get('jahr_unbekannt')]
+    if u:
+        F.evaluate("ChronoGlobe.setState({ jahr: %d })" % (HEUTE - 1)); F.wait_for_timeout(400)
+        vorher = F.evaluate("window.__tafelbild.globe.pathsData().filter(d => d.netzlinie && d.netzlinie.jahr_unbekannt).length")
+        F.evaluate("ChronoGlobe.setState({ jahr: %d })" % HEUTE); F.wait_for_timeout(400)
+        jetzt = F.evaluate("window.__tafelbild.globe.pathsData().filter(d => d.netzlinie && d.netzlinie.jahr_unbekannt).length")
+        check('Kabel ohne Jahr nur im heutigen Bestand (grau)', vorher == 0 and jetzt == sum(len(l['teile']) for l in u), (vorher, jetzt))
+        F.evaluate("ChronoGlobe.setState({ fenster: { info: { art: 'netzlinie', netz: 'kabel', id: '%s' } } })" % u[0]['id']); F.wait_for_timeout(600)
+        info = (F.inner_text('#tinfo') if F.is_visible('#tinfo') else '').lower()
+        check('Infokarte ohne Jahr: „Jahr unbekannt“, OpenStreetMap-Beleg', 'jahr unbekannt' in info and 'osm-weg' in info and 'openstreetmap' in info, info[:120].replace('\n', ' '))
+        F.keyboard.press('Escape'); F.wait_for_timeout(300)
 
     check('keine fremden Server', not fremd, sorted(fremd))
     check('keine Skriptfehler', not errs, errs[:3])

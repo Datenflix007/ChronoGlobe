@@ -134,7 +134,7 @@ test('15. Unterseekabel: Gruppe Kommunikation, Typen mit Legende, jedes Kabel mi
   var k = D.kabel; assert.ok(k, 'Netz kabel fehlt');
   assert.strictEqual(k.gruppe, 'kommunikation');
   var typen = k.legende.map(function (t) { return t.id; });
-  assert.deepStrictEqual(typen, ['telegraph', 'telephone', 'fiber']);
+  assert.deepStrictEqual(typen, ['telegraph', 'telephone', 'fiber', 'unbekannt']);
   k.linien.forEach(function (l) {
     assert.ok(typen.indexOf(l.typ) >= 0, l.id + ': typ');
     assert.ok((l.belege && l.belege.length) || l.unsicher, l.id + ': weder Beleg noch als unsicher markiert');
@@ -142,17 +142,26 @@ test('15. Unterseekabel: Gruppe Kommunikation, Typen mit Legende, jedes Kabel mi
   });
 });
 
-test('17. Unterseekabel aus OpenStreetMap: ODbL, datiert, Glasfaser, Beleg in OpenStreetMap, nicht doppelt', function () {
-  var k = D.kabel, osm = k.linien.filter(function (l) { return l.osm; });
-  assert.ok(osm.length >= 30, 'OSM-Kabel: ' + osm.length);
+test('17. Unterseekabel aus OpenStreetMap: ODbL, Jahr oder „Jahr unbekannt“ nur heute, Beleg in OpenStreetMap, nicht doppelt', function () {
+  var k = D.kabel, osm = k.linien.filter(function (l) { return l.osm; }), heute = k.datierung.bis;
+  assert.ok(osm.length >= 200, 'OSM-Kabel: ' + osm.length);
   assert.strictEqual(k.quelle.lizenz, 'ODbL');
   assert.ok(/OpenStreetMap/.test(k.quelle.zitat), 'Namensnennung OpenStreetMap fehlt');
   osm.forEach(function (l) {
     assert.ok(l.von >= 1851 && l.von <= l.bis, l.id + ': Jahr');
-    assert.strictEqual(l.typ, 'fiber', l.id + ': Typ');
+    if (l.jahr_unbekannt) {
+      assert.strictEqual(l.typ, 'unbekannt', l.id + ': Typ');
+      assert.ok(l.von === heute && l.bis === heute && !l.ende_offen, l.id + ': ohne Jahr nur im heutigen Bestand');
+      assert.ok(l.km >= 20, l.id + ': kürzer als 20 km');
+    } else {
+      assert.ok(l.typ !== 'unbekannt', l.id + ': Typ');
+      assert.ok(/Jahr: (OpenStreetMap|Wikidata|Wikipedia)/.test(l.quelle), l.id + ': Herkunft des Jahres fehlt');
+    }
     assert.ok(l.belege.some(function (u) { return /openstreetmap\.org\/way\//.test(u); }), l.id + ': kein Link auf OpenStreetMap');
   });
-  var namen = {}; k.linien.forEach(function (l) { var n = l.name.toLowerCase().replace(/[^a-z0-9]/g, ''); assert.ok(!namen[n] || !l.osm, 'doppelt: ' + l.name); namen[n] = 1; });
+  // dasselbe Kabel nicht doppelt mit Jahr (ohne Jahr dürfen Namen sich wiederholen, z. B. „ohne Namen“)
+  var namen = {}; k.linien.filter(function (l) { return !l.jahr_unbekannt; }).forEach(function (l) { var n = l.name.toLowerCase().replace(/[^a-z0-9]/g, ''); assert.ok(!namen[n] || !l.osm, 'doppelt: ' + l.name); namen[n] = 1; });
+  var ids = {}; k.linien.forEach(function (l) { assert.ok(!ids[l.id], 'id doppelt: ' + l.id); ids[l.id] = 1; });
 });
 
 test('16. Unterseekabel: Testjahre 1850–2025 und Darstellungsregel „ohne belegtes Ende blass“', function () {

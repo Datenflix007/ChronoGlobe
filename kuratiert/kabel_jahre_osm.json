@@ -1,0 +1,11 @@
+{
+  "hinweis": "Baujahre für OpenStreetMap-Seekabel ohne start_date und ohne Jahr in Wikidata. Nur Kabel, deren englischer Wikipedia-Artikel das Jahr der Inbetriebnahme ausdrücklich nennt (von Hand geprüft am 02.12.2026). Schlüssel: Name in OpenStreetMap.",
+  "kabel": {
+    "Southeast Asia Japan Cable": { "von": 2013, "artikel": "SJC (cable system)", "beleg": "SJC in Betrieb seit 27. Juni 2013" },
+    "SJC S12": { "von": 2013, "artikel": "SJC (cable system)", "beleg": "Abschnitt des SJC, in Betrieb seit 27. Juni 2013" },
+    "AMITIE": { "von": 2023, "artikel": "Amitié (submarine communications cable)", "beleg": "in Betrieb seit Oktober 2023" },
+    "Havfrue/AEC-2": { "von": 2020, "artikel": "Havfrue", "beleg": "betriebsbereit am 1. Dezember 2020" },
+    "Pacific Caribbean Cable System": { "von": 2015, "artikel": "Pacific Caribbean Cable System", "beleg": "in Betrieb seit September 2015" },
+    "Tasman Global Access": { "von": 2017, "artikel": "Tasman Global Access", "beleg": "in Betrieb seit 2017" }
+  }
+}

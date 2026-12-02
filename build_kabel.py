@@ -9,8 +9,11 @@ Zwei veröffentlichte Quellen:
 1. Eigene Zusammenstellung aus kuratiert/kabel.json (Schlüsselkabel 1851 bis heute; Fakten mit Belegen, Ortslagen,
    schematische Verläufe als Großkreise zwischen Landepunkten und Wegpunkten im Meer). Belegstatus aus
    kuratiert/kabel_pruefung.json (tools/kabel_pruefen.py): Was dort nicht belegt ist, wird als unsicher markiert.
-2. OpenStreetMap (ODbL): Seekabel für Nachrichten mit echtem Verlauf. Übernommen werden nur datierte Kabel
-   (start_date oder Inbetriebnahme/Gründung in Wikidata, CC0); undatierte und Stromkabel werden aussortiert und gezählt.
+2. OpenStreetMap (ODbL): alle Seekabel für Nachrichten mit echtem Verlauf (Tags communication/telecom=line unter
+   Wasser und seamark:type=cable_submarine mit Kategorie Telefon/Glasfaser). Das Jahr kommt aus start_date, aus dem
+   verknüpften Wikidata-Eintrag oder aus einem eindeutigen Namensabgleich mit den Seekabeln in Wikidata (CC0).
+   Kabel ohne Jahr erscheinen als „Jahr unbekannt“ (Typ unbekannt) nur im heutigen Jahr, sofern sie mindestens
+   MIN_KM_OHNE_JAHR lang sind (kürzere sind meist Fluss- und Hafenquerungen). Stromkabel werden aussortiert.
    Kabel, die schon in der eigenen Zusammenstellung stehen, werden nicht doppelt übernommen.
 Die Ebene steht damit unter ODbL (Namensnennung: © OpenStreetMap-Mitwirkende).
 
@@ -19,7 +22,8 @@ offene Lizenz. Sie werden nur lokal in dasselbe Schema überführt (zum Vergleic
 nie unter data/ geschrieben. Siehe docs/KABEL.md.
 
 Schema einer Linie (Netzformat, docs/HANDELSNETZE.md):
-  { id, name, von (= start_year), bis (= end_year bzw. heute), typ: telegraph | telephone | fiber,
+  { id, name, von (= start_year), bis (= end_year bzw. heute), typ: telegraph | telephone | fiber | unbekannt,
+    jahr_unbekannt? (OpenStreetMap-Kabel ohne Jahr: von = bis = heute),
     ende_offen (Nutzungsende nicht belegt bzw. in Betrieb), teile, km, landepunkte, meilenstein?, belege, unsicher?, notiz?,
     quelle (Kurzbeleg) }
 """
@@ -39,7 +43,10 @@ LEGENDE = [
      'text': 'Koaxialkabel mit Verstärkern für Telefongespräche (ab 1956)'},
     {'id': 'fiber', 'name': 'Glasfaser', 'farbe': '#c48cff', 'blass_ab': None,
      'text': 'Lichtsignale in Glasfasern, Rückgrat des Internets (ab 1988)'},
+    {'id': 'unbekannt', 'name': 'Jahr unbekannt', 'farbe': '#9aa7b8', 'blass_ab': None,
+     'text': 'In OpenStreetMap als Nachrichten-Seekabel erfasst, aber ohne Baujahr; nur im heutigen Bestand gezeigt'},
 ]
+MIN_KM_OHNE_JAHR = 20   # kürzere Kabel ohne Jahr sind meist Fluss-, See- und Hafenquerungen
 
 
 def gross_kreis(a, b, schritt_grad=1.5):
@@ -123,7 +130,7 @@ def register(netz):
         ix['gruppen'].append({'id': 'kommunikation', 'name': 'Kommunikation',
                               'hinweis': 'Nachrichtenwege, keine Handelsrouten. Farbe nach Technik.'})
     for g in ix['gruppen']:
-        if g['id'] == 'kommunikation': g['hinweis'] = 'Nachrichtenwege, keine Handelsrouten. Farbe nach Technik; Schlüsselkabel schematisch, Glasfaserkabel ab 1991 mit Verlauf aus OpenStreetMap.'
+        if g['id'] == 'kommunikation': g['hinweis'] = 'Nachrichtenwege, keine Handelsrouten. Farbe nach Technik; Schlüsselkabel schematisch, alle übrigen mit Verlauf aus OpenStreetMap.'
     eintrag = {'id': 'kabel', 'status': 'verfuegbar', 'gruppe': 'kommunikation', 'name': 'Unterseekabel',
                'von': 1851, 'bis': HEUTE, 'datierung': 'jahrgenau', 'farbe': '#c48cff',
                'kurz': 'Seekabel für Telegrafie, Telefon und Internet von 1851 bis heute: ' + str(len(netz['linien'])) + ' Kabel',
@@ -160,8 +167,9 @@ def kmcd_lokal(ordner):
 def bericht(netz, nicht_belegt, kmcd=None):
     from collections import Counter
     k = Counter(l['von'] // 10 * 10 for l in netz['linien'] if not l.get('osm'))
-    o = Counter(l['von'] // 10 * 10 for l in netz['linien'] if l.get('osm'))
-    print('Veröffentlicht: %d Kabel (%d eigene, %d OpenStreetMap), %d Landepunkte → %s (%.0f KB)' % (len(netz['linien']), sum(k.values()), sum(o.values()),
+    o = Counter(l['von'] // 10 * 10 for l in netz['linien'] if l.get('osm') and not l.get('jahr_unbekannt'))
+    o_ohne = sum(1 for l in netz['linien'] if l.get('jahr_unbekannt'))
+    print('Veröffentlicht: %d Kabel (%d eigene, %d OpenStreetMap mit Jahr, %d ohne Jahr), %d Landepunkte → %s (%.0f KB)' % (len(netz['linien']), sum(k.values()), sum(o.values()), o_ohne,
           len(netz['orte']), os.path.relpath(ZIEL, ROOT), os.path.getsize(ZIEL) / 1e3))
     print('Eigene Auswahl je Jahrzehnt:', ', '.join('%ds: %d' % x for x in sorted(k.items())))
     print('OpenStreetMap je Jahrzehnt: ', ', '.join('%ds: %d' % x for x in sorted(o.items())))
@@ -173,10 +181,16 @@ def bericht(netz, nicht_belegt, kmcd=None):
 
 
 OSM_DIR = os.path.join(ROOT, 'rohdaten', 'kabel', 'osm')
-OVERPASS = 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'   # öffentliche Overpass-Instanz (overpass-api.de war überlastet)
-OSM_ABFRAGE = ('[out:json][timeout:170];(way["communication"="line"]["location"~"underwater|submarine"];'
-               'way["telecom"="line"]["location"~"underwater|submarine"];way["submarine"="yes"]["communication"="line"];'
-               'way["submarine"="yes"]["telecom"="line"];);out tags geom;')
+OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']   # öffentliche Instanzen, nacheinander versucht
+OSM_ABFRAGE = ('[out:json][timeout:280];('
+               'way["seamark:type"="cable_submarine"]["seamark:cable_submarine:category"~"telephone|fib|optical|telegraph|telefon|communication"];'
+               'way["seamark:type"="cable_submarine"]["communication"];way["seamark:type"="cable_submarine"]["telecom"];'
+               'way["communication"="line"]["location"~"underwater|submarine"];way["telecom"="line"]["location"~"underwater|submarine"];'
+               'way["submarine"="yes"]["communication"="line"];way["submarine"="yes"]["telecom"="line"];);out tags geom;')
+# Alle Seekabel in Wikidata (Klasse „submarine communications cable“ und Unterklassen) mit Namen, Aliasnamen und Jahren
+WD_ALLE = ('SELECT ?k ?l ?von ?gegr ?bis WHERE { ?k wdt:P31/wdt:P279* wd:Q506572 . { ?k rdfs:label ?l } UNION { ?k skos:altLabel ?l } '
+           'OPTIONAL { ?k wdt:P729 ?s } OPTIONAL { ?k wdt:P571 ?i } OPTIONAL { ?k wdt:P730|wdt:P576 ?e } '
+           'BIND(YEAR(?s) AS ?von) BIND(YEAR(?i) AS ?gegr) BIND(YEAR(?e) AS ?bis) }')
 
 
 def osm_laden():
@@ -184,7 +198,11 @@ def osm_laden():
     import urllib.parse, urllib.request, re
     os.makedirs(OSM_DIR, exist_ok=True)
     ua = {'User-Agent': 'ChronoGlobe-Datenpruefung/1.0 (Bildungsprojekt)'}
-    roh = urllib.request.urlopen(urllib.request.Request(OVERPASS, data=urllib.parse.urlencode({'data': OSM_ABFRAGE}).encode(), headers=ua), timeout=260).read()
+    roh = None
+    for url in OVERPASS:
+        try: roh = urllib.request.urlopen(urllib.request.Request(url, data=urllib.parse.urlencode({'data': OSM_ABFRAGE}).encode(), headers=ua), timeout=320).read(); break
+        except Exception as e: print('Overpass', url, e)
+    if roh is None: sys.exit('Overpass nicht erreichbar')
     io.open(os.path.join(OSM_DIR, 'seekabel_ways.json'), 'wb').write(roh)
     ways = json.loads(roh)['elements']
     qids = sorted({w['tags']['wikidata'].strip() for w in ways if re.match(r'^Q\d+$', w.get('tags', {}).get('wikidata', '').strip())})
@@ -201,7 +219,16 @@ def osm_laden():
         for f in ('von', 'gegr', 'bis'):
             if f in x: e[f] = min(int(x[f]['value']), e.get(f, 9999))
     io.open(os.path.join(OSM_DIR, 'wikidata_jahre.json'), 'w', encoding='utf-8').write(json.dumps(info, ensure_ascii=False, indent=1))
-    print('OSM geladen: %d Abschnitte, %d Wikidata-Einträge' % (len(ways), len(info)))
+    r = json.loads(urllib.request.urlopen(urllib.request.Request('https://query.wikidata.org/sparql', data=urllib.parse.urlencode({'query': WD_ALLE}).encode(),
+                                                                 headers=dict(ua, Accept='application/sparql-results+json')), timeout=200).read())['results']['bindings']
+    alle = {}
+    for x in r:
+        k = x['k']['value'].rsplit('/', 1)[1]; e = alle.setdefault(k, {'namen': []})
+        if x['l']['value'] not in e['namen']: e['namen'].append(x['l']['value'])
+        for f in ('von', 'gegr', 'bis'):
+            if f in x: e[f] = min(int(x[f]['value']), e.get(f, 9999))
+    io.open(os.path.join(OSM_DIR, 'wikidata_alle_seekabel.json'), 'w', encoding='utf-8').write(json.dumps(alle, ensure_ascii=False, indent=1))
+    print('OSM geladen: %d Abschnitte, %d Wikidata-Einträge, %d Seekabel in Wikidata' % (len(ways), len(info), len(alle)))
 
 
 def _norm(n):
@@ -210,8 +237,24 @@ def _norm(n):
     return re.sub(r'[^a-z0-9]', '', n)
 
 
+def _kabelname(n):
+    """Name für den Abgleich mit Wikidata: ohne Segment- und Abschnittsangaben, Klammern und Wörter wie „cable“."""
+    import re, unicodedata
+    n = unicodedata.normalize('NFKD', n or '').encode('ascii', 'ignore').decode().lower()
+    n = re.sub(r'\s*(-\s*)?(seg(ment)?\.?\s*[\w.]+|phase\s*\d+|branch|east section|west section)$', '', n)
+    n = re.sub(r'\(.*?\)', '', n)
+    n = re.sub(r'\b(cable( system)?|submarine|kabel|seekabel|fibre|fiber)\b', '', n)
+    return re.sub(r'[^a-z0-9]', '', n)
+
+
+def _ausser_betrieb(t, kat):
+    return t.get('disused') in ('yes', 'true') or t.get('seamark:cable_submarine:status') == 'not_in_use' or 'disused' in kat
+
+
 def osm_kabel(kuratierte_namen):
-    """Datierte Nachrichten-Seekabel aus OpenStreetMap; Abschnitte je Kabel (Wikidata-Eintrag bzw. Name) zusammengefasst."""
+    """Nachrichten-Seekabel aus OpenStreetMap; Abschnitte je Kabel (Wikidata-Eintrag bzw. Name) zusammengefasst.
+    Jahr aus start_date, aus der Wikidata-Verknüpfung oder aus einem eindeutigen Namensabgleich mit Wikidata;
+    sonst „Jahr unbekannt“ (nur im heutigen Bestand, ab MIN_KM_OHNE_JAHR)."""
     import re
     from collections import Counter, defaultdict
     pfad = os.path.join(OSM_DIR, 'seekabel_ways.json')
@@ -219,54 +262,90 @@ def osm_kabel(kuratierte_namen):
         print('OpenStreetMap: keine Rohdaten (python build_kabel.py --osm-laden)'); return [], {}
     ways = json.load(io.open(pfad, encoding='utf-8'))['elements']
     wd = json.load(io.open(os.path.join(OSM_DIR, 'wikidata_jahre.json'), encoding='utf-8'))
+    pa = os.path.join(OSM_DIR, 'wikidata_alle_seekabel.json')
+    alle = json.load(io.open(pa, encoding='utf-8')) if os.path.exists(pa) else {}
+    import urllib.parse
+    pj = os.path.join(ROOT, 'kuratiert', 'kabel_jahre_osm.json')
+    WP_JAHRE = {_kabelname(k): v for k, v in json.load(io.open(pj, encoding='utf-8'))['kabel'].items()} if os.path.exists(pj) else {}
+    nach_name = defaultdict(set)   # Abgleichsname → Wikidata-Einträge mit Jahr
+    for q, e in alle.items():
+        if e.get('von') or e.get('gegr'):
+            for n in e['namen']:
+                if len(_kabelname(n)) >= 4: nach_name[_kabelname(n)].add(q)
     z = Counter(); gruppen = defaultdict(list)
     for w in ways:
         t = w.get('tags', {})
         kat = t.get('seamark:cable_submarine:category', '')
         if t.get('power') or 'power' in kat or re.search(r'power|strom|hvdc|kv\b', t.get('name', ''), re.I): z['Stromkabel aussortiert'] += 1; continue
-        qid = t.get('wikidata', '').strip(); w_info = wd.get(qid, {})
+        roh_name = (t.get('name') or t.get('seamark:cable_submarine:name') or t.get('seamark:name') or '').strip()
+        qid = t.get('wikidata', '').strip(); info = dict(wd.get(qid, {})); abgleich = False
+        if not qid and roh_name and len(nach_name.get(_kabelname(roh_name), ())) == 1:   # eindeutiger Namensabgleich
+            qid = next(iter(nach_name[_kabelname(roh_name)])); e = alle[qid]; abgleich = True
+            info = {'name': e['namen'][0], 'von': e.get('von'), 'gegr': e.get('gegr'), 'bis': e.get('bis'), 'typen': []}
         m = re.match(r'(\d{4})', t.get('start_date', ''))
-        jahr = int(m.group(1)) if m else (w_info.get('von') or w_info.get('gegr'))
-        if not jahr or jahr < 1851 or jahr > HEUTE: z['ohne Jahr aussortiert'] += 1; continue
-        name = w_info.get('name') if qid in wd else (t.get('name') or t.get('seamark:cable_submarine:name') or t.get('seamark:name'))
-        if not name or re.match(r'^Q\d+$', name): z['ohne Namen aussortiert'] += 1; continue
-        if any(_norm(name).startswith(k) for k in kuratierte_namen): z['schon in der eigenen Auswahl'] += 1; continue
-        schluessel = qid or _norm(re.sub(r'\s*(seg(ment)?\.?\s*[\w.]+|[-–]?\s*s\d[\w.]*|f\d+.*|\(.*\))$', '', name, flags=re.I))
-        gruppen[schluessel].append((w, name, jahr, w_info, t))
-        z['übernommen (Abschnitte)'] += 1
+        jahr = int(m.group(1)) if m else (info.get('von') or info.get('gegr'))
+        if jahr and not 1851 <= jahr <= HEUTE: jahr = None
+        wp = None
+        for n in (roh_name, info.get('name') or ''):   # von Hand geprüft nach Wikipedia; Abgleich ohne Schreibvarianten
+            if not jahr and n and _kabelname(n) in WP_JAHRE: wp = WP_JAHRE[_kabelname(n)]; jahr = wp['von']
+        name = info.get('name') or roh_name
+        if re.match(r'^Q\d+$', name or ''): name = roh_name
+        if name and any(_norm(name).startswith(k) for k in kuratierte_namen): z['schon in der eigenen Auswahl'] += 1; continue
+        if not jahr and _ausser_betrieb(t, kat): z['ohne Jahr und außer Betrieb aussortiert'] += 1; continue
+        if name: schluessel = qid or _norm(re.sub(r'\s*(seg(ment)?\.?\s*[\w.]+|[-–]?\s*s\d[\w.]*|f\d+.*|\(.*\))$', '', name, flags=re.I)) or 'w%d' % w['id']
+        else: schluessel = 'w%d' % w['id']
+        gruppen[('mit' if jahr else 'ohne', schluessel)].append((w, name, jahr, info, t, abgleich, wp))
+        if wp: z['davon nach Wikipedia datiert (kuratiert/kabel_jahre_osm.json)'] += 1
+        z['Abschnitte mit Jahr' if jahr else 'Abschnitte ohne Jahr'] += 1
+        if abgleich and jahr: z['davon per Namensabgleich mit Wikidata datiert'] += 1
     linien, punkte_vor, punkte_nach = [], 0, 0
-    for schluessel, teile in gruppen.items():
-        namen = Counter(n for _, n, _, _, _ in teile)
-        name = re.sub(r'\s*(Seg(ment)?\.?\s*[\w.]+)$', '', namen.most_common(1)[0][0]).strip()
+    for (art, schluessel), teile in gruppen.items():
+        ohne_jahr = art == 'ohne'
+        namen = Counter(x[1] for x in teile if x[1])
+        name = re.sub(r'\s*(Seg(ment)?\.?\s*[\w.]+)$', '', namen.most_common(1)[0][0]).strip() if namen else ''
         name = re.sub(r'\s*\((Kabel|Seekabel|Unterseekabel|cable( system)?|submarine (communications )?cable)\)$', '', name, flags=re.I)   # Begriffsklärung aus Wikidata
-        von = min(j for _, _, j, _, _ in teile)
+        if not name: name = 'Seekabel (in OpenStreetMap ohne Namen)'
+        von = HEUTE if ohne_jahr else min(x[2] for x in teile)
         info = teile[0][3]
-        bis = info.get('bis') if info.get('bis') and info['bis'] >= von else None
-        medium = ' '.join(t.get('telecom:medium', '') for _, _, _, _, t in teile).lower()
-        typen = ' '.join(info.get('typen', [])).lower()
+        bis = info.get('bis') if not ohne_jahr and info.get('bis') and info['bis'] >= von else None
+        medium = ' '.join(x[4].get('telecom:medium', '') for x in teile).lower()
+        typen = ' '.join(info.get('typen') or []).lower()
         # Typ: ab 1988 werden Seekabel in Glasfaser gebaut (TAT-8); Wikidata nennt auch Glasfaserkabel oft allgemein „Telefonkabel“
-        typ = 'fiber' if ('fib' in medium or 'glasfaser' in typen or von >= 1988) else 'telephone' if ('telefon' in typen or von >= 1956) else 'telegraph'
+        if ohne_jahr: typ = 'unbekannt'
+        else: typ = 'fiber' if ('fib' in medium or 'glasfaser' in typen or von >= 1988) else 'telephone' if ('telefon' in typen or von >= 1956) else 'telegraph'
         geo = []
-        for w, _, _, _, _ in teile:
-            pts = [[round(g['lon'], 3), round(g['lat'], 3)] for g in w['geometry']]
-            punkte_vor += len(pts); v = douglas_peucker(pts, 0.02); punkte_nach += len(v)
-            if len(v) >= 2: geo.append(v)
+        for x in teile:
+            pts = [[round(g['lon'], 3), round(g['lat'], 3)] for g in x[0]['geometry']]
+            v = douglas_peucker(pts, 0.02)
+            if len(v) >= 2: geo.append(v); punkte_vor += len(pts); punkte_nach += len(v)
         if not geo: continue
-        km = sum(gross_kreis(a, b, 90)[1] for t in geo for a, b in zip(t, t[1:]))
-        qids = sorted({t.get('wikidata', '').strip() for _, _, _, _, t in teile if t.get('wikidata')})
-        wiki = sorted({t['wikipedia'] for _, _, _, _, t in teile if t.get('wikipedia')})
-        osm_links = ['https://www.openstreetmap.org/way/%d' % w['id'] for w, _, _, _, _ in teile][:3]   # Abschnitte in OpenStreetMap
+        km = sum(gross_kreis(a, b, 90)[1] for g in geo for a, b in zip(g, g[1:]))
+        if ohne_jahr and km < MIN_KM_OHNE_JAHR: z['ohne Jahr und kürzer als %d km aussortiert (Kabel)' % MIN_KM_OHNE_JAHR] += 1; continue
+        abgl = any(x[5] for x in teile)
+        qids = sorted({x[4].get('wikidata', '').strip() for x in teile if x[4].get('wikidata')})
+        if abgl and not qids and re.match(r'^Q\d+$', schluessel): qids = [schluessel]
+        wiki = sorted({x[4]['wikipedia'] for x in teile if x[4].get('wikipedia')})
+        osm_links = ['https://www.openstreetmap.org/way/%d' % x[0]['id'] for x in teile][:3]   # Abschnitte in OpenStreetMap
         belege = osm_links + ['https://www.wikidata.org/wiki/' + q for q in qids] + ['https://' + (w.split(':', 1)[0] + '.wikipedia.org/wiki/' + w.split(':', 1)[1].replace(' ', '_')) for w in wiki if ':' in w]
-        l = {'id': 'osm-' + (qids[0].lower() if qids else _norm(name)[:40]), 'name': name, 'von': von, 'bis': bis or HEUTE, 'typ': typ,
+        wps = [x[6] for x in teile if x[6]]
+        if wps: belege += ['https://en.wikipedia.org/wiki/' + urllib.parse.quote(wps[0]['artikel'].replace(' ', '_'))]
+        herkunft = ('unbekannt' if ohne_jahr else 'OpenStreetMap (start_date)' if any(x[4].get('start_date') for x in teile)
+                    else 'Wikipedia (en), „%s“: %s' % (wps[0]['artikel'], wps[0]['beleg']) if wps
+                    else 'Wikidata (Abgleich über den Namen)' if abgl else 'Wikidata')
+        kennung = qids[0].lower() if qids else _norm(name)[:40] if namen else 'w%d' % teile[0][0]['id']
+        l = {'id': 'osm-' + kennung + ('-u' if ohne_jahr and namen else ''), 'name': name, 'von': von, 'bis': bis or HEUTE, 'typ': typ,
              'teile': geo, 'km': int(round(km / 10.0) * 10), 'landepunkte': [], 'belege': belege, 'osm': True,
-             'quelle': '© OpenStreetMap-Mitwirkende (ODbL); Jahr: ' + ('OpenStreetMap (start_date)' if any(t.get('start_date') for _, _, _, _, t in teile) else 'Wikidata')}
-        if not bis: l['ende_offen'] = True
-        if not ('fib' in medium or 'glasfaser' in typen): l['typ_abgeleitet'] = True   # Typ aus dem Jahr abgeleitet
+             'quelle': '© OpenStreetMap-Mitwirkende (ODbL); Jahr: ' + herkunft}
+        if ohne_jahr: l['jahr_unbekannt'] = True
+        elif not bis: l['ende_offen'] = True
+        if not ohne_jahr and not ('fib' in medium or 'glasfaser' in typen): l['typ_abgeleitet'] = True   # Typ aus dem Jahr abgeleitet
         linien.append(l)
-    ids = Counter(l['id'] for l in linien)
+    ids = Counter(l['id'] for l in linien); n = Counter()
     for l in linien:   # gleiche ids (z. B. gleicher Name) eindeutig machen
-        if ids[l['id']] > 1: l['id'] += '-' + str(l['von'])
-    z['Kabel'] = len(linien); z['Punkte vorher'] = punkte_vor; z['Punkte nachher'] = punkte_nach
+        if ids[l['id']] > 1: n[l['id']] += 1; l['id'] += '-' + str(n[l['id']])
+    z['Kabel mit Jahr'] = sum(1 for l in linien if not l.get('jahr_unbekannt'))
+    z['Kabel ohne Jahr'] = sum(1 for l in linien if l.get('jahr_unbekannt'))
+    z['Punkte vorher'] = punkte_vor; z['Punkte nachher'] = punkte_nach
     return linien, z
 
 
@@ -278,11 +357,11 @@ if __name__ == '__main__':
     osm, oz = osm_kabel(kur)
     if osm:
         netz['linien'].extend(osm)
-        netz['hinweis'] = ('Auswahl. Schlüsselkabel mit Meilenstein: Verläufe schematisch (Großkreise zwischen den Landepunkten). '
-                           'Weitere Kabel ab 1988 aus OpenStreetMap mit echtem Verlauf, soweit dort erfasst; viele Kabel fehlen dort noch.')
+        netz['hinweis'] = ('Schlüsselkabel mit Meilenstein: Verläufe schematisch (Großkreise zwischen den Landepunkten). '
+                           'Alle übrigen Kabel aus OpenStreetMap mit echtem Verlauf, soweit dort erfasst; Kabel ohne bekanntes Jahr nur im heutigen Bestand (grau).')
         netz['quelle'] = {'zitat': 'Eigene Zusammenstellung (ChronoGlobe) nach Wikipedia-Artikeln je Kabel; Kabelverläufe ab 1988 © OpenStreetMap-Mitwirkende; Jahre nach OpenStreetMap und Wikidata',
                           'url': 'https://www.openstreetmap.org/copyright', 'lizenz': 'ODbL', 'lizenz_url': 'https://opendatacommons.org/licenses/odbl/1-0/',
-                          'geaendert': 'Eigene Auswahl schematisch (Großkreise); OpenStreetMap-Abschnitte je Kabel zusammengefasst, vereinfacht (Douglas-Peucker 0,02°), nur datierte Nachrichtenkabel'}
+                          'geaendert': 'Eigene Auswahl schematisch (Großkreise); OpenStreetMap-Abschnitte je Kabel zusammengefasst, vereinfacht (Douglas-Peucker 0,02°); nur Nachrichtenkabel, ohne bekanntes Jahr erst ab %d km Länge' % MIN_KM_OHNE_JAHR}
         io.open(ZIEL, 'w', encoding='utf-8', newline='\n').write(json.dumps(netz, ensure_ascii=False, separators=(',', ':')) + '\n')
         print('OpenStreetMap:', ', '.join('%s: %d' % x for x in oz.items()))
     register(netz)
