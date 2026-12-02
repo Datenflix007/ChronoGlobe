@@ -2130,7 +2130,7 @@
     },
     {
       "id": "kabel-eigene-zusammenstellung",
-      "title": "Unterseekabel 1851 bis heute (eigene Zusammenstellung)",
+      "title": "Unterseekabel 1851 bis heute (eigene Zusammenstellung der Schlüsselkabel)",
       "authors": [],
       "institution": "ChronoGlobe",
       "publication_year": 2026,
@@ -2175,6 +2175,30 @@
       "modifications": [],
       "limitations": ["Nicht veröffentlichen, solange keine offene Lizenz vorliegt."],
       "citation": "Kevin McDonald, Internet Infrastructure Map, map.kmcd.dev, Datenstand 2026 (Daten nach TeleGeography u. a.)."
+    },
+    {
+      "id": "osm-seekabel",
+      "title": "OpenStreetMap: Seekabel für Nachrichten (Overpass-Abfrage)",
+      "authors": ["OpenStreetMap-Mitwirkende"],
+      "institution": "OpenStreetMap Foundation",
+      "publication_year": 2026,
+      "description": "911 Seekabel-Abschnitte (communication/telecom line, unter Wasser), Stand 02.12.2026. Übernommen: 57 datierte Nachrichtenkabel ab 1991 (Jahr aus start_date oder Wikidata), zusammengefasst und vereinfacht; undatierte Abschnitte und Stromkabel aussortiert.",
+      "historical_period": {"start": 1991, "end": 2026, "description": "Glasfaserkabel"},
+      "geographic_scope": ["Welt, vor allem Nordatlantik, Europa, Ostsee, Mittelmeer"],
+      "categories": ["ereignisse_orte"],
+      "primary_category": "ereignisse_orte",
+      "source_type": "gis_dataset",
+      "usage_status": "used",
+      "status_basis": "build_kabel.py übernimmt die Abschnitte in data/netze/kabel.json (Linien mit osm: true).",
+      "doi": null,
+      "dataset_url": "https://overpass-api.de/",
+      "canonical_url": "https://www.openstreetmap.org/copyright",
+      "license": {"name": "ODbL 1.0", "url": "https://opendatacommons.org/licenses/odbl/1-0/", "note": "Namensnennung: © OpenStreetMap-Mitwirkende. Die Ebene steht deshalb unter ODbL."},
+      "local_files": [{"path": "data/netze/kabel.json", "role": "Kabelverläufe ab 1991"}],
+      "used_by_layers": [{"id": "netze", "label": "Handels- und Verkehrsnetze", "description": "Unterseekabel (Glasfaser)"}],
+      "modifications": ["Abschnitte je Kabel zusammengefasst", "Douglas-Peucker 0,02°", "Jahr aus Wikidata ergänzt, Typ ab 1988 als Glasfaser abgeleitet"],
+      "limitations": ["In OpenStreetMap sind viele Kabel nur in Küstennähe oder gar nicht erfasst; 737 Abschnitte ohne Jahr nicht übernommen."],
+      "citation": "OpenStreetMap-Mitwirkende, Seekabel, Abruf über Overpass API am 02.12.2026, ODbL 1.0."
     }
   ]
 }

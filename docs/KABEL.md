@@ -1,6 +1,6 @@
 # Unterseekabel (Gruppe „Kommunikation“)
 
-Stand: 02.12.2026. Ebene **„Unterseekabel“** im Menü „Handels- und Verkehrsnetze“, Gruppe **Kommunikation**. Sie zeigt Telegrafen-, Telefon- und Glasfaserkabel von 1851 bis heute. Dieselbe Ebene nutzen der freie Modus und das Tafelbild „Kommunikations-Entwicklung“.
+Stand: 02.12.2026. Ebene **„Unterseekabel“** im Menü „Handels- und Verkehrsnetze“, Gruppe **Kommunikation**. Sie zeigt Telegrafen-, Telefon- und Glasfaserkabel von 1851 bis heute: 88 Kabel, davon 31 Schlüsselkabel aus der eigenen Zusammenstellung (schematische Verläufe) und 57 Glasfaserkabel ab 1991 aus OpenStreetMap (echte Verläufe). Dieselbe Ebene nutzen der freie Modus und das Tafelbild „Kommunikations-Entwicklung“. Lizenz der Ebene: ODbL (© OpenStreetMap-Mitwirkende); die eigene Zusammenstellung ist CC0.
 
 ## Dateien
 
@@ -10,14 +10,15 @@ Stand: 02.12.2026. Ebene **„Unterseekabel“** im Menü „Handels- und Verkeh
 | `tools/kabel_pruefen.py` | Abgleich mit den Belegen → `kuratiert/kabel_pruefung.json` |
 | `build_kabel.py` | erzeugt `data/netze/kabel.json` und den Registereintrag in `data/netze/index.json` |
 | `data/netze/kabel.json` | veröffentlichte Ebene (Netzformat, `docs/HANDELSNETZE.md`) |
-| `rohdaten/kabel/` | nur lokal (`.gitignore`): Rohdaten von map.kmcd.dev und Zwischenspeicher der Prüfung |
+| `rohdaten/kabel/` | nur lokal (`.gitignore`): Rohdaten von map.kmcd.dev, OpenStreetMap (`osm/`), EMODnet (`emodnet/`) und Zwischenspeicher der Prüfung |
 | `tafelbilder/kommunikations-entwicklung/` | Tafelbild mit Fokuspunkten und Lehrerhinweisen |
 
 ## Neu erzeugen
 
 ```
 python tools/kabel_pruefen.py                 # Belege prüfen (ruft Wikipedia und Wikidata ab, mit Zwischenspeicher)
-python build_kabel.py                         # Ebene bauen
+python build_kabel.py --osm-laden             # OpenStreetMap-Seekabel (Overpass) und Wikidata-Jahre laden
+python build_kabel.py                         # Ebene bauen (eigene Auswahl + OpenStreetMap)
 python build_kabel.py --kmcd rohdaten/kabel   # zusätzlich die kmcd-Rohdaten lokal ins Schema überführen
 python tools/version_setzen.py
 ```
@@ -31,10 +32,17 @@ Netzformat wie bei den Handelsnetzen, dazu:
 - je Linie:
   - `von` (= start_year), `bis` (= end_year, sonst das aktuelle Jahr), `typ`.
   - `ende_offen`: Nutzungsende nicht belegt bzw. in Betrieb.
-  - `landepunkte`, `km` (schematischer Verlauf), `meilenstein` (Begleittext), `belege` (Wikipedia-Links), `unsicher`, `notiz`, `quelle`.
+  - `landepunkte`, `km`, `meilenstein` (Begleittext), `kurz` (Infoschild auf dem Globus), `belege` (Links), `unsicher`, `notiz`, `quelle`.
+  - OpenStreetMap-Kabel: `osm: true`, Verlauf aus OpenStreetMap (mehrere `teile`), `belege` mit Links auf die OSM-Abschnitte und Wikidata, `typ_abgeleitet` (ab 1988 Glasfaser).
 - `orte`: Landepunkte (`typ: Landepunkt`), sichtbar vom ersten bis zum letzten Kabel an diesem Ort.
 
 **Darstellungsregel:** Kabel ohne belegtes Ende werden ab dem Wechsel der Technik blass gezeichnet: Telegrafie ab 1960, Telefon ab 1990. Das ist kein belegtes Datum, sondern macht sichtbar, dass die alte Technik abgelöst wurde.
+
+## Darstellung
+
+- **Federstrich:** Kabel, die beim Vorrücken der Zeitleiste neu erscheinen, zeichnet eine Feder (wie bei der Kolonisation). An der Spitze fährt ein Schild mit Jahr und Name mit. Bei mehr als 15 neuen Kabeln auf einmal (große Sprünge) und bei „weniger Bewegung“ erscheinen sie sofort. Beim Abspielen wartet die Zeitleiste auf die Feder (`NETZFEDER` in `js/app.js`).
+- **Infoschilder** wie die Waren an der Seidenstraße: die neuesten Schritte mit Kurztext (`kurz`), Kabel der letzten fünf Jahre, höchstens vier, Meilensteine zuerst. Ein Klick öffnet die Infokarte (`netzSchilder` in `js/app.js`).
+- **Keine Übergänge:** Linien „fliegen“ in Neuzeit und Moderne nicht mehr aus ihrem ersten Punkt heraus (`pathTransitionDuration` nur in der Antike).
 
 ## Prüfung der Angaben
 
@@ -57,7 +65,15 @@ Netzformat wie bei den Handelsnetzen, dazu:
   - Linien vereinfacht mit Douglas-Peucker (0,05°): 92 395 → 17 524 Punkte, 0,4 MB.
   - Die Datei dient nur dem Vergleich der Abdeckung.
 - Im Register steht die Quelle als „geprüft – keine passende Lizenz“.
-- Ebenfalls geprüft: OpenStreetMap (ODbL). Die Overpass-Server waren beim Abruf überlastet (Zeitüberschreitung); eine Auswertung steht aus. Wikidata hat 130 Seekabel mit Jahr (CC0), aber fast keine Landepunkte.
+## Weitere geprüfte Quellen
+
+| Quelle | Ergebnis |
+|---|---|
+| **OpenStreetMap** (ODbL), Overpass-Abfrage auf Nachrichten-Seekabel | **übernommen:** 911 Abschnitte (232 834 km); davon 136 datiert (start_date oder Wikidata), zu 57 Kabeln zusammengefasst, 94 050 km. 737 ohne Jahr und 26 Stromkabel aussortiert, 12 schon in der eigenen Auswahl. Linien vereinfacht (10 064 → 1 297 Punkte). Viele Kabel sind in OpenStreetMap nur in Küstennähe oder gar nicht erfasst. |
+| **Wikidata** (CC0) | Jahre für die OpenStreetMap-Kabel (Inbetriebnahme P729, sonst Gründung P571; Ende P730/P576). 130 Seekabel mit Jahr, aber fast keine Landepunkte. |
+| **EMODnet Human Activities**, Kabel „actual routes“ | Nachnutzung mit Quellenangabe frei, aber nur europäische Gewässer und nur nationale Teilstücke (z. B. der deutsche Abschnitt von Atlantic Crossing 1); nur Italien mit Verlegejahren. Nicht übernommen. Die „schematic routes“ brauchen die schriftliche Zustimmung von PriMetrica (TeleGeography). |
+| Tristan Hotham, „The Internet's Seabed“ (Zenodo/GitHub) | nach TeleGeography, CC BY-NC-SA 4.0 (nicht-kommerziell): nicht übernommen |
+| lintaojlu/submarine_cable_information (GitHub) | Abzug der TeleGeography-Website, CC BY-NC-SA 3.0: nicht übernommen |
 
 ## Abdeckung
 
@@ -67,10 +83,10 @@ Netzformat wie bei den Handelsnetzen, dazu:
 | 1880–1909 | 3 | 6 | Meilensteine (Pazifik 1902/1903), sonst lückenhaft |
 | 1910–1949 | 0 | 19 | Lücke |
 | 1950–1989 | 5 | 33 | nur Wendepunkte (TAT-1, COMPAC, TPC-1, TAT-8) |
-| 1990–heute | 7 | 664 | nur Beispiele; das Glasfasernetz ist heute viel dichter |
+| 1990–heute | 7 + 57 aus OpenStreetMap | 664 | Nordatlantik, Europa, Ostsee und Mittelmeer gut; Pazifik, Asien, Afrika und Südamerika lückenhaft |
 
 ## Ausbau
 
 - Weitere historische Kabel nach dem gleichen Muster in `kuratiert/kabel.json` ergänzen, dann prüfen und bauen.
-- Offene Quelle für das moderne Netz: OpenStreetMap (ODbL) auswerten, sobald Overpass erreichbar ist.
+- Moderne Kabel: Undatierte OpenStreetMap-Kabel lassen sich datieren, indem man dort `start_date` oder `wikidata` ergänzt (und in Wikidata P729); dann neu laden und bauen.
 - Weitere Ebenen in der Gruppe „Kommunikation“, nur mit belegbaren Daten: Landtelegrafie (z. B. Indo-Europäische Linie 1870, Australische Überlandleitung 1872), Funk, Satelliten.

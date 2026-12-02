@@ -38,6 +38,19 @@ def netze_sichtbar(pg):
     return pg.evaluate("[...new Set(ChronoGlobe.globe.pathsData().filter(d => d.netzlinie).map(d => d.netzM.id))].sort()")
 
 
+def stabil(pg, ms=8000):
+    """Zustand der übrigen Ebenen, sobald er sich eine Sekunde lang nicht mehr ändert (Nachladen braucht unterschiedlich lange)."""
+    alt, gleich_seit, t = None, 0, 0
+    while t < ms:
+        z = andere(pg)
+        if z == alt:
+            gleich_seit += 250
+            if gleich_seit >= 1000: return z
+        else: alt, gleich_seit = z, 0
+        pg.wait_for_timeout(250); t += 250
+    return alt
+
+
 def andere(pg):
     return pg.evaluate("ChronoGlobe.globe.pathsData().filter(d => !d.netzlinie).map(d => d.id).sort().join(',') + '|' + "
                        "ChronoGlobe.globe.polygonsData().length + '|' + ChronoGlobe.globe.htmlElementsData().length + '|' + "
@@ -64,7 +77,7 @@ with sync_playwright() as p:
     check('3b. Reiseberichte in eigener Gruppe', pg.evaluate("!!document.querySelector('.netz-gruppe[data-gruppe=\"reise\"] .chip.netz[data-netz=\"mongolen\"]')"))
 
     pg.evaluate(T + ".setYear(100); " + T + ".applyState({handel:{on:true, strassen:true, schiff:true}, globus:{limes:true}}); 0"); pg.wait_for_timeout(500)
-    vorher = andere(pg)
+    vorher = stabil(pg)   # warten, bis Straßen, ORBIS und Limes fertig geladen sind (statt fester Wartezeit)
     pg.evaluate("document.querySelector('#netzBox').open = true; 0")
     for n in ALLE: pg.click('.chip.netz[data-netz="%s"]' % n); pg.wait_for_timeout(150)
     pg.evaluate(T + ".setYear(100); 0"); pg.wait_for_timeout(1500)

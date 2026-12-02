@@ -11,7 +11,7 @@ Stand: 02.12.2026. Menü „Handels- und Verkehrsnetze“ (aufklappbar), Gruppen
 | Straßen der Levante (VIA-TARIQ) | Landwege | 650–1517 | vier Perioden | 2372 Abschnitte, 288 Städte/Stationen | CC BY 4.0 |
 | Wegenetz der islamischen Welt (al-Ṯurayyā) | Landwege | 800–1000 | Zeitraum des Atlas | 2053 Abschnitte, 126 große Orte | CC BY 4.0 |
 | Reisende der Mongolenzeit | Reiseberichte | 1218–1353 | Reisedaten (Monat) | 20 Reisen von 15 Reisenden | CC BY 4.0 |
-| Unterseekabel | Kommunikation | 1851–heute | jahrgenau | 31 Kabel, 71 Landepunkte (Auswahl, Verläufe schematisch) | CC0 (eigene Zusammenstellung, `docs/KABEL.md`) |
+| Unterseekabel | Kommunikation | 1851–heute | jahrgenau | 88 Kabel: 31 Schlüsselkabel (schematisch), 57 Glasfaserkabel aus OpenStreetMap; 71 Landepunkte | ODbL (`docs/KABEL.md`) |
 
 Daneben bestehen weiterhin (unter „Handel & Austausch“): Seidenstraße der Han, Römerstraßen (Itiner-e), Schiffsverkehr (ORBIS), Fahrten des Zheng He. Die Quellenübersicht im Menü listet alle Netze, auch die geprüften, aber nicht übernommenen.
 

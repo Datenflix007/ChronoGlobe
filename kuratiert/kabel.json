@@ -522,7 +522,8 @@
         "1851",
         "Calais"
       ],
-      "meilenstein": "Erstes dauerhaft funktionierendes Seekabel für Telegrafie: Nachrichten zwischen England und Frankreich in Minuten statt Tagen."
+      "meilenstein": "Erstes dauerhaft funktionierendes Seekabel für Telegrafie: Nachrichten zwischen England und Frankreich in Minuten statt Tagen.",
+      "kurz": "Erstes Seekabel: England–Frankreich"
     },
     {
       "id": "portpatrick-donaghadee-1853",
@@ -539,7 +540,8 @@
         "1853"
       ],
       "uncertain": true,
-      "notiz": "Jahr nach Ortsartikel; Betreiberangaben in der Literatur uneinheitlich."
+      "notiz": "Jahr nach Ortsartikel; Betreiberangaben in der Literatur uneinheitlich.",
+      "kurz": "Großbritannien–Irland"
     },
     {
       "id": "orfordness-scheveningen-1853",
@@ -555,7 +557,8 @@
       "pruefen": [
         "1853"
       ],
-      "uncertain": true
+      "uncertain": true,
+      "kurz": "England–Niederlande"
     },
     {
       "id": "transatlantik-1858",
@@ -574,7 +577,8 @@
         "Valentia",
         "Trinity Bay"
       ],
-      "meilenstein": "1858 reichte erstmals ein Kabel durch den Atlantik. Es fiel nach etwa drei Wochen aus."
+      "meilenstein": "1858 reichte erstmals ein Kabel durch den Atlantik. Es fiel nach etwa drei Wochen aus.",
+      "kurz": "Erstes Atlantikkabel, fällt nach etwa drei Wochen aus"
     },
     {
       "id": "transatlantik-1866",
@@ -592,7 +596,8 @@
         "1866",
         "Heart's Content"
       ],
-      "meilenstein": "Seit 1866 gibt es eine dauerhafte Verbindung: Eine Nachricht von Europa nach Amerika braucht Minuten statt etwa zehn Tagen per Schiff."
+      "meilenstein": "Seit 1866 gibt es eine dauerhafte Verbindung: Eine Nachricht von Europa nach Amerika braucht Minuten statt etwa zehn Tagen per Schiff.",
+      "kurz": "Atlantik dauerhaft verbunden: Minuten statt Tage"
     },
     {
       "id": "franz-atlantik-1869",
@@ -614,7 +619,8 @@
       "pruefen": [
         "1869",
         "Brest"
-      ]
+      ],
+      "kurz": "Frankreich–Nordamerika"
     },
     {
       "id": "porthcurno-malta-1870",
@@ -635,7 +641,8 @@
       "pruefen": [
         "1870"
       ],
-      "meilenstein": "Porthcurno in Cornwall wird zum Knotenpunkt: Von hier laufen Kabel über Lissabon und Gibraltar ins Mittelmeer und weiter nach Indien."
+      "meilenstein": "Porthcurno in Cornwall wird zum Knotenpunkt: Von hier laufen Kabel über Lissabon und Gibraltar ins Mittelmeer und weiter nach Indien.",
+      "kurz": "Knoten Porthcurno: Weg ins Mittelmeer"
     },
     {
       "id": "malta-alexandria-1870",
@@ -655,7 +662,8 @@
         "Alexandria"
       ],
       "uncertain": true,
-      "notiz": "Teil der Strecke nach Indien; Jahr der Inbetriebnahme dieses Abschnitts in den Belegen nicht eindeutig (1868 bzw. 1870)."
+      "notiz": "Teil der Strecke nach Indien; Jahr der Inbetriebnahme dieses Abschnitts in den Belegen nicht eindeutig (1868 bzw. 1870).",
+      "kurz": "Mittelmeer nach Ägypten"
     },
     {
       "id": "suez-bombay-1870",
@@ -674,7 +682,8 @@
         "1870",
         "Bombay"
       ],
-      "meilenstein": "1870 ist London über Seekabel mit Bombay verbunden. Eine Nachricht nach Indien braucht nun Stunden statt Wochen."
+      "meilenstein": "1870 ist London über Seekabel mit Bombay verbunden. Eine Nachricht nach Indien braucht nun Stunden statt Wochen.",
+      "kurz": "London–Bombay: Stunden statt Wochen"
     },
     {
       "id": "madras-singapur-1870",
@@ -700,7 +709,8 @@
         "Singapore"
       ],
       "uncertain": true,
-      "notiz": "Inbetriebnahme 1870/71; genaues Jahr nicht eindeutig belegt."
+      "notiz": "Inbetriebnahme 1870/71; genaues Jahr nicht eindeutig belegt.",
+      "kurz": "Indien–Südostasien"
     },
     {
       "id": "singapur-batavia-1871",
@@ -717,7 +727,8 @@
       "pruefen": [
         "1871"
       ],
-      "notiz": "Kabelabschnitt der Verbindung nach Australien; über Java lief eine Landleitung nach Banyuwangi."
+      "notiz": "Kabelabschnitt der Verbindung nach Australien; über Java lief eine Landleitung nach Banyuwangi.",
+      "kurz": "Weiter nach Java"
     },
     {
       "id": "java-darwin-1871",
@@ -734,7 +745,8 @@
         "1871",
         "Darwin"
       ],
-      "meilenstein": "1871 erreicht das Kabel Port Darwin. Ein Jahr später verbindet eine Landleitung quer durch Australien das Kabel mit Adelaide."
+      "meilenstein": "1871 erreicht das Kabel Port Darwin. Ein Jahr später verbindet eine Landleitung quer durch Australien das Kabel mit Adelaide.",
+      "kurz": "Australien erreicht"
     },
     {
       "id": "wladiwostok-shanghai-1871",
@@ -755,7 +767,8 @@
         "1871",
         "Nagasaki",
         "Shanghai"
-      ]
+      ],
+      "kurz": "Russland–Japan–China"
     },
     {
       "id": "lissabon-recife-1874",
@@ -777,7 +790,8 @@
         "1874"
       ],
       "uncertain": true,
-      "notiz": "Südatlantik-Verbindung nach Brasilien; Jahr nach Überblicksartikel, Zwischenstationen nach der Literatur zur Brazilian Submarine Telegraph Company."
+      "notiz": "Südatlantik-Verbindung nach Brasilien; Jahr nach Überblicksartikel, Zwischenstationen nach der Literatur zur Brazilian Submarine Telegraph Company.",
+      "kurz": "Europa–Südamerika"
     },
     {
       "id": "australien-neuseeland-1876",
@@ -793,7 +807,8 @@
       "pruefen": [
         "1876",
         "cable"
-      ]
+      ],
+      "kurz": "Neuseeland angeschlossen"
     },
     {
       "id": "aden-durban-1879",
@@ -819,7 +834,8 @@
       "pruefen": [
         "1879"
       ],
-      "uncertain": true
+      "uncertain": true,
+      "kurz": "Ostafrika bis Südafrika"
     },
     {
       "id": "pazifik-1902",
@@ -840,7 +856,8 @@
         "Bamfield",
         "Fanning"
       ],
-      "meilenstein": "1902 ist der Pazifik überbrückt: Das britische Kabel läuft von Kanada über Inseln bis nach Australien. Damit umspannen Kabel die ganze Erde."
+      "meilenstein": "1902 ist der Pazifik überbrückt: Das britische Kabel läuft von Kanada über Inseln bis nach Australien. Damit umspannen Kabel die ganze Erde.",
+      "kurz": "Pazifik überbrückt: Kabel um die Erde"
     },
     {
       "id": "pazifik-1902-nz",
@@ -855,7 +872,8 @@
       "wiki": "Pacific Cable Board",
       "pruefen": [
         "Doubtless Bay"
-      ]
+      ],
+      "kurz": "Abzweig Neuseeland"
     },
     {
       "id": "commercial-pacific-1903",
@@ -875,7 +893,8 @@
         "1903",
         "Midway",
         "Guam"
-      ]
+      ],
+      "kurz": "USA–Hawaii–Philippinen"
     },
     {
       "id": "tat-1",
@@ -895,7 +914,8 @@
         "Clarenville",
         "Oban"
       ],
-      "meilenstein": "1956 geht TAT-1 in Betrieb, das erste Telefonkabel durch den Atlantik. Anfangs passen 36 Gespräche gleichzeitig hindurch."
+      "meilenstein": "1956 geht TAT-1 in Betrieb, das erste Telefonkabel durch den Atlantik. Anfangs passen 36 Gespräche gleichzeitig hindurch.",
+      "kurz": "Erstes Telefonkabel durch den Atlantik"
     },
     {
       "id": "compac-1963",
@@ -915,7 +935,8 @@
         "1963"
       ],
       "uncertain": true,
-      "notiz": "Stationen nach Überblicksartikel; Abzweige vereinfacht."
+      "notiz": "Stationen nach Überblicksartikel; Abzweige vereinfacht.",
+      "kurz": "Telefon über den Pazifik"
     },
     {
       "id": "tpc-1",
@@ -936,7 +957,8 @@
       "pruefen": [
         "1964",
         "Ninomiya"
-      ]
+      ],
+      "kurz": "Telefon USA–Japan"
     },
     {
       "id": "tat-8",
@@ -955,7 +977,8 @@
         "Tuckerton",
         "Widemouth"
       ],
-      "meilenstein": "1988: TAT-8 ist das erste Glasfaserkabel durch den Atlantik. Licht statt Strom trägt die Signale, die Kapazität steigt enorm."
+      "meilenstein": "1988: TAT-8 ist das erste Glasfaserkabel durch den Atlantik. Licht statt Strom trägt die Signale, die Kapazität steigt enorm.",
+      "kurz": "Erstes Glasfaserkabel durch den Atlantik"
     },
     {
       "id": "tat-8-penmarch",
@@ -970,7 +993,8 @@
       "wiki": "TAT-8",
       "pruefen": [
         "Penmarch"
-      ]
+      ],
+      "kurz": "Abzweig Frankreich"
     },
     {
       "id": "tat-14",
@@ -988,7 +1012,8 @@
         "Bude"
       ],
       "uncertain": true,
-      "notiz": "Ring mit weiteren Landepunkten in Frankreich, den Niederlanden, Deutschland und Dänemark; hier nur der Atlantikabschnitt. Stilllegung nach Artikel."
+      "notiz": "Ring mit weiteren Landepunkten in Frankreich, den Niederlanden, Deutschland und Dänemark; hier nur der Atlantikabschnitt. Stilllegung nach Artikel.",
+      "kurz": "Glasfaserring Nordamerika–Europa"
     },
     {
       "id": "southern-cross",
@@ -1007,7 +1032,8 @@
         "2000"
       ],
       "uncertain": true,
-      "notiz": "Ringkabel mit mehreren Strängen; vereinfacht als eine Linie."
+      "notiz": "Ringkabel mit mehreren Strängen; vereinfacht als eine Linie.",
+      "kurz": "Australien–Neuseeland–USA"
     },
     {
       "id": "sea-me-we-4",
@@ -1039,7 +1065,8 @@
         "Singapore"
       ],
       "uncertain": true,
-      "notiz": "Viele weitere Landepunkte; hier nur Hauptstationen. Landweg durch Ägypten schematisch."
+      "notiz": "Viele weitere Landepunkte; hier nur Hauptstationen. Landweg durch Ägypten schematisch.",
+      "kurz": "Europa–Asien über das Rote Meer"
     },
     {
       "id": "eassy",
@@ -1066,7 +1093,8 @@
         "Port Sudan"
       ],
       "uncertain": true,
-      "notiz": "Zwischenstationen vereinfacht."
+      "notiz": "Zwischenstationen vereinfacht.",
+      "kurz": "Afrikas Ostküste"
     },
     {
       "id": "marea",
@@ -1084,7 +1112,8 @@
         "Virginia Beach",
         "Bilbao"
       ],
-      "meilenstein": "Neue Kabel bauen heute oft Internetkonzerne selbst, etwa MAREA (2018) zwischen den USA und Spanien."
+      "meilenstein": "Neue Kabel bauen heute oft Internetkonzerne selbst, etwa MAREA (2018) zwischen den USA und Spanien.",
+      "kurz": "Kabel eines Internetkonzerns: USA–Spanien"
     },
     {
       "id": "dunant",
@@ -1103,7 +1132,8 @@
         "2020",
         "Virginia Beach",
         "Saint-Hilaire-de-Riez"
-      ]
+      ],
+      "kurz": "USA–Frankreich"
     },
     {
       "id": "equiano",
@@ -1130,7 +1160,8 @@
         "Namibia"
       ],
       "uncertain": true,
-      "notiz": "Weitere Landepunkte (u. a. Togo, St. Helena); Jahr der vollen Inbetriebnahme 2022/23 nicht eindeutig."
+      "notiz": "Weitere Landepunkte (u. a. Togo, St. Helena); Jahr der vollen Inbetriebnahme 2022/23 nicht eindeutig.",
+      "kurz": "Europa–West- und Südafrika"
     }
   ]
 }

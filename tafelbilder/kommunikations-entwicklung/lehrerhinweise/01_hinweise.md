@@ -8,6 +8,7 @@
 - **Farben:** Telegrafie (gelb), Telefon (türkis), Glasfaser (violett). Die Legende steht über der Zeitleiste.
 - **Blass** gezeichnet sind Kabel, deren Nutzungsende nicht belegt ist, ab dem Wechsel der Technik (Telegrafie ab 1960, Telefon ab 1990). Das ist eine Darstellungsregel, kein belegtes Datum.
 - **Zeitleiste:** Die Spur „Unterseekabel“ zeigt die Meilensteine. Ein Klick springt ins Jahr und öffnet das Kabel.
+- **Abspielen:** Neue Kabel zeichnet eine Feder; ein Schild an der Spitze nennt Jahr und Namen. Danach erklären kleine Schilder auf dem Globus die neuesten Schritte (ein Klick öffnet die Infokarte).
 - **Infoband:** zeigt den letzten Meilenstein bis zum eingestellten Jahr und wie viele Kabel der Auswahl in Betrieb sind.
 - **Fokus-Knöpfe:** Ärmelkanal (1851), Atlantik (1866), Indien (1870), Pazifik (1902), Welt (2025).
 

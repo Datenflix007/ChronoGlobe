@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = 'http://localhost:8765/'
 ok, fehl = 0, 0
-JAHRE = {1850: (0, 0), 1870: (9, 0), 1902: (17, 0), 1956: (19, 0), 1990: (22, 20), 2025: (26, 20)}   # (Kabel, davon blass)
+JAHRE = {1850: (0, 0), 1870: (9, 0), 1902: (17, 0), 1956: (19, 0), 1990: (22, 20), 2025: (82, 20)}   # (Kabel, davon blass); ab 1991 auch OpenStreetMap
 
 
 def check(name, bed, info=''):
@@ -31,8 +31,14 @@ def serve(route):
 
 
 ZAHLEN = """(() => { const g = window.__tafelbild.globe, k = g.pathsData().filter(d => d.netzM && d.netzM.id === 'kabel');
-  return { kabel: k.length, blass: k.filter(d => d.stil === 'blass').length, punkte: g.pointsData().filter(o => o.netzM && o.netzM.id === 'kabel').length,
+  const eins = new Map(k.map(d => [d.netzlinie.id, d]));   // ein Kabel kann aus mehreren Teilstücken bestehen
+  return { kabel: eins.size, blass: [...eins.values()].filter(d => d.stil === 'blass').length, punkte: g.pointsData().filter(o => o.netzM && o.netzM.id === 'kabel').length,
            farben: [...new Set(k.filter(d => d.stil !== 'blass').map(d => d.netzlinie.typ))].sort() }; })()"""
+
+
+def warte(pg, js, ms=6000):
+    try: pg.wait_for_function(js, timeout=ms); return True
+    except Exception: return False
 
 
 def jahr(pg, y):
@@ -71,6 +77,18 @@ with sync_playwright() as p:
     info = (T.inner_text('#tinfo') if T.is_visible('#tinfo') else '').lower()   # Beschriftungen stehen per CSS in Großbuchstaben
     check('Infokarte: Landepunkte, Technik, Belege', 'landepunkte' in info and 'morsezeichen' in info and 'belege' in info and 'wikipedia' in T.inner_html('#tinfo'), info[:80].replace('\n', ' '))
     T.keyboard.press('Escape'); T.wait_for_timeout(300)
+    # Federstrich: neues Kabel beim Vorrücken (1865 → 1866) wird gezeichnet, Spitze mit Schild; danach Infoschild
+    T.evaluate('ChronoGlobe.setState({ jahr: 1865 })'); T.wait_for_timeout(800)
+    T.evaluate('ChronoGlobe.setState({ jahr: 1866 })')
+    try: T.wait_for_function("document.querySelectorAll('.netzfeder').length > 0", timeout=4000)
+    except Exception: pass
+    feder = T.evaluate("[...document.querySelectorAll('.netzfeder b')].map(e => e.textContent)")
+    stil = T.evaluate("(() => { const d = window.__tafelbild.globe.pathsData().filter(d => d.netzlinie && d.netzlinie.id === 'transatlantik-1866'); return d.length && d[0].__pen; })()")
+    check('Federstrich: 1866 wird gezeichnet (Spitze mit Schild, Strich wächst)', feder == ['1866 · Transatlantikkabel 1866'] and stil and stil < 1, [feder, stil])
+    warte(T, "document.querySelectorAll('.netzfeder').length === 0", 8000); T.wait_for_timeout(400)
+    check('Federstrich fertig, danach Infoschild', T.locator('.netzfeder').count() == 0 and any(t.startswith('1866') for t in T.evaluate("[...document.querySelectorAll('.kabeltag .wtag')].map(e => e.textContent)")))
+    T.evaluate('ChronoGlobe.setState({ jahr: 1870 })'); T.wait_for_timeout(6000)
+    check('Infoschilder: höchstens vier', 0 < T.locator('.kabeltag').count() <= 4, T.locator('.kabeltag').count())
     T.click('.chip.netz[data-netz="kabel"]'); T.wait_for_timeout(600)
     z = T.evaluate(ZAHLEN)
     check('Filter aus: keine Kabel, keine Legende', z['kabel'] == 0 and z['punkte'] == 0 and not T.is_visible('#netzLegende'), z)

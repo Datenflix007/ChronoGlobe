@@ -138,8 +138,21 @@ test('15. Unterseekabel: Gruppe Kommunikation, Typen mit Legende, jedes Kabel mi
   k.linien.forEach(function (l) {
     assert.ok(typen.indexOf(l.typ) >= 0, l.id + ': typ');
     assert.ok((l.belege && l.belege.length) || l.unsicher, l.id + ': weder Beleg noch als unsicher markiert');
-    assert.ok(l.landepunkte.length >= 2, l.id + ': Landepunkte');
+    if (!l.osm) assert.ok(l.landepunkte.length >= 2, l.id + ': Landepunkte');
   });
+});
+
+test('17. Unterseekabel aus OpenStreetMap: ODbL, datiert, Glasfaser, Beleg in OpenStreetMap, nicht doppelt', function () {
+  var k = D.kabel, osm = k.linien.filter(function (l) { return l.osm; });
+  assert.ok(osm.length >= 30, 'OSM-Kabel: ' + osm.length);
+  assert.strictEqual(k.quelle.lizenz, 'ODbL');
+  assert.ok(/OpenStreetMap/.test(k.quelle.zitat), 'Namensnennung OpenStreetMap fehlt');
+  osm.forEach(function (l) {
+    assert.ok(l.von >= 1851 && l.von <= l.bis, l.id + ': Jahr');
+    assert.strictEqual(l.typ, 'fiber', l.id + ': Typ');
+    assert.ok(l.belege.some(function (u) { return /openstreetmap\.org\/way\//.test(u); }), l.id + ': kein Link auf OpenStreetMap');
+  });
+  var namen = {}; k.linien.forEach(function (l) { var n = l.name.toLowerCase().replace(/[^a-z0-9]/g, ''); assert.ok(!namen[n] || !l.osm, 'doppelt: ' + l.name); namen[n] = 1; });
 });
 
 test('16. Unterseekabel: Testjahre 1850–2025 und Darstellungsregel „ohne belegtes Ende blass“', function () {

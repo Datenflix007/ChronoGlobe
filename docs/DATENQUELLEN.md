@@ -101,7 +101,7 @@ Nicht übernommen:
 
 ## Unterseekabel (seit 02.12.2026)
 
-- Eigene Zusammenstellung von 31 Schlüsselkabeln 1851–heute mit Beleg je Kabel (englische Wikipedia) und Ortslagen nach Wikidata; Verläufe schematisch. Ausführlich: `docs/KABEL.md`.
+- Eigene Zusammenstellung von 31 Schlüsselkabeln 1851–heute mit Beleg je Kabel (englische Wikipedia) und Ortslagen nach Wikidata; Verläufe schematisch. Dazu 57 datierte Glasfaserkabel ab 1991 aus OpenStreetMap (ODbL, Jahre nach Wikidata). Ausführlich: `docs/KABEL.md`.
 - Geprüft, nicht übernommen: map.kmcd.dev (moderne Kabel nach TeleGeography). Keine offene Lizenz; nur lokal unter `rohdaten/` zum Vergleich der Abdeckung.
 
 ## Was eine Übernahme bedeuten würde
