@@ -31,7 +31,9 @@
       // Mittelalter (data/mittelalter_reiche.json) und Reiche, die nach 480 weiterbestehen: keine leere Zeit nach Westrom
       'sasan', 'franken', 'westgot', 'ostgot', 'angels', 'osman', 'langob', 'kalifat', 'andalus', 'iberien', 'china_ma', 'steppen', 'mongolen',
       'seldsch', 'aeg_ma', 'hrr', 'frankreich', 'england', 'rus', 'bulgarien', 'ungarn', 'polen', 'indien_ma',
-      'awaren', 'lothar', 'italien_ma', 'kirchenstaat', 'sizilien_ma', 'serbien', 'litauen', 'orden'] },
+      'awaren', 'lothar', 'italien_ma', 'kirchenstaat', 'sizilien_ma', 'serbien', 'litauen', 'orden',
+      // Kolonialreiche (data/kolonialreiche.json): Frühe Neuzeit und Moderne
+      'spanien_kol', 'portugal_kol', 'niederlande_kol', 'britisch_kol', 'frankreich_kol', 'belgien_kol', 'deutsch_kol', 'italien_kol', 'usa_kol', 'japan_kol'] },
     ebenen: { verfuegbar: 'alle' },
     fokuspunkte: [
       { id: 'rom', name: 'Mittelmeer', knopf: '→ Mittelmeer', lat: 41.5, lng: 14, alt: 1.0 },

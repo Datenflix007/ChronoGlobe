@@ -598,7 +598,7 @@
   function buildChips() {
     DATA.reihen.forEach(function (r) {
       var m = M(r); if (m.haupt) return;
-      var box = m.mittelalter ? $('#maChips') : m.frueh ? $('#fruehChips') : m.kontext ? $('#kxChips') : $('#nbChips');
+      var box = m.neuzeit ? $('#nzChips') : m.mittelalter ? $('#maChips') : m.frueh ? $('#fruehChips') : m.kontext ? $('#kxChips') : $('#nbChips');
       var b = document.createElement('button'); b.type = 'button'; b.className = 'chip nb' + (m.kontext ? ' kx' : ''); b.dataset.r = r;
       b.style.setProperty('--c', m.farbe); b.style.setProperty('--cbg', rgba(m.farbe, 0.28));
       b.setAttribute('aria-pressed', 'false');
@@ -4662,7 +4662,8 @@
      deren Lebenszeit in seinen Zeitraum fällt („relevanter Ausschnitt“); der freie Modus zeigt alles. */
   function reicheErgaenzen(f) {
     if (!f || !f.meta) return;
-    Object.keys(f.meta).forEach(function (r) { DATA.meta[r] = Object.assign({ frueh: true }, f.abschnitt === 'mittelalter' ? { mittelalter: true } : {}, f.meta[r]); });
+    // Zusatzdateien: frühe Hochkulturen und Mittelalter tragen „frueh“, die Kolonialreiche (abschnitt neuzeit) „neuzeit“
+    Object.keys(f.meta).forEach(function (r) { DATA.meta[r] = Object.assign(f.abschnitt === 'neuzeit' ? { neuzeit: true } : { frueh: true }, f.abschnitt === 'mittelalter' ? { mittelalter: true } : {}, f.meta[r]); });
     DATA.reihen = DATA.reihen.concat(f.reihen || Object.keys(f.meta));
     ['regionen', 'ereignisse', 'schlachten', 'orte', 'wanderungen', 'epochen', 'alexander_stationen'].forEach(function (k) { DATA[k] = (DATA[k] || []).concat(f[k] || []); });
     if (f.epochen_quelle) DATA.epochen_quelle = f.epochen_quelle;
@@ -4697,6 +4698,7 @@
     if (tb && tb.zeitraum) frueh = Math.max(frueh, tb.zeitraum.von);
     $('#fruehSec').hidden = !DATA.reihen.some(function (r) { return DATA.meta[r].frueh && !DATA.meta[r].mittelalter; });
     $('#maSec').hidden = !DATA.reihen.some(function (r) { return DATA.meta[r].mittelalter; });
+    $('#nzSec').hidden = !DATA.reihen.some(function (r) { return DATA.meta[r].neuzeit; });
     if (frueh >= SEGS[0].von) return;
     var von = Math.floor(frueh / 500) * 500, S = SEGS[0];
     var antike = { von: S.von, bis: S.bis, a: 0.2, b: S.b, takt: S.takt, tick: S.tick, major: S.major, alt: S.alt, start: S.start, name: S.name, sub: S.sub };
@@ -5000,10 +5002,11 @@
     // Vignetten: fehlt die Datei, bleibt die Rolle mit leeren Platzhaltern nutzbar. ?vignetten=demo zeigt alle Bausteine.
     daten('vignetten', /[?&]vignetten=demo\b/.test(location.search) ? 'data/vignetten_demo.json' : 'data/vignetten.json').catch(function (e) { console.warn(e); return {}; }),
     daten('themen', 'data/ebenen/index.json').catch(function (e) { console.warn(e); return null; }),
-    daten('mittelalter_reiche', 'data/kern/mittelalter_reiche.json').catch(function (e) { console.warn(e); return null; })]); }).then(function (res) {
+    daten('mittelalter_reiche', 'data/kern/mittelalter_reiche.json').catch(function (e) { console.warn(e); return null; }),
+    daten('kolonialreiche', 'data/kern/kolonialreiche.json').catch(function (e) { console.warn(e); return null; })]); }).then(function (res) {
     DATA = res[0]; LAND_FLAT.rom = res[2]; LAND_FLAT.han = res[3]; HANDEL = res[4]; ZHD = res[5];
     TEXTE = res[6]; res[7].titel.forEach(function (t) { LIT[t.id] = t; }); VIG = res[14];
-    reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheFiltern(window.CG && CG.tafelbild); hauptreicheSetzen(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
+    reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheErgaenzen(res[17]); reicheFiltern(window.CG && CG.tafelbild); hauptreicheSetzen(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
     initTrade(); initZh(); buildZhChips(); initNetze(res[13]); initThemen(res[15]); wbIndexLaden();
     Vignetten.beiWechsel(function (r, wo) { if (FENSTER.rolle && FENSTER.rolle.reich === r && FENSTER.rolle.vignette !== wo) { FENSTER.rolle.vignette = wo; zustandGemeldet(); } });
     document.querySelectorAll('.camel-ico').forEach(function (x) { x.innerHTML = CAMEL; });

@@ -26,7 +26,7 @@
 <link rel="preload" href="data/kern/mittelalter_reiche.json?v=c821100478" as="fetch" crossorigin>
 <link rel="preload" href="data/land.json?v=8af6f461cc" as="fetch" crossorigin>
 <link rel="preload" href="img/earth-blue-marble-2k.webp" as="image" type="image/webp" crossorigin>
-<script defer src="js/version.js?v=388eaa50a7"></script>
+<script defer src="js/version.js?v=66a5326d72"></script>
 <script defer src="js/offline.js?v=dcd0fc8076"></script>
 <script defer src="vendor/globe.gl.min.js?v=c245d2f7cd"></script>
 <script defer src="vendor/d3.min.js?v=7d28c4f53c"></script>
@@ -37,11 +37,11 @@
 <script defer src="js/synctakt.js?v=3f7ae8c1e0"></script>
 <script defer src="js/session.js?v=c4703319ef"></script>
 <script defer src="js/praesentation.js?v=d7d644ee09"></script>
-<script defer src="js/tafelbild.js?v=66fd7a453c"></script>
+<script defer src="js/tafelbild.js?v=5e703f3284"></script>
 <script defer src="js/themen.js?v=2b9969dcc6"></script>
 <script defer src="js/suche.js?v=3acd7c3454"></script>
 <script defer src="js/markdown.js?v=83d7c9416c"></script>
-<script defer src="js/app.js?v=789fd08719"></script>
+<script defer src="js/app.js?v=a0e6b4cb7b"></script>
 </head>
 <body>
 <div id="globe" aria-label="Drehbarer Globus"></div>
@@ -113,6 +113,11 @@
       <summary><h3>Mittelalter</h3><small>480–1453</small></summary>
       <p class="hint kx-hint">Nur angedeutet: grobe Umrisse und gerundete Jahreszahlen. Byzanz steht unter „Römisches Reich“.</p>
       <div class="nb-grid" id="maChips"></div>
+    </details>
+    <details class="aufklapp" id="nzSec" hidden open>
+      <summary><h3>Kolonialreiche</h3><small>1492–1984</small></summary>
+      <p class="hint kx-hint">Nur angedeutet: Flächen nach heutigen Staatsgrenzen, gerundete Jahreszahlen (Beginn der Kolonialherrschaft bis Unabhängigkeit). Viele Kolonien waren lange nur Küstenstützpunkte.</p>
+      <div class="nb-grid" id="nzChips"></div>
     </details>
     <details class="aufklapp" id="fruehSec" hidden open>
       <summary><h3>Frühe Hochkulturen</h3><small>3500–300 v. Chr.</small></summary>

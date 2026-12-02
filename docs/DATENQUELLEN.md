@@ -183,6 +183,17 @@ Ergänzt am 25.11.2026, damit Mitteleuropa keine Lücken mehr hat:
 - Umrisse neu gezogen entlang der Linien, die die Handbücher nennen: Vertrag von Verdun 843 (Schelde, Maas, Saône, Rhône), Elbe und Saale, Enns, Alpenhauptkamm, Pyrenäen, Karpatenbogen, Erzgebirge, Sudeten, Böhmerwald. Stufen für HRR (880, 962, 1032, 1150, 1335), Polen (1138, 1320, 1349), Ungarn (1102 mit Kroatien), Bulgarien (Krum, Simeon, Samuel, Iwan Assen II.), Rus (Kiewer Rus, Nordost-Rus unter der Goldenen Horde), Mongolen-Khanate.
 - Zeitlich berichtigt: Byzanz in Italien erst im Gotenkrieg (535–552), Thrakien nach 1354 osmanisch (Adrianopel 1369), Seldschuken in Bagdad ab 1055, sasanidisches Mesopotamien bis 637 und Medien bis 642.
 
+## Kolonialreiche 1492–1984 (seit 03.12.2026)
+
+`build_kolonialreiche.py` → `data/kolonialreiche.json` (`abschnitt: "neuzeit"`): Spanien, Portugal, Niederlande, Großbritannien, Frankreich, Belgien, Deutschland, Italien, USA und Japan mit 112 Kolonialflächen, je einem Mutterland und 21 Ereignissen. Im freien Modus (Menüabschnitt „Kolonialreiche“, von Anfang an eingeschaltet) und in der Zeitreise der Startseite.
+
+- **Nur angedeutet:** Flächen nach heutigen Staatsgrenzen (Natural Earth 1:110 Mio., gemeinfrei); grobe eigene Umrisse nur für die dreizehn Kolonien, Neufrankreich und die Kapkolonie. Die Mutterländer ebenfalls nach heutigen Grenzen.
+- **Jahre:** gerundete Eckdaten aus Handbuchwissen, Beginn der Kolonialherrschaft über den Großteil des heutigen Staatsgebiets bzw. Gründung der Kolonie bis Unabhängigkeit, Abtretung oder Verlust. Nicht einzeln belegt; zum Nachprüfen: Reinhard, *Die Unterwerfung der Welt* (2016), Osterhammel/Jansen, *Kolonialismus* (beide im Register).
+- **Bekannte Vereinfachungen:** Viele Kolonien waren lange nur Küstenstützpunkte (Angola, Mosambik, Indonesien, Indien vor 1818); die Notiz je Fläche nennt das. Protektorate und Mandate sind wie Kolonien gezeichnet. Nicht enthalten: russische Expansion über Land, Stützpunkte und kleine Inseln (Goa, Macau, Hongkong, Karibik).
+- **Bewertung:** Der Krieg gegen Herero und Nama 1904–1908 ist als Völkermord bezeichnet; die Bundesregierung hat ihn 2021 als solchen anerkannt.
+- **Geprüft, nicht übernommen:** historical-basemaps (GPL), CShapes 2.0 (CC BY-NC-SA): Lizenzen passen nicht zu den Grundsätzen.
+- **Test:** `node tests/kolonialreiche.test.js` (u. a. keine umgedrehten Flächen an der Datumsgrenze).
+
 ## Grenzen bereinigen: `build_grenzen.py` (seit 25.11.2026)
 
 Die drei Reichsdateien (`data/reiche.json`, `data/fruehe_reiche.json`, `data/mittelalter_reiche.json`) entstehen unabhängig. `build_grenzen.py` läuft danach und schreibt sie zurück:

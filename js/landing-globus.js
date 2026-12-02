@@ -1,7 +1,7 @@
 /* ChronoGlobe · Landingpage: lebender Globus im Kopfbereich (rein dekorativ).
    Zwei Darstellungen, umschaltbar über DARSTELLUNG (unten) oder zum Ausprobieren über die Adresse:
-     index.html?globus=zeitreise   – Zeitreise beim Drehen: 117 bis 1453 n. Chr. stetig auf der Eurasien-Seite (Zerfall
-                                      Roms, islamische Expansion, Mittelalter), dann „Heute“ mit Staaten, Seekabeln und Verkehr
+     index.html?globus=zeitreise   – Zeitreise beim Drehen: 117 bis 1914 n. Chr. stetig von Eurasien bis zum Atlantik (Zerfall
+                                      Roms, islamische Expansion, Mittelalter, Kolonialisierung), dann „Heute“ mit Staaten, Seekabeln und Verkehr
      index.html?globus=klassisch   – bisherige Darstellung: Römisches Reich und Han-Reich um 117 n. Chr. mit Handelswegen
    Lädt nur Dateien dieses Servers. Bei „Bewegung reduzieren“ dreht der Globus nicht und die Bilder wechseln ohne Übergang. */
 (function () {
@@ -87,20 +87,22 @@
   /* ---------- Zeitreise ----------
      Das Jahr läuft stetig mit der Drehung: Der Längengrad der Blickmitte bestimmt es über die Stützpunkte in ZEIT
      (dazwischen linear). Der Globus dreht nach Westen; dreht man ihn von Hand, läuft die Zeit mit – auch rückwärts.
-     Auf der Eurasien-Seite vergehen 117 bis 1453 n. Chr., der Rest der Umdrehung (Atlantik, Amerika, Pazifik) ist „Heute“.
+     Von Eurasien bis zum Atlantik vergehen 117 bis 1914 n. Chr. (zuletzt die Kolonialisierung, data/kolonialreiche.json),
+     der Rest der Umdrehung (Amerika, Pazifik) ist „Heute“.
      Reichsgebiete blenden weich ein und aus: Rom schrumpft Provinz für Provinz, die Flächen des Kalifats gehen
      ineinander über. „Heute“: Staaten mit Neonrand, Seekabel, Flugzeuge, Schiffe, Raketenstarts und Satelliten. */
   var ZEIT = [   // lng = Längengrad der Blickmitte, ab dem das Jahr gilt; begriff gilt bis zum nächsten Stützpunkt
-    { lng: 112, jahr: 117, begriff: 'Rom und Han' },
-    { lng: 90, jahr: 300, begriff: 'Spätantike' },
-    { lng: 74, jahr: 395, begriff: 'Reichsteilung' },
-    { lng: 56, jahr: 476, begriff: 'Ende Westroms' },
-    { lng: 36, jahr: 632, begriff: 'Islamische Expansion' },
-    { lng: 12, jahr: 768, begriff: 'Karl der Große' },
-    { lng: -8, jahr: 1000, begriff: 'Hochmittelalter' },
-    { lng: -32, jahr: 1250, begriff: 'Spätmittelalter' },
-    { lng: -54, jahr: 1453, begriff: 'Fall Konstantinopels' },
-    { lng: -68, jahr: 1453, begriff: null }   // Ende der Geschichte; danach „Heute“ (Amerika, Pazifik)
+    { lng: 116, jahr: 117, begriff: 'Rom und Han' },
+    { lng: 96, jahr: 300, begriff: 'Spätantike' },
+    { lng: 82, jahr: 395, begriff: 'Reichsteilung' },
+    { lng: 66, jahr: 476, begriff: 'Ende Westroms' },
+    { lng: 48, jahr: 632, begriff: 'Islamische Expansion' },
+    { lng: 28, jahr: 768, begriff: 'Karl der Große' },
+    { lng: 12, jahr: 1000, begriff: 'Hochmittelalter' },
+    { lng: -4, jahr: 1250, begriff: 'Spätmittelalter' },
+    { lng: -18, jahr: 1492, begriff: 'Kolonialisierung' },   // Blick auf den Atlantik: Amerika links, Afrika rechts
+    { lng: -36, jahr: 1780, begriff: 'Kolonialisierung', weiter: true },
+    { lng: -52, jahr: 1914, begriff: null }   // Ende der Geschichte; danach „Heute“ (Amerika, Pazifik)
   ];
   var DREHUNG = 1.15;  // OrbitControls.autoRotateSpeed; eine Umdrehung ≈ 52 s (bei 60 Bildern/s), Geschichte ≈ 28 s
   var QUELLE_HEUTE = 'Staaten: Natural Earth · Seekabel: © OpenStreetMap-Mitwirkende (ODbL) und eigene Zusammenstellung';
@@ -108,15 +110,16 @@
   function zeitreise() {
     var band = document.createElement('div'); band.className = 'zeitreise-band'; band.setAttribute('aria-hidden', 'true');
     var zeile = document.createElement('b'), punkte = document.createElement('i'), bQuelle = document.createElement('small'), fort = document.createElement('em');
-    var STUFEN = ZEIT.filter(function (z) { return z.begriff; }).concat([{ begriff: 'Heute' }]);
+    var STUFEN = ZEIT.filter(function (z) { return z.begriff && !z.weiter; }).concat([{ begriff: 'Heute' }]);
+    function stufeNr(i) { for (var k = i; k > 0 && ZEIT[k].weiter; k--); return STUFEN.indexOf(ZEIT[k]); }   // Punkt im Band
     STUFEN.forEach(function () { punkte.appendChild(document.createElement('u')); });
     band.appendChild(zeile); band.appendChild(punkte); band.appendChild(bQuelle); band.appendChild(fort);
     (box.parentNode || document.body).appendChild(band);
 
-    var D = null, H = null, MA = null, STAATEN = null, KABEL = null;
+    var D = null, H = null, MA = null, KOL = null, STAATEN = null, KABEL = null;
     var basis = Promise.all([json('data/reiche.json'), json('data/handel.json')]).then(function (x) { D = x[0]; H = x[1]; });
-    var spaeter = basis.then(function () { return Promise.all([json('data/mittelalter_reiche.json'), json('data/staaten_heute.json'), json('data/netze/kabel.json')]); })
-      .then(function (x) { MA = x[0]; STAATEN = x[1]; KABEL = x[2]; });
+    var spaeter = basis.then(function () { return Promise.all([json('data/mittelalter_reiche.json'), json('data/staaten_heute.json'), json('data/netze/kabel.json'), json('data/kolonialreiche.json')]); })
+      .then(function (x) { MA = x[0]; STAATEN = x[1]; KABEL = x[2]; KOL = x[3]; });
     function rgba(hex, a) {
       var n = parseInt((hex || '#888888').slice(1), 16);
       return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a.toFixed(3) + ')';
@@ -126,7 +129,7 @@
     function zeitBei(lng) {   // { jahr, stufe, f (Fortschritt im Begriff), heute }
       var ab = function (l) { return (ZEIT[0].lng - l + 720) % 360; };   // Grad westlich des ersten Stützpunkts
       var x = ab(lng), letzte = ab(ZEIT[ZEIT.length - 1].lng);
-      if (x >= letzte) return { heute: true, stufe: STUFEN.length - 1, f: (x - letzte) / (360 - letzte) };
+      if (x >= letzte) return { heute: true, stufe: -1, f: (x - letzte) / (360 - letzte) };
       for (var i = 0; i < ZEIT.length - 1; i++) {
         var a = ab(ZEIT[i].lng), b = ab(ZEIT[i + 1].lng);
         if (x < b) { var t = (x - a) / (b - a); return { jahr: Math.round(ZEIT[i].jahr + t * (ZEIT[i + 1].jahr - ZEIT[i].jahr)), stufe: i, f: t }; }
@@ -138,6 +141,10 @@
     var FL = {}, liste = [], stilNeu = true, stufeHoehe = 0;
     function flaechenIm(J) {
       var out = [];
+      if (J >= 1453 && KOL) {   // Kolonialreiche mit Mutterland (data/kolonialreiche.json)
+        KOL.regionen.forEach(function (f) { var p = f.properties; if (f.geometry && p.von <= J && J < p.bis) out.push(['k' + p.id, f, KOL.meta[p.reich]]); });
+        return out;
+      }
       if (J < 481 || !MA) D.regionen.forEach(function (f) { var p = f.properties; if (f.geometry && p.von <= J && J < p.bis) out.push(['d' + p.id, f, D.meta[p.reich]]); });
       else {
         if (!MA.__reiche) { MA.__reiche = {}; MA.regionen.forEach(function (f) { MA.__reiche[f.properties.reich] = 1; }); }
@@ -302,9 +309,10 @@
     function anzeigen(z) {
       var text = z.heute ? 'Heute – Staaten, Seekabel und Verkehr' : jahrText(z.jahr) + ' – ' + ZEIT[z.stufe].begriff;
       if (zeile.textContent !== text) zeile.textContent = text;
-      if (z.stufe !== stufe) {
-        stufe = z.stufe;
-        [].forEach.call(punkte.children, function (u, k) { u.className = k === z.stufe ? 'an' : ''; });
+      var nr = z.heute ? STUFEN.length - 1 : stufeNr(z.stufe);
+      if (nr !== stufe) {
+        stufe = nr;
+        [].forEach.call(punkte.children, function (u, k) { u.className = k === nr ? 'an' : ''; });
         band.classList.remove('neu'); void band.offsetWidth; band.classList.add('neu');
         bQuelle.textContent = z.heute ? QUELLE_HEUTE : ''; bQuelle.hidden = !z.heute;
       }

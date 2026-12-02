@@ -17,6 +17,8 @@ Drittkomponenten (alle lokal eingebunden, keine externen Anfragen)
   (ISC), countries-110m.json -> data/staaten_heute.json (build_staaten_heute.py). De-facto-Grenzen; umstrittene Gebiete vereinfacht.
 - Seekabel auf der Startseite: data/netze/kabel.json (© OpenStreetMap-Mitwirkende, ODbL; siehe docs/KABEL.md).
 - Reichsgrenzen (data/reiche.json): eigene, handgezeichnete, stark vereinfachte Näherungen. KEINE Atlasdaten.
+- Kolonialreiche (data/kolonialreiche.json): eigene, angedeutete Zusammenstellung (CC0) nach heutigen Staatsgrenzen aus Natural Earth
+  (gemeinfrei) und groben eigenen Umrissen; build_kolonialreiche.py.
 - Handelsverbindungen (data/handel.json): eigene, schematisch handgezeichnete Routen und eigene Zusammenstellung.
   Inhalte gestützt auf antike Quellen (u. a. Periplus Maris Erythraei, Plinius d. Ä., Strabon, Ptolemaios, Isidor von Charax,
   Shiji, Hanshu, Hou Hanshu); die Quellenangaben stehen bei jedem Eintrag. Keine Atlas- oder Kartendaten Dritter.
