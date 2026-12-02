@@ -1,7 +1,7 @@
 {
   "_hinweis": "Zentrales Quellenregister für ChronoGlobe. usage_status beschreibt den nachweisbaren Einbindungsstand, nicht die wissenschaftliche Qualität. Einträge mit researched sind geprüft oder als Recherchegrundlage vermerkt, aber nicht als Datenimport belegt. Jede Datei unter data/ und img/ muss über local_files einem Eintrag zugeordnet sein (Prüfung: tools/check_sources.py). Bei neuen Daten oder Literatur hier und das Feld stand aktualisieren.",
   "schema_version": 1,
-  "stand": "2026-11-26",
+  "stand": "2026-12-02",
   "status_labels": {
     "used": "Verwendet",
     "partially_used": "Teilweise verwendet",
@@ -2127,6 +2127,54 @@
       "used_by_layers": [{ "id": "vignetten", "label": "Schriftrollen", "description": "Tafelbild „Rom – Zentrum der Welt?“" }], "modifications": [],
       "limitations": ["Beleg ohne Seitenangabe aus der Sachanalyse übernommen; Seiten bei Bedarf am Original nachtragen."],
       "citation": "Bernd-Stefan Grewe, Geschichtsdidaktik postkolonial – Eine Herausforderung, in: Zeitschrift für Geschichtsdidaktik 15 (2016), S. 5–30."
+    },
+    {
+      "id": "kabel-eigene-zusammenstellung",
+      "title": "Unterseekabel 1851 bis heute (eigene Zusammenstellung)",
+      "authors": [],
+      "institution": "ChronoGlobe",
+      "publication_year": 2026,
+      "description": "31 Schlüsselkabel (Telegrafie, Telefon, Glasfaser) mit Jahren, Landepunkten und Beleg je Kabel aus der englischen Wikipedia; Ortslagen mit Wikidata abgeglichen (tools/kabel_pruefen.py). Verläufe schematisch als Großkreise.",
+      "historical_period": {"start": 1851, "end": 2026, "description": "Moderne"},
+      "geographic_scope": ["Welt"],
+      "categories": ["ereignisse_orte", "fachliteratur_forschung"],
+      "primary_category": "ereignisse_orte",
+      "source_type": "project_reconstruction",
+      "usage_status": "used",
+      "status_basis": "data/netze/kabel.json wird mit build_kabel.py aus kuratiert/kabel.json erzeugt.",
+      "doi": null,
+      "dataset_url": null,
+      "canonical_url": "https://en.wikipedia.org/wiki/Submarine_communications_cable",
+      "license": {"name": "CC0 (eigene Zusammenstellung); Belege: Wikipedia (CC BY-SA, nur als Nachweis), Wikidata (CC0)", "url": "https://creativecommons.org/publicdomain/zero/1.0/", "note": "Keine Texte aus Wikipedia übernommen, nur Fakten (Jahre, Orte)."},
+      "local_files": [{"path": "data/netze/kabel.json", "role": "Ebene Unterseekabel"}],
+      "used_by_layers": [{"id": "netze", "label": "Handels- und Verkehrsnetze", "description": "Gruppe Kommunikation: Unterseekabel"}],
+      "modifications": ["Verläufe schematisch (Großkreise mit Wegpunkten im Meer)"],
+      "limitations": ["Auswahl, nicht vollständig; 1905–1955 und das Glasfasernetz seit 1990 nur mit Beispielen.", "Nutzungsende vieler Telegrafenkabel nicht belegt; Darstellung ab Technikwechsel blass (Darstellungsregel)."],
+      "citation": "ChronoGlobe: Unterseekabel 1851 bis heute, eigene Zusammenstellung nach Wikipedia und Wikidata, 2026."
+    },
+    {
+      "id": "kmcd-telegeography-kabel",
+      "title": "Internet Infrastructure Map: all_cables.json (map.kmcd.dev)",
+      "authors": ["Kevin McDonald"],
+      "institution": "kmcd.dev",
+      "publication_year": 2026,
+      "description": "728 Seekabel 1858–2026; moderne Kabel nach TeleGeography, historische aus verschiedenen Quellen (submarinenetworks.com, archivierte Karten). Lokal geprüft und zum Vergleich der Abdeckung genutzt.",
+      "historical_period": {"start": 1858, "end": 2026, "description": "Moderne"},
+      "geographic_scope": ["Welt"],
+      "categories": ["fachliteratur_forschung"],
+      "primary_category": "fachliteratur_forschung",
+      "source_type": "gis_dataset",
+      "usage_status": "researched",
+      "status_basis": "Keine offene Lizenz (TeleGeography-Rohdaten nur gegen Lizenz; map.kmcd.dev nennt keine Lizenz). Nicht im Repository, nur lokal unter rohdaten/.",
+      "doi": null,
+      "dataset_url": "https://data.map.kmcd.dev/all_cables.json",
+      "canonical_url": "https://map.kmcd.dev/",
+      "license": {"name": "keine Lizenzangabe", "url": null, "note": "Siehe docs/KABEL.md"},
+      "local_files": [],
+      "used_by_layers": [],
+      "modifications": [],
+      "limitations": ["Nicht veröffentlichen, solange keine offene Lizenz vorliegt."],
+      "citation": "Kevin McDonald, Internet Infrastructure Map, map.kmcd.dev, Datenstand 2026 (Daten nach TeleGeography u. a.)."
     }
   ]
 }

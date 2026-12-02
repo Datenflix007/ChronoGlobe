@@ -37,6 +37,7 @@ Aufbau, Zustand, Synchronisierung und Rechte: `docs/ARCHITEKTUR.md`. Neues Tafel
 - `python tools/check_tafelbilder.py`: alle Tafelbilder (Schema, IDs, Dateien).
 - `node tests/strassenzeit.test.js`, `python tests/test_strassen_browser.py`: Römerstraßen.
 - `node tests/suche.test.js`, `python tests/test_suche_browser.py`: Suche (Schreibvarianten, Tafelbild-Zeitraum, Live-Session).
+- `python tests/test_kabel_browser.py`: Unterseekabel im Tafelbild „Kommunikations-Entwicklung“ und im freien Modus (`docs/KABEL.md`).
 - `python tests/test_praesentation.py`: Präsentationsfenster mit zwei bzw. drei Fenstern (freier Modus, Tafelbild, Session).
 - `node tests/netze.test.js`, `python tests/test_netze_browser.py`: Handels- und Verkehrsnetze.
 - `python tools/check_sources.py`: Quellenregister, lokale Dateiverweise, Literatur- und Fußnoten-IDs sowie Vollständigkeit (jede Datei unter `data/` und `img/` im Register).

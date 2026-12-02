@@ -1,0 +1,100 @@
+{
+  "id": "kommunikations-entwicklung",
+  "titel": "Kommunikations-Entwicklung",
+  "kopf": "Digitales Tafelbild",
+  "untertitel": "Seekabel von 1851 bis heute",
+  "beschreibung": "Von der ersten Telegrafenleitung durch den Ärmelkanal über das erste Transatlantik-Telefonkabel bis zu den Glasfaserkabeln des Internets: Wie Seekabel Nachrichten immer schneller um die Welt tragen.",
+  "vorschaubild": "vorschau.jpg",
+  "zeitraum": {
+    "von": 1850,
+    "bis": 2026,
+    "epochen": [
+      "moderne"
+    ]
+  },
+  "start": {
+    "jahr": 1866,
+    "ansicht": "sat",
+    "kamera": "nordatlantik",
+    "drehen": false
+  },
+  "reiche": {
+    "verfuegbar": [],
+    "aktiv": []
+  },
+  "ebenen": {
+    "verfuegbar": [
+      "netze"
+    ],
+    "aktiv": {
+      "netze": [
+        "kabel"
+      ]
+    }
+  },
+  "netze_verfuegbar": [
+    "kabel"
+  ],
+  "fokuspunkte": [
+    {
+      "id": "aermelkanal",
+      "name": "Ärmelkanal 1851",
+      "knopf": "Ärmelkanal",
+      "lat": 50.6,
+      "lng": 1.0,
+      "alt": 0.45,
+      "jahr": 1851
+    },
+    {
+      "id": "nordatlantik",
+      "name": "Nordatlantik 1866",
+      "knopf": "Atlantik",
+      "lat": 47,
+      "lng": -32,
+      "alt": 1.9,
+      "jahr": 1866
+    },
+    {
+      "id": "indien",
+      "name": "Weg nach Indien 1870",
+      "knopf": "Indien",
+      "lat": 28,
+      "lng": 40,
+      "alt": 2.1,
+      "jahr": 1870
+    },
+    {
+      "id": "pazifik",
+      "name": "Pazifik 1902",
+      "knopf": "Pazifik",
+      "lat": 5,
+      "lng": -170,
+      "alt": 2.4,
+      "jahr": 1902
+    },
+    {
+      "id": "welt",
+      "name": "Welt heute",
+      "knopf": "Welt",
+      "lat": 20,
+      "lng": 20,
+      "alt": "standard",
+      "jahr": 2025
+    }
+  ],
+  "lehrerhinweise": {
+    "ordner": "lehrerhinweise/",
+    "reiter": [
+      {
+        "id": "hinweise",
+        "titel": "Hinweise zum Tafelbild",
+        "datei": "01_hinweise.md"
+      },
+      {
+        "id": "daten",
+        "titel": "Daten und Grenzen",
+        "datei": "02_daten_und_grenzen.md"
+      }
+    ]
+  }
+}

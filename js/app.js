@@ -48,7 +48,7 @@
 
   function $(s) { return document.querySelector(s); }
   var esc = Markdown.esc, markdown = Markdown.html;   // js/markdown.js
-  function fmtYear(y) { return y < 0 ? (-y) + ' v. Chr.' : y + ' n. Chr.'; }
+  function fmtYear(y) { return y < 0 ? (-y) + ' v. Chr.' : y >= 1500 ? String(y) : y + ' n. Chr.'; }   // ab der Neuzeit ohne Zusatz
   function shortYear(y) { return y < 0 ? (-y) + ' v.' : y + ' n.'; }
   function toast(msg) {
     var t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -538,6 +538,19 @@
       }
       box.appendChild(d);
     });
+    // Netze mit Meilensteinen (z. B. Unterseekabel): letzter Meilenstein bis zum Jahr als Karte
+    netzeVerfuegbar().forEach(function (m) {
+      if (!NETZE.an[m.id] || !NETZE.daten[m.id]) return;
+      var ms = netzMeilensteine(m.id).filter(function (l) { return l.von <= state.year; }), l = ms[ms.length - 1]; if (!l) return;
+      var t = netzTyp(m, l), c = el('div', 'card netz-karte'); c.style.setProperty('--c', t ? t.farbe : m.farbe);
+      c.appendChild(el('div', 'k', m.name + (t ? ' · ' + t.name : '')));
+      c.appendChild(el('div', 't', l.name)); c.appendChild(el('div', 'y', 'Stand: ' + l.von));
+      c.appendChild(el('p', null, l.meilenstein));
+      var n = Netze.linienImJahr(NETZE.daten[m.id], state.year).filter(function (x) { return x.stil === 'aktiv'; }).length;
+      c.appendChild(el('div', 'nk-zahl', n + (n === 1 ? ' Kabel' : ' Kabel') + ' dieser Auswahl in Betrieb'));
+      var bt = el('button', null, 'Mehr zu diesem Kabel'); bt.type = 'button'; bt.addEventListener('click', function () { openNetzLinie(l, m); }); c.appendChild(bt);
+      box.appendChild(c);
+    });
     // Abschnitte ohne Reichsdaten (Frühe Neuzeit, Moderne): Hinweis statt leerem Infoband
     var S = SEG(state.epoche);
     if (!box.children.length && S && S.leer) {
@@ -751,6 +764,20 @@
       lanes.appendChild(lane);
     });
     addMingLanes(lanes);
+    netzeVerfuegbar().forEach(function (m) {
+      var ms = NETZE.an[m.id] ? netzMeilensteine(m.id).filter(function (l) { return l.von >= YMIN && l.von <= YMAX; }) : [];
+      if (!ms.length) return;
+      var lane = el('div', 'lane netz-spur'); lane.dataset.netz = m.id; lane.style.setProperty('--c', m.farbe);
+      var era = el('div', 'era'); var v = Math.max(YMIN, m.von); era.style.left = pct(v) + '%'; era.style.width = (pct(Math.min(YMAX, m.bis)) - pct(v)) + '%';
+      era.appendChild(el('span', 'nm', m.name)); lane.appendChild(era);
+      ms.forEach(function (l) {
+        var t = netzTyp(m, l), k = el('button', 'mk netz-mk', String(l.von)); k.type = 'button'; k.dataset.y = l.von;
+        k.style.left = pct(l.von) + '%'; if (t) k.style.setProperty('--c', t.farbe); k.title = l.von + ': ' + l.name;
+        k.addEventListener('click', function () { setState({ jahr: l.von }); openNetzLinie(l, m); });
+        lane.appendChild(k);
+      });
+      lanes.appendChild(lane);
+    });
     lanes.classList.toggle('noschl', !state.schlachten);
     var nThin = shown.length - shown.filter(function (r) { return M(r).haupt; }).length;
     lanes.classList.toggle('dicht', nThin > 7);   // viele Nachbarreiche: Spuren enger, damit der Globus Platz behält
@@ -2308,7 +2335,13 @@
   var NETZE = { index: null, an: {}, daten: {}, laden: {}, obj: {} };
   var DATIERUNG_TXT = { jahrgenau: 'jahrgenau (eigene Jahre je Strecke)', zeitraum: 'Zeitraum des Datensatzes (Strecken nicht einzeln datiert)',
     reisedatum: 'Reisedaten aus Reiseberichten (Monat)', modell: 'modelliert' };
-  var NETZ_GRUPPE_TK = { land: 'land', wasser: 'see', reise: 'reise' };
+  var NETZ_GRUPPE_TK = { land: 'land', wasser: 'see', reise: 'reise', kommunikation: 'komm' };
+  /* Netze mit Typen (Register: legende, z. B. Unterseekabel: Telegrafie, Telefon, Glasfaser) */
+  function netzTyp(m, l) { return m && m.legende && l ? m.legende.filter(function (t) { return t.id === l.typ; })[0] || null : null; }
+  function netzErlaubt(id) {   // Tafelbild kann die Netze im Menü einschränken (tafelbild.json → netze_verfuegbar)
+    var tb = window.CG && CG.tafelbild, v = tb && tb.netze_verfuegbar;
+    return !Array.isArray(v) || v.indexOf(id) >= 0;
+  }
   function initNetze(ix) {
     NETZE.index = ix && Array.isArray(ix.netze) ? ix : null;
     if (!NETZE.index) { $('#netzSec').hidden = true; return; }
@@ -2329,7 +2362,7 @@
         (d.orte || []).forEach(function (o) { o.netzort = true; o.netzM = m; });
         NETZE.obj[id] = obj;
         if (chip) chip.classList.remove('laedt');
-        lastKey = ''; setYear(state.year);
+        lastKey = ''; setYear(state.year); buildLanes(); netzLegende();
         return NETZE.daten[id];
       }).catch(function (e) { console.warn(e); if (chip) chip.classList.remove('laedt'); toast('Netz „' + m.name + '“ konnte nicht geladen werden.'); delete NETZE.laden[id]; return null; });
     }
@@ -2338,6 +2371,27 @@
   function netzSetzen(id, v) {
     NETZE.an[id] = v; chipSetzen('.chip.netz[data-netz="' + id + '"]', v);
     if (v) netzLaden(id);
+    if (NETZE.daten[id]) { buildLanes(); }
+    netzLegende();
+  }
+  /* Legende über der Zeitleiste für eingeschaltete Netze mit Typen (auch im Präsentationsfenster sichtbar) */
+  function netzLegende() {
+    var box = $('#netzLegende');
+    if (!box) { box = el('div', 'netz-legende'); box.id = 'netzLegende'; box.setAttribute('aria-label', 'Legende'); document.body.appendChild(box); }
+    box.innerHTML = '';
+    netzeVerfuegbar().forEach(function (m) {
+      if (!NETZE.an[m.id] || !m.legende) return;
+      var g = el('div', 'nl-gruppe'); g.appendChild(el('b', null, m.name));
+      m.legende.forEach(function (t) { var x = el('span', 'nl-typ'); x.style.setProperty('--c', t.farbe); x.appendChild(el('i')); x.appendChild(document.createTextNode(t.name)); g.appendChild(x); });
+      var b = el('span', 'nl-typ nl-blass'); b.appendChild(el('i')); b.appendChild(document.createTextNode('blass: Ende nicht belegt')); g.appendChild(b);
+      box.appendChild(g);
+    });
+    box.hidden = !box.children.length;
+  }
+  /* Meilensteine eines Netzes (Linien mit „meilenstein“), nach Jahr */
+  function netzMeilensteine(id) {
+    var d = NETZE.daten[id]; if (!d) return [];
+    return d.linien.filter(function (l) { return l.meilenstein; }).sort(function (a, b) { return a.von - b.von; });
   }
   function netzeSchluessel(y) {
     return Object.keys(NETZE.an).filter(function (id) { return NETZE.an[id] && NETZE.daten[id]; }).sort()
@@ -2358,9 +2412,10 @@
   }
   function netzRgba(hex, a) { var c = rgb(hex); if (state.mode === 'schem') c = c.map(function (v) { return Math.round(v * 0.45); }); return 'rgba(' + c.join(',') + ',' + a + ')'; }
   function netzLinienFarbe(d) {
-    var l = d.netzlinie, m = d.netzM, hex = m.farbe;
+    var l = d.netzlinie, m = d.netzM, hex = m.farbe, t = netzTyp(m, l);
+    if (t) hex = t.farbe;   // Farbe nach Typ (Legende)
     if (m.id === 'viatariq') hex = l.post ? '#8fc7ff' : l.hadsch ? '#9be89b' : hex;   // Post und Pilgerweg eigens gekennzeichnet
-    var a = d.stil === 'blass' ? 0.45 : d.stil === 'gereist' ? 0.6 : (m.id === 'viatariq' && !l.haupt) || m.id === 'thurayya' ? 0.62 : 0.92;
+    var a = d.stil === 'blass' ? (t ? 0.28 : 0.45) : d.stil === 'gereist' ? 0.6 : (m.id === 'viatariq' && !l.haupt) || m.id === 'thurayya' ? 0.62 : 0.92;
     return netzRgba(hex, a);
   }
   function netzUnsicher(l) { return l.lage === 'hypothetisch' || l.beleg === 'gering'; }
@@ -2368,9 +2423,10 @@
     var m = d.netzM.id;
     if (m === 'thurayya' || m === 'viatariq') return null;   // viele kurze Abschnitte: dünne Linie
     if (m === 'mongolen') return d.stil === 'aktiv' ? 2 : d.stil === 'gereist' ? 1.3 : 0.9;
+    if (d.netzM.legende) return d.stil === 'blass' ? 0.8 : 1.8;
     return m === 'petra_gaza' ? 2.2 : 1.4;
   }
-  function netzOrtFarbe(o) { return netzRgba(o.netzM.farbe, 0.95); }
+  function netzOrtFarbe(o) { return o.netzM.legende ? netzRgba('#eaf3ff', 0.95) : netzRgba(o.netzM.farbe, 0.95); }
   function netzOrtTitel(o) { return o.name + (o.zh ? ' (' + o.zh + ')' : o.ar ? ' (' + o.ar + ')' : ''); }
   function netzZeile(b, m, d) {
     row(b, 'Datierung', DATIERUNG_TXT[d.datierung.typ] + '. ' + d.datierung.text);
@@ -2381,6 +2437,7 @@
   }
   function openNetzLinie(l, m) {
     if (!darfLokal('routen')) return; INFO_NEU = { art: 'netzlinie', netz: m.id, id: l.id };
+    if (m.legende) { openNetzTypLinie(l, m); return; }
     var d = NETZE.daten[m.id];
     showInfo(function (b) {
       b.appendChild(el('div', 'tk ' + NETZ_GRUPPE_TK[m.gruppe], m.name));
@@ -2409,6 +2466,27 @@
       netzZeile(b, m, d);
     });
   }
+  /* Infokarte einer Linie mit Typ (Unterseekabel) */
+  function openNetzTypLinie(l, m) {
+    var d = NETZE.daten[m.id], t = netzTyp(m, l);
+    showInfo(function (b) {
+      var k = el('div', 'tk komm', m.name + (t ? ' · ' + t.name : '')); if (t) k.style.setProperty('--c', t.farbe); b.appendChild(k);
+      var h = el('h3', null, l.name); h.id = 'tinfoTitle'; b.appendChild(h);
+      if (l.meilenstein) b.appendChild(el('p', 'nk-meilenstein', l.meilenstein));
+      row(b, 'In Betrieb', l.ende_offen ? (l.typ === 'fiber' ? 'seit ' + l.von : 'ab ' + l.von + ' · Ende der Nutzung nicht belegt') : (l.von === l.bis ? l.von : l.von + ' bis ' + l.bis));
+      var tt = t && (d.legende || []).filter(function (x) { return x.id === t.id; })[0];   // Erklärtext steht in der Netzdatei
+      if (tt && tt.text) row(b, 'Technik', tt.text);
+      if (l.landepunkte && l.landepunkte.length) row(b, 'Landepunkte', l.landepunkte.join(' – '));
+      if (l.km) row(b, 'Länge', 'rund ' + l.km.toLocaleString('de-DE') + ' km (schematischer Verlauf)');
+      if (l.unsicher) row(b, 'Unsicher', l.notiz || 'Angaben nicht eindeutig belegt.').classList.add('twarn');
+      if (d.hinweis) row(b, 'Darstellung', d.hinweis);
+      var q = row(b, 'Belege', '');
+      (l.belege || []).forEach(function (u, i) { var a = el('a', null, decodeURIComponent(u.replace(/^.*\/wiki\//, '')).replace(/_/g, ' ')); a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (i) q.appendChild(document.createTextNode(' · ')); q.appendChild(a); });
+      if (!(l.belege || []).length) q.textContent = l.quelle || '–';
+      row(b, 'Daten', d.quelle.zitat + ' · ' + d.quelle.lizenz);
+      var x = el('button', 'small tmore', 'Alle Quellen der Netze'); x.type = 'button'; x.addEventListener('click', function () { openNetzQuellen(); }); b.appendChild(x);
+    });
+  }
   function openNetzOrt(o) {
     if (!darfLokal('routen')) return; var m = o.netzM; INFO_NEU = { art: 'netzort', netz: m.id, id: o.id };
     var d = NETZE.daten[m.id];
@@ -2419,6 +2497,7 @@
       if (o.heute && o.heute !== o.name) row(b, 'Heute', o.heute);
       if (o.region) row(b, 'Region', o.region);
       if (o.__reise) row(b, 'Station der Reise', o.__reise.reisender + ' (' + Netze.spanne(o.__reise.von, o.__reise.bis) + ')' + (o.jahr ? ', erreicht ' + o.jahr : ''));
+      else if (m.legende) row(b, 'Kabel hier', NETZE.daten[m.id].linien.filter(function (l) { return (l.landepunkte || []).indexOf(o.name) >= 0 && l.von <= state.year; }).map(function (l) { return l.name + ' (' + l.von + ')'; }).join(' · ') || '–');
       else row(b, 'Belegt für', Netze.spanne(o.von, o.bis));
       if (o.text) row(b, 'Beschreibung (aus dem Datensatz, englisch)', o.text);
       if (o.literatur) row(b, 'Forschung', o.literatur);
@@ -2721,7 +2800,8 @@
   function netzMenuBauen() {
     var box = $('#netzGruppen'); box.innerHTML = '';
     NETZE.index.gruppen.forEach(function (g) {
-      var alle = NETZE.index.netze.filter(function (n) { return n.gruppe === g.id; }), da = alle.filter(function (n) { return n.status === 'verfuegbar'; });
+      var alle = NETZE.index.netze.filter(function (n) { return n.gruppe === g.id && netzErlaubt(n.id); }), da = alle.filter(function (n) { return n.status === 'verfuegbar'; });
+      if (!da.length && window.CG && CG.tafelbild && Array.isArray(CG.tafelbild.netze_verfuegbar)) return;
       var sec = el('div', 'netz-gruppe'); sec.dataset.gruppe = g.id;
       sec.appendChild(el('h3', 'hsub-h', g.name));
       if (g.hinweis) sec.appendChild(el('p', 'hint netz-hint', g.hinweis));
@@ -2729,6 +2809,9 @@
         var b = el('button', 'chip plain netz'); b.type = 'button'; b.dataset.netz = n.id; b.setAttribute('aria-pressed', 'false');
         b.style.setProperty('--c', n.farbe); b.title = n.kurz + ' · Quelle: ' + n.quelle + ' · ' + n.lizenz;
         b.appendChild(el('i')); b.appendChild(el('span', null, n.name)); b.appendChild(el('small', null, Netze.spanne(n.von, n.bis)));
+        if (n.legende) {   // Legende am Schalter: Farben nach Typ
+          var lg = el('span', 'netz-typen'); n.legende.forEach(function (t) { var x = el('span'); x.style.setProperty('--c', t.farbe); x.title = t.name; lg.appendChild(x); }); b.appendChild(lg);
+        }
         b.addEventListener('click', function () {
           var v = !NETZE.an[n.id], o = {}; o[n.id] = v; setState({ netze: o });
           if (v && (state.year < n.von || state.year > n.bis)) {
@@ -4613,6 +4696,10 @@
     if (Array.isArray(ev)) Object.keys(EBENEN_SEL).forEach(function (k) { if (ev.indexOf(k) < 0) { var b = $(EBENEN_SEL[k]); if (b) b.hidden = true; } });
     if (Array.isArray(ev) && ev.indexOf('zh') < 0) $('.zh-block').hidden = true;
     if (Array.isArray(ev) && ev.indexOf('limes') < 0) $('#limesLeg').hidden = true;
+    // Abschnitte, die das Tafelbild gar nicht anbietet, ganz ausblenden (statt leerer Überschriften)
+    if (Array.isArray(ev) && ev.indexOf('handel') < 0) $('#handelSec').hidden = true;
+    if (Array.isArray(rv) && !DATA.reihen.some(function (r) { return rv.indexOf(r) >= 0; })) $('.ps-reiche').hidden = true;
+    if (Array.isArray(tb.netze_verfuegbar) && $('#netzBox')) $('#netzBox').open = true;   // eigene Netz-Auswahl: Menü gleich offen
     // Fokuspunkte → Knöpfe im Menü
     var box = $('#fokusBtns'); box.innerHTML = '';
     (tb.fokuspunkte || []).forEach(function (f) {

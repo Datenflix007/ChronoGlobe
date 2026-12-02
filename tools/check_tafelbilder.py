@@ -113,6 +113,9 @@ for tid in ids:
         elif x == 'weltbild':
             if w is not None and w not in WELTBILD_IDS: F(tid, 'ebenen.aktiv.weltbild: id aus data/weltbilder/index.json (%s) oder null' % ', '.join(sorted(WELTBILD_IDS)))
         elif not isinstance(w, bool): F(tid, 'ebenen.aktiv.%s muss true/false sein' % x)
+    nv = t.get('netze_verfuegbar')   # Netze im Menü einschränken (Ids aus data/netze/index.json)
+    if nv is not None:
+        if not isinstance(nv, list) or any(i not in NETZ_IDS for i in nv): F(tid, 'netze_verfuegbar: Liste bekannter Netz-ids (%s)' % ', '.join(sorted(NETZ_IDS)))
     su = t.get('schueler_ui')   # Voreinstellung „Schüleransicht anpassen“ für Live-Sessions (js/session.js)
     if su is not None:
         if not isinstance(su, dict): F(tid, 'schueler_ui muss ein Objekt sein')

@@ -130,5 +130,30 @@ test('14. Zeittexte ohne Jahr 0 und mit Monaten', function () {
   assert.strictEqual(N.zeitText({ von: 1246, vonMonat: 10, bis: 1246, bisMonat: 12 }), 'Okt. 1246 bis Dez. 1246');
 });
 
+test('15. Unterseekabel: Gruppe Kommunikation, Typen mit Legende, jedes Kabel mit Beleg oder als unsicher markiert', function () {
+  var k = D.kabel; assert.ok(k, 'Netz kabel fehlt');
+  assert.strictEqual(k.gruppe, 'kommunikation');
+  var typen = k.legende.map(function (t) { return t.id; });
+  assert.deepStrictEqual(typen, ['telegraph', 'telephone', 'fiber']);
+  k.linien.forEach(function (l) {
+    assert.ok(typen.indexOf(l.typ) >= 0, l.id + ': typ');
+    assert.ok((l.belege && l.belege.length) || l.unsicher, l.id + ': weder Beleg noch als unsicher markiert');
+    assert.ok(l.landepunkte.length >= 2, l.id + ': Landepunkte');
+  });
+});
+
+test('16. Unterseekabel: Testjahre 1850–2025 und Darstellungsregel „ohne belegtes Ende blass“', function () {
+  var k = D.kabel, n = function (y, stil) { return N.linienImJahr(k, y).filter(function (x) { return !stil || x.stil === stil; }).length; };
+  assert.strictEqual(n(1850), 0, '1850: noch kein Kabel');
+  assert.ok(n(1851) >= 1, '1851: Ärmelkanal');
+  assert.ok(N.linienImJahr(k, 1858).some(function (x) { return x.linie.id === 'transatlantik-1858'; }), '1858: erstes Transatlantikkabel');
+  assert.ok(!N.linienImJahr(k, 1859).some(function (x) { return x.linie.id === 'transatlantik-1858'; }), '1859: ausgefallen');
+  assert.ok(n(1902) > n(1870), 'mehr Kabel 1902 als 1870');
+  assert.strictEqual(n(1956, 'blass'), 0, '1956: noch nichts blass');
+  assert.ok(n(1990, 'blass') > 0, '1990: Telegrafenkabel ohne belegtes Ende blass');
+  assert.ok(N.linienImJahr(k, 2025).every(function (x) { return x.linie.typ !== 'fiber' || x.stil === 'aktiv'; }), '2025: Glasfaser aktiv');
+  assert.ok(!N.linienImJahr(k, 2025).some(function (x) { return x.linie.id === 'tat-8'; }), 'TAT-8 2002 stillgelegt');
+});
+
 console.log('\n' + ok + ' ok, ' + fehler + ' fehlgeschlagen');
 process.exit(fehler ? 1 : 0);

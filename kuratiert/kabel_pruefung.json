@@ -1,0 +1,708 @@
+{
+ "stand": "2026-12-02",
+ "kabel": {
+  "dover-calais-1851": {
+   "artikel": [
+    "Submarine communications cable"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Submarine_communications_cable"
+   ]
+  },
+  "portpatrick-donaghadee-1853": {
+   "artikel": [
+    "Portpatrick",
+    "Submarine communications cable"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Portpatrick",
+    "https://en.wikipedia.org/wiki/Submarine_communications_cable"
+   ]
+  },
+  "orfordness-scheveningen-1853": {
+   "artikel": [
+    "Orford Ness",
+    "Submarine communications cable"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Orford_Ness",
+    "https://en.wikipedia.org/wiki/Submarine_communications_cable"
+   ]
+  },
+  "transatlantik-1858": {
+   "artikel": [
+    "Transatlantic telegraph cable"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+   ]
+  },
+  "transatlantik-1866": {
+   "artikel": [
+    "Transatlantic telegraph cable"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+   ]
+  },
+  "franz-atlantik-1869": {
+   "artikel": [
+    "French Atlantic Cable Company",
+    "French Cable Hut",
+    "Transatlantic telegraph cable"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/French_Atlantic_Cable_Company",
+    "https://en.wikipedia.org/wiki/French_Cable_Hut",
+    "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+   ]
+  },
+  "porthcurno-malta-1870": {
+   "artikel": [
+    "Porthcurno"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Porthcurno"
+   ]
+  },
+  "malta-alexandria-1870": {
+   "artikel": [
+    "Eastern Telegraph Company",
+    "Eastern Communications"
+   ],
+   "belegt": false,
+   "fehlt": [
+    "1870",
+    "Alexandria"
+   ],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Eastern_Telegraph_Company",
+    "https://en.wikipedia.org/wiki/Eastern_Communications"
+   ]
+  },
+  "suez-bombay-1870": {
+   "artikel": [
+    "Eastern Telegraph Company",
+    "Submarine communications cable"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Eastern_Telegraph_Company",
+    "https://en.wikipedia.org/wiki/Submarine_communications_cable"
+   ]
+  },
+  "madras-singapur-1870": {
+   "artikel": [
+    "Eastern Communications",
+    "Electrical telegraph"
+   ],
+   "belegt": false,
+   "fehlt": [
+    "Penang"
+   ],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Eastern_Communications",
+    "https://en.wikipedia.org/wiki/Electrical_telegraph"
+   ]
+  },
+  "singapur-batavia-1871": {
+   "artikel": [
+    "Australian Overland Telegraph Line"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Australian_Overland_Telegraph_Line"
+   ]
+  },
+  "java-darwin-1871": {
+   "artikel": [
+    "Australian Overland Telegraph Line"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Australian_Overland_Telegraph_Line"
+   ]
+  },
+  "wladiwostok-shanghai-1871": {
+   "artikel": [
+    "Great Northern Telegraph Company",
+    "Electrical telegraph"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Great_Northern_Telegraph_Company",
+    "https://en.wikipedia.org/wiki/Electrical_telegraph"
+   ]
+  },
+  "lissabon-recife-1874": {
+   "artikel": [
+    "Submarine communications cable",
+    "Electrical telegraph"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Submarine_communications_cable",
+    "https://en.wikipedia.org/wiki/Electrical_telegraph"
+   ]
+  },
+  "australien-neuseeland-1876": {
+   "artikel": [
+    "La Perouse, New South Wales"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/La_Perouse%2C_New_South_Wales"
+   ]
+  },
+  "aden-durban-1879": {
+   "artikel": [
+    "Eastern Telegraph Company",
+    "Eastern Communications"
+   ],
+   "belegt": false,
+   "fehlt": [
+    "1879"
+   ],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Eastern_Telegraph_Company",
+    "https://en.wikipedia.org/wiki/Eastern_Communications"
+   ]
+  },
+  "pazifik-1902": {
+   "artikel": [
+    "Pacific Cable Board"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Pacific_Cable_Board"
+   ]
+  },
+  "pazifik-1902-nz": {
+   "artikel": [
+    "Pacific Cable Board"
+   ],
+   "belegt": false,
+   "fehlt": [
+    "Doubtless Bay"
+   ],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Pacific_Cable_Board"
+   ]
+  },
+  "commercial-pacific-1903": {
+   "artikel": [
+    "Commercial Pacific Cable Company"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Commercial_Pacific_Cable_Company"
+   ]
+  },
+  "tat-1": {
+   "artikel": [
+    "TAT-1"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/TAT-1"
+   ]
+  },
+  "compac-1963": {
+   "artikel": [
+    "COMPAC"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/COMPAC"
+   ]
+  },
+  "tpc-1": {
+   "artikel": [
+    "Transpac (cable system)",
+    "TPC-1"
+   ],
+   "belegt": false,
+   "fehlt": [
+    "Ninomiya"
+   ],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Transpac_%28cable_system%29",
+    "https://en.wikipedia.org/wiki/TPC-1"
+   ]
+  },
+  "tat-8": {
+   "artikel": [
+    "TAT-8"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/TAT-8"
+   ]
+  },
+  "tat-8-penmarch": {
+   "artikel": [
+    "TAT-8"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/TAT-8"
+   ]
+  },
+  "tat-14": {
+   "artikel": [
+    "TAT-14"
+   ],
+   "belegt": false,
+   "fehlt": [
+    "Bude"
+   ],
+   "urls": [
+    "https://en.wikipedia.org/wiki/TAT-14"
+   ]
+  },
+  "southern-cross": {
+   "artikel": [
+    "Southern Cross Cable"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Southern_Cross_Cable"
+   ]
+  },
+  "sea-me-we-4": {
+   "artikel": [
+    "SEA-ME-WE 4"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/SEA-ME-WE_4"
+   ]
+  },
+  "eassy": {
+   "artikel": [
+    "EASSy (cable system)"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/EASSy_%28cable_system%29"
+   ]
+  },
+  "marea": {
+   "artikel": [
+    "MAREA"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/MAREA"
+   ]
+  },
+  "dunant": {
+   "artikel": [
+    "Dunant (submarine communications cable)"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Dunant_%28submarine_communications_cable%29"
+   ]
+  },
+  "equiano": {
+   "artikel": [
+    "Equiano (submarine communications cable)"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/Equiano_%28submarine_communications_cable%29"
+   ]
+  }
+ },
+ "orte": {
+  "south-foreland": {
+   "qid": "Q386221",
+   "label": "South Foreland Upper Lighthouse",
+   "km": 0.1
+  },
+  "sangatte": {
+   "qid": "Q457820",
+   "label": "Sangatte",
+   "km": 1.2
+  },
+  "portpatrick": {
+   "qid": "Q86917629",
+   "label": "Portpatrick Old Parish Church",
+   "km": 0.4
+  },
+  "donaghadee": {
+   "qid": "Q17861405",
+   "label": "Donagahdee (Cof I) Parish Church",
+   "km": 0.2
+  },
+  "orford-ness": {
+   "qid": "Q26676551",
+   "label": "Orford Ness: The Black Beacon And Associated Power House",
+   "km": 0.5
+  },
+  "scheveningen": {
+   "qid": "Q837211",
+   "label": "Scheveningen",
+   "km": 0.3
+  },
+  "valentia": {
+   "qid": "Q1146838",
+   "label": "Valentia Island",
+   "km": 1.8
+  },
+  "trinity-bay": {
+   "qid": "Q2274444",
+   "label": "Trinity Bay",
+   "km": 59.9
+  },
+  "hearts-content": {
+   "qid": "Q46285865",
+   "label": "Heart’s Content Cable Station",
+   "km": 0.8
+  },
+  "brest": {
+   "qid": "Q12193",
+   "label": "Brest",
+   "km": 0.3
+  },
+  "saint-pierre": {
+   "qid": "Q185678",
+   "label": "Saint-Pierre",
+   "km": 0.3
+  },
+  "duxbury": {
+   "qid": "Q2429627",
+   "label": "Duxbury",
+   "km": 0.3
+  },
+  "porthcurno": {
+   "qid": "Q116883728",
+   "label": "Porthcurno Harbour",
+   "km": 0.3
+  },
+  "carcavelos": {
+   "qid": "Q17514476",
+   "label": "União das Freguesias de Carcavelos e Parede",
+   "km": 0.4
+  },
+  "gibraltar": {
+   "qid": "Q1410",
+   "label": "Gibraltar",
+   "km": 0.0
+  },
+  "malta": {
+   "qid": "Q193896",
+   "label": "Malta",
+   "km": 5.4
+  },
+  "alexandria": {
+   "qid": "Q29943",
+   "label": "Gouvernement Alexandria",
+   "km": 0.3
+  },
+  "suez": {
+   "qid": "Q31070",
+   "label": "Gouvernement Suez",
+   "km": 1.5
+  },
+  "aden": {
+   "qid": "Q131694",
+   "label": "Aden",
+   "km": 0.4
+  },
+  "bombay": {
+   "qid": "Q891827",
+   "label": "Bombay",
+   "km": 5.7
+  },
+  "madras": {
+   "qid": "Q1352",
+   "label": "Chennai",
+   "km": 1.6
+  },
+  "penang": {
+   "qid": "Q61092",
+   "label": "George Town",
+   "km": 0.5
+  },
+  "singapur": {
+   "qid": "Q19840810",
+   "label": "Stadt Singapur",
+   "km": 0.2
+  },
+  "batavia": {
+   "qid": "Q1199713",
+   "label": "Batavia",
+   "km": 1.9
+  },
+  "banyuwangi": {
+   "qid": "Q4857377",
+   "label": "Banyuwangi",
+   "km": 0.4
+  },
+  "darwin": {
+   "qid": "Q5356246",
+   "label": "Port Darwin",
+   "km": 0.4
+  },
+  "wladiwostok": {
+   "qid": "Q959",
+   "label": "Wladiwostok",
+   "km": 0.7
+  },
+  "nagasaki": {
+   "qid": "Q169376",
+   "label": "Präfektur Nagasaki",
+   "km": 0.2
+  },
+  "shanghai": {
+   "qid": "Q8686",
+   "label": "Shanghai",
+   "km": 0.3
+  },
+  "madeira": {
+   "qid": "Q30188",
+   "label": "Madeira",
+   "km": 12.9
+  },
+  "sao-vicente": {
+   "qid": "Q648842",
+   "label": "São Vicente",
+   "km": 3.5
+  },
+  "recife": {
+   "qid": "Q48344",
+   "label": "Recife",
+   "km": 0.4
+  },
+  "la-perouse": {
+   "qid": "Q2918153",
+   "label": "La Perouse",
+   "km": 1.3
+  },
+  "nelson": {
+   "qid": "Q7960815",
+   "label": "Wakapuaka Cemetery",
+   "km": 3.7
+  },
+  "sansibar": {
+   "qid": "Q2222874",
+   "label": "Sansibar Stadt",
+   "km": 1.3
+  },
+  "mosambik": {
+   "qid": "Q19850541",
+   "label": "Distrikt Ilha de Moçambique",
+   "km": 0.7
+  },
+  "durban": {
+   "qid": "Q5468",
+   "label": "Durban",
+   "km": 0.5
+  },
+  "bamfield": {
+   "qid": "Q806004",
+   "label": "Bamfield",
+   "km": 0.2
+  },
+  "fanning": {
+   "qid": "Q127335",
+   "label": "Tabuaeran",
+   "km": 4.1
+  },
+  "suva": {
+   "qid": "Q38807",
+   "label": "Suva",
+   "km": 1.5
+  },
+  "norfolk": {
+   "qid": "Q31057",
+   "label": "Norfolkinsel",
+   "km": 0.7
+  },
+  "southport": {
+   "qid": "Q1002144",
+   "label": "Southport",
+   "km": 1.0
+  },
+  "doubtless-bay": {
+   "qid": "Q33591391",
+   "label": "Taipā Bay",
+   "km": 3.7
+  },
+  "san-francisco": {
+   "qid": "Q62",
+   "label": "San Francisco",
+   "km": 0.6
+  },
+  "honolulu": {
+   "qid": "Q18094",
+   "label": "Honolulu",
+   "km": 0.7
+  },
+  "midway": {
+   "qid": "Q47863",
+   "label": "Midwayinseln",
+   "km": 2.0
+  },
+  "guam": {
+   "qid": "Q16635",
+   "label": "Guam",
+   "km": 8.6
+  },
+  "manila": {
+   "qid": "Q1461",
+   "label": "Manila",
+   "km": 0.6
+  },
+  "oban": null,
+  "clarenville": {
+   "qid": "Q2087641",
+   "label": "Clarenville",
+   "km": 0.5
+  },
+  "port-alberni": {
+   "qid": "Q33473520",
+   "label": "Port Alberni",
+   "km": 0.5
+  },
+  "auckland": {
+   "qid": "Q37100",
+   "label": "Auckland",
+   "km": 0.5
+  },
+  "sydney": {
+   "qid": "Q3130",
+   "label": "Sydney",
+   "km": 0.2
+  },
+  "ninomiya": {
+   "qid": "Q1354853",
+   "label": "Ninomiya",
+   "km": 0.4
+  },
+  "tuckerton": {
+   "qid": "Q7851113",
+   "label": "Tuckerton School District",
+   "km": 0.3
+  },
+  "widemouth": {
+   "qid": "Q103200045",
+   "label": "Widemouth Bay (Samian Ware Discovery Site)",
+   "km": 0.6
+  },
+  "penmarch": {
+   "qid": "Q3754925",
+   "label": "Point Penmarc'h",
+   "km": 1.1
+  },
+  "virginia-beach": {
+   "qid": "Q49259",
+   "label": "Virginia Beach",
+   "km": 0.2
+  },
+  "sopelana": {
+   "qid": "Q3045479",
+   "label": "Sopelana",
+   "km": 0.1
+  },
+  "saint-hilaire": {
+   "qid": "Q49465504",
+   "label": "Q49465504",
+   "km": 0.4
+  },
+  "bude": {
+   "qid": "Q4384243",
+   "label": "Bude-Stratton",
+   "km": 0.7
+  },
+  "marseille": {
+   "qid": "Q23482",
+   "label": "Marseille",
+   "km": 0.6
+  },
+  "mumbai-neu": {
+   "qid": "Q2341660",
+   "label": "Mumbai City",
+   "km": 6.7
+  },
+  "miura": {
+   "qid": "Q823886",
+   "label": "Miura",
+   "km": 0.5
+  },
+  "mtunzini": {
+   "qid": "Q1951573",
+   "label": "Mtunzini",
+   "km": 0.0
+  },
+  "port-sudan": {
+   "qid": "Q105135893",
+   "label": "Port Sudan Harbor Range Rear Lighthouse",
+   "km": 0.5
+  },
+  "sesimbra": {
+   "qid": "Q109412112",
+   "label": "Sesimbra Beach",
+   "km": 0.3
+  },
+  "lagos": {
+   "qid": "Q8673",
+   "label": "Lagos",
+   "km": 1.7
+  },
+  "swakopmund": {
+   "qid": "Q3711710",
+   "label": "Swakopmund (Wahlkreis)",
+   "km": 0.4
+  },
+  "melkbosstrand": {
+   "qid": "Q3642280",
+   "label": "Melkbosstrand",
+   "km": 1.6
+  },
+  "kalifornien-morro": {
+   "qid": "Q19381871",
+   "label": "Kraftwerk Morro Bay",
+   "km": 0.7
+  },
+  "kahe-point": {
+   "qid": "Q487704",
+   "label": "Honolulu County",
+   "km": 19.8
+  }
+ }
+}

@@ -1,0 +1,1136 @@
+{
+  "_hinweis": "Handkuratierte Schlüsselkabel 1851–2024 für die Ebene „Unterseekabel“ (build_kabel.py → data/netze/kabel.json). Eigene Zusammenstellung aus den genannten Belegen; Fakten und Ortslagen, keine übernommenen Geodaten. Verläufe werden schematisch als Großkreise zwischen den Landepunkten gezeichnet. von/bis in historischen Jahren; bis = null: Nutzungsende nicht belegt bzw. in Betrieb. uncertain = true: Angabe nicht eindeutig belegt (siehe notiz). Koordinaten: Ortslage, gerundet; automatisch abgeglichen mit Wikidata (tools/kabel_pruefen.py).",
+  "orte": {
+    "south-foreland": {
+      "name": "South Foreland (Dover)",
+      "lng": 1.37,
+      "lat": 51.14
+    },
+    "sangatte": {
+      "name": "Sangatte (Calais)",
+      "lng": 1.74,
+      "lat": 50.95
+    },
+    "portpatrick": {
+      "name": "Portpatrick",
+      "lng": -5.12,
+      "lat": 54.84
+    },
+    "donaghadee": {
+      "name": "Donaghadee",
+      "lng": -5.54,
+      "lat": 54.64
+    },
+    "orford-ness": {
+      "name": "Orford Ness",
+      "lng": 1.57,
+      "lat": 52.08
+    },
+    "scheveningen": {
+      "name": "Scheveningen",
+      "lng": 4.27,
+      "lat": 52.11
+    },
+    "valentia": {
+      "name": "Valentia Island",
+      "lng": -10.33,
+      "lat": 51.91
+    },
+    "trinity-bay": {
+      "name": "Trinity Bay (Bull Arm)",
+      "lng": -53.83,
+      "lat": 47.8
+    },
+    "hearts-content": {
+      "name": "Heart’s Content",
+      "lng": -53.37,
+      "lat": 47.88
+    },
+    "brest": {
+      "name": "Brest",
+      "lng": -4.49,
+      "lat": 48.39
+    },
+    "saint-pierre": {
+      "name": "Saint-Pierre",
+      "lng": -56.18,
+      "lat": 46.78
+    },
+    "duxbury": {
+      "name": "Duxbury (Massachusetts)",
+      "lng": -70.67,
+      "lat": 42.04
+    },
+    "porthcurno": {
+      "name": "Porthcurno",
+      "lng": -5.65,
+      "lat": 50.04
+    },
+    "carcavelos": {
+      "name": "Carcavelos (Lissabon)",
+      "lng": -9.33,
+      "lat": 38.69
+    },
+    "gibraltar": {
+      "name": "Gibraltar",
+      "lng": -5.35,
+      "lat": 36.14
+    },
+    "malta": {
+      "name": "Malta",
+      "lng": 14.51,
+      "lat": 35.9
+    },
+    "alexandria": {
+      "name": "Alexandria",
+      "lng": 29.92,
+      "lat": 31.2
+    },
+    "suez": {
+      "name": "Suez",
+      "lng": 32.55,
+      "lat": 29.97
+    },
+    "aden": {
+      "name": "Aden",
+      "lng": 45.03,
+      "lat": 12.8
+    },
+    "bombay": {
+      "name": "Bombay (Mumbai)",
+      "lng": 72.88,
+      "lat": 18.94
+    },
+    "madras": {
+      "name": "Madras (Chennai)",
+      "lng": 80.29,
+      "lat": 13.08
+    },
+    "penang": {
+      "name": "Penang",
+      "lng": 100.33,
+      "lat": 5.41
+    },
+    "singapur": {
+      "name": "Singapur",
+      "lng": 103.85,
+      "lat": 1.29
+    },
+    "batavia": {
+      "name": "Batavia (Jakarta)",
+      "lng": 106.83,
+      "lat": -6.13
+    },
+    "banyuwangi": {
+      "name": "Banyuwangi (Java)",
+      "lng": 114.37,
+      "lat": -8.22
+    },
+    "darwin": {
+      "name": "Port Darwin",
+      "lng": 130.84,
+      "lat": -12.46
+    },
+    "wladiwostok": {
+      "name": "Wladiwostok",
+      "lng": 131.89,
+      "lat": 43.12
+    },
+    "nagasaki": {
+      "name": "Nagasaki",
+      "lng": 129.87,
+      "lat": 32.75
+    },
+    "shanghai": {
+      "name": "Shanghai",
+      "lng": 121.47,
+      "lat": 31.23
+    },
+    "madeira": {
+      "name": "Madeira (Funchal)",
+      "lng": -16.91,
+      "lat": 32.65
+    },
+    "sao-vicente": {
+      "name": "São Vicente (Kap Verde)",
+      "lng": -24.98,
+      "lat": 16.88
+    },
+    "recife": {
+      "name": "Recife (Pernambuco)",
+      "lng": -34.88,
+      "lat": -8.05
+    },
+    "la-perouse": {
+      "name": "La Perouse (Botany Bay)",
+      "lng": 151.23,
+      "lat": -33.99
+    },
+    "nelson": {
+      "name": "Wakapuaka (Nelson)",
+      "lng": 173.33,
+      "lat": -41.23
+    },
+    "sansibar": {
+      "name": "Sansibar",
+      "lng": 39.19,
+      "lat": -6.16
+    },
+    "mosambik": {
+      "name": "Ilha de Moçambique",
+      "lng": 40.74,
+      "lat": -15.03
+    },
+    "durban": {
+      "name": "Durban",
+      "lng": 31.03,
+      "lat": -29.86
+    },
+    "bamfield": {
+      "name": "Bamfield",
+      "lng": -125.14,
+      "lat": 48.83
+    },
+    "fanning": {
+      "name": "Fanning Island (Tabuaeran)",
+      "lng": -159.37,
+      "lat": 3.86
+    },
+    "suva": {
+      "name": "Suva (Fidschi)",
+      "lng": 178.44,
+      "lat": -18.14
+    },
+    "norfolk": {
+      "name": "Norfolkinsel",
+      "lng": 167.95,
+      "lat": -29.04
+    },
+    "southport": {
+      "name": "Southport (Queensland)",
+      "lng": 153.41,
+      "lat": -27.97
+    },
+    "doubtless-bay": {
+      "name": "Doubtless Bay",
+      "lng": 173.5,
+      "lat": -34.97
+    },
+    "san-francisco": {
+      "name": "San Francisco",
+      "lng": -122.42,
+      "lat": 37.77
+    },
+    "honolulu": {
+      "name": "Honolulu",
+      "lng": -157.86,
+      "lat": 21.31
+    },
+    "midway": {
+      "name": "Midway",
+      "lng": -177.37,
+      "lat": 28.21
+    },
+    "guam": {
+      "name": "Guam",
+      "lng": 144.75,
+      "lat": 13.44
+    },
+    "manila": {
+      "name": "Manila",
+      "lng": 120.98,
+      "lat": 14.6
+    },
+    "oban": {
+      "name": "Gallanach Bay (Oban)",
+      "lng": -5.5,
+      "lat": 56.4
+    },
+    "clarenville": {
+      "name": "Clarenville",
+      "lng": -53.96,
+      "lat": 48.16
+    },
+    "port-alberni": {
+      "name": "Port Alberni",
+      "lng": -124.81,
+      "lat": 49.24
+    },
+    "auckland": {
+      "name": "Auckland",
+      "lng": 174.76,
+      "lat": -36.85
+    },
+    "sydney": {
+      "name": "Sydney",
+      "lng": 151.21,
+      "lat": -33.87
+    },
+    "ninomiya": {
+      "name": "Ninomiya (Japan)",
+      "lng": 139.26,
+      "lat": 35.3
+    },
+    "tuckerton": {
+      "name": "Tuckerton (New Jersey)",
+      "lng": -74.34,
+      "lat": 39.6
+    },
+    "widemouth": {
+      "name": "Widemouth Bay",
+      "lng": -4.56,
+      "lat": 50.79
+    },
+    "penmarch": {
+      "name": "Penmarc’h",
+      "lng": -4.37,
+      "lat": 47.81
+    },
+    "virginia-beach": {
+      "name": "Virginia Beach",
+      "lng": -75.98,
+      "lat": 36.85
+    },
+    "sopelana": {
+      "name": "Sopelana (Bilbao)",
+      "lng": -2.98,
+      "lat": 43.38
+    },
+    "saint-hilaire": {
+      "name": "Saint-Hilaire-de-Riez",
+      "lng": -1.95,
+      "lat": 46.72
+    },
+    "bude": {
+      "name": "Bude",
+      "lng": -4.54,
+      "lat": 50.83
+    },
+    "marseille": {
+      "name": "Marseille",
+      "lng": 5.37,
+      "lat": 43.3
+    },
+    "mumbai-neu": {
+      "name": "Mumbai",
+      "lng": 72.88,
+      "lat": 18.94
+    },
+    "miura": {
+      "name": "Miura (Japan)",
+      "lng": 139.62,
+      "lat": 35.14
+    },
+    "mtunzini": {
+      "name": "Mtunzini",
+      "lng": 31.75,
+      "lat": -28.95
+    },
+    "port-sudan": {
+      "name": "Port Sudan",
+      "lng": 37.22,
+      "lat": 19.62
+    },
+    "sesimbra": {
+      "name": "Sesimbra",
+      "lng": -9.1,
+      "lat": 38.44
+    },
+    "lagos": {
+      "name": "Lagos",
+      "lng": 3.38,
+      "lat": 6.45
+    },
+    "swakopmund": {
+      "name": "Swakopmund",
+      "lng": 14.53,
+      "lat": -22.68
+    },
+    "melkbosstrand": {
+      "name": "Melkbosstrand",
+      "lng": 18.44,
+      "lat": -33.72
+    },
+    "kalifornien-morro": {
+      "name": "Morro Bay (Kalifornien)",
+      "lng": -120.85,
+      "lat": 35.37
+    },
+    "kahe-point": {
+      "name": "Oʻahu (Hawaii)",
+      "lng": -158.12,
+      "lat": 21.36
+    },
+    "w-trinity": {
+      "name": "Einfahrt Trinity Bay",
+      "lng": -52.7,
+      "lat": 48.25,
+      "weg": true
+    },
+    "w-nova-scotia": {
+      "name": "südlich von Nova Scotia",
+      "lng": -62.5,
+      "lat": 43.4,
+      "weg": true
+    },
+    "w-st-vincent": {
+      "name": "vor Kap São Vicente",
+      "lng": -9.6,
+      "lat": 36.8,
+      "weg": true
+    },
+    "w-algerien": {
+      "name": "vor der algerischen Küste",
+      "lng": 4.0,
+      "lat": 37.6,
+      "weg": true
+    },
+    "w-sizilien-sued": {
+      "name": "Straße von Sizilien",
+      "lng": 12.3,
+      "lat": 37.0,
+      "weg": true
+    },
+    "w-sardinien-sued": {
+      "name": "südlich von Sardinien",
+      "lng": 8.8,
+      "lat": 38.4,
+      "weg": true
+    },
+    "w-ionisch": {
+      "name": "Ionisches Meer",
+      "lng": 20.0,
+      "lat": 34.6,
+      "weg": true
+    },
+    "w-bab-el-mandeb": {
+      "name": "Bab al-Mandab",
+      "lng": 43.4,
+      "lat": 12.6,
+      "weg": true
+    },
+    "w-guardafui": {
+      "name": "vor Kap Guardafui",
+      "lng": 52.0,
+      "lat": 11.6,
+      "weg": true
+    },
+    "w-somalia": {
+      "name": "vor Somalia",
+      "lng": 49.6,
+      "lat": 5.0,
+      "weg": true
+    },
+    "w-kenia": {
+      "name": "vor Kenia",
+      "lng": 44.0,
+      "lat": -1.5,
+      "weg": true
+    },
+    "w-mosambik-sued": {
+      "name": "Straße von Mosambik",
+      "lng": 36.6,
+      "lat": -22.5,
+      "weg": true
+    },
+    "w-maputo": {
+      "name": "vor Maputo",
+      "lng": 33.9,
+      "lat": -27.0,
+      "weg": true
+    },
+    "w-indien-sued": {
+      "name": "vor Kap Komorin",
+      "lng": 76.8,
+      "lat": 7.0,
+      "weg": true
+    },
+    "w-ceylon-sued": {
+      "name": "südlich von Ceylon",
+      "lng": 81.0,
+      "lat": 5.4,
+      "weg": true
+    },
+    "w-andamanen": {
+      "name": "Andamanensee",
+      "lng": 95.5,
+      "lat": 6.2,
+      "weg": true
+    },
+    "w-malakka-nord": {
+      "name": "Straße von Malakka",
+      "lng": 100.6,
+      "lat": 3.1,
+      "weg": true
+    },
+    "w-malakka-sued": {
+      "name": "Straße von Malakka",
+      "lng": 101.9,
+      "lat": 2.0,
+      "weg": true
+    },
+    "w-singapur-west": {
+      "name": "vor Singapur",
+      "lng": 103.3,
+      "lat": 1.15,
+      "weg": true
+    },
+    "w-bangka": {
+      "name": "östlich von Bangka",
+      "lng": 106.5,
+      "lat": -3.2,
+      "weg": true
+    },
+    "w-senegal": {
+      "name": "vor Dakar",
+      "lng": -18.6,
+      "lat": 14.8,
+      "weg": true
+    },
+    "w-liberia": {
+      "name": "vor Liberia",
+      "lng": -13.5,
+      "lat": 5.6,
+      "weg": true
+    },
+    "w-elfenbein": {
+      "name": "Golf von Guinea",
+      "lng": -5.0,
+      "lat": 3.6,
+      "weg": true
+    },
+    "w-oranje": {
+      "name": "vor der Oranjemündung",
+      "lng": 15.4,
+      "lat": -29.0,
+      "weg": true
+    }
+  },
+  "kabel": [
+    {
+      "id": "dover-calais-1851",
+      "name": "Ärmelkanal Dover–Calais",
+      "von": 1851,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "south-foreland",
+        "sangatte"
+      ],
+      "wiki": "Submarine communications cable",
+      "pruefen": [
+        "1851",
+        "Calais"
+      ],
+      "meilenstein": "Erstes dauerhaft funktionierendes Seekabel für Telegrafie: Nachrichten zwischen England und Frankreich in Minuten statt Tagen."
+    },
+    {
+      "id": "portpatrick-donaghadee-1853",
+      "name": "Nordkanal Portpatrick–Donaghadee",
+      "von": 1853,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "portpatrick",
+        "donaghadee"
+      ],
+      "wiki": "Portpatrick",
+      "pruefen": [
+        "1853"
+      ],
+      "uncertain": true,
+      "notiz": "Jahr nach Ortsartikel; Betreiberangaben in der Literatur uneinheitlich."
+    },
+    {
+      "id": "orfordness-scheveningen-1853",
+      "name": "Nordsee Orford Ness–Scheveningen",
+      "von": 1853,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "orford-ness",
+        "scheveningen"
+      ],
+      "wiki": "Orford Ness",
+      "pruefen": [
+        "1853"
+      ],
+      "uncertain": true
+    },
+    {
+      "id": "transatlantik-1858",
+      "name": "Erstes Transatlantikkabel",
+      "von": 1858,
+      "bis": 1858,
+      "typ": "telegraph",
+      "punkte": [
+        "valentia",
+        "w-trinity",
+        "trinity-bay"
+      ],
+      "wiki": "Transatlantic telegraph cable",
+      "pruefen": [
+        "1858",
+        "Valentia",
+        "Trinity Bay"
+      ],
+      "meilenstein": "1858 reichte erstmals ein Kabel durch den Atlantik. Es fiel nach etwa drei Wochen aus."
+    },
+    {
+      "id": "transatlantik-1866",
+      "name": "Transatlantikkabel 1866",
+      "von": 1866,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "valentia",
+        "w-trinity",
+        "hearts-content"
+      ],
+      "wiki": "Transatlantic telegraph cable",
+      "pruefen": [
+        "1866",
+        "Heart's Content"
+      ],
+      "meilenstein": "Seit 1866 gibt es eine dauerhafte Verbindung: Eine Nachricht von Europa nach Amerika braucht Minuten statt etwa zehn Tagen per Schiff."
+    },
+    {
+      "id": "franz-atlantik-1869",
+      "name": "Französisches Atlantikkabel",
+      "von": 1869,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "brest",
+        "saint-pierre",
+        "w-nova-scotia",
+        "duxbury"
+      ],
+      "wiki": [
+        "French Atlantic Cable Company",
+        "French Cable Hut",
+        "Transatlantic telegraph cable"
+      ],
+      "pruefen": [
+        "1869",
+        "Brest"
+      ]
+    },
+    {
+      "id": "porthcurno-malta-1870",
+      "name": "Porthcurno–Lissabon–Gibraltar–Malta",
+      "von": 1870,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "porthcurno",
+        "carcavelos",
+        "w-st-vincent",
+        "gibraltar",
+        "w-algerien",
+        "w-sizilien-sued",
+        "malta"
+      ],
+      "wiki": "Porthcurno",
+      "pruefen": [
+        "1870"
+      ],
+      "meilenstein": "Porthcurno in Cornwall wird zum Knotenpunkt: Von hier laufen Kabel über Lissabon und Gibraltar ins Mittelmeer und weiter nach Indien."
+    },
+    {
+      "id": "malta-alexandria-1870",
+      "name": "Malta–Alexandria",
+      "von": 1870,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "malta",
+        "alexandria"
+      ],
+      "wiki": [
+        "Eastern Telegraph Company",
+        "Eastern Communications"
+      ],
+      "pruefen": [
+        "Alexandria"
+      ],
+      "uncertain": true,
+      "notiz": "Teil der Strecke nach Indien; Jahr der Inbetriebnahme dieses Abschnitts in den Belegen nicht eindeutig (1868 bzw. 1870)."
+    },
+    {
+      "id": "suez-bombay-1870",
+      "name": "Suez–Aden–Bombay",
+      "von": 1870,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "suez",
+        "w-bab-el-mandeb",
+        "aden",
+        "bombay"
+      ],
+      "wiki": "Eastern Telegraph Company",
+      "pruefen": [
+        "1870",
+        "Bombay"
+      ],
+      "meilenstein": "1870 ist London über Seekabel mit Bombay verbunden. Eine Nachricht nach Indien braucht nun Stunden statt Wochen."
+    },
+    {
+      "id": "madras-singapur-1870",
+      "name": "Madras–Penang–Singapur",
+      "von": 1870,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "madras",
+        "w-andamanen",
+        "penang",
+        "w-malakka-nord",
+        "w-malakka-sued",
+        "w-singapur-west",
+        "singapur"
+      ],
+      "wiki": [
+        "Eastern Communications",
+        "Electrical telegraph"
+      ],
+      "pruefen": [
+        "Penang",
+        "Singapore"
+      ],
+      "uncertain": true,
+      "notiz": "Inbetriebnahme 1870/71; genaues Jahr nicht eindeutig belegt."
+    },
+    {
+      "id": "singapur-batavia-1871",
+      "name": "Singapur–Batavia",
+      "von": 1871,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "singapur",
+        "w-bangka",
+        "batavia"
+      ],
+      "wiki": "Australian Overland Telegraph Line",
+      "pruefen": [
+        "1871"
+      ],
+      "notiz": "Kabelabschnitt der Verbindung nach Australien; über Java lief eine Landleitung nach Banyuwangi."
+    },
+    {
+      "id": "java-darwin-1871",
+      "name": "Java–Port Darwin",
+      "von": 1871,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "banyuwangi",
+        "darwin"
+      ],
+      "wiki": "Australian Overland Telegraph Line",
+      "pruefen": [
+        "1871",
+        "Darwin"
+      ],
+      "meilenstein": "1871 erreicht das Kabel Port Darwin. Ein Jahr später verbindet eine Landleitung quer durch Australien das Kabel mit Adelaide."
+    },
+    {
+      "id": "wladiwostok-shanghai-1871",
+      "name": "Wladiwostok–Nagasaki–Shanghai",
+      "von": 1871,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "wladiwostok",
+        "nagasaki",
+        "shanghai"
+      ],
+      "wiki": [
+        "Great Northern Telegraph Company",
+        "Electrical telegraph"
+      ],
+      "pruefen": [
+        "1871",
+        "Nagasaki",
+        "Shanghai"
+      ]
+    },
+    {
+      "id": "lissabon-recife-1874",
+      "name": "Lissabon–Madeira–Kap Verde–Recife",
+      "von": 1874,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "carcavelos",
+        "madeira",
+        "sao-vicente",
+        "recife"
+      ],
+      "wiki": [
+        "Submarine communications cable",
+        "Electrical telegraph"
+      ],
+      "pruefen": [
+        "1874"
+      ],
+      "uncertain": true,
+      "notiz": "Südatlantik-Verbindung nach Brasilien; Jahr nach Überblicksartikel, Zwischenstationen nach der Literatur zur Brazilian Submarine Telegraph Company."
+    },
+    {
+      "id": "australien-neuseeland-1876",
+      "name": "Australien–Neuseeland",
+      "von": 1876,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "la-perouse",
+        "nelson"
+      ],
+      "wiki": "La Perouse, New South Wales",
+      "pruefen": [
+        "1876",
+        "cable"
+      ]
+    },
+    {
+      "id": "aden-durban-1879",
+      "name": "Aden–Sansibar–Mosambik–Durban",
+      "von": 1879,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "aden",
+        "w-guardafui",
+        "w-somalia",
+        "w-kenia",
+        "sansibar",
+        "mosambik",
+        "w-mosambik-sued",
+        "w-maputo",
+        "durban"
+      ],
+      "wiki": [
+        "Eastern Telegraph Company",
+        "Eastern Communications"
+      ],
+      "pruefen": [
+        "1879"
+      ],
+      "uncertain": true
+    },
+    {
+      "id": "pazifik-1902",
+      "name": "Pazifikkabel (All Red Line)",
+      "von": 1902,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "bamfield",
+        "fanning",
+        "suva",
+        "norfolk",
+        "southport"
+      ],
+      "wiki": "Pacific Cable Board",
+      "pruefen": [
+        "1902",
+        "Bamfield",
+        "Fanning"
+      ],
+      "meilenstein": "1902 ist der Pazifik überbrückt: Das britische Kabel läuft von Kanada über Inseln bis nach Australien. Damit umspannen Kabel die ganze Erde."
+    },
+    {
+      "id": "pazifik-1902-nz",
+      "name": "Pazifikkabel: Abzweig Neuseeland",
+      "von": 1902,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "norfolk",
+        "doubtless-bay"
+      ],
+      "wiki": "Pacific Cable Board",
+      "pruefen": [
+        "Doubtless Bay"
+      ]
+    },
+    {
+      "id": "commercial-pacific-1903",
+      "name": "Commercial Pacific Cable",
+      "von": 1903,
+      "bis": null,
+      "typ": "telegraph",
+      "punkte": [
+        "san-francisco",
+        "honolulu",
+        "midway",
+        "guam",
+        "manila"
+      ],
+      "wiki": "Commercial Pacific Cable Company",
+      "pruefen": [
+        "1903",
+        "Midway",
+        "Guam"
+      ]
+    },
+    {
+      "id": "tat-1",
+      "name": "TAT-1",
+      "von": 1956,
+      "bis": 1978,
+      "typ": "telephone",
+      "punkte": [
+        "oban",
+        "w-trinity",
+        "clarenville"
+      ],
+      "wiki": "TAT-1",
+      "pruefen": [
+        "1956",
+        "1978",
+        "Clarenville",
+        "Oban"
+      ],
+      "meilenstein": "1956 geht TAT-1 in Betrieb, das erste Telefonkabel durch den Atlantik. Anfangs passen 36 Gespräche gleichzeitig hindurch."
+    },
+    {
+      "id": "compac-1963",
+      "name": "COMPAC",
+      "von": 1963,
+      "bis": null,
+      "typ": "telephone",
+      "punkte": [
+        "port-alberni",
+        "honolulu",
+        "suva",
+        "auckland",
+        "sydney"
+      ],
+      "wiki": "COMPAC",
+      "pruefen": [
+        "1963"
+      ],
+      "uncertain": true,
+      "notiz": "Stationen nach Überblicksartikel; Abzweige vereinfacht."
+    },
+    {
+      "id": "tpc-1",
+      "name": "TPC-1 (Transpazifik)",
+      "von": 1964,
+      "bis": null,
+      "typ": "telephone",
+      "punkte": [
+        "honolulu",
+        "midway",
+        "guam",
+        "ninomiya"
+      ],
+      "wiki": [
+        "Transpac (cable system)",
+        "TPC-1"
+      ],
+      "pruefen": [
+        "1964",
+        "Ninomiya"
+      ]
+    },
+    {
+      "id": "tat-8",
+      "name": "TAT-8",
+      "von": 1988,
+      "bis": 2002,
+      "typ": "fiber",
+      "punkte": [
+        "tuckerton",
+        "widemouth"
+      ],
+      "wiki": "TAT-8",
+      "pruefen": [
+        "1988",
+        "2002",
+        "Tuckerton",
+        "Widemouth"
+      ],
+      "meilenstein": "1988: TAT-8 ist das erste Glasfaserkabel durch den Atlantik. Licht statt Strom trägt die Signale, die Kapazität steigt enorm."
+    },
+    {
+      "id": "tat-8-penmarch",
+      "name": "TAT-8: Abzweig Frankreich",
+      "von": 1988,
+      "bis": 2002,
+      "typ": "fiber",
+      "punkte": [
+        "widemouth",
+        "penmarch"
+      ],
+      "wiki": "TAT-8",
+      "pruefen": [
+        "Penmarch"
+      ]
+    },
+    {
+      "id": "tat-14",
+      "name": "TAT-14",
+      "von": 2001,
+      "bis": 2020,
+      "typ": "fiber",
+      "punkte": [
+        "tuckerton",
+        "bude"
+      ],
+      "wiki": "TAT-14",
+      "pruefen": [
+        "2001",
+        "Bude"
+      ],
+      "uncertain": true,
+      "notiz": "Ring mit weiteren Landepunkten in Frankreich, den Niederlanden, Deutschland und Dänemark; hier nur der Atlantikabschnitt. Stilllegung nach Artikel."
+    },
+    {
+      "id": "southern-cross",
+      "name": "Southern Cross",
+      "von": 2000,
+      "bis": null,
+      "typ": "fiber",
+      "punkte": [
+        "sydney",
+        "auckland",
+        "kahe-point",
+        "kalifornien-morro"
+      ],
+      "wiki": "Southern Cross Cable",
+      "pruefen": [
+        "2000"
+      ],
+      "uncertain": true,
+      "notiz": "Ringkabel mit mehreren Strängen; vereinfacht als eine Linie."
+    },
+    {
+      "id": "sea-me-we-4",
+      "name": "SEA-ME-WE 4",
+      "von": 2005,
+      "bis": null,
+      "typ": "fiber",
+      "punkte": [
+        "marseille",
+        "w-sardinien-sued",
+        "w-sizilien-sued",
+        "w-ionisch",
+        "alexandria",
+        "suez",
+        "w-bab-el-mandeb",
+        "mumbai-neu",
+        "w-indien-sued",
+        "w-ceylon-sued",
+        "w-andamanen",
+        "w-malakka-nord",
+        "w-malakka-sued",
+        "w-singapur-west",
+        "singapur"
+      ],
+      "wiki": "SEA-ME-WE 4",
+      "pruefen": [
+        "2005",
+        "Marseille",
+        "Singapore"
+      ],
+      "uncertain": true,
+      "notiz": "Viele weitere Landepunkte; hier nur Hauptstationen. Landweg durch Ägypten schematisch."
+    },
+    {
+      "id": "eassy",
+      "name": "EASSy",
+      "von": 2010,
+      "bis": null,
+      "typ": "fiber",
+      "punkte": [
+        "mtunzini",
+        "w-maputo",
+        "w-mosambik-sued",
+        "mosambik",
+        "sansibar",
+        "w-kenia",
+        "w-somalia",
+        "w-guardafui",
+        "w-bab-el-mandeb",
+        "port-sudan"
+      ],
+      "wiki": "EASSy (cable system)",
+      "pruefen": [
+        "2010",
+        "Mtunzini",
+        "Port Sudan"
+      ],
+      "uncertain": true,
+      "notiz": "Zwischenstationen vereinfacht."
+    },
+    {
+      "id": "marea",
+      "name": "MAREA",
+      "von": 2018,
+      "bis": null,
+      "typ": "fiber",
+      "punkte": [
+        "virginia-beach",
+        "sopelana"
+      ],
+      "wiki": "MAREA",
+      "pruefen": [
+        "2018",
+        "Virginia Beach",
+        "Bilbao"
+      ],
+      "meilenstein": "Neue Kabel bauen heute oft Internetkonzerne selbst, etwa MAREA (2018) zwischen den USA und Spanien."
+    },
+    {
+      "id": "dunant",
+      "name": "Dunant",
+      "von": 2020,
+      "bis": null,
+      "typ": "fiber",
+      "punkte": [
+        "virginia-beach",
+        "saint-hilaire"
+      ],
+      "wiki": [
+        "Dunant (submarine communications cable)"
+      ],
+      "pruefen": [
+        "2020",
+        "Virginia Beach",
+        "Saint-Hilaire-de-Riez"
+      ]
+    },
+    {
+      "id": "equiano",
+      "name": "Equiano",
+      "von": 2022,
+      "bis": null,
+      "typ": "fiber",
+      "punkte": [
+        "sesimbra",
+        "w-senegal",
+        "w-liberia",
+        "w-elfenbein",
+        "lagos",
+        "swakopmund",
+        "w-oranje",
+        "melkbosstrand"
+      ],
+      "wiki": [
+        "Equiano (submarine communications cable)"
+      ],
+      "pruefen": [
+        "Portugal",
+        "Lagos",
+        "Namibia"
+      ],
+      "uncertain": true,
+      "notiz": "Weitere Landepunkte (u. a. Togo, St. Helena); Jahr der vollen Inbetriebnahme 2022/23 nicht eindeutig."
+    }
+  ]
+}

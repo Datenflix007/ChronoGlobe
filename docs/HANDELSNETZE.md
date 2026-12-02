@@ -1,6 +1,6 @@
 # Handels- und Verkehrsnetze aus Forschungsdaten
 
-Stand: 21.11.2026. Menü „Handels- und Verkehrsnetze“ (aufklappbar), Gruppen **Landwege**, **Wasserwege** und **Reiseberichte**.
+Stand: 02.12.2026. Menü „Handels- und Verkehrsnetze“ (aufklappbar), Gruppen **Landwege**, **Wasserwege**, **Reiseberichte** und **Kommunikation**.
 
 ## Überblick
 
@@ -11,6 +11,7 @@ Stand: 21.11.2026. Menü „Handels- und Verkehrsnetze“ (aufklappbar), Gruppen
 | Straßen der Levante (VIA-TARIQ) | Landwege | 650–1517 | vier Perioden | 2372 Abschnitte, 288 Städte/Stationen | CC BY 4.0 |
 | Wegenetz der islamischen Welt (al-Ṯurayyā) | Landwege | 800–1000 | Zeitraum des Atlas | 2053 Abschnitte, 126 große Orte | CC BY 4.0 |
 | Reisende der Mongolenzeit | Reiseberichte | 1218–1353 | Reisedaten (Monat) | 20 Reisen von 15 Reisenden | CC BY 4.0 |
+| Unterseekabel | Kommunikation | 1851–heute | jahrgenau | 31 Kabel, 71 Landepunkte (Auswahl, Verläufe schematisch) | CC0 (eigene Zusammenstellung, `docs/KABEL.md`) |
 
 Daneben bestehen weiterhin (unter „Handel & Austausch“): Seidenstraße der Han, Römerstraßen (Itiner-e), Schiffsverkehr (ORBIS), Fahrten des Zheng He. Die Quellenübersicht im Menü listet alle Netze, auch die geprüften, aber nicht übernommenen.
 
@@ -49,8 +50,10 @@ Daneben bestehen weiterhin (unter „Handel & Austausch“): Seidenstraße der H
 
 ```js
 { id, name,
-  gruppe: 'land' | 'wasser' | 'reise',
-  art: 'handelsweg' | 'verkehrsnetz' | 'reiseroute',
+  gruppe: 'land' | 'wasser' | 'reise' | 'kommunikation',
+  art: 'handelsweg' | 'verkehrsnetz' | 'reiseroute' | 'kommunikationsnetz',
+  legende?: [{ id, name, farbe, text, blass_ab }],   // Typen mit eigener Farbe (z. B. Unterseekabel); Linien tragen dann „typ“
+                                                    // und ggf. „ende_offen“: ohne belegtes Ende ab blass_ab blass
   datierung: { typ: 'jahrgenau' | 'zeitraum' | 'reisedatum', von, bis, text, perioden?: [{ id, name, dynastien, von, bis }] },
   hinweis?,                                  // z. B. „keine Handelsrouten“
   quelle: { zitat, doi?, daten_doi?, url, lizenz, lizenz_url, geaendert, zeit_beleg? },
@@ -106,7 +109,9 @@ Bei `reisedatum` gilt für die Etappen:
   - Die Netze erscheinen nur, wenn `ebenen.verfuegbar` den Eintrag `"netze"` enthält.
   - Vorab einschalten: `ebenen.aktiv.netze: ["tang", …]`.
   - Overlays sind möglich: Schlüssel `netze` für das Register, `netz_<id>` für eine Netzdatei.
-  - Die bestehenden Tafelbilder nutzen die Netze (noch) nicht.
+  - Nur bestimmte Netze im Menü: `netze_verfuegbar: ["kabel"]` in `tafelbild.json`; das Menü ist dann gleich aufgeklappt.
+  - Das Tafelbild „Kommunikations-Entwicklung“ nutzt die Unterseekabel, die übrigen Tafelbilder nutzen keine Netze.
+- **Meilensteine:** Linien mit `meilenstein` erscheinen als Spur in der Zeitleiste und als Karte im Infoband (letzter Meilenstein bis zum Jahr). Ein Netz mit `legende` bekommt eine Legende über der Zeitleiste.
 
 ## Daten neu erzeugen
 

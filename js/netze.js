@@ -8,6 +8,9 @@
                  damit nicht zwei Fassungen derselben Straße übereinanderliegen. Die letzte Periode schließt bis ein.
      reisedatum  Reisen (netz.reisen): sichtbar von Reisebeginn bis Reiseende; gezeigt werden die Etappen, die schon
                  begonnen haben. Danach bleibt die Reise NACHLEUCHTEN Jahre blass sichtbar (Darstellungsregel).
+   Typen mit Legende (netz.legende, z. B. Unterseekabel: telegraph, telephone, fiber): Jede Linie hat einen typ mit
+   eigener Farbe. Linien ohne belegtes Ende (ende_offen) werden ab legende[typ].blass_ab blass gezeichnet
+   (Darstellungsregel: Wechsel der Technik; das Nutzungsende selbst ist nicht belegt).
    Jahre sind historische Jahre (−300 = 300 v. Chr.). */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -16,8 +19,8 @@
   'use strict';
 
   var NACHLEUCHTEN = 3;
-  var GRUPPEN = ['land', 'wasser', 'reise'];
-  var ARTEN = ['handelsweg', 'verkehrsnetz', 'reiseroute'];
+  var GRUPPEN = ['land', 'wasser', 'reise', 'kommunikation'];
+  var ARTEN = ['handelsweg', 'verkehrsnetz', 'reiseroute', 'kommunikationsnetz'];
   var TYPEN = ['jahrgenau', 'zeitraum', 'reisedatum'];
   var MONAT = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'];
 
@@ -39,6 +42,8 @@
     if (!q.zitat) f.push('quelle.zitat fehlt');
     if (!q.lizenz) f.push('quelle.lizenz fehlt');
     if (n.art === 'reiseroute' && n.gruppe !== 'reise') f.push('Reiserouten gehören in die Gruppe „reise“');
+    var typen = {};
+    (n.legende || []).forEach(function (t) { if (!t.id || !t.name || !t.farbe) f.push('legende: id, name, farbe nötig'); else typen[t.id] = t; });
     var ids = {}, reisen = {};
     (n.reisen || []).forEach(function (r) { reisen[r.id] = r; });
     if (d.typ === 'reisedatum' && !(n.reisen || []).length) f.push('reisedatum ohne reisen');
@@ -50,6 +55,7 @@
       if (!Array.isArray(l.teile) || !l.teile.length) f.push(w + ': keine Geometrie');
       else l.teile.forEach(function (t) { if (!Array.isArray(t) || t.length < 2 || !t.every(punktOk)) f.push(w + ': ungültige Koordinaten'); });
       if (d.typ === 'reisedatum' && !reisen[l.reise]) f.push(w + ': unbekannte Reise ' + l.reise);
+      if (n.legende && !typen[l.typ]) f.push(w + ': typ fehlt in der Legende: ' + l.typ);
     });
     (n.orte || []).forEach(function (o, i) {
       var w = 'orte[' + i + '] ' + (o.id || '');
@@ -85,7 +91,12 @@
       });
       return out;
     }
-    n.linien.forEach(function (l) { if (imZeitraum(l, y)) out.push({ linie: l, stil: 'aktiv' }); });
+    var typen = {}; (n.legende || []).forEach(function (t) { typen[t.id] = t; });
+    n.linien.forEach(function (l) {
+      if (!imZeitraum(l, y)) return;
+      var t = typen[l.typ], blass = l.ende_offen && t && t.blass_ab != null && y >= t.blass_ab;
+      out.push({ linie: l, stil: blass ? 'blass' : 'aktiv' });
+    });
     return out;
   }
   /* Sichtbare Orte im Jahr y. Reisen: Stationen nur, solange die Reise läuft und die Station erreicht ist. */
@@ -108,7 +119,7 @@
   }
 
   function jahrText(j) { return j < 0 ? (-j) + ' v. Chr.' : j + ' n. Chr.'; }
-  function spanne(a, b) { return a === b ? jahrText(a) : (a < 0 && b > 0) ? jahrText(a) + ' bis ' + jahrText(b) : (a < 0 ? (-a) + ' bis ' + (-b) + ' v. Chr.' : a + ' bis ' + b + ' n. Chr.'); }
+  function spanne(a, b) { return a === b ? jahrText(a) : (a < 0 && b > 0) ? jahrText(a) + ' bis ' + jahrText(b) : (a < 0 ? (-a) + ' bis ' + (-b) + ' v. Chr.' : a >= 1500 ? a + ' bis ' + b : a + ' bis ' + b + ' n. Chr.'); }
   /* Zeitangabe einer Linie in Worten (mit Monaten bei Reisedaten) */
   function zeitText(l) {
     if (l.vonMonat) {
