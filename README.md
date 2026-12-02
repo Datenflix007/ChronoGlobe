@@ -176,9 +176,10 @@ Die Seite [Datensätze, Literatur und Quellen](quellen.html) dokumentiert die na
   - Einzelheiten und was belegt bzw. modelliert ist: `docs/STRASSEN_ZEITMODELL.md`.
   - Geprüfte weitere Quellen (ORBIS, Project MERCURY, Hanson-Städte, Pleiades) und Empfehlung: `docs/DATENQUELLEN.md`.
   - Tests: `node tests/strassenzeit.test.js`, `python tests/test_strassen_browser.py`.
-- Schematische Ansicht: `img/earth-schematic-8k.png` und Kacheln `img/tiles_schem/` aus Natural Earth 1:10 Mio. Die Abdeckung ist dieselbe wie bei den Satelliten-Kacheln. Neu erzeugen mit `python build_schema_kacheln.py <land-10m.json>` (world-atlas 2.0.2).
+- Schematische Ansicht: `img/earth-schematic-8k.webp` und Kacheln `img/tiles_schem/` aus Natural Earth 1:10 Mio. Die Abdeckung ist dieselbe wie bei den Satelliten-Kacheln. Neu erzeugen mit `python build_schema_kacheln.py <land-10m.json>` (world-atlas 2.0.2).
 - Satellitenbild:
-  - `img/earth-blue-marble-8k.jpg` (8192×4096) ist die Grundkugel.
+  - `img/earth-blue-marble-8k.webp` (8192×4096) ist die Grundkugel. Bis sie geladen ist, zeigt der Globus die Vorschau `img/earth-blue-marble-2k.webp`.
+  - Grundtexturen sind WebP. Die ursprünglichen JPG/PNG liegen in `img/fallback/` für Browser ohne WebP (Safari < 14); sie gehören nicht zum Offline-Paket.
   - Beim Hineinzoomen legen sich Kacheln aus `img/tiles/` darüber (NASA Blue Marble Next Generation, Juli 2004, gemeinfrei).
   - Stufe 6 gilt weltweit (ca. 2 km/Pixel). Die Stufen 7–8 (bis 500 m/Pixel) gibt es nur für Europa bis China, Nordafrika und den Indischen Ozean (20° W–150° O, 15° S–62° N). Außerhalb davon bleibt das 8k-Bild sichtbar.
   - Neu erzeugen mit `python build_kacheln.py <ordner mit NASA-Bildern>`. Die Region steht im Skript und in `KACHELN` in `js/app.js`; beide müssen übereinstimmen.

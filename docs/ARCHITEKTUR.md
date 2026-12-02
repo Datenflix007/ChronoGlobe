@@ -383,7 +383,7 @@ Beim Start wird eine Detailstufe bestimmt. Sie gehört zum Gerät, nicht zum Unt
 |---|---|---|
 | `niedrig` | Smartphone (grober Zeiger, kurze Seite < 600 px), Datensparmodus, 2G/3G, ≤ 2 GB Arbeitsspeicher | 4k-Texturen, Kacheln bis Stufe 7, kein Sternenhimmel, kein Relief, Pixeldichte ≤ 1,5 |
 | `mittel` | Tablet, ≤ 4 GB Arbeitsspeicher | 8k-Texturen (wenn die Grafik sie kann), Pixeldichte ≤ 2 |
-| `hoch` | Laptop/PC | alles; ausgeschaltete Ebenen werden nach dem Start im Hintergrund vorgeladen |
+| `hoch` | Laptop/PC | alles (Ebenen und Reichsflächen werden auch hier erst beim Einschalten geladen) |
 
 Erzwingen mit `app.html?detail=niedrig|mittel|hoch`; das Gerät merkt sich die Wahl (`localStorage` `cg.detail`), `?detail=auto` setzt zurück. Das CSS kann über `html[data-detail]` darauf reagieren.
 
@@ -394,6 +394,23 @@ Erzwingen mit `app.html?detail=niedrig|mittel|hoch`; das Gerät merkt sich die W
 Römerstraßen, ORBIS, Han-Seidenstraße und Limes werden nicht mehr beim Start geladen. Sie kommen, sobald die Ebene eingeschaltet oder ein zugehöriges Infofenster geöffnet wird (auch über `applyState` in Live-Sessions). Bis dahin sind `STRASSEN`, `ORBIS`, `HANSEIDE` und `LIMES` `null`; alle Zeichenfunktionen kommen damit zurecht. Nach dem Laden zeichnet `setYear(state.year)` mit geleerten Schlüsseln neu. Die Netze (`data/netze/`) liefen schon vorher so.
 
 Eine neue große Ebene gehört in `NACHLADEN` (Schlüssel, Datei, `noetig()`, `fertig(d)`) und in die Zuordnung am Anfang von `infoOeffnen`.
+
+Kein Profil lädt ausgeschaltete Ebenen vorab im Hintergrund: Geladen wird nur, was eingeschaltet ist oder geöffnet wird.
+
+### Reichsflächen bei Bedarf (`data/kern/`, `data/geo/`, `geometrieLaden` in `js/app.js`)
+
+Die Flächen machen über 90 % der Reichsdaten aus. Die App lädt deshalb beim Start nur `data/kern/reiche.json`, `data/kern/fruehe_reiche.json` und `data/kern/mittelalter_reiche.json`: alles wie in den Quelldateien, aber jede Fläche mit `"geometry": null`. Zeitleiste, Menü, Infokarten und Suche brauchen nur Namen und Jahre.
+
+- Die Flächen eines Reichs (`data/geo/<reich>.json`, `{ "<Gebiets-ID>": Geometrie }`) kommen erst, wenn das Reich eingeschaltet ist **und** im eingestellten Jahr Gebiete hat (`geometrienNachladen` in `refreshGlobe`), oder wenn seine Schriftrollen-Karte gezeichnet wird (`drawMap`).
+- Bis dahin lassen Globus und Karte solche Flächen aus (`mitGeometrie`). Nach dem Laden zeichnet `setYear(state.year)` neu. Ein fehlgeschlagener Abruf wird nicht wiederholt.
+- Flächen aus Tafelbild-Daten (`daten.reiche` in `tafelbild.json`) bringen ihre Geometrie selbst mit und werden sofort gezeichnet.
+- **Quelle bleiben `data/reiche.json`, `data/fruehe_reiche.json` und `data/mittelalter_reiche.json`** (Build-Skripte, Editor, Landing-Seite). `data/kern/` und `data/geo/` sind abgeleitet: `python tools/geometrie_teilen.py`. `tools/version_setzen.py` ruft das automatisch auf, `--pruefen` prüft beides.
+
+### Texturen (`texturStufen`, `texturPfad` in `js/app.js`)
+
+- Grundtexturen liegen als WebP in `img/`. Browser ohne WebP (Safari < 14) bekommen die ursprünglichen JPG/PNG aus `img/fallback/`. Dieser Ordner steht nicht im Manifest und damit nicht im Offline-Paket.
+- Der Globus wird angelegt, bevor die Daten da sind (`globusAnlegen`). Bis das große Satellitenbild geladen ist, zeigt er `img/earth-blue-marble-2k.webp` (~150 KB). Die schematische 8k-Textur folgt ebenso auf die 4k-Fassung.
+- `app.html` fordert die Startdaten und die Vorschau per `<link rel="preload">` an. Die Daten-Adressen tragen dieselbe `?v=`-Angabe wie `cgUrl`; `tools/version_setzen.py` hält sie aktuell.
 
 ### Versionsangaben (`tools/version_setzen.py`, `js/version.js`)
 

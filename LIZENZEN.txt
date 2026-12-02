@@ -1,10 +1,12 @@
 Drittkomponenten (alle lokal eingebunden, keine externen Anfragen)
 - globe.gl (MIT) und three.js (MIT), vendor/globe.gl.min.js
 - d3 (ISC), vendor/d3.min.js
-- Erdtexturen aus dem Paket three-globe (MIT): img/earth-blue-marble.jpg (NASA Blue Marble, gemeinfrei; nur noch
-  Rückfall für Geräte mit kleinem Texturlimit und für das Profil „niedrig“), img/earth-topology.jpg,
-  img/night-sky.jpg und img/night-sky-2k.jpg (aus den PNG-Fassungen von three-globe als JPEG umgewandelt)
-- Satellitenbild img/earth-blue-marble-8k.jpg: NASA Earth Observatory, Blue Marble Next Generation w/ Topography
+- Erdtexturen aus dem Paket three-globe (MIT): img/earth-blue-marble.webp (NASA Blue Marble, gemeinfrei; nur noch
+  Rückfall für Geräte mit kleinem Texturlimit und für das Profil „niedrig“), img/earth-topology.webp,
+  img/night-sky.webp und img/night-sky-2k.jpg (aus den PNG-Fassungen von three-globe umgewandelt)
+- Alle Grundtexturen liegen als WebP in img/; die ursprünglichen JPG/PNG liegen unverändert in img/fallback/
+  (für Browser ohne WebP). img/earth-blue-marble-2k.webp ist eine verkleinerte Vorschau des 8k-Bilds.
+- Satellitenbild img/earth-blue-marble-8k.webp: NASA Earth Observatory, Blue Marble Next Generation w/ Topography
   and Bathymetry, Juli 2004 (Reto Stöckli, NASA Earth Observatory), gemeinfrei. Quelle: world.topo.bathy.200407.3x21600x10800.jpg
   über https://visibleearth.nasa.gov/ (Dateiserver assets.science.nasa.gov), verkleinert auf 8192×4096.
 - Satelliten-Kacheln img/tiles/{z}/{x}/{y}.webp (Nahansicht): gleiche Quelle und Lizenz (gemeinfrei). Stufe 6 aus der
@@ -16,11 +18,11 @@ Drittkomponenten (alle lokal eingebunden, keine externen Anfragen)
   Inhalte gestützt auf antike Quellen (u. a. Periplus Maris Erythraei, Plinius d. Ä., Strabon, Ptolemaios, Isidor von Charax,
   Shiji, Hanshu, Hou Hanshu); die Quellenangaben stehen bei jedem Eintrag. Keine Atlas- oder Kartendaten Dritter.
 - Symbole (Schwerter, Gesandtschaft): eigene SVG-Zeichnungen.
-- Schematische Ansicht in hoher Auflösung: img/earth-schematic-8k.png und Kacheln img/tiles_schem/ aus Natural Earth 1:10 Mio.
+- Schematische Ansicht in hoher Auflösung: img/earth-schematic-8k.webp und Kacheln img/tiles_schem/ aus Natural Earth 1:10 Mio.
   (gemeinfrei) über world-atlas 2.0.2 (ISC), land-10m.json, gezeichnet mit build_schema_kacheln.py.
 - Ming-Reich und Vergleich Europa (data/zhenghe.json → ming, europa): eigene, vereinfachte Zeichnung bzw. eigene
   Zusammenstellung; Quellenangaben stehen bei jedem Eintrag.
-- Schematische Globus-Textur img/earth-schematic.png (Rückfall): aus Natural Earth (gemeinfrei) über world-atlas 2.0.2 (ISC),
+- Schematische Globus-Textur img/earth-schematic.webp (Rückfall): aus Natural Earth (gemeinfrei) über world-atlas 2.0.2 (ISC),
   land-50m.json, gezeichnet mit d3 (build_schema_textur.py).
 - Römische Straßen (data/roemerstrassen.json): Itiner-e static version 2024 (de Soto, Pažout, Brughmans u. a.,
   Scientific Data 12, 2025, Nr. 1731), Zenodo DOI 10.5281/zenodo.17122148, Lizenz CC BY 4.0

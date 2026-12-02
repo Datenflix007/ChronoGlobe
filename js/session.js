@@ -335,6 +335,9 @@
       var j = JSON.stringify(st);
       if (!modus && j === gesendet) return;
       gesendet = j; gesendetOhneKamera = TAKT.ohneKamera(st); letzt = Date.now();
+      // Sendezeitpunkt erst nach dem Vergleich anhängen (sonst wäre jeder Zustand „neu“): Schülergeräte spielen die
+      // Kamera damit gleichmäßig ab, auch wenn Nachrichten unregelmäßig ankommen (kameraStrom in js/app.js)
+      if (st.kamera) st.kamera.zeit = letzt;
       laufend = laufend.then(function () { return WEG.senden(SITZ.code, SITZ.token, st, modus || 'state'); })
         .catch(function (e) { console.error(e); statusSetzen('abfrage', 'Senden fehlgeschlagen: ' + (e.message || e)); });
     }
@@ -509,7 +512,7 @@
       if (alles || R.globus !== 'selbst' || !abw.globus) {
         // gleicher Bildausschnitt auf anderem Format: Abstand im Verhältnis der Standardabstände umrechnen
         var k = st.kamera || {}, f = k.ref ? CGL.homeAlt() / k.ref : 1;
-        t.kamera = { lat: k.lat, lng: k.lng, alt: Math.max(0.15, Math.min(6, (k.alt || CGL.homeAlt()) * f)) }; t.drehen = false;
+        t.kamera = { lat: k.lat, lng: k.lng, alt: Math.max(0.15, Math.min(6, (k.alt || CGL.homeAlt()) * f)), zeit: k.zeit }; t.drehen = false;
       }
       if (st.fenster && (mitsenden || alles)) {
         var jetzt = CGL.getState().fenster, af = (alt && alt.fenster) || {}, f = {};
@@ -522,7 +525,8 @@
         t.fenster = f;
       }
       wendet++;
-      try { CGL.applyState(t, { quelle: 'lehrer', dauer: alles ? 900 : TAKT.gleitdauer(takt) }); } finally { wendet--; }
+      // laufende Updates: Kamera gleitend abspielen (strom); „Alle zurück“ und Rechtewechsel: gezielter Flug
+      try { CGL.applyState(t, alles ? { quelle: 'lehrer', dauer: 900 } : { quelle: 'lehrer', dauer: TAKT.gleitdauer(takt), strom: true, takt: takt }); } finally { wendet--; }
       var fa = filterAbweichung(); if (fa !== abw.filter) { abw.filter = fa; hinweis(); }
     }
     function nachricht(ev, p) {
