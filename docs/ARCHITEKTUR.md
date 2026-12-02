@@ -40,7 +40,11 @@ Wenn alles steht, löst `app.js` das Ereignis `chronoglobe:bereit` aus. Darauf s
 - **Relevanter Ausschnitt:** Ein Tafelbild lädt nur Reiche, deren Lebenszeit in seinen `zeitraum` fällt (`reicheFiltern` in `js/app.js`).
   - Frühe Hochkulturen (`data/fruehe_reiche.json`, `meta.frueh`) kommen nur dazu, wenn der Zeitraum vor 300 v. Chr. beginnt oder das Tafelbild sie in `reiche.verfuegbar` ausdrücklich nennt.
   - Der freie Modus lädt alles.
-- **Zeitleiste:** Abschnitte stehen in `SEGS`. Ein Abschnitt kann mehrere lineare Teile mit eigenem Maßstab haben (`teile`).
+- **Zeitleiste:** Abschnitte stehen als Liste in `SEGS` (`js/app.js`). Ein Abschnitt kann mehrere lineare Teile mit eigenem Maßstab haben (`teile`).
+  - **Leitbild:** Der freie Modus soll einmal die ganze Menschheitsgeschichte von der Urzeit bis heute zeigen; Tafelbilder zeigen nur ihren Zeitraum.
+  - Abschnitte heute: Antike (im freien Modus mit frühen Hochkulturen, Archaik/Klassik und Mittelalter als Teile), Spätmittelalter (1400–1453, Zheng He), Frühe Neuzeit (1453–1850), Moderne (1850–heute). Ein neuer Abschnitt ist ein weiterer Eintrag mit `von`, `bis`, `gewicht` (Breite), Maßstab (`tick`, `major`, `alt`), `takt`, `start`, `blick` und Beschriftung.
+  - `ep` ist die Darstellungsart: `antike` (Reiche und antike Sonderebenen wie Limes, Völkerwanderung, ORBIS), `ming` (Fahrten des Zheng He), `neuzeit` und `moderne` (Reiche-Darstellung ohne antike Sonderebenen; `leer` ist der Hinweis im Infoband, solange es keine Reichsdaten gibt).
+  - Freier Modus: alle Abschnitte lückenlos, verteilt nach `gewicht` (`anordnen`). Tafelbild: nur Abschnitte, die sich mit `zeitraum` überschneiden; zwischen nicht anschließenden Abschnitten liegt ein Zeitsprung (`zeitspruenge`, `normYear`).
   - Beispiel: Die frühen Hochkulturen sind ein Vorlauf des ersten Abschnitts; `zeitleisteEinrichten` legt ihn nur an, wenn solche Reiche geladen sind.
   - `pct`/`yearAt` rechnen über alle Teile; zwischen nicht anschließenden Teilen liegt ein Zeitsprung.
   - Freies Erkunden ohne Tafelbild-Zeitraum: `mittelalterEinrichten` füllt die Lücke 480–1400 mit dem Teil „Mittelalter“

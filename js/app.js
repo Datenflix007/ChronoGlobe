@@ -3,15 +3,31 @@
 (function () {
   'use strict';
 
-  var YMIN = -300, YMAX = 1453, ANTIKE_ENDE = 480, TEILUNG = 395, OSTROM = '#7b3fa0', SCHLACHT_JAHRE = 25;
-  /* Zeitleiste in Epochen-Abschnitten, getrennt durch einen Zeitsprung (die Achse wird nicht gestreckt).
-     a/b = Anteil der Leistenbreite; takt = ms pro Jahr beim Abspielen. */
+  var HEUTE = Math.max(2026, new Date().getFullYear());
+  var YMIN = -300, YMAX = HEUTE, ANTIKE_ENDE = 480, TEILUNG = 395, OSTROM = '#7b3fa0', SCHLACHT_JAHRE = 25;
+  /* Zeitleiste als Liste von Abschnitten. Leitbild: im freien Modus die ganze Menschheitsgeschichte bis heute,
+     in Tafelbildern nur ihr Zeitraum. Zwischen nicht anschließenden Abschnitten liegt ein Zeitsprung.
+     ep      = Darstellungsart: 'antike' (Reiche und antike Ebenen), 'ming' (Fahrten des Zheng He) sowie die
+               allgemeinen Abschnitte 'neuzeit' und 'moderne' (Reiche-Darstellung, ohne antike Sonderebenen)
+     gewicht = Anteil an der Leistenbreite, wenn mehrere Abschnitte sichtbar sind (anordnen)
+     a/b     = Anteil der Leistenbreite (berechnet); takt = ms pro Jahr beim Abspielen;
+     tick/major/alt = Abstand der Striche, Beschriftungen und abwechselnden Beschriftungen;
+     blick   = Kamera beim Wechsel in den Abschnitt; seitentitel = Überschrift des Infobands;
+     leer    = Hinweis im Infoband, solange es für die Zeit keine Reiche gibt. */
   var SEGS = [
-    { ep: 'antike', von: -300, bis: 480, a: 0, b: 0.76, takt: 70, tick: 50, major: 100, alt: 200, start: 117,
-      name: 'Europäische Antike', sub: 'China: Qin, Han und Zeit der Teilung' },
-    { ep: 'ming', von: 1400, bis: 1453, a: 0.79, b: 1, takt: 450, tick: 10, major: 20, alt: 40, start: 1405,
-      name: 'Europäisches Spätmittelalter', sub: 'China: Ming-Dynastie (Zheng He) · Byzanz bis 1453' }
+    { ep: 'antike', von: -300, bis: 480, a: 0, b: 0.76, gewicht: 0.56, takt: 70, tick: 50, major: 100, alt: 200, start: 117,
+      name: 'Europäische Antike', sub: 'China: Qin, Han und Zeit der Teilung', blick: { lat: 36, lng: 62 } },
+    { ep: 'ming', von: 1400, bis: 1453, a: 0.79, b: 1, gewicht: 0.14, takt: 450, tick: 10, major: 20, alt: 40, start: 1405,
+      name: 'Europäisches Spätmittelalter', sub: 'China: Ming-Dynastie (Zheng He) · Byzanz bis 1453', blick: { lat: 8, lng: 82 },
+      seitentitel: 'Infos zu den Fahrten' },
+    { ep: 'neuzeit', von: 1453, bis: 1850, a: 1, b: 1, gewicht: 0.11, takt: 25, tick: 50, major: 100, alt: 200, start: 1500,
+      name: 'Frühe Neuzeit', sub: 'Entdeckungsfahrten, Kolonialreiche, Revolutionen', blick: { lat: 30, lng: 10 }, seitentitel: 'Infos zur Zeit',
+      leer: 'Für die Frühe Neuzeit zeigt ChronoGlobe noch keine Reiche. Daten folgen.' },
+    { ep: 'moderne', von: 1850, bis: HEUTE, a: 1, b: 1, gewicht: 0.19, takt: 120, tick: 10, major: 50, alt: 100, start: 1866,
+      name: 'Moderne', sub: 'Telegrafie, Telefon, Internet', blick: { lat: 35, lng: -20 }, seitentitel: 'Infos zur Zeit',
+      leer: 'Für die Moderne zeigt ChronoGlobe noch keine Staaten. Blende im Menü Ebenen ein, z. B. unter „Handels- und Verkehrsnetze“.' }
   ];
+  function SEG(ep) { return SEGS.filter(function (S) { return S.ep === ep; })[0]; }
   var state = { mode: 'sat', on: {}, orte: false, rotate: true, schlachten: true, vw: false, alexander: false, kolonisation: false, limes: false, geo: false, year: 117, epoche: 'antike' };
   var TRADE = { on: false, land: true, see: true, waren: true, gesandt: true, karawanen: false, strassen: false, schiff: false, hanseide: false };
   var STR_OPT = { ehemals: false, animieren: true, unsicherheit: false };   // Römerstraßen: Referenzmodus, Ausbau; unsicherheit bleibt aus (einfarbige Darstellung)
@@ -503,6 +519,7 @@
         box.appendChild(d); return;
       }
       var e = activeEvent(r, state.year);
+      if (!e && SEG(state.epoche) && SEG(state.epoche).leer) return;   // Frühe Neuzeit, Moderne: Hinweis statt „besteht nicht mehr“
       if (!e) {
         d.classList.add('none');
         d.innerHTML = '<div class="k"></div><div class="t"></div>';
@@ -521,6 +538,11 @@
       }
       box.appendChild(d);
     });
+    // Abschnitte ohne Reichsdaten (Frühe Neuzeit, Moderne): Hinweis statt leerem Infoband
+    var S = SEG(state.epoche);
+    if (!box.children.length && S && S.leer) {
+      var h = el('div', 'card mini leer-hinweis'); h.appendChild(el('div', 'k', S.name)); h.appendChild(el('p', null, S.leer)); box.appendChild(h);
+    }
   }
 
   /* Epochen der Alten Geschichte (data/fruehe_reiche.json → epochen; Grundkurs-Skript FSU Jena): in der Infokarte
@@ -587,7 +609,14 @@
   }
 
   /* ---------- Zeitleiste (Abschnitte je Epoche, dazwischen Zeitsprung) ---------- */
-  function segOf(y) { return y >= SEGS[1].von ? SEGS[1] : SEGS[0]; }
+  function sichtbareSegs() { return SEGS.filter(function (S) { return !S.aus; }); }
+  /* Abschnitt eines Jahres: der erste sichtbare, der das Jahr enthält (ein Grenzjahr gehört zum früheren) */
+  function segOf(y) {
+    var V = sichtbareSegs(), S = V.filter(function (S) { return y >= S.von && y <= S.bis; })[0];
+    if (S) return S;
+    for (var i = V.length - 1; i >= 0; i--) if (y > V[i].bis) return V[Math.min(i + 1, V.length - 1)];   // im Zeitsprung: der nächste
+    return V[0];
+  }
   /* Lineare Teile der Leiste: ein Abschnitt kann mehrere Teile mit eigenem Maßstab haben (frühe Hochkulturen) */
   function teile() { var T = []; SEGS.forEach(function (S) { if (!S.aus) (S.teile || [S]).forEach(function (t) { T.push(t); }); }); return T; }
   function teilVon(y) { return teile().filter(function (t) { return y >= t.von && y <= t.bis; })[0] || segOf(y); }
@@ -620,10 +649,13 @@
   function normYear(y, prev) {
     y = Math.max(YMIN, Math.min(YMAX, Math.round(y)));
     if (y === 0) y = prev != null && prev > 0 ? -1 : 1;   // historische Zählung: auf 1 v. Chr. folgt 1 n. Chr.
-    var ende = SEGS[0].bis;   // ohne Mittelalter-Teil: 480, sonst 1400 (kein Zeitsprung)
-    if (y > ende && y < SEGS[1].von) {
-      if (prev != null && y !== prev) y = y > prev ? SEGS[1].von : ende;
-      else y = y - ende < SEGS[1].von - y ? ende : SEGS[1].von;
+    var V = sichtbareSegs();
+    for (var i = 0; i < V.length - 1; i++) {
+      var ende = V[i].bis, anfang = V[i + 1].von;   // Zeitsprung zwischen zwei Abschnitten (z. B. 480–1400 in Tafelbildern)
+      if (y > ende && y < anfang) {
+        if (prev != null && y !== prev) y = y > prev ? anfang : ende;
+        else y = y - ende < anfang - y ? ende : anfang;
+      }
     }
     return y;
   }
@@ -631,12 +663,13 @@
     var ticks = $('#ticks'); ticks.innerHTML = '';
     var letzte = -99;   // Position (%) der letzten Beschriftung: an Übergängen zwischen Teilen nicht überlappen
     SEGS.forEach(function (S0, si) { if (S0.aus) return; (S0.teile || [S0]).forEach(function (S, ti, alle) {
+      var kurz = S.kurz || (S.b - S.a) * S.major / Math.max(1, S.bis - S.von) * 100 < 6;   // weniger als 6 % je Beschriftung
       for (var y = Math.ceil(S.von / S.tick) * S.tick; ti < alle.length - 1 || S.mittel ? y < S.bis : y <= S.bis; y += S.tick) {
         var t = document.createElement('div'), p = pct(y); t.style.left = p + '%';
         if (y % S.major || p - letzte < 3.6) { t.className = 'tick minor'; }
         else {
           t.className = 'tick' + (y % S.alt ? ' odd' : ''); letzte = p;
-          var l = el('span', 'tk-l', si ? String(y) : y === 0 ? 'Chr. Geb.' : S.kurz ? shortYear(y) : fmtYear(y)), sh = el('span', 'tk-s', si ? String(y) : y === 0 ? '0' : shortYear(y));
+          var l = el('span', 'tk-l', si ? String(y) : y === 0 ? (kurz ? 'Chr.' : 'Chr. Geb.') : kurz ? shortYear(y) : fmtYear(y)), sh = el('span', 'tk-s', si ? String(y) : y === 0 ? '0' : shortYear(y));
           t.appendChild(l); t.appendChild(sh);
         }
         ticks.appendChild(t);
@@ -655,15 +688,22 @@
       d.addEventListener('click', function () { if (!(state.year >= S.von && state.year <= S.bis)) setYear(S.start); });
       bar.appendChild(d);
     }); });
-    if (SEGS[0].aus || SEGS[1].aus || SEGS[1].a <= SEGS[0].b) return;   // nur ein Abschnitt oder lückenlos: kein Zeitsprung
-    var g = el('div', 'epgap', '≈'); g.style.left = SEGS[0].b * 100 + '%'; g.style.width = (SEGS[1].a - SEGS[0].b) * 100 + '%';
-    g.title = 'Zeitsprung: ' + fmtYear(SEGS[0].bis) + ' bis ' + fmtYear(SEGS[1].von) + ' ist nicht dargestellt';
-    bar.appendChild(g);
+    zeitspruenge().forEach(function (z) {
+      var g = el('div', 'epgap', '≈'); g.style.left = z.a * 100 + '%'; g.style.width = (z.b - z.a) * 100 + '%';
+      g.title = 'Zeitsprung: ' + fmtYear(z.von) + ' bis ' + fmtYear(z.bis) + ' ist nicht dargestellt';
+      bar.appendChild(g);
+    });
+  }
+  /* Zeitsprünge zwischen sichtbaren Abschnitten, die nicht aneinander anschließen */
+  function zeitspruenge() {
+    var V = sichtbareSegs(), Z = [];
+    for (var i = 0; i < V.length - 1; i++) if (V[i + 1].von > V[i].bis && V[i + 1].a > V[i].b) Z.push({ a: V[i].b, b: V[i + 1].a, von: V[i].bis, bis: V[i + 1].von });
+    return Z;
   }
   function buildLanes() {
     var lanes = $('#lanes'); lanes.innerHTML = '';
-    var zero = document.createElement('div'); zero.className = 'zero'; zero.style.left = pct(0) + '%'; lanes.appendChild(zero);
-    if (!SEGS[0].aus && !SEGS[1].aus && SEGS[1].a > SEGS[0].b) { var gap = el('div', 'lgap'); gap.style.left = SEGS[0].b * 100 + '%'; gap.style.width = (SEGS[1].a - SEGS[0].b) * 100 + '%'; lanes.appendChild(gap); }
+    var zero = document.createElement('div'); zero.className = 'zero'; zero.style.left = pct(0) + '%'; zero.hidden = YMIN > 1 || YMAX < -1; lanes.appendChild(zero);
+    zeitspruenge().forEach(function (z) { var gap = el('div', 'lgap'); gap.style.left = z.a * 100 + '%'; gap.style.width = (z.b - z.a) * 100 + '%'; lanes.appendChild(gap); });
     var cur = document.createElement('div'); cur.className = 'cursor'; lanes.appendChild(cur);
     epochenLeisten(lanes);
     var shown = DATA.reihen.filter(function (r) { return M(r).haupt || state.on[r]; });
@@ -675,7 +715,7 @@
       if (MITTEL[r]) lane.classList.add('mittel');
       var abschnitte = MA_DURCHGEHEND && MITTEL[r]
         ? (r === 'rom' ? [[Math.max(YMIN, m.von), ANTIKE_ENDE], [ANTIKE_ENDE, Math.min(YMAX, m.bis)]] : [[Math.max(YMIN, m.von), Math.min(YMAX, m.bis)]])
-        : [[Math.max(YMIN, m.von), Math.min(ANTIKE_ENDE, m.bis)], MITTEL[r] ? [Math.max(SEGS[1].von, m.von), Math.min(YMAX, m.bis)] : null];
+        : [[Math.max(YMIN, m.von), Math.min(ANTIKE_ENDE, m.bis)], MITTEL[r] ? [Math.max(SEG('ming').von, m.von), Math.min(SEG('ming').bis, YMAX, m.bis)] : null];
       abschnitte.forEach(function (ab, k) {
         if (!ab || ab[1] <= ab[0]) return;
         var era = document.createElement('div'); era.className = 'era' + (k ? ' era-mittel' : '');
@@ -747,7 +787,7 @@
     var bs = visibleBattles(y).map(function (b) { return b.name; }).join(',');
     var nb = DATA.reihen.map(function (r) { return exists(r, y) ? 1 : 0; }).join('');
     var tv = tradeVisible(y); stateKey.tv = tv;
-    return ids.join(',') + '|' + ev + '|' + bs + '|' + nb + '|' + (y >= TEILUNG) + '|' + state.orte + '|' + state.schlachten + '|' + tv.key + '|' + state.vw + state.alexander + (state.geo && GEO ? 'g' : '') + '|' + limesSchluessel(y) + '|' + netzeSchluessel(y) + '|' + themenSchluessel(y) + '|' + ehemaligeSchluessel(y, tv) + '|' + kolSchluessel(y);
+    return state.epoche + '|' + ids.join(',') + '|' + ev + '|' + bs + '|' + nb + '|' + (y >= TEILUNG) + '|' + state.orte + '|' + state.schlachten + '|' + tv.key + '|' + state.vw + state.alexander + (state.geo && GEO ? 'g' : '') + '|' + limesSchluessel(y) + '|' + netzeSchluessel(y) + '|' + themenSchluessel(y) + '|' + ehemaligeSchluessel(y, tv) + '|' + kolSchluessel(y);
   }
   function sliderPos(y) { return Math.round(pct(y) * 10); }   // Schieber 0..1000
   function setYear(y, fromSlider) {
@@ -779,13 +819,14 @@
   /* Wechsel zwischen den Abschnitten (über Zeitleiste, Play, ±10, Tastatur) */
   function epochWechsel(ep) {
     state.epoche = ep;
-    $('#sideTitle').textContent = ep === 'ming' ? 'Infos zu den Fahrten' : 'Infos zu den Reichen';
+    var S = SEG(ep) || SEGS[0];
+    $('#sideTitle').textContent = S.seitentitel || 'Infos zu den Reichen';
     globe.pathTransitionDuration(ep === 'ming' ? 0 : 600);   // Ming: keine Verformung; neue Fahrten zeichnen sich selbst ein (zhAnim)
     penStopAlle(); PEN.prevAkt = {}; PEN.prevEu = {};
     if (mapOpen) finishClose();
     KAR.prevY = null;
     if (ZUSTAND.kameraFolgt) return;   // applyState setzt gleich eine eigene Kamera
-    if (ep === 'ming') fly(8, 82, homeAlt()); else fly(36, 62, homeAlt());
+    fly(S.blick.lat, S.blick.lng, homeAlt());
   }
   function togglePlay() {
     if (!playTimer && !darfLokal('zeit')) return;
@@ -4090,7 +4131,7 @@
       $(x[0]).addEventListener('click', function () { var o = {}; o[x[1]] = !STR_OPT[x[1]]; setState({ strassen: o }); });
     });
     $('#btnZhWaren').addEventListener('click', function () { openWaren(ZHD); });
-    $('#btnZhGo').addEventListener('click', function () { if (state.epoche !== 'ming') setYear(SEGS[1].start); else fly(8, 82, homeAlt()); });
+    $('#btnZhGo').addEventListener('click', function () { if (state.epoche !== 'ming') setYear(SEG('ming').start); else fly(8, 82, homeAlt()); });
     $('#year').addEventListener('change', function () { this.value = sliderPos(state.year); });   // Schieber im Zeitsprung einrasten
     $('#btnWaren').addEventListener('click', openWaren);
     $('#tinfoClose').addEventListener('click', closeInfo);
@@ -4499,17 +4540,33 @@
     S.teile = basis; S.b = T.a; S.bis = T.von;
   }
   /* Abschnitte außerhalb des Tafelbild-Zeitraums ausblenden; bleibt einer übrig, nimmt er die ganze Breite ein */
+  /* Tafelbild: nur Abschnitte, die sich mit dem Zeitraum überschneiden (ein Abschnitt, der genau am Rand beginnt
+     oder endet, gehört nicht dazu). Freier Modus: alle Abschnitte, lückenlos bis heute. */
   function abschnitteZuschneiden() {
-    var tb = window.CG && CG.tafelbild, z = tb && tb.zeitraum; if (!z) return;
-    YMIN = Math.max(YMIN, z.von); YMAX = Math.min(YMAX, z.bis);
-    SEGS.forEach(function (S) { S.aus = S.bis < z.von || S.von > z.bis; });
-    var sichtbar = SEGS.filter(function (S) { return !S.aus; });
-    if (sichtbar.length !== 1) return;
-    var S = sichtbar[0], a0 = S.a, b0 = S.b, f = function (x) { return (x - a0) / (b0 - a0); };
-    (S.teile || []).forEach(function (t) { t.a = f(t.a); t.b = f(t.b); });
-    S.a = 0; S.b = 1;
-    SEGS.forEach(function (T) { if (T.aus) { T.a = T.b = T === SEGS[0] ? 0 : 1; } });
-    if (state.year < YMIN || state.year > YMAX) { state.year = S.start; if (S.ep !== state.epoche) ZUSTAND.kameraFolgt = true; }   // Startansicht kommt vom Tafelbild
+    var tb = window.CG && CG.tafelbild, z = tb && tb.zeitraum;
+    if (z) {
+      YMIN = Math.max(YMIN, z.von); YMAX = Math.min(YMAX, z.bis);
+      SEGS.forEach(function (S) { S.aus = !(S.von < z.bis && S.bis > z.von); });
+      if (!sichtbareSegs().length) SEGS.forEach(function (S) { S.aus = S !== segOfAlle(z.von); });   // Zeitraum aus einem Grenzjahr
+    }
+    anordnen();
+    if (z && (state.year < YMIN || state.year > YMAX)) {   // Startansicht kommt vom Tafelbild
+      var S = segOf(YMIN); state.year = Math.max(YMIN, Math.min(YMAX, S.start));
+      if (S.ep !== state.epoche) ZUSTAND.kameraFolgt = true;
+    }
+  }
+  function segOfAlle(y) { return SEGS.filter(function (S) { return y >= S.von && y <= S.bis; })[0] || SEGS[0]; }
+  /* Sichtbare Abschnitte nach ihrem Gewicht über die Leistenbreite verteilen; ein einzelner nimmt die ganze Breite.
+     Teile innerhalb eines Abschnitts (frühe Hochkulturen, Mittelalter) behalten ihr Verhältnis. */
+  function anordnen() {
+    var V = sichtbareSegs(), summe = V.reduce(function (s, S) { return s + S.gewicht; }, 0), x = 0;
+    V.forEach(function (S, i) {
+      var a0 = S.a, b0 = S.b, a = x, b = i === V.length - 1 ? 1 : x + S.gewicht / summe;
+      if (S.teile && b0 > a0) S.teile.forEach(function (t) { t.a = a + (t.a - a0) / (b0 - a0) * (b - a); t.b = a + (t.b - a0) / (b0 - a0) * (b - a); });
+      S.a = a; S.b = b; x = b;
+    });
+    var V0 = V[0], Vn = V[V.length - 1];
+    SEGS.forEach(function (T) { if (T.aus) T.a = T.b = T.bis <= V0.von ? 0 : T.von >= Vn.bis ? 1 : V0.b; });
   }
 
   /* ---------- Tafelbild anwenden (js/tafelbild.js → window.CG.tafelbild) ----------
@@ -4762,7 +4819,7 @@
     DATA.reihen.forEach(function (r) { EVENTS[r].sort(function (a, b) { return a.jahr - b.jahr; }); });
     // MITTEL: Reich hat Gebiete nach 480. Ohne durchgehendes Mittelalter (Tafelbilder) zählen nur Gebiete, die in den
     // Abschnitt ab 1400 hineinreichen (auch wenn sie früher beginnen, z. B. die Mamluken seit 1250).
-    DATA.regionen.forEach(function (f) { BYID[f.properties.id] = f; if (f.properties.bis > SEGS[1].von || (MA_DURCHGEHEND && f.properties.bis > ANTIKE_ENDE + 1)) MITTEL[f.properties.reich] = 1; });
+    DATA.regionen.forEach(function (f) { BYID[f.properties.id] = f; if (f.properties.bis > SEG('ming').von || (MA_DURCHGEHEND && f.properties.bis > ANTIKE_ENDE + 1)) MITTEL[f.properties.reich] = 1; });
     (DATA.wanderungen || []).forEach(function (w, i) { w.__lauf = lauf(w.pfad); vwVorbereiten(w, i); });
     alexVorbereiten();
     initGlobe(); buildChips(); buildTicks(); buildLanes(); bind(); wbRolleBinden(); lastKey = ''; setYear(state.year);
