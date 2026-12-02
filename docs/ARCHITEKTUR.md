@@ -4,7 +4,7 @@
 
 | Adresse | Inhalt |
 |---|---|
-| `index.html` | Startseite: Freies Nutzen · Session erstellen · Session beitreten · Galerie |
+| `index.html` | Startseite: Freies Nutzen · Session erstellen · Session beitreten · Galerie. Kopf-Globus `js/landing-globus.js`: Zeitreise (Rom und Han 117 → Teilung und Zerfall Roms 395/476 → Mittelalter 800/um 1200 → heutige Staaten mit Seekabeln) oder bisherige Darstellung (Rom und Han 117); umschalten über `DARSTELLUNG` am Anfang der Datei oder `index.html?globus=klassisch` bzw. `?globus=zeitreise` |
 | `index.html?code=XXXXXX` | Link aus dem QR-Code; leitet sofort zum Beitritt weiter |
 | `app.html?modus=frei` | Freies Nutzen „Menschheitsgeschichte“: Kern mit vollem Menü, ohne Lehrerhinweise und Tafelbild-Vignetten |
 | `app.html?tafelbild=<id>` | ein Tafelbild aus `tafelbilder/<id>/` |
@@ -37,6 +37,7 @@ Wenn alles steht, löst `app.js` das Ereignis `chronoglobe:bereit` aus. Darauf s
   - `"art": "ersetzen"`: die Tafelbild-Datei statt der Kerndatei.
   - `"art": "ergaenzen"`: Objekte werden rekursiv gemischt, Listen angehängt; ein Eintrag mit gleicher `id` ersetzt den Kerneintrag.
 - **Freier Modus:** ein eingebautes Tafelbild ohne `id` (`FREI` in `js/tafelbild.js`).
+- **Hauptreiche:** Rom und Han werden nur hervorgehoben, wenn das Tafelbild `hauptreiche` setzt („Rom – Zentrum der Welt?“, „Aufbruch aus Europa?“). Dann gibt es oben im Menü eigene Schalter, breite Spuren, große Infokarten und beim Start Linien vom Menü zum Reich (`hauptreicheSetzen`, `HAUPT_MARKIERT` in `js/app.js`). Sonst, auch im freien Modus, setzt `hauptreicheSetzen` `meta.haupt` auf `false`: Rom und Han sind gewöhnliche Chips unter „Reiche und Kulturen“.
 - **Relevanter Ausschnitt:** Ein Tafelbild lädt nur Reiche, deren Lebenszeit in seinen `zeitraum` fällt (`reicheFiltern` in `js/app.js`).
   - Frühe Hochkulturen (`data/fruehe_reiche.json`, `meta.frueh`) kommen nur dazu, wenn der Zeitraum vor 300 v. Chr. beginnt oder das Tafelbild sie in `reiche.verfuegbar` ausdrücklich nennt.
   - Der freie Modus lädt alles.

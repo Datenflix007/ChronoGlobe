@@ -608,10 +608,22 @@
       box.appendChild(b);
     });
   }
+  /* Rom und Han als hervorgehobene Hauptreiche (eigene Schalter, breite Spuren, große Infokarten, Startlinien) nur in
+     Tafelbildern mit „hauptreiche“ (tafelbild.json). Sonst, auch im freien Modus, sind sie gewöhnliche Reiche. */
+  var HAUPT_MARKIERT = false;
+  function hauptreicheSetzen(tb) {
+    var h = tb && tb.hauptreiche;
+    HAUPT_MARKIERT = Array.isArray(h) && h.length > 0;
+    ['rom', 'han'].forEach(function (r) { if (DATA.meta[r]) DATA.meta[r].haupt = HAUPT_MARKIERT && h.indexOf(r) >= 0; });
+    var paar = $('.reich-paar'); if (paar) paar.hidden = !HAUPT_MARKIERT;
+    if ($('#nbTitel')) $('#nbTitel').textContent = HAUPT_MARKIERT ? 'Nachbarreiche' : 'Reiche und Kulturen';
+    document.body.classList.toggle('ohne-hauptreiche', !HAUPT_MARKIERT);
+  }
+  function reichKnopf(r) { return M(r).haupt ? $(r === 'rom' ? '#tglRom' : '#tglHan') : $('.chip.nb[data-r="' + r + '"]'); }
   function setOn(r, v, batch) {
     state.on[r] = v;
-    var b = r === 'rom' ? $('#tglRom') : r === 'han' ? $('#tglHan') : $('.chip.nb[data-r="' + r + '"]');
-    b.classList.toggle('on', v); b.setAttribute('aria-pressed', v);
+    var b = reichKnopf(r);
+    if (b) { b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); }
     if (batch) return;
     if (!M(r).haupt) buildLanes();
     lastKey = ''; setYear(state.year);
@@ -784,7 +796,7 @@
     lanes.classList.toggle('dicht', nThin > 7);   // viele Nachbarreiche: Spuren enger, damit der Globus Platz behält
     var lt = $('#lanesToggle');
     lt.hidden = nThin === 0;
-    lt.querySelector('span').textContent = 'Nachbarreiche (' + nThin + ')';
+    lt.querySelector('span').textContent = (HAUPT_MARKIERT ? 'Nachbarreiche (' : 'Reiche (') + nThin + ')';
     updateMarkers();
   }
   function updateMarkers() {
@@ -4113,9 +4125,10 @@
   /* ---------- Start: Linien von der Legende zum Reich ---------- */
   var intro = { on: false, raf: 0, timer: 0, els: {} };
   function startIntro() {
+    if (!HAUPT_MARKIERT) return;   // Linien vom Menü zu Rom und Han nur in Tafelbildern mit Hauptreichen
     var svg = $('#intro'), NS = 'http://www.w3.org/2000/svg';
     function mk(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; }
-    ['rom', 'han'].filter(function (r) { return !!DATA.meta[r]; }).forEach(function (r) {
+    ['rom', 'han'].filter(function (r) { return !!DATA.meta[r] && M(r).haupt; }).forEach(function (r) {
       intro.els[r] = {
         path: mk('path', { pathLength: 1 }),
         start: mk('circle', { r: 3.5, 'class': 'start' }),
@@ -4780,10 +4793,10 @@
     if (tb.zeitraum) { YMIN = Math.max(YMIN, tb.zeitraum.von); YMAX = Math.min(YMAX, tb.zeitraum.bis); }
     // verfügbare Reiche und Ebenen
     var rv = tb.reiche && tb.reiche.verfuegbar;
-    ['rom', 'han'].forEach(function (r) { if (!DATA.meta[r]) $(r === 'rom' ? '#tglRom' : '#tglHan').hidden = true; });   // außerhalb des Zeitraums
+    ['rom', 'han'].forEach(function (r) { if (!DATA.meta[r] || !M(r).haupt) $(r === 'rom' ? '#tglRom' : '#tglHan').hidden = true; });   // außerhalb des Zeitraums oder nicht hervorgehoben
     if (Array.isArray(rv)) DATA.reihen.forEach(function (r) {
       if (rv.indexOf(r) >= 0) return;
-      var b = r === 'rom' ? $('#tglRom') : r === 'han' ? $('#tglHan') : $('.chip.nb[data-r="' + r + '"]'); if (b) b.hidden = true;
+      var b = reichKnopf(r); if (b) b.hidden = true;
     });
     var ev = tb.ebenen && tb.ebenen.verfuegbar;
     if (Array.isArray(ev)) Object.keys(EBENEN_SEL).forEach(function (k) { if (ev.indexOf(k) < 0) { var b = $(EBENEN_SEL[k]); if (b) b.hidden = true; } });
@@ -4990,7 +5003,7 @@
     daten('mittelalter_reiche', 'data/kern/mittelalter_reiche.json').catch(function (e) { console.warn(e); return null; })]); }).then(function (res) {
     DATA = res[0]; LAND_FLAT.rom = res[2]; LAND_FLAT.han = res[3]; HANDEL = res[4]; ZHD = res[5];
     TEXTE = res[6]; res[7].titel.forEach(function (t) { LIT[t.id] = t; }); VIG = res[14];
-    reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheFiltern(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
+    reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheFiltern(window.CG && CG.tafelbild); hauptreicheSetzen(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
     initTrade(); initZh(); buildZhChips(); initNetze(res[13]); initThemen(res[15]); wbIndexLaden();
     Vignetten.beiWechsel(function (r, wo) { if (FENSTER.rolle && FENSTER.rolle.reich === r && FENSTER.rolle.vignette !== wo) { FENSTER.rolle.vignette = wo; zustandGemeldet(); } });
     document.querySelectorAll('.camel-ico').forEach(function (x) { x.innerHTML = CAMEL; });

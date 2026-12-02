@@ -34,8 +34,8 @@
       'awaren', 'lothar', 'italien_ma', 'kirchenstaat', 'sizilien_ma', 'serbien', 'litauen', 'orden'] },
     ebenen: { verfuegbar: 'alle' },
     fokuspunkte: [
-      { id: 'rom', name: 'Rom', knopf: '→ Rom', lat: 41.5, lng: 14, alt: 1.0 },
-      { id: 'china', name: 'China/Han', knopf: '→ China', lat: 34, lng: 108, alt: 1.1 },
+      { id: 'rom', name: 'Mittelmeer', knopf: '→ Mittelmeer', lat: 41.5, lng: 14, alt: 1.0 },
+      { id: 'china', name: 'Ostasien', knopf: '→ Ostasien', lat: 34, lng: 108, alt: 1.1 },
       { id: 'eurasien', name: 'Eurasien', knopf: 'Eurasien', lat: 36, lng: 62, alt: 'standard' }
     ],
     lehrerhinweise: null, daten: {}

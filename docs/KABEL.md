@@ -1,6 +1,6 @@
 # Unterseekabel (Gruppe „Kommunikation“)
 
-Stand: 02.12.2026. Ebene **„Unterseekabel“** im Menü „Handels- und Verkehrsnetze“, Gruppe **Kommunikation**. Sie zeigt Telegrafen-, Telefon- und Glasfaserkabel von 1851 bis heute: 271 Kabel. Davon sind 31 Schlüsselkabel aus der eigenen Zusammenstellung (schematische Verläufe) und 240 Kabel aus OpenStreetMap (echte Verläufe): 70 mit Jahr, 170 ohne bekanntes Jahr, die nur im heutigen Bestand grau erscheinen. Dieselbe Ebene nutzen der freie Modus und das Tafelbild „Kommunikations-Entwicklung“. Lizenz der Ebene: ODbL (© OpenStreetMap-Mitwirkende); die eigene Zusammenstellung ist CC0.
+Stand: 02.12.2026. Ebene **„Unterseekabel“** im Menü „Handels- und Verkehrsnetze“, Gruppe **Kommunikation**. Sie zeigt Telegrafen-, Telefon- und Glasfaserkabel von 1851 bis heute: 275 Kabel. Davon sind 35 Schlüsselkabel aus der eigenen Zusammenstellung (schematische Verläufe) und 240 Kabel aus OpenStreetMap (echte Verläufe): 70 mit Jahr, 170 ohne bekanntes Jahr, die nur im heutigen Bestand grau erscheinen. Dieselbe Ebene nutzen der freie Modus und das Tafelbild „Kommunikations-Entwicklung“. Lizenz der Ebene: ODbL (© OpenStreetMap-Mitwirkende); die eigene Zusammenstellung ist CC0.
 
 ## Dateien
 
@@ -19,7 +19,7 @@ Stand: 02.12.2026. Ebene **„Unterseekabel“** im Menü „Handels- und Verkeh
 Alle Quellen der Ebene stehen in `data/sources.json`, Kategorie **„Kommunikationsnetze“** (Quellenseite `quellen.html`):
 
 - **Verwendet:** eigene Zusammenstellung der Schlüsselkabel, OpenStreetMap-Seekabel (ODbL), Wikidata (CC0).
-- **Literatur:** 27 Wikipedia-Artikel (en) als Belege der Schlüsselkabel und 5 als Belege der Baujahre von OpenStreetMap-Kabeln, je Artikel ein Eintrag mit den belegten Kabeln. Dazu die Wikipedia-Liste der internationalen Seekabel als Nachschlagewerk.
+- **Literatur:** 31 Wikipedia-Artikel (en) als Belege der Schlüsselkabel und 5 als Belege der Baujahre von OpenStreetMap-Kabeln, je Artikel ein Eintrag mit den belegten Kabeln. Dazu die Wikipedia-Liste der internationalen Seekabel als Nachschlagewerk und die Infografik „Das Nervensystem der modernen Welt“ (Kleine Zeitung, 14.09.2025): Nach ihr sind 2Africa, SEA-ME-WE 5, PEACE und FASTER in die Auswahl gekommen, belegt nach Wikipedia. Das dort ebenfalls genannte Jupiter fehlt, weil es weder in Wikipedia noch in Wikidata belegt ist. Aus der Grafik selbst werden keine Linien oder Zahlen übernommen (Karte nach TeleGeography, nicht frei lizenziert).
 - **Geprüft, nicht übernommen:** map.kmcd.dev, TeleGeography Submarine Cable Map, EMODnet (actual routes), Hotham (Zenodo), lintaojlu (GitHub); dazu der Beitrag „Internet Map 2026“ von kmcd.dev als Beleg der Lizenzprüfung.
 
 ## Neu erzeugen

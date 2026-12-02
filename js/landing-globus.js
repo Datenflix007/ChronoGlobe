@@ -1,10 +1,19 @@
 /* ChronoGlobe · Landingpage: lebender Globus im Kopfbereich (rein dekorativ).
-   Zeigt das Römische Reich und das Han-Reich um 117 n. Chr. sowie die Handelswege mit fließenden Lichtpunkten.
-   Lädt nur Dateien dieses Servers. Bei „Bewegung reduzieren“ dreht der Globus nicht. */
+   Zwei Darstellungen, umschaltbar über DARSTELLUNG (unten) oder zum Ausprobieren über die Adresse:
+     index.html?globus=zeitreise   – Zeitreise: Rom und Han 117 n. Chr. → Teilung und Zerfall Roms (395, 476) →
+                                      Mittelalter angedeutet (800, um 1200) → heutige Staaten mit den Seekabeln
+     index.html?globus=klassisch   – bisherige Darstellung: Römisches Reich und Han-Reich um 117 n. Chr. mit Handelswegen
+   Lädt nur Dateien dieses Servers. Bei „Bewegung reduzieren“ dreht der Globus nicht und die Bilder wechseln ohne Übergang. */
 (function () {
   'use strict';
+
+  /* ===== Debug-Schalter: 'zeitreise' (neu) oder 'klassisch' (bisherige Darstellung) ===== */
+  var DARSTELLUNG = 'zeitreise';
+
   var box = document.getElementById('heldGlobus');
   if (!box || !window.Globe) return;
+  var wahl = /[?&]globus=(zeitreise|klassisch)\b/.exec(location.search);
+  if (wahl) DARSTELLUNG = wahl[1];
   var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function json(u) { return fetch(window.cgUrl ? cgUrl(u) : u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
   function groesse() { var w = box.clientWidth || 600; g.width(w).height(w); }
@@ -29,34 +38,140 @@
   var c = g.controls();
   c.enableZoom = false; c.enablePan = false; c.autoRotate = !ruhig; c.autoRotateSpeed = 0.55;
   g.pointOfView({ lat: 30, lng: 60, altitude: 2.25 }, 0);
+  box.dataset.darstellung = DARSTELLUNG;
 
-  Promise.all([json('data/reiche.json'), json('data/handel.json')]).then(function (x) {
-    var D = x[0], H = x[1], J = 117;
-    var flaechen = D.regionen.filter(function (f) {
-      var p = f.properties; return (p.reich === 'rom' || p.reich === 'han') && p.von <= J && J < p.bis;
-    });
-    g.polygonsData(flaechen)
-      .polygonGeoJsonGeometry(function (f) { return f.geometry; })
-      .polygonCapColor(function (f) { return f.properties.reich === 'rom' ? 'rgba(196,52,44,0.62)' : 'rgba(224,158,12,0.62)'; })
-      .polygonSideColor(function () { return 'rgba(0,0,0,0.12)'; })
-      .polygonStrokeColor(function () { return 'rgba(30,10,5,0.4)'; })
-      .polygonAltitude(0.006).polygonsTransitionDuration(1800);
+  /* Linien: Grundstrich und darüber fließende Lichtpunkte */
+  function pfade(daten) {
+    g.pathsData(daten).pathPoints('pts').pathPointLat(function (p) { return p[1]; }).pathPointLng(function (p) { return p[0]; })
+      .pathPointAlt(0.008).pathColor('c').pathStroke('w')
+      .pathDashLength(function (d) { return d.dash[0]; }).pathDashGap(function (d) { return d.dash[1]; })
+      .pathDashAnimateTime(function (d) { return ruhig ? 0 : d.t; }).pathTransitionDuration(0);
+  }
+  function handelswege(H) {
     var wege = [];
     H.verbindungen.forEach(function (v) {
       var farbe = v.art === 'see' ? '#5fd8ff' : '#ffcf6b';
       wege.push({ pts: v.pfad, c: farbe, w: 2.4, dash: [1, 0], t: 0 });
       wege.push({ pts: v.pfad, c: 'rgba(255,255,255,0.95)', w: 1.4, dash: [0.02, 0.07], t: v.art === 'see' ? 9000 : 7000 });
     });
-    g.pathsData(wege).pathPoints('pts').pathPointLat(function (p) { return p[1]; }).pathPointLng(function (p) { return p[0]; })
-      .pathPointAlt(0.008).pathColor('c').pathStroke('w')
-      .pathDashLength(function (d) { return d.dash[0]; }).pathDashGap(function (d) { return d.dash[1]; })
-      .pathDashAnimateTime(function (d) { return ruhig ? 0 : d.t; }).pathTransitionDuration(0);
-    var orte = [{ n: 'Rom', lat: 41.9, lng: 12.5 }, { n: 'Chang’an', lat: 34.27, lng: 108.9 }, { n: 'Ktesiphon', lat: 33.09, lng: 44.58 },
-      { n: 'Alexandria', lat: 31.2, lng: 29.9 }, { n: 'Samarkand', lat: 39.65, lng: 66.96 }];
-    g.ringsData(ruhig ? [] : orte).ringLat('lat').ringLng('lng').ringColor(function () { return function (t) { return 'rgba(255,220,140,' + (1 - t) + ')'; }; })
-      .ringMaxRadius(3.2).ringPropagationSpeed(1.6).ringRepeatPeriod(1600);
-    g.labelsData(orte).labelLat('lat').labelLng('lng').labelText('n').labelSize(1.1).labelDotRadius(0.45)
-      .labelColor(function () { return 'rgba(255,240,210,0.95)'; }).labelResolution(2).labelAltitude(0.01);
-  }).catch(function (e) { console.warn(e); });
+    return wege;
+  }
+  function flaechenStil(cap) {
+    g.polygonGeoJsonGeometry(function (f) { return f.geometry; })
+      .polygonCapColor(cap)
+      .polygonSideColor(function () { return 'rgba(0,0,0,0.12)'; })
+      .polygonStrokeColor(function (f) { return f.__rand || 'rgba(30,10,5,0.4)'; })
+      .polygonAltitude(function (f) { return f.__hoch || 0.006; }).polygonsTransitionDuration(ruhig ? 0 : 1800);
+  }
+
+  /* ---------- bisherige Darstellung ---------- */
+  function klassisch() {
+    Promise.all([json('data/reiche.json'), json('data/handel.json')]).then(function (x) {
+      var D = x[0], H = x[1], J = 117;
+      var flaechen = D.regionen.filter(function (f) {
+        var p = f.properties; return (p.reich === 'rom' || p.reich === 'han') && p.von <= J && J < p.bis;
+      });
+      flaechenStil(function (f) { return f.properties.reich === 'rom' ? 'rgba(196,52,44,0.62)' : 'rgba(224,158,12,0.62)'; });
+      g.polygonsData(flaechen);
+      pfade(handelswege(H));
+      var orte = [{ n: 'Rom', lat: 41.9, lng: 12.5 }, { n: 'Chang’an', lat: 34.27, lng: 108.9 }, { n: 'Ktesiphon', lat: 33.09, lng: 44.58 },
+        { n: 'Alexandria', lat: 31.2, lng: 29.9 }, { n: 'Samarkand', lat: 39.65, lng: 66.96 }];
+      g.ringsData(ruhig ? [] : orte).ringLat('lat').ringLng('lng').ringColor(function () { return function (t) { return 'rgba(255,220,140,' + (1 - t) + ')'; }; })
+        .ringMaxRadius(3.2).ringPropagationSpeed(1.6).ringRepeatPeriod(1600);
+      g.labelsData(orte).labelLat('lat').labelLng('lng').labelText('n').labelSize(1.1).labelDotRadius(0.45)
+        .labelColor(function () { return 'rgba(255,240,210,0.95)'; }).labelResolution(2).labelAltitude(0.01);
+    }).catch(function (e) { console.warn(e); });
+  }
+
+  /* ---------- Zeitreise ---------- */
+  var BILDER = [
+    { jahr: 117, titel: '117 n. Chr.', text: 'Rom und Han auf dem Höhepunkt, verbunden über Seidenstraße und Indischen Ozean', blick: { lat: 30, lng: 60, altitude: 2.25 }, dauer: 7000, wege: true },
+    { jahr: 395, titel: '395', text: 'Das Römische Reich wird in West und Ost geteilt', blick: { lat: 42, lng: 14, altitude: 1.95 }, dauer: 5200, rom: true },
+    { jahr: 476, titel: '476', text: 'Das Weströmische Reich zerfällt, germanische Königreiche entstehen', blick: { lat: 44, lng: 8, altitude: 1.9 }, dauer: 5800, rom: true },
+    { jahr: 800, titel: '800', text: 'Mittelalter: Frankenreich, Byzanz und das Kalifat', blick: { lat: 42, lng: 18, altitude: 2.0 }, dauer: 5400, ma: true },
+    { jahr: 1200, titel: 'um 1200', text: 'Heiliges Römisches Reich, Frankreich, England, Byzanz – Europa formt sich neu', blick: { lat: 45, lng: 20, altitude: 2.05 }, dauer: 5400, ma: true },
+    { jahr: 'heute', titel: 'Heute', text: 'Rund 200 Staaten – verbunden durch Seekabel für Telefon und Internet', blick: { lat: 38, lng: -25, altitude: 2.3 }, dauer: 10000, heute: true,
+      quelle: 'Staaten: Natural Earth · Seekabel: © OpenStreetMap-Mitwirkende (ODbL) und eigene Zusammenstellung' }
+  ];
+  function zeitreise() {
+    var band = document.createElement('div'); band.className = 'zeitreise-band'; band.setAttribute('aria-hidden', 'true');
+    var bJahr = document.createElement('b'), bText = document.createElement('span'), punkte = document.createElement('i'), bQuelle = document.createElement('small');
+    BILDER.forEach(function () { punkte.appendChild(document.createElement('u')); });
+    band.appendChild(bJahr); band.appendChild(bText); band.appendChild(bQuelle); band.appendChild(punkte);
+    (box.parentNode || document.body).appendChild(band);
+
+    var D = null, H = null, MA = null, STAATEN = null, KABEL = null;
+    var basis = Promise.all([json('data/reiche.json'), json('data/handel.json')]).then(function (x) { D = x[0]; H = x[1]; });
+    var spaeter = null;   // Mittelalter, Staaten und Kabel erst nach dem ersten Bild laden
+    function nachladen() {
+      if (!spaeter) spaeter = Promise.all([json('data/mittelalter_reiche.json'), json('data/staaten_heute.json'), json('data/netze/kabel.json')])
+        .then(function (x) { MA = x[0]; STAATEN = x[1]; KABEL = x[2]; });
+      return spaeter;
+    }
+    function rgba(hex, a) {
+      var n = parseInt((hex || '#888888').slice(1), 16);
+      return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+    }
+    function reicheIm(J) {
+      var quellen = J >= 481 && MA ? [MA] : [D];
+      if (J >= 481 && MA) quellen.push({ regionen: D.regionen.filter(function (f) { return !MA.meta[f.properties.reich]; }), meta: D.meta });
+      var out = [];
+      quellen.forEach(function (q) {
+        q.regionen.forEach(function (f) {
+          var p = f.properties; if (!f.geometry || !(p.von <= J && J < p.bis)) return;
+          var m = q.meta[p.reich] || D.meta[p.reich] || {};
+          out.push({ geometry: f.geometry, properties: p, __farbe: m.farbe, __rom: p.reich === 'rom' });
+        });
+      });
+      return out;
+    }
+    var nr = -1, uhr = 0;
+    function zeige(i) {
+      var b = BILDER[i]; nr = i;
+      bJahr.textContent = b.titel; bText.textContent = b.text; bQuelle.textContent = b.quelle || ''; bQuelle.hidden = !b.quelle;
+      [].forEach.call(punkte.children, function (u, k) { u.className = k === i ? 'an' : ''; });
+      band.classList.remove('neu'); void band.offsetWidth; band.classList.add('neu');
+      g.pointOfView(b.blick, ruhig ? 0 : 2200);
+      if (b.heute) {
+        var hue = 0;
+        var staaten = STAATEN.features.map(function (f, k) { hue = (k * 137.508) % 360; return { geometry: f.geometry, properties: f.properties, __farbe: 'hsla(' + hue.toFixed(0) + ',55%,62%,0.34)' }; });
+        flaechenStil(function (f) { return f.__farbe; });
+        g.polygonStrokeColor(function () { return 'rgba(235,242,255,0.55)'; });
+        g.polygonsData(staaten);
+        var farben = {}; (KABEL.legende || []).forEach(function (t) { farben[t.id] = t.farbe; });
+        var linien = [];
+        KABEL.linien.forEach(function (l) {
+          if (l.bis < KABEL.datierung.bis) return;   // nur heute bestehende Kabel
+          var f = farben[l.typ] || '#c48cff', lang = l.km >= 400;
+          l.teile.forEach(function (t) {
+            linien.push({ pts: t, c: l.jahr_unbekannt ? 'rgba(170,185,205,0.55)' : rgba(f, l.ende_offen && l.typ !== 'fiber' ? 0.45 : 0.95), w: lang ? 1.6 : 0.9, dash: [1, 0], t: 0 });
+            if (lang && !l.jahr_unbekannt) linien.push({ pts: t, c: 'rgba(255,255,255,0.9)', w: 1.1, dash: [0.03, 0.12], t: 5200 + (t.length % 7) * 500 });
+          });
+        });
+        pfade(linien);
+        return;
+      }
+      var flaechen = reicheIm(b.jahr);
+      flaechen.forEach(function (f) {
+        var hervor = (b.rom && f.__rom) || (b.jahr === 117 && (f.properties.reich === 'rom' || f.properties.reich === 'han'));
+        f.__cap = rgba(f.__farbe, hervor ? 0.7 : (b.rom ? 0.42 : 0.5));
+        f.__hoch = hervor ? 0.012 : 0.006;
+      });
+      flaechenStil(function (f) { return f.__cap; });
+      g.polygonsData(flaechen);
+      pfade(b.wege ? handelswege(H) : []);
+    }
+    function weiter() {
+      var i = (nr + 1) % BILDER.length;
+      (i === 0 ? basis : nachladen()).then(function () { zeige(i); clearTimeout(uhr); uhr = setTimeout(weiter, BILDER[i].dauer + (ruhig ? 3000 : 0)); })
+        .catch(function (e) { console.warn(e); });
+    }
+    basis.then(function () { weiter(); nachladen(); }).catch(function (e) { console.warn(e); });
+    document.addEventListener('visibilitychange', function () {   // im Hintergrund-Tab anhalten
+      if (document.hidden) { clearTimeout(uhr); uhr = 0; } else if (!uhr && nr >= 0) uhr = setTimeout(weiter, 1500);
+    });
+  }
+
+  if (DARSTELLUNG === 'klassisch') klassisch(); else zeitreise();
   setTimeout(function () { box.classList.add('da'); }, 150);
 })();

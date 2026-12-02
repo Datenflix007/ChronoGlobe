@@ -345,6 +345,46 @@
    "urls": [
     "https://en.wikipedia.org/wiki/Equiano_%28submarine_communications_cable%29"
    ]
+  },
+  "sea-me-we-5": {
+   "artikel": [
+    "SEA-ME-WE 5"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/SEA-ME-WE_5"
+   ]
+  },
+  "peace": {
+   "artikel": [
+    "PEACE Cable"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/PEACE_Cable"
+   ]
+  },
+  "2africa": {
+   "artikel": [
+    "2Africa"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/2Africa"
+   ]
+  },
+  "faster": {
+   "artikel": [
+    "FASTER (cable system)"
+   ],
+   "belegt": true,
+   "fehlt": [],
+   "urls": [
+    "https://en.wikipedia.org/wiki/FASTER_%28cable_system%29"
+   ]
   }
  },
  "orte": {
@@ -703,6 +743,61 @@
    "qid": "Q487704",
    "label": "Honolulu County",
    "km": 19.8
+  },
+  "toulon": {
+   "qid": "Q44160",
+   "label": "Toulon",
+   "km": 2.8
+  },
+  "djibouti": {
+   "qid": "Q3604",
+   "label": "Dschibuti",
+   "km": 0.6
+  },
+  "karachi": {
+   "qid": "Q8660",
+   "label": "Karatschi",
+   "km": 3.2
+  },
+  "matara": {
+   "qid": "Q13360574",
+   "label": "Matara",
+   "km": 0.7
+  },
+  "genua": {
+   "qid": "Q1449",
+   "label": "Genua",
+   "km": 0.9
+  },
+  "dschidda": {
+   "qid": "Q374365",
+   "label": "Dschidda",
+   "km": 4.5
+  },
+  "mombasa": {
+   "qid": "Q1570435",
+   "label": "Mombasa Island",
+   "km": 0.4
+  },
+  "yzerfontein": {
+   "qid": "Q993842",
+   "label": "Yzerfontein",
+   "km": 1.0
+  },
+  "shima": {
+   "qid": "Q338009",
+   "label": "Shima",
+   "km": 4.2
+  },
+  "chikura": {
+   "qid": "Q5097510",
+   "label": "Chikura",
+   "km": 0.0
+  },
+  "bandon": {
+   "qid": "Q2088015",
+   "label": "Bandon",
+   "km": 0.2
   }
  }
 }

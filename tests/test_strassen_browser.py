@@ -96,11 +96,12 @@ with sync_playwright() as p:
         pg.evaluate(T + '.globe.pointOfView({lat:44,lng:12,altitude:1.1},0); 0'); pg.wait_for_timeout(1500)
         pg.screenshot(path=os.path.join(OUT, 'str_1440_ref.png'))
 
+    ROMKNOPF = '#tglRom:visible, .chip.nb[data-r="rom"]:visible'   # freier Modus: Rom ist ein gewöhnliches Reich (kein eigener Schalter)
     jahr(117); pg.wait_for_timeout(800); pg.click('#tglStr'); pg.wait_for_timeout(400)
     check('7b. Layer aus: keine Straßen, unabhängig vom Jahr', st()['aufGlobus'] == 0, str(st()))
-    pg.click('#tglStr'); pg.wait_for_timeout(300); pg.click('#tglRom'); pg.wait_for_timeout(300)
+    pg.click('#tglStr'); pg.wait_for_timeout(300); pg.click(ROMKNOPF); pg.wait_for_timeout(300)
     check('7c. Römisches Reich ausgeblendet: keine Straßen', st()['aufGlobus'] == 0, str(st()))
-    pg.click('#tglRom'); pg.wait_for_timeout(300)
+    pg.click(ROMKNOPF); pg.wait_for_timeout(300)
 
     farben = pg.evaluate("[...new Set(%s.globe.pathsData().filter(d => d.strasse).map(d => %s.globe.pathColor()(d).replace(/,[^,]*[)]$/, ')')))]" % (T, T))
     check('einfarbig: ein Farbton für alle Straßen', len(farben) == 1, str(farben))

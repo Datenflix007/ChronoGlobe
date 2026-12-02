@@ -18,6 +18,7 @@
     "kamera": "welt",
     "drehen": false
   },
+  "hauptreiche": ["rom", "han"],
   "reiche": {
     "verfuegbar": "alle",
     "aktiv": [
