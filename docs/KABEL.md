@@ -13,6 +13,14 @@ Stand: 02.12.2026. Ebene **„Unterseekabel“** im Menü „Handels- und Verkeh
 | `rohdaten/kabel/` | nur lokal (`.gitignore`): Rohdaten von map.kmcd.dev, OpenStreetMap (`osm/`), EMODnet (`emodnet/`) und Zwischenspeicher der Prüfung |
 | `tafelbilder/kommunikations-entwicklung/` | Tafelbild mit Fokuspunkten und Lehrerhinweisen |
 
+## Quellenregister
+
+Alle Quellen der Ebene stehen in `data/sources.json`, Kategorie **„Kommunikationsnetze“** (Quellenseite `quellen.html`):
+
+- **Verwendet:** eigene Zusammenstellung der Schlüsselkabel, OpenStreetMap-Seekabel (ODbL), Wikidata (CC0).
+- **Literatur:** 27 Wikipedia-Artikel (en) als Belege der Schlüsselkabel, je Artikel ein Eintrag mit den belegten Kabeln.
+- **Geprüft, nicht übernommen:** map.kmcd.dev, TeleGeography Submarine Cable Map, EMODnet (actual routes), Hotham (Zenodo), lintaojlu (GitHub); dazu der Beitrag „Internet Map 2026“ von kmcd.dev als Beleg der Lizenzprüfung.
+
 ## Neu erzeugen
 
 ```
