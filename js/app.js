@@ -3,15 +3,31 @@
 (function () {
   'use strict';
 
-  var YMIN = -300, YMAX = 1453, ANTIKE_ENDE = 480, TEILUNG = 395, OSTROM = '#7b3fa0', SCHLACHT_JAHRE = 25;
-  /* Zeitleiste in Epochen-Abschnitten, getrennt durch einen Zeitsprung (die Achse wird nicht gestreckt).
-     a/b = Anteil der Leistenbreite; takt = ms pro Jahr beim Abspielen. */
+  var HEUTE = Math.max(2026, new Date().getFullYear());
+  var YMIN = -300, YMAX = HEUTE, ANTIKE_ENDE = 480, TEILUNG = 395, OSTROM = '#7b3fa0', SCHLACHT_JAHRE = 25;
+  /* Zeitleiste als Liste von Abschnitten. Leitbild: im freien Modus die ganze Menschheitsgeschichte bis heute,
+     in Tafelbildern nur ihr Zeitraum. Zwischen nicht anschließenden Abschnitten liegt ein Zeitsprung.
+     ep      = Darstellungsart: 'antike' (Reiche und antike Ebenen), 'ming' (Fahrten des Zheng He) sowie die
+               allgemeinen Abschnitte 'neuzeit' und 'moderne' (Reiche-Darstellung, ohne antike Sonderebenen)
+     gewicht = Anteil an der Leistenbreite, wenn mehrere Abschnitte sichtbar sind (anordnen)
+     a/b     = Anteil der Leistenbreite (berechnet); takt = ms pro Jahr beim Abspielen;
+     tick/major/alt = Abstand der Striche, Beschriftungen und abwechselnden Beschriftungen;
+     blick   = Kamera beim Wechsel in den Abschnitt; seitentitel = Überschrift des Infobands;
+     leer    = Hinweis im Infoband, solange es für die Zeit keine Reiche gibt. */
   var SEGS = [
-    { ep: 'antike', von: -300, bis: 480, a: 0, b: 0.76, takt: 70, tick: 50, major: 100, alt: 200, start: 117,
-      name: 'Europäische Antike', sub: 'China: Qin, Han und Zeit der Teilung' },
-    { ep: 'ming', von: 1400, bis: 1453, a: 0.79, b: 1, takt: 450, tick: 10, major: 20, alt: 40, start: 1405,
-      name: 'Europäisches Spätmittelalter', sub: 'China: Ming-Dynastie (Zheng He) · Byzanz bis 1453' }
+    { ep: 'antike', von: -300, bis: 480, a: 0, b: 0.76, gewicht: 0.56, takt: 70, tick: 50, major: 100, alt: 200, start: 117,
+      name: 'Europäische Antike', sub: 'China: Qin, Han und Zeit der Teilung', blick: { lat: 36, lng: 62 } },
+    { ep: 'ming', von: 1400, bis: 1453, a: 0.79, b: 1, gewicht: 0.14, takt: 450, tick: 10, major: 20, alt: 40, start: 1405,
+      name: 'Europäisches Spätmittelalter', sub: 'China: Ming-Dynastie (Zheng He) · Byzanz bis 1453', blick: { lat: 8, lng: 82 },
+      seitentitel: 'Infos zu den Fahrten' },
+    { ep: 'neuzeit', von: 1453, bis: 1850, a: 1, b: 1, gewicht: 0.11, takt: 25, tick: 50, major: 100, alt: 200, start: 1500,
+      name: 'Frühe Neuzeit', sub: 'Entdeckungsfahrten, Kolonialreiche, Revolutionen', blick: { lat: 30, lng: 10 }, seitentitel: 'Infos zur Zeit',
+      leer: 'Für die Frühe Neuzeit zeigt ChronoGlobe noch keine Reiche. Daten folgen.' },
+    { ep: 'moderne', von: 1850, bis: HEUTE, a: 1, b: 1, gewicht: 0.19, takt: 120, tick: 10, major: 50, alt: 100, start: 1866,
+      name: 'Moderne', sub: 'Telegrafie, Telefon, Internet', blick: { lat: 35, lng: -20 }, seitentitel: 'Infos zur Zeit',
+      leer: 'Für die Moderne zeigt ChronoGlobe noch keine Staaten. Blende im Menü Ebenen ein, z. B. unter „Handels- und Verkehrsnetze“.' }
   ];
+  function SEG(ep) { return SEGS.filter(function (S) { return S.ep === ep; })[0]; }
   var state = { mode: 'sat', on: {}, orte: false, rotate: true, schlachten: true, vw: false, alexander: false, kolonisation: false, limes: false, geo: false, year: 117, epoche: 'antike' };
   var TRADE = { on: false, land: true, see: true, waren: true, gesandt: true, karawanen: false, strassen: false, schiff: false, hanseide: false };
   var STR_OPT = { ehemals: false, animieren: true, unsicherheit: false };   // Römerstraßen: Referenzmodus, Ausbau; unsicherheit bleibt aus (einfarbige Darstellung)
@@ -32,7 +48,7 @@
 
   function $(s) { return document.querySelector(s); }
   var esc = Markdown.esc, markdown = Markdown.html;   // js/markdown.js
-  function fmtYear(y) { return y < 0 ? (-y) + ' v. Chr.' : y + ' n. Chr.'; }
+  function fmtYear(y) { return y < 0 ? (-y) + ' v. Chr.' : y >= 1500 ? String(y) : y + ' n. Chr.'; }   // ab der Neuzeit ohne Zusatz
   function shortYear(y) { return y < 0 ? (-y) + ' v.' : y + ' n.'; }
   function toast(msg) {
     var t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -301,7 +317,8 @@
   function refreshHtml() {
     if (state.epoche === 'ming') { globe.htmlElementsData(zhHtml(CUR_ZV || zhVisible(state.year)).concat(geoSchilder())); return; }
     var tv = CUR_TV || tradeVisible(state.year);
-    globe.htmlElementsData(geoSchilder().concat(visibleCities(), visibleBattles(state.year), tv.kontakte, wareTags(tv), vwTags(), vwStationen(), alexStationen(), limesKastelle(), kolSchiffe(), [STANDORT || JENA]));
+    globe.htmlElementsData(geoSchilder().concat(visibleCities(), visibleBattles(state.year), tv.kontakte, wareTags(tv), netzSchilder(), vwTags(), vwStationen(), alexStationen(), limesKastelle(), kolSchiffe(), netzFedern(), [STANDORT || JENA]));
+    scheduleTagSides();
   }
   function battleEl(d) {
     if (d.__el) return d.__el;
@@ -503,6 +520,7 @@
         box.appendChild(d); return;
       }
       var e = activeEvent(r, state.year);
+      if (!e && SEG(state.epoche) && SEG(state.epoche).leer) return;   // Frühe Neuzeit, Moderne: Hinweis statt „besteht nicht mehr“
       if (!e) {
         d.classList.add('none');
         d.innerHTML = '<div class="k"></div><div class="t"></div>';
@@ -521,6 +539,24 @@
       }
       box.appendChild(d);
     });
+    // Netze mit Meilensteinen (z. B. Unterseekabel): letzter Meilenstein bis zum Jahr als Karte
+    netzeVerfuegbar().forEach(function (m) {
+      if (!NETZE.an[m.id] || !NETZE.daten[m.id]) return;
+      var ms = netzMeilensteine(m.id).filter(function (l) { return l.von <= state.year; }), l = ms[ms.length - 1]; if (!l) return;
+      var t = netzTyp(m, l), c = el('div', 'card netz-karte'); c.style.setProperty('--c', t ? t.farbe : m.farbe);
+      c.appendChild(el('div', 'k', m.name + (t ? ' · ' + t.name : '')));
+      c.appendChild(el('div', 't', l.name)); c.appendChild(el('div', 'y', 'Stand: ' + l.von));
+      c.appendChild(el('p', null, l.meilenstein));
+      var n = Netze.linienImJahr(NETZE.daten[m.id], state.year).filter(function (x) { return x.stil === 'aktiv'; }).length;
+      c.appendChild(el('div', 'nk-zahl', n + (n === 1 ? ' Kabel' : ' Kabel') + ' dieser Auswahl in Betrieb'));
+      var bt = el('button', null, 'Mehr zu diesem Kabel'); bt.type = 'button'; bt.addEventListener('click', function () { openNetzLinie(l, m); }); c.appendChild(bt);
+      box.appendChild(c);
+    });
+    // Abschnitte ohne Reichsdaten (Frühe Neuzeit, Moderne): Hinweis statt leerem Infoband
+    var S = SEG(state.epoche);
+    if (!box.children.length && S && S.leer) {
+      var h = el('div', 'card mini leer-hinweis'); h.appendChild(el('div', 'k', S.name)); h.appendChild(el('p', null, S.leer)); box.appendChild(h);
+    }
   }
 
   /* Epochen der Alten Geschichte (data/fruehe_reiche.json → epochen; Grundkurs-Skript FSU Jena): in der Infokarte
@@ -587,7 +623,14 @@
   }
 
   /* ---------- Zeitleiste (Abschnitte je Epoche, dazwischen Zeitsprung) ---------- */
-  function segOf(y) { return y >= SEGS[1].von ? SEGS[1] : SEGS[0]; }
+  function sichtbareSegs() { return SEGS.filter(function (S) { return !S.aus; }); }
+  /* Abschnitt eines Jahres: der erste sichtbare, der das Jahr enthält (ein Grenzjahr gehört zum früheren) */
+  function segOf(y) {
+    var V = sichtbareSegs(), S = V.filter(function (S) { return y >= S.von && y <= S.bis; })[0];
+    if (S) return S;
+    for (var i = V.length - 1; i >= 0; i--) if (y > V[i].bis) return V[Math.min(i + 1, V.length - 1)];   // im Zeitsprung: der nächste
+    return V[0];
+  }
   /* Lineare Teile der Leiste: ein Abschnitt kann mehrere Teile mit eigenem Maßstab haben (frühe Hochkulturen) */
   function teile() { var T = []; SEGS.forEach(function (S) { if (!S.aus) (S.teile || [S]).forEach(function (t) { T.push(t); }); }); return T; }
   function teilVon(y) { return teile().filter(function (t) { return y >= t.von && y <= t.bis; })[0] || segOf(y); }
@@ -620,10 +663,13 @@
   function normYear(y, prev) {
     y = Math.max(YMIN, Math.min(YMAX, Math.round(y)));
     if (y === 0) y = prev != null && prev > 0 ? -1 : 1;   // historische Zählung: auf 1 v. Chr. folgt 1 n. Chr.
-    var ende = SEGS[0].bis;   // ohne Mittelalter-Teil: 480, sonst 1400 (kein Zeitsprung)
-    if (y > ende && y < SEGS[1].von) {
-      if (prev != null && y !== prev) y = y > prev ? SEGS[1].von : ende;
-      else y = y - ende < SEGS[1].von - y ? ende : SEGS[1].von;
+    var V = sichtbareSegs();
+    for (var i = 0; i < V.length - 1; i++) {
+      var ende = V[i].bis, anfang = V[i + 1].von;   // Zeitsprung zwischen zwei Abschnitten (z. B. 480–1400 in Tafelbildern)
+      if (y > ende && y < anfang) {
+        if (prev != null && y !== prev) y = y > prev ? anfang : ende;
+        else y = y - ende < anfang - y ? ende : anfang;
+      }
     }
     return y;
   }
@@ -631,12 +677,13 @@
     var ticks = $('#ticks'); ticks.innerHTML = '';
     var letzte = -99;   // Position (%) der letzten Beschriftung: an Übergängen zwischen Teilen nicht überlappen
     SEGS.forEach(function (S0, si) { if (S0.aus) return; (S0.teile || [S0]).forEach(function (S, ti, alle) {
+      var kurz = S.kurz || (S.b - S.a) * S.major / Math.max(1, S.bis - S.von) * 100 < 6;   // weniger als 6 % je Beschriftung
       for (var y = Math.ceil(S.von / S.tick) * S.tick; ti < alle.length - 1 || S.mittel ? y < S.bis : y <= S.bis; y += S.tick) {
         var t = document.createElement('div'), p = pct(y); t.style.left = p + '%';
         if (y % S.major || p - letzte < 3.6) { t.className = 'tick minor'; }
         else {
           t.className = 'tick' + (y % S.alt ? ' odd' : ''); letzte = p;
-          var l = el('span', 'tk-l', si ? String(y) : y === 0 ? 'Chr. Geb.' : S.kurz ? shortYear(y) : fmtYear(y)), sh = el('span', 'tk-s', si ? String(y) : y === 0 ? '0' : shortYear(y));
+          var l = el('span', 'tk-l', si ? String(y) : y === 0 ? (kurz ? 'Chr.' : 'Chr. Geb.') : kurz ? shortYear(y) : fmtYear(y)), sh = el('span', 'tk-s', si ? String(y) : y === 0 ? '0' : shortYear(y));
           t.appendChild(l); t.appendChild(sh);
         }
         ticks.appendChild(t);
@@ -655,15 +702,22 @@
       d.addEventListener('click', function () { if (!(state.year >= S.von && state.year <= S.bis)) setYear(S.start); });
       bar.appendChild(d);
     }); });
-    if (SEGS[0].aus || SEGS[1].aus || SEGS[1].a <= SEGS[0].b) return;   // nur ein Abschnitt oder lückenlos: kein Zeitsprung
-    var g = el('div', 'epgap', '≈'); g.style.left = SEGS[0].b * 100 + '%'; g.style.width = (SEGS[1].a - SEGS[0].b) * 100 + '%';
-    g.title = 'Zeitsprung: ' + fmtYear(SEGS[0].bis) + ' bis ' + fmtYear(SEGS[1].von) + ' ist nicht dargestellt';
-    bar.appendChild(g);
+    zeitspruenge().forEach(function (z) {
+      var g = el('div', 'epgap', '≈'); g.style.left = z.a * 100 + '%'; g.style.width = (z.b - z.a) * 100 + '%';
+      g.title = 'Zeitsprung: ' + fmtYear(z.von) + ' bis ' + fmtYear(z.bis) + ' ist nicht dargestellt';
+      bar.appendChild(g);
+    });
+  }
+  /* Zeitsprünge zwischen sichtbaren Abschnitten, die nicht aneinander anschließen */
+  function zeitspruenge() {
+    var V = sichtbareSegs(), Z = [];
+    for (var i = 0; i < V.length - 1; i++) if (V[i + 1].von > V[i].bis && V[i + 1].a > V[i].b) Z.push({ a: V[i].b, b: V[i + 1].a, von: V[i].bis, bis: V[i + 1].von });
+    return Z;
   }
   function buildLanes() {
     var lanes = $('#lanes'); lanes.innerHTML = '';
-    var zero = document.createElement('div'); zero.className = 'zero'; zero.style.left = pct(0) + '%'; lanes.appendChild(zero);
-    if (!SEGS[0].aus && !SEGS[1].aus && SEGS[1].a > SEGS[0].b) { var gap = el('div', 'lgap'); gap.style.left = SEGS[0].b * 100 + '%'; gap.style.width = (SEGS[1].a - SEGS[0].b) * 100 + '%'; lanes.appendChild(gap); }
+    var zero = document.createElement('div'); zero.className = 'zero'; zero.style.left = pct(0) + '%'; zero.hidden = YMIN > 1 || YMAX < -1; lanes.appendChild(zero);
+    zeitspruenge().forEach(function (z) { var gap = el('div', 'lgap'); gap.style.left = z.a * 100 + '%'; gap.style.width = (z.b - z.a) * 100 + '%'; lanes.appendChild(gap); });
     var cur = document.createElement('div'); cur.className = 'cursor'; lanes.appendChild(cur);
     epochenLeisten(lanes);
     var shown = DATA.reihen.filter(function (r) { return M(r).haupt || state.on[r]; });
@@ -675,7 +729,7 @@
       if (MITTEL[r]) lane.classList.add('mittel');
       var abschnitte = MA_DURCHGEHEND && MITTEL[r]
         ? (r === 'rom' ? [[Math.max(YMIN, m.von), ANTIKE_ENDE], [ANTIKE_ENDE, Math.min(YMAX, m.bis)]] : [[Math.max(YMIN, m.von), Math.min(YMAX, m.bis)]])
-        : [[Math.max(YMIN, m.von), Math.min(ANTIKE_ENDE, m.bis)], MITTEL[r] ? [Math.max(SEGS[1].von, m.von), Math.min(YMAX, m.bis)] : null];
+        : [[Math.max(YMIN, m.von), Math.min(ANTIKE_ENDE, m.bis)], MITTEL[r] ? [Math.max(SEG('ming').von, m.von), Math.min(SEG('ming').bis, YMAX, m.bis)] : null];
       abschnitte.forEach(function (ab, k) {
         if (!ab || ab[1] <= ab[0]) return;
         var era = document.createElement('div'); era.className = 'era' + (k ? ' era-mittel' : '');
@@ -711,6 +765,20 @@
       lanes.appendChild(lane);
     });
     addMingLanes(lanes);
+    netzeVerfuegbar().forEach(function (m) {
+      var ms = NETZE.an[m.id] ? netzMeilensteine(m.id).filter(function (l) { return l.von >= YMIN && l.von <= YMAX; }) : [];
+      if (!ms.length) return;
+      var lane = el('div', 'lane netz-spur'); lane.dataset.netz = m.id; lane.style.setProperty('--c', m.farbe);
+      var era = el('div', 'era'); var v = Math.max(YMIN, m.von); era.style.left = pct(v) + '%'; era.style.width = (pct(Math.min(YMAX, m.bis)) - pct(v)) + '%';
+      era.appendChild(el('span', 'nm', m.name)); lane.appendChild(era);
+      ms.forEach(function (l) {
+        var t = netzTyp(m, l), k = el('button', 'mk netz-mk', String(l.von)); k.type = 'button'; k.dataset.y = l.von;
+        k.style.left = pct(l.von) + '%'; if (t) k.style.setProperty('--c', t.farbe); k.title = l.von + ': ' + l.name;
+        k.addEventListener('click', function () { setState({ jahr: l.von }); openNetzLinie(l, m); });
+        lane.appendChild(k);
+      });
+      lanes.appendChild(lane);
+    });
     lanes.classList.toggle('noschl', !state.schlachten);
     var nThin = shown.length - shown.filter(function (r) { return M(r).haupt; }).length;
     lanes.classList.toggle('dicht', nThin > 7);   // viele Nachbarreiche: Spuren enger, damit der Globus Platz behält
@@ -747,7 +815,7 @@
     var bs = visibleBattles(y).map(function (b) { return b.name; }).join(',');
     var nb = DATA.reihen.map(function (r) { return exists(r, y) ? 1 : 0; }).join('');
     var tv = tradeVisible(y); stateKey.tv = tv;
-    return ids.join(',') + '|' + ev + '|' + bs + '|' + nb + '|' + (y >= TEILUNG) + '|' + state.orte + '|' + state.schlachten + '|' + tv.key + '|' + state.vw + state.alexander + (state.geo && GEO ? 'g' : '') + '|' + limesSchluessel(y) + '|' + netzeSchluessel(y) + '|' + themenSchluessel(y) + '|' + ehemaligeSchluessel(y, tv) + '|' + kolSchluessel(y);
+    return state.epoche + '|' + ids.join(',') + '|' + ev + '|' + bs + '|' + nb + '|' + (y >= TEILUNG) + '|' + state.orte + '|' + state.schlachten + '|' + tv.key + '|' + state.vw + state.alexander + (state.geo && GEO ? 'g' : '') + '|' + limesSchluessel(y) + '|' + netzeSchluessel(y) + '|' + themenSchluessel(y) + '|' + ehemaligeSchluessel(y, tv) + '|' + kolSchluessel(y);
   }
   function sliderPos(y) { return Math.round(pct(y) * 10); }   // Schieber 0..1000
   function setYear(y, fromSlider) {
@@ -779,13 +847,14 @@
   /* Wechsel zwischen den Abschnitten (über Zeitleiste, Play, ±10, Tastatur) */
   function epochWechsel(ep) {
     state.epoche = ep;
-    $('#sideTitle').textContent = ep === 'ming' ? 'Infos zu den Fahrten' : 'Infos zu den Reichen';
-    globe.pathTransitionDuration(ep === 'ming' ? 0 : 600);   // Ming: keine Verformung; neue Fahrten zeichnen sich selbst ein (zhAnim)
+    var S = SEG(ep) || SEGS[0];
+    $('#sideTitle').textContent = S.seitentitel || 'Infos zu den Reichen';
+    globe.pathTransitionDuration(ep === 'antike' ? 600 : 0);   // Ming, Neuzeit, Moderne: keine Verformung; neue Linien zeichnet die Feder
     penStopAlle(); PEN.prevAkt = {}; PEN.prevEu = {};
     if (mapOpen) finishClose();
     KAR.prevY = null;
     if (ZUSTAND.kameraFolgt) return;   // applyState setzt gleich eine eigene Kamera
-    if (ep === 'ming') fly(8, 82, homeAlt()); else fly(36, 62, homeAlt());
+    fly(S.blick.lat, S.blick.lng, homeAlt());
   }
   function togglePlay() {
     if (!playTimer && !darfLokal('zeit')) return;
@@ -797,7 +866,7 @@
       var t = state.year === ANTIKE_ENDE ? 1500 : teilVon(state.year).takt || segOf(state.year).takt;
       playTimer = setTimeout(function () {
         if (state.year >= YMAX) { togglePlay(); return; }
-        if (PENS.length || KOL.pens.length || ZUGFEDER.laufend.length) { step(); return; }   // erst weiter, wenn die laufenden Fahrten und Züge fertig gezeichnet sind
+        if (PENS.length || KOL.pens.length || ZUGFEDER.laufend.length || NETZFEDER.pens.length) { step(); return; }   // erst weiter, wenn die laufenden Fahrten und Züge fertig gezeichnet sind
         setYear(plusJahre(state.year, 1)); step();
       }, t);
     })();
@@ -1500,7 +1569,7 @@
     });
   }
   function vwDrehenBald() { if (!VW_DREH) VW_DREH = requestAnimationFrame(vwDrehen); }
-  function htmlEl(d) { return d.zeiten ? ortEl(d) : d.kind === 'geo' ? geoEl(d) : d.kind === 'wb' ? wbEl(d) : d.kind === 'vw' ? vwEl(d) : d.kind === 'vwstation' ? vwStationEl(d) : d.kind === 'alexstation' ? alexStationEl(d) : d.kind === 'kolschiff' ? kolSchiffEl(d) : d.kind === 'kastell' ? kastellEl(d) : d.kind === 'zhschiff' ? zhSchiffEl(d) : d.kind === 'europa' ? europaEl(d) : d.kind === 'standort' ? standortEl(d) : d.kind === 'zhflag' ? zhFlagEl(d) : d.kind === 'kontakt' ? kontaktEl(d) : d.kind === 'waren' ? warenEl(d) : battleEl(d); }
+  function htmlEl(d) { return d.zeiten ? ortEl(d) : d.kind === 'geo' ? geoEl(d) : d.kind === 'wb' ? wbEl(d) : d.kind === 'vw' ? vwEl(d) : d.kind === 'vwstation' ? vwStationEl(d) : d.kind === 'alexstation' ? alexStationEl(d) : d.kind === 'kolschiff' ? kolSchiffEl(d) : d.kind === 'kastell' ? kastellEl(d) : d.kind === 'zhschiff' ? zhSchiffEl(d) : d.kind === 'europa' ? europaEl(d) : d.kind === 'standort' ? standortEl(d) : d.kind === 'zhflag' ? zhFlagEl(d) : d.kind === 'kontakt' ? kontaktEl(d) : d.kind === 'waren' ? warenEl(d) : d.kind === 'kabeltag' ? kabelTagEl(d) : d.kind === 'netzfeder' ? netzFederEl(d) : battleEl(d); }
 
   /* ---------- Weltbilder (data/weltbilder/, build_weltbilder.py) ----------
      Die Welt, wie ein Autor oder eine Karte sie zeigt: Plinius (77 n. Chr.), Ebstorfer Weltkarte (um 1300).
@@ -2267,7 +2336,13 @@
   var NETZE = { index: null, an: {}, daten: {}, laden: {}, obj: {} };
   var DATIERUNG_TXT = { jahrgenau: 'jahrgenau (eigene Jahre je Strecke)', zeitraum: 'Zeitraum des Datensatzes (Strecken nicht einzeln datiert)',
     reisedatum: 'Reisedaten aus Reiseberichten (Monat)', modell: 'modelliert' };
-  var NETZ_GRUPPE_TK = { land: 'land', wasser: 'see', reise: 'reise' };
+  var NETZ_GRUPPE_TK = { land: 'land', wasser: 'see', reise: 'reise', kommunikation: 'komm' };
+  /* Netze mit Typen (Register: legende, z. B. Unterseekabel: Telegrafie, Telefon, Glasfaser) */
+  function netzTyp(m, l) { return m && m.legende && l ? m.legende.filter(function (t) { return t.id === l.typ; })[0] || null : null; }
+  function netzErlaubt(id) {   // Tafelbild kann die Netze im Menü einschränken (tafelbild.json → netze_verfuegbar)
+    var tb = window.CG && CG.tafelbild, v = tb && tb.netze_verfuegbar;
+    return !Array.isArray(v) || v.indexOf(id) >= 0;
+  }
   function initNetze(ix) {
     NETZE.index = ix && Array.isArray(ix.netze) ? ix : null;
     if (!NETZE.index) { $('#netzSec').hidden = true; return; }
@@ -2288,7 +2363,7 @@
         (d.orte || []).forEach(function (o) { o.netzort = true; o.netzM = m; });
         NETZE.obj[id] = obj;
         if (chip) chip.classList.remove('laedt');
-        lastKey = ''; setYear(state.year);
+        lastKey = ''; setYear(state.year); buildLanes(); netzLegende();
         return NETZE.daten[id];
       }).catch(function (e) { console.warn(e); if (chip) chip.classList.remove('laedt'); toast('Netz „' + m.name + '“ konnte nicht geladen werden.'); delete NETZE.laden[id]; return null; });
     }
@@ -2297,18 +2372,126 @@
   function netzSetzen(id, v) {
     NETZE.an[id] = v; chipSetzen('.chip.netz[data-netz="' + id + '"]', v);
     if (v) netzLaden(id);
+    if (NETZE.daten[id]) { buildLanes(); }
+    netzLegende();
+  }
+  /* Legende über der Zeitleiste für eingeschaltete Netze mit Typen (auch im Präsentationsfenster sichtbar) */
+  function netzLegende() {
+    var box = $('#netzLegende');
+    if (!box) { box = el('div', 'netz-legende'); box.id = 'netzLegende'; box.setAttribute('aria-label', 'Legende'); document.body.appendChild(box); }
+    box.innerHTML = '';
+    netzeVerfuegbar().forEach(function (m) {
+      if (!NETZE.an[m.id] || !m.legende) return;
+      var g = el('div', 'nl-gruppe'); g.appendChild(el('b', null, m.name));
+      m.legende.forEach(function (t) { var x = el('span', 'nl-typ'); x.style.setProperty('--c', t.farbe); x.appendChild(el('i')); x.appendChild(document.createTextNode(t.name)); g.appendChild(x); });
+      var b = el('span', 'nl-typ nl-blass'); b.appendChild(el('i')); b.appendChild(document.createTextNode('blass: Ende nicht belegt')); g.appendChild(b);
+      box.appendChild(g);
+    });
+    box.hidden = !box.children.length;
+  }
+  /* Meilensteine eines Netzes (Linien mit „meilenstein“), nach Jahr */
+  function netzMeilensteine(id) {
+    var d = NETZE.daten[id]; if (!d) return [];
+    return d.linien.filter(function (l) { return l.meilenstein; }).sort(function (a, b) { return a.von - b.von; });
   }
   function netzeSchluessel(y) {
     return Object.keys(NETZE.an).filter(function (id) { return NETZE.an[id] && NETZE.daten[id]; }).sort()
-      .map(function (id) { return id + Netze.schluessel(NETZE.daten[id], y); }).join(',') + state.mode;
+      .map(function (id) { return id + Netze.schluessel(NETZE.daten[id], y); }).join(',') + state.mode + '|' + netzSchildSchluessel(y);
   }
+  /* Federstrich (wie bei der Kolonisation): Linien von Netzen mit Typen (Unterseekabel), die beim Vorrücken der
+     Zeitleiste neu erscheinen, zeichnet eine Feder; an der Spitze fährt ein Schild mit Name und Jahr mit. Bei großen
+     Sprüngen (mehr als NETZFEDER.MAX neue Linien) oder „weniger Bewegung“ erscheinen sie sofort. */
+  var NETZFEDER = { prev: {}, pens: [], raf: 0, last: 0, MAX: 15 };
   function netzePaths() {
-    var y = state.year, out = [];
+    var y = state.year, out = [], jetzt = {}, neu = [];
     Object.keys(NETZE.an).forEach(function (id) {
       if (!NETZE.an[id] || !NETZE.daten[id]) return;
-      Netze.linienImJahr(NETZE.daten[id], y).forEach(function (x) { NETZE.obj[id][x.linie.id].forEach(function (o) { o.stil = x.stil; out.push(o); }); });
+      var m = netzMeta(id);
+      Netze.linienImJahr(NETZE.daten[id], y).forEach(function (x) {
+        var objs = NETZE.obj[id][x.linie.id];
+        objs.forEach(function (o) { o.stil = x.stil; out.push(o); });
+        if (m && m.legende) { var k = id + ':' + x.linie.id; jetzt[k] = 1; if (!NETZFEDER.prev[k] && NETZFEDER.prev.__) neu.push({ l: x.linie, m: m, objs: objs }); }
+      });
+    });
+    NETZFEDER.pens = NETZFEDER.pens.filter(function (q) { var k = q.m.id + ':' + q.l.id; if (jetzt[k]) return true; q.objs.forEach(function (o) { o.__pen = null; }); return false; });
+    var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (neu.length && neu.length <= NETZFEDER.MAX && !ruhig) neu.forEach(function (q) {
+      q.objs.forEach(function (o) { o.__pen = 0.00001; });
+      var p0 = q.l.teile[0][0];
+      q.tip = { kind: 'netzfeder', l: q.l, m: q.m, lng: p0[0], lat: p0[1] };
+      q.lauf = q.objs.map(function (o) { return lauf(o.pts); });
+      q.t0 = performance.now(); q.dauer = Math.min(4200, 1800 + (q.l.km || 2000) / 6);
+      NETZFEDER.pens.push(q);
+    });
+    jetzt.__ = 1; NETZFEDER.prev = jetzt;
+    if (NETZFEDER.pens.length && !NETZFEDER.raf) NETZFEDER.raf = requestAnimationFrame(netzFederFrame);
+    return out;
+  }
+  function netzFederFrame(now) {
+    if (!NETZFEDER.pens.length) { NETZFEDER.raf = 0; return; }
+    NETZFEDER.raf = requestAnimationFrame(netzFederFrame);
+    if (now - NETZFEDER.last < 40) return;
+    NETZFEDER.last = now;
+    var fertig = [];
+    NETZFEDER.pens.forEach(function (q) {
+      var t = Math.min(1, (now - q.t0) / q.dauer), f = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      q.objs.forEach(function (o) { setPen(o, f); });
+      var tip = punktBei(q.lauf[q.lauf.length - 1], f); q.tip.lng = tip[0]; q.tip.lat = tip[1];
+      if (t >= 1) fertig.push(q);
+    });
+    refreshHtml();
+    if (fertig.length) {
+      fertig.forEach(function (q) { q.objs.forEach(function (o) { o.__pen = null; }); });
+      NETZFEDER.pens = NETZFEDER.pens.filter(function (q) { return fertig.indexOf(q) < 0; });
+      if (state.epoche !== 'ming') pfadeSetzen(antikePfade(CUR_TV || tradeVisible(state.year)));   // Strichmuster zurücksetzen
+      refreshHtml();
+    }
+  }
+  function netzFedern() { return NETZFEDER.pens.map(function (q) { return q.tip; }); }
+  function netzFederEl(d) {
+    if (d.__el) return d.__el;
+    var t = netzTyp(d.m, d.l), e = el('div', 'zhschiff netzfeder'); e.style.setProperty('--c', t ? t.farbe : d.m.farbe);
+    e.appendChild(el('span', 'nf-punkt'));
+    e.appendChild(el('b', 'kol-schild', d.l.von + ' · ' + d.l.name));
+    d.__el = e; return e;
+  }
+  /* Infoschilder (wie die Waren an der Seidenstraße): die neuesten Schritte mit Kurztext – Kabel der letzten
+     NETZ_SCHILD_JAHRE Jahre, höchstens NETZ_SCHILD_MAX, Meilensteine zuerst (sonst überdecken sich die Schilder) */
+  var NETZ_SCHILD_JAHRE = 5, NETZ_SCHILD_MAX = 4;
+  function netzSchilder() {
+    var y = state.year, kand = [], out = [];
+    netzeVerfuegbar().forEach(function (m) {
+      if (!NETZE.an[m.id] || !NETZE.daten[m.id] || !m.legende) return;
+      Netze.linienImJahr(NETZE.daten[m.id], y).forEach(function (x) {
+        var l = x.linie; if (!l.kurz || x.stil !== 'aktiv' || y - l.von > NETZ_SCHILD_JAHRE) return;
+        if (NETZFEDER.pens.some(function (q) { return q.l === l; })) return;   // erst wenn die Feder fertig ist
+        kand.push({ l: l, m: m });
+      });
+    });
+    kand.sort(function (a, b) { return (!!b.l.meilenstein - !!a.l.meilenstein) || (b.l.von - a.l.von); });
+    kand.slice(0, NETZ_SCHILD_MAX).forEach(function (c) {
+      var l = c.l, m = c.m;
+      (function () {
+        var key = 'kabel:' + l.id;
+        if (!WTAGS[key]) {
+          var pts = dense(l.teile[0]), mid = pts[Math.floor(pts.length / 2)];
+          WTAGS[key] = { kind: 'kabeltag', l: l, m: m, lng: mid[0], lat: mid[1], seite: 'oben', pts: pts.filter(function (q, j) { return j % 2 === 0; }) };
+        }
+        out.push(WTAGS[key]);
+      })();
     });
     return out;
+  }
+  function netzSchildSchluessel(y) { return netzSchilder().map(function (t) { return t.l.id; }).join(','); }
+  function kabelTagEl(d) {
+    if (d.__el) return d.__el;
+    var t = netzTyp(d.m, d.l), anchor = el('div', 'wanchor oben kabeltag'), e = el('div', 'wtag');
+    e.style.setProperty('--c', t ? t.farbe : d.m.farbe);
+    e.appendChild(el('b', 'kt-jahr', String(d.l.von))); e.appendChild(el('span', 'kt-text', d.l.kurz));
+    e.title = d.l.name + ' (Klick für Infos)';
+    e.addEventListener('click', function (ev) { ev.stopPropagation(); openNetzLinie(d.l, d.m); });
+    anchor.appendChild(el('i', 'wstem')); anchor.appendChild(e);
+    d.__el = anchor; return anchor;
   }
   function netzeOrte() {
     var y = state.year, out = [];
@@ -2317,9 +2500,10 @@
   }
   function netzRgba(hex, a) { var c = rgb(hex); if (state.mode === 'schem') c = c.map(function (v) { return Math.round(v * 0.45); }); return 'rgba(' + c.join(',') + ',' + a + ')'; }
   function netzLinienFarbe(d) {
-    var l = d.netzlinie, m = d.netzM, hex = m.farbe;
+    var l = d.netzlinie, m = d.netzM, hex = m.farbe, t = netzTyp(m, l);
+    if (t) hex = t.farbe;   // Farbe nach Typ (Legende)
     if (m.id === 'viatariq') hex = l.post ? '#8fc7ff' : l.hadsch ? '#9be89b' : hex;   // Post und Pilgerweg eigens gekennzeichnet
-    var a = d.stil === 'blass' ? 0.45 : d.stil === 'gereist' ? 0.6 : (m.id === 'viatariq' && !l.haupt) || m.id === 'thurayya' ? 0.62 : 0.92;
+    var a = d.stil === 'blass' ? (t ? 0.28 : 0.45) : d.stil === 'gereist' ? 0.6 : (m.id === 'viatariq' && !l.haupt) || m.id === 'thurayya' ? 0.62 : 0.92;
     return netzRgba(hex, a);
   }
   function netzUnsicher(l) { return l.lage === 'hypothetisch' || l.beleg === 'gering'; }
@@ -2327,9 +2511,10 @@
     var m = d.netzM.id;
     if (m === 'thurayya' || m === 'viatariq') return null;   // viele kurze Abschnitte: dünne Linie
     if (m === 'mongolen') return d.stil === 'aktiv' ? 2 : d.stil === 'gereist' ? 1.3 : 0.9;
+    if (d.netzM.legende) return d.stil === 'blass' ? 0.8 : 1.8;
     return m === 'petra_gaza' ? 2.2 : 1.4;
   }
-  function netzOrtFarbe(o) { return netzRgba(o.netzM.farbe, 0.95); }
+  function netzOrtFarbe(o) { return o.netzM.legende ? netzRgba('#eaf3ff', 0.95) : netzRgba(o.netzM.farbe, 0.95); }
   function netzOrtTitel(o) { return o.name + (o.zh ? ' (' + o.zh + ')' : o.ar ? ' (' + o.ar + ')' : ''); }
   function netzZeile(b, m, d) {
     row(b, 'Datierung', DATIERUNG_TXT[d.datierung.typ] + '. ' + d.datierung.text);
@@ -2340,6 +2525,7 @@
   }
   function openNetzLinie(l, m) {
     if (!darfLokal('routen')) return; INFO_NEU = { art: 'netzlinie', netz: m.id, id: l.id };
+    if (m.legende) { openNetzTypLinie(l, m); return; }
     var d = NETZE.daten[m.id];
     showInfo(function (b) {
       b.appendChild(el('div', 'tk ' + NETZ_GRUPPE_TK[m.gruppe], m.name));
@@ -2368,6 +2554,27 @@
       netzZeile(b, m, d);
     });
   }
+  /* Infokarte einer Linie mit Typ (Unterseekabel) */
+  function openNetzTypLinie(l, m) {
+    var d = NETZE.daten[m.id], t = netzTyp(m, l);
+    showInfo(function (b) {
+      var k = el('div', 'tk komm', m.name + (t ? ' · ' + t.name : '')); if (t) k.style.setProperty('--c', t.farbe); b.appendChild(k);
+      var h = el('h3', null, l.name); h.id = 'tinfoTitle'; b.appendChild(h);
+      if (l.meilenstein) b.appendChild(el('p', 'nk-meilenstein', l.meilenstein));
+      row(b, 'In Betrieb', l.ende_offen ? (l.typ === 'fiber' ? 'seit ' + l.von : 'ab ' + l.von + ' · Ende der Nutzung nicht belegt') : (l.von === l.bis ? l.von : l.von + ' bis ' + l.bis));
+      var tt = t && (d.legende || []).filter(function (x) { return x.id === t.id; })[0];   // Erklärtext steht in der Netzdatei
+      if (tt && tt.text) row(b, 'Technik', tt.text);
+      if (l.landepunkte && l.landepunkte.length) row(b, 'Landepunkte', l.landepunkte.join(' – '));
+      if (l.km) row(b, 'Länge', 'rund ' + l.km.toLocaleString('de-DE') + ' km (schematischer Verlauf)');
+      if (l.unsicher) row(b, 'Unsicher', l.notiz || 'Angaben nicht eindeutig belegt.').classList.add('twarn');
+      if (d.hinweis) row(b, 'Darstellung', d.hinweis);
+      var q = row(b, 'Belege', '');
+      (l.belege || []).forEach(function (u, i) { var a = el('a', null, decodeURIComponent(u.replace(/^.*\/wiki\//, '')).replace(/_/g, ' ')); a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (i) q.appendChild(document.createTextNode(' · ')); q.appendChild(a); });
+      if (!(l.belege || []).length) q.textContent = l.quelle || '–';
+      row(b, 'Daten', d.quelle.zitat + ' · ' + d.quelle.lizenz);
+      var x = el('button', 'small tmore', 'Alle Quellen der Netze'); x.type = 'button'; x.addEventListener('click', function () { openNetzQuellen(); }); b.appendChild(x);
+    });
+  }
   function openNetzOrt(o) {
     if (!darfLokal('routen')) return; var m = o.netzM; INFO_NEU = { art: 'netzort', netz: m.id, id: o.id };
     var d = NETZE.daten[m.id];
@@ -2378,6 +2585,7 @@
       if (o.heute && o.heute !== o.name) row(b, 'Heute', o.heute);
       if (o.region) row(b, 'Region', o.region);
       if (o.__reise) row(b, 'Station der Reise', o.__reise.reisender + ' (' + Netze.spanne(o.__reise.von, o.__reise.bis) + ')' + (o.jahr ? ', erreicht ' + o.jahr : ''));
+      else if (m.legende) row(b, 'Kabel hier', NETZE.daten[m.id].linien.filter(function (l) { return (l.landepunkte || []).indexOf(o.name) >= 0 && l.von <= state.year; }).map(function (l) { return l.name + ' (' + l.von + ')'; }).join(' · ') || '–');
       else row(b, 'Belegt für', Netze.spanne(o.von, o.bis));
       if (o.text) row(b, 'Beschreibung (aus dem Datensatz, englisch)', o.text);
       if (o.literatur) row(b, 'Forschung', o.literatur);
@@ -2680,7 +2888,8 @@
   function netzMenuBauen() {
     var box = $('#netzGruppen'); box.innerHTML = '';
     NETZE.index.gruppen.forEach(function (g) {
-      var alle = NETZE.index.netze.filter(function (n) { return n.gruppe === g.id; }), da = alle.filter(function (n) { return n.status === 'verfuegbar'; });
+      var alle = NETZE.index.netze.filter(function (n) { return n.gruppe === g.id && netzErlaubt(n.id); }), da = alle.filter(function (n) { return n.status === 'verfuegbar'; });
+      if (!da.length && window.CG && CG.tafelbild && Array.isArray(CG.tafelbild.netze_verfuegbar)) return;
       var sec = el('div', 'netz-gruppe'); sec.dataset.gruppe = g.id;
       sec.appendChild(el('h3', 'hsub-h', g.name));
       if (g.hinweis) sec.appendChild(el('p', 'hint netz-hint', g.hinweis));
@@ -2688,6 +2897,9 @@
         var b = el('button', 'chip plain netz'); b.type = 'button'; b.dataset.netz = n.id; b.setAttribute('aria-pressed', 'false');
         b.style.setProperty('--c', n.farbe); b.title = n.kurz + ' · Quelle: ' + n.quelle + ' · ' + n.lizenz;
         b.appendChild(el('i')); b.appendChild(el('span', null, n.name)); b.appendChild(el('small', null, Netze.spanne(n.von, n.bis)));
+        if (n.legende) {   // Legende am Schalter: Farben nach Typ
+          var lg = el('span', 'netz-typen'); n.legende.forEach(function (t) { var x = el('span'); x.style.setProperty('--c', t.farbe); x.title = t.name; lg.appendChild(x); }); b.appendChild(lg);
+        }
         b.addEventListener('click', function () {
           var v = !NETZE.an[n.id], o = {}; o[n.id] = v; setState({ netze: o });
           if (v && (state.year < n.von || state.year > n.bis)) {
@@ -4090,7 +4302,7 @@
       $(x[0]).addEventListener('click', function () { var o = {}; o[x[1]] = !STR_OPT[x[1]]; setState({ strassen: o }); });
     });
     $('#btnZhWaren').addEventListener('click', function () { openWaren(ZHD); });
-    $('#btnZhGo').addEventListener('click', function () { if (state.epoche !== 'ming') setYear(SEGS[1].start); else fly(8, 82, homeAlt()); });
+    $('#btnZhGo').addEventListener('click', function () { if (state.epoche !== 'ming') setYear(SEG('ming').start); else fly(8, 82, homeAlt()); });
     $('#year').addEventListener('change', function () { this.value = sliderPos(state.year); });   // Schieber im Zeitsprung einrasten
     $('#btnWaren').addEventListener('click', openWaren);
     $('#tinfoClose').addEventListener('click', closeInfo);
@@ -4499,17 +4711,33 @@
     S.teile = basis; S.b = T.a; S.bis = T.von;
   }
   /* Abschnitte außerhalb des Tafelbild-Zeitraums ausblenden; bleibt einer übrig, nimmt er die ganze Breite ein */
+  /* Tafelbild: nur Abschnitte, die sich mit dem Zeitraum überschneiden (ein Abschnitt, der genau am Rand beginnt
+     oder endet, gehört nicht dazu). Freier Modus: alle Abschnitte, lückenlos bis heute. */
   function abschnitteZuschneiden() {
-    var tb = window.CG && CG.tafelbild, z = tb && tb.zeitraum; if (!z) return;
-    YMIN = Math.max(YMIN, z.von); YMAX = Math.min(YMAX, z.bis);
-    SEGS.forEach(function (S) { S.aus = S.bis < z.von || S.von > z.bis; });
-    var sichtbar = SEGS.filter(function (S) { return !S.aus; });
-    if (sichtbar.length !== 1) return;
-    var S = sichtbar[0], a0 = S.a, b0 = S.b, f = function (x) { return (x - a0) / (b0 - a0); };
-    (S.teile || []).forEach(function (t) { t.a = f(t.a); t.b = f(t.b); });
-    S.a = 0; S.b = 1;
-    SEGS.forEach(function (T) { if (T.aus) { T.a = T.b = T === SEGS[0] ? 0 : 1; } });
-    if (state.year < YMIN || state.year > YMAX) { state.year = S.start; if (S.ep !== state.epoche) ZUSTAND.kameraFolgt = true; }   // Startansicht kommt vom Tafelbild
+    var tb = window.CG && CG.tafelbild, z = tb && tb.zeitraum;
+    if (z) {
+      YMIN = Math.max(YMIN, z.von); YMAX = Math.min(YMAX, z.bis);
+      SEGS.forEach(function (S) { S.aus = !(S.von < z.bis && S.bis > z.von); });
+      if (!sichtbareSegs().length) SEGS.forEach(function (S) { S.aus = S !== segOfAlle(z.von); });   // Zeitraum aus einem Grenzjahr
+    }
+    anordnen();
+    if (z && (state.year < YMIN || state.year > YMAX)) {   // Startansicht kommt vom Tafelbild
+      var S = segOf(YMIN); state.year = Math.max(YMIN, Math.min(YMAX, S.start));
+      if (S.ep !== state.epoche) ZUSTAND.kameraFolgt = true;
+    }
+  }
+  function segOfAlle(y) { return SEGS.filter(function (S) { return y >= S.von && y <= S.bis; })[0] || SEGS[0]; }
+  /* Sichtbare Abschnitte nach ihrem Gewicht über die Leistenbreite verteilen; ein einzelner nimmt die ganze Breite.
+     Teile innerhalb eines Abschnitts (frühe Hochkulturen, Mittelalter) behalten ihr Verhältnis. */
+  function anordnen() {
+    var V = sichtbareSegs(), summe = V.reduce(function (s, S) { return s + S.gewicht; }, 0), x = 0;
+    V.forEach(function (S, i) {
+      var a0 = S.a, b0 = S.b, a = x, b = i === V.length - 1 ? 1 : x + S.gewicht / summe;
+      if (S.teile && b0 > a0) S.teile.forEach(function (t) { t.a = a + (t.a - a0) / (b0 - a0) * (b - a); t.b = a + (t.b - a0) / (b0 - a0) * (b - a); });
+      S.a = a; S.b = b; x = b;
+    });
+    var V0 = V[0], Vn = V[V.length - 1];
+    SEGS.forEach(function (T) { if (T.aus) T.a = T.b = T.bis <= V0.von ? 0 : T.von >= Vn.bis ? 1 : V0.b; });
   }
 
   /* ---------- Tafelbild anwenden (js/tafelbild.js → window.CG.tafelbild) ----------
@@ -4556,6 +4784,10 @@
     if (Array.isArray(ev)) Object.keys(EBENEN_SEL).forEach(function (k) { if (ev.indexOf(k) < 0) { var b = $(EBENEN_SEL[k]); if (b) b.hidden = true; } });
     if (Array.isArray(ev) && ev.indexOf('zh') < 0) $('.zh-block').hidden = true;
     if (Array.isArray(ev) && ev.indexOf('limes') < 0) $('#limesLeg').hidden = true;
+    // Abschnitte, die das Tafelbild gar nicht anbietet, ganz ausblenden (statt leerer Überschriften)
+    if (Array.isArray(ev) && ev.indexOf('handel') < 0) $('#handelSec').hidden = true;
+    if (Array.isArray(rv) && !DATA.reihen.some(function (r) { return rv.indexOf(r) >= 0; })) $('.ps-reiche').hidden = true;
+    if (Array.isArray(tb.netze_verfuegbar) && $('#netzBox')) $('#netzBox').open = true;   // eigene Netz-Auswahl: Menü gleich offen
     // Fokuspunkte → Knöpfe im Menü
     var box = $('#fokusBtns'); box.innerHTML = '';
     (tb.fokuspunkte || []).forEach(function (f) {
@@ -4762,7 +4994,7 @@
     DATA.reihen.forEach(function (r) { EVENTS[r].sort(function (a, b) { return a.jahr - b.jahr; }); });
     // MITTEL: Reich hat Gebiete nach 480. Ohne durchgehendes Mittelalter (Tafelbilder) zählen nur Gebiete, die in den
     // Abschnitt ab 1400 hineinreichen (auch wenn sie früher beginnen, z. B. die Mamluken seit 1250).
-    DATA.regionen.forEach(function (f) { BYID[f.properties.id] = f; if (f.properties.bis > SEGS[1].von || (MA_DURCHGEHEND && f.properties.bis > ANTIKE_ENDE + 1)) MITTEL[f.properties.reich] = 1; });
+    DATA.regionen.forEach(function (f) { BYID[f.properties.id] = f; if (f.properties.bis > SEG('ming').von || (MA_DURCHGEHEND && f.properties.bis > ANTIKE_ENDE + 1)) MITTEL[f.properties.reich] = 1; });
     (DATA.wanderungen || []).forEach(function (w, i) { w.__lauf = lauf(w.pfad); vwVorbereiten(w, i); });
     alexVorbereiten();
     initGlobe(); buildChips(); buildTicks(); buildLanes(); bind(); wbRolleBinden(); lastKey = ''; setYear(state.year);

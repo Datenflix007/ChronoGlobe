@@ -38,6 +38,7 @@ Ein Tafelbild ist ein Ordner `tafelbilder/<id>/`. Er legt fest, was vom Kern (Gl
 | `ebenen` | ja | `{ verfuegbar: "alle" \| [ebenen], aktiv: { ebene: true/false } }`, siehe unten |
 | `fokuspunkte` | ja | Liste `{ id, name, knopf, lat, lng, alt, jahr?, filter? }` |
 | `lehrerhinweise` | nein | `{ ordner, reiter: [{ id, titel, datei }] }`; fehlt das Feld, gibt es keinen Knopf „Lehrerhinweise“ |
+| `netze_verfuegbar` | nein | Liste von Netz-ids (`data/netze/index.json`), z. B. `["kabel"]`: Nur diese Netze stehen im Menü „Handels- und Verkehrsnetze“. Dafür muss `ebenen.verfuegbar` `"netze"` enthalten. |
 | `schueler_ui` | nein | Voreinstellung „Schüleransicht anpassen“ für Live-Sessions, z. B. `{ "ebenen": true, "infokarten": false }`. Schlüssel: `reiche`, `ebenen`, `suche` (Standard `false`), `spuren`, `infokarten` (Standard `true`); siehe `docs/ARCHITEKTUR.md` |
 | `daten` | nein | Daten-Overlays, siehe unten |
 
@@ -81,4 +82,4 @@ Neue Texte und Belege folgen den Grundregeln in `docs/GRUNDREGELN.md`.
 ## Was ein Tafelbild nicht kann
 
 - **Eigenes JavaScript:** Neue Funktionen gehören in den Kern und müssen dann für alle Tafelbilder funktionieren (`CLAUDE.md`).
-- **Andere Abschnitte der Zeitleiste:** Die Abschnitte stehen im Kern (`SEGS` in `js/app.js`). `zeitraum` begrenzt nur die wählbaren Jahre.
+- **Andere Abschnitte der Zeitleiste:** Die Abschnitte stehen im Kern (`SEGS` in `js/app.js`): Antike, Spätmittelalter (1400–1453), Frühe Neuzeit (1453–1850) und Moderne (1850–heute). `zeitraum` wählt daraus die passenden Abschnitte aus und begrenzt die wählbaren Jahre.

@@ -15,7 +15,8 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else None
 U = 'http://localhost:8765/'
 T = '__tafelbild'
 ok, fehl = 0, 0
-ALLE = ['petra_gaza', 'tang', 'viatariq', 'thurayya', 'mongolen']
+ALLE = ['petra_gaza', 'tang', 'viatariq', 'thurayya', 'mongolen']   # Netze der Vormoderne (hier eingeschaltet)
+MODERN = ['kabel']   # Unterseekabel (Gruppe Kommunikation, eigener Test: tests/test_kabel_browser.py); bleibt hier aus
 ERWARTET = {-300: ['petra_gaza'], 100: ['petra_gaza'], 430: [], 700: ['tang', 'viatariq'], 850: ['tang', 'thurayya', 'viatariq'],
             1050: ['viatariq'], 1250: ['mongolen', 'viatariq'], 1350: ['mongolen', 'viatariq'], 1440: ['viatariq']}
 
@@ -35,6 +36,19 @@ def serve(route):
 
 def netze_sichtbar(pg):
     return pg.evaluate("[...new Set(ChronoGlobe.globe.pathsData().filter(d => d.netzlinie).map(d => d.netzM.id))].sort()")
+
+
+def stabil(pg, ms=8000):
+    """Zustand der übrigen Ebenen, sobald er sich eine Sekunde lang nicht mehr ändert (Nachladen braucht unterschiedlich lange)."""
+    alt, gleich_seit, t = None, 0, 0
+    while t < ms:
+        z = andere(pg)
+        if z == alt:
+            gleich_seit += 250
+            if gleich_seit >= 1000: return z
+        else: alt, gleich_seit = z, 0
+        pg.wait_for_timeout(250); t += 250
+    return alt
 
 
 def andere(pg):
@@ -59,11 +73,11 @@ with sync_playwright() as p:
     pg.evaluate(T + ".setYear(700); 0")
     check('2. Jahr 700 ist einstellbar (keine Lücke 480–1400)', pg.evaluate(T + '.state.year') == 700)
     chips = pg.evaluate("[...document.querySelectorAll('.chip.netz')].map(e => e.dataset.netz)")
-    check('3. Menü: fünf Netze in Gruppen, aufklappbar', sorted(chips) == sorted(ALLE) and pg.evaluate("!!document.querySelector('#netzBox summary')"), ','.join(chips))
+    check('3. Menü: alle Netze in Gruppen, aufklappbar', sorted(chips) == sorted(ALLE + MODERN) and pg.evaluate("!!document.querySelector('#netzBox summary')"), ','.join(chips))
     check('3b. Reiseberichte in eigener Gruppe', pg.evaluate("!!document.querySelector('.netz-gruppe[data-gruppe=\"reise\"] .chip.netz[data-netz=\"mongolen\"]')"))
 
     pg.evaluate(T + ".setYear(100); " + T + ".applyState({handel:{on:true, strassen:true, schiff:true}, globus:{limes:true}}); 0"); pg.wait_for_timeout(500)
-    vorher = andere(pg)
+    vorher = stabil(pg)   # warten, bis Straßen, ORBIS und Limes fertig geladen sind (statt fester Wartezeit)
     pg.evaluate("document.querySelector('#netzBox').open = true; 0")
     for n in ALLE: pg.click('.chip.netz[data-netz="%s"]' % n); pg.wait_for_timeout(150)
     pg.evaluate(T + ".setYear(100); 0"); pg.wait_for_timeout(1500)
@@ -78,7 +92,7 @@ with sync_playwright() as p:
         if OUT and y in (850, 1250, 1440): pg.screenshot(path=os.path.join(OUT, 'netze_%d.png' % y))
 
     st = pg.evaluate("ChronoGlobe.getState().netze")
-    check('8. getState enthält die Netze', st == {n: True for n in ALLE}, str(st))
+    check('8. getState enthält die Netze', st == dict({n: True for n in ALLE}, **{n: False for n in MODERN}), str(st))
     pg.evaluate("ChronoGlobe.applyState({netze:{tang:false, thurayya:false}, jahr:850}, {quelle:'lehrer'}); 0"); pg.wait_for_timeout(300)
     check('9. applyState schaltet Netze (Live-Session)', netze_sichtbar(pg) == ['viatariq'] and pg.evaluate("document.querySelector('.chip.netz[data-netz=\"tang\"]').getAttribute('aria-pressed')") == 'false')
 

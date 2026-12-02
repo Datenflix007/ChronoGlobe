@@ -4,3 +4,6 @@ quellen/lokal/
 # Python-Zwischendateien
 __pycache__/
 *.pyc
+
+# Rohdaten zum Prüfen und Konvertieren (Lizenz teils ungeklärt, nicht veröffentlichen; siehe docs/KABEL.md)
+rohdaten/
