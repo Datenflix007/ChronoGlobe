@@ -50,6 +50,29 @@
   function regionsAt(r, y) {
     return DATA.regionen.filter(function (f) { var p = f.properties; return p.reich === r && p.von <= y && y < p.bis; });
   }
+  /* ---------- Reichsflächen erst laden, wenn sie sichtbar sind ----------
+     Beim Start kommen die Reichsdaten ohne Flächen (data/kern/, tools/geometrie_teilen.py): Namen, Jahre, Ereignisse
+     und Orte reichen für Zeitleiste, Menü und Suche. Die Flächen eines Reichs (data/geo/<reich>.json) lädt die App erst,
+     wenn das Reich eingeschaltet ist und im eingestellten Jahr Gebiete hat, oder wenn seine Karte geöffnet wird.
+     Bis dahin ist f.geometry null: Globus und Karte lassen solche Flächen aus und zeichnen nach dem Laden neu.
+     Flächen aus Tafelbild-Daten bringen ihre Geometrie selbst mit. */
+  var FLAECHEN_LADEN = {};   // Reich → Promise (läuft oder fertig)
+  function ohneGeometrie(f) { return !f.geometry; }
+  function geometrieLaden(r) {
+    if (FLAECHEN_LADEN[r]) return FLAECHEN_LADEN[r];
+    if (!DATA.regionen.some(function (f) { return f.properties.reich === r && ohneGeometrie(f); })) return (FLAECHEN_LADEN[r] = Promise.resolve());
+    FLAECHEN_LADEN[r] = load('data/geo/' + r + '.json').then(function (g) {
+      DATA.regionen.forEach(function (f) { if (f.properties.reich === r && ohneGeometrie(f) && g[f.properties.id]) f.geometry = g[f.properties.id]; });
+    }, function (e) { console.warn(e); });   // fehlt die Datei: Reich ohne Flächen (kein erneuter Versuch, sonst Endlosschleife)
+    return FLAECHEN_LADEN[r];
+  }
+  /* Fehlende Flächen der sichtbaren Reiche laden und danach neu zeichnen (aus refreshGlobe) */
+  function geometrienNachladen() {
+    var offen = DATA.reihen.filter(function (r) { return state.on[r] && !FLAECHEN_LADEN[r] && regionsAt(r, state.year).some(ohneGeometrie); });
+    if (!offen.length) return;
+    Promise.all(offen.map(geometrieLaden)).then(function () { lastKey = ''; lastStrKey = ''; setYear(state.year); });
+  }
+  function mitGeometrie(polys) { return polys.filter(function (f) { return !ohneGeometrie(f); }); }
   function activeEvent(r, y) {
     if (!exists(r, y) || !regionsAt(r, y).length) return null;
     var cur = null;
@@ -72,7 +95,7 @@
               → 4k-Texturen, Kacheln nur bis Stufe 7, kein Sternenhimmel und kein Relief, Pixeldichte höchstens 1,5,
                 Ebenen erst beim Einschalten laden
      mittel:  Tablets und schwächere Rechner → 8k-Texturen (falls die Grafik sie kann), Pixeldichte höchstens 2
-     hoch:    Laptop/PC → alles; ausgeschaltete Ebenen werden nach dem Start im Hintergrund vorgeladen
+     hoch:    Laptop/PC → alles (Ebenen und Reichsflächen lädt jedes Profil erst, wenn sie eingeschaltet werden)
      Erzwingen: app.html?detail=niedrig|mittel|hoch (merkt sich das Gerät in localStorage, ?detail=auto setzt zurück).
      Das Profil gehört zum Gerät, nicht zum Unterrichtszustand: es steht bewusst nicht in getState. */
   var GERAET = (function () {
@@ -95,8 +118,7 @@
       kachelMax: stufe === 'niedrig' ? 7 : 8,
       himmel: stufe !== 'niedrig',
       relief: stufe !== 'niedrig',
-      pixel: stufe === 'niedrig' ? 1.5 : stufe === 'mittel' ? 2 : 3,
-      vorladen: stufe === 'hoch'
+      pixel: stufe === 'niedrig' ? 1.5 : stufe === 'mittel' ? 2 : 3
     };
   })();
   document.documentElement.setAttribute('data-detail', GERAET.stufe);
@@ -108,21 +130,45 @@
   function flugDauer(ms) { return RUHIG.matches ? 0 : ms; }
 
   /* ---------- Globus ---------- */
-  /* Schematische Ansicht: fertige Textur (img/earth-schematic.png, erzeugt mit build_schema_textur.py aus Natural Earth).
+  /* Grundtexturen liegen als WebP in img/ (deutlich kleiner). Browser ohne WebP (Safari < 14) bekommen die
+     ursprünglichen JPG/PNG aus img/fallback/ (nicht im Offline-Paket, siehe tools/version_setzen.py). */
+  function texturPfad(name, altEndung) { return WEBP ? 'img/' + name + '.webp' : 'img/fallback/' + name + altEndung; }
+  /* Schematische Ansicht: fertige Textur (img/earth-schematic.webp, erzeugt mit build_schema_textur.py aus Natural Earth).
      Früher wurde das ganze Festland als ein riesiges 3D-Polygon gezeichnet; das ergab Risse und Flackern. */
-  var SCHEM_URL = 'img/earth-schematic.png', LANDF = null;
+  var LANDF = null;
   function kann8k() {
     if (!GERAET.textur8k) return false;
     var max = 0; try { max = globe.renderer().capabilities.maxTextureSize; } catch (e) {}
     return max >= 8192;
   }
-  function schemTexture() {   // 8192er-Fassung aus Natural Earth 1:10 Mio. (build_schema_kacheln.py), sonst die alte 4096er
-    return kann8k() ? 'img/earth-schematic-8k.png' : SCHEM_URL;
+  /* Texturen in Stufen: Solange das große Bild noch lädt, zeigt der Globus eine kleine Vorschau. Das große Bild lädt
+     im Hintergrund und ersetzt die Vorschau, sobald es vollständig da ist (danach kommt es aus dem Browser-Cache).
+     crossOrigin wie beim Textur-Lader von three.js, damit der Browser dieselbe Anfrage wiederverwendet. */
+  var TEX = { fertig: {}, laeuft: {} };
+  function texturStufen(vorschau, ziel, ansicht) {
+    if (TEX.fertig[ziel] || !vorschau || vorschau === ziel) return ziel;
+    if (!TEX.laeuft[ziel]) {
+      var bild = TEX.laeuft[ziel] = new Image();
+      bild.crossOrigin = 'anonymous';
+      bild.onload = function () {
+        TEX.fertig[ziel] = true;
+        if (globe && state.mode === ansicht && globe.globeImageUrl() === vorschau) { globe.globeImageUrl(ziel); scharfStellen(ziel); }
+      };
+      bild.onerror = function () { TEX.fertig[ziel] = true; };   // dann eben direkt (three.js meldet den Fehler)
+      bild.src = ziel;
+    }
+    return vorschau;
+  }
+  function schemTexture() {   // 8192er-Fassung aus Natural Earth 1:10 Mio. (build_schema_kacheln.py), vorher die 4096er
+    var klein = texturPfad('earth-schematic', '.png');
+    return kann8k() ? texturStufen(klein, texturPfad('earth-schematic-8k', '.png'), 'schem') : klein;
   }
   /* Satellitenbild: NASA Blue Marble Next Generation (Juli 2004) in 8192×4096. Geräte, deren Grafikkarte
-     so große Texturen nicht kann (manche ältere Tablets), und Geräte im Profil „niedrig“ bekommen die 4096er-Fassung. */
+     so große Texturen nicht kann (manche ältere Tablets), und Geräte im Profil „niedrig“ bekommen die 4096er-Fassung.
+     Zuerst erscheint die 2048er-Vorschau (~150 KB), damit der Globus sofort sichtbar ist. */
   function satTexture() {
-    return kann8k() ? 'img/earth-blue-marble-8k.jpg' : 'img/earth-blue-marble.jpg';
+    var ziel = kann8k() ? texturPfad('earth-blue-marble-8k', '.jpg') : texturPfad('earth-blue-marble', '.jpg');
+    return texturStufen(WEBP ? 'img/earth-blue-marble-2k.webp' : null, ziel, 'sat');
   }
   /* Kacheln für die Nahansicht, Stufe 6 weltweit bis ±72°, Stufen 7–8 nur in der Region Europa–China:
      Satellit: img/tiles (build_kacheln.py, NASA Blue Marble Next Generation, bis 500 m/Pixel),
@@ -145,7 +191,11 @@
     t.onload = function () { if (!(t.width > 0)) webpFehlt(); };
     t.onerror = webpFehlt;
     t.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA';
-    function webpFehlt() { WEBP = false; if (globe && KACHELN.te) { KACHELN.an = null; kachelnPruefen(); } }
+    function webpFehlt() {
+      WEBP = false;
+      if (globe) texturenSetzen();   // Grundtexturen aus img/fallback/
+      if (globe && KACHELN.te) { KACHELN.an = null; kachelnPruefen(); }
+    }
   })();
   function kachelUrl(x, y, z) {
     if (z < KACHELN.min) return 'data:,';
@@ -263,9 +313,9 @@
     d.__el = bel; return bel;
   }
   function refreshGlobe() {
-    ebenenNachladen();
+    ebenenNachladen(); geometrienNachladen();
     if (state.epoche === 'ming') { refreshGlobeMing(); return; }
-    var polys = visiblePolys(), now = Date.now();
+    var polys = mitGeometrie(visiblePolys()), now = Date.now();
     if (prevVis) polys.forEach(function (f) { if (f.properties.id !== undefined && !prevVis.has(f)) f.__flash = now; });
     prevVis = new Set(polys);
     globe.polygonsData(polys);
@@ -279,18 +329,25 @@
     clearTimeout(flashTimer);
     flashTimer = setTimeout(function () { globe.polygonCapColor(capColor); }, 1350);
   }
-  function applyMode() {
+  /* Texturen, Hintergrund und Atmosphäre der Ansicht: braucht keine Daten, läuft deshalb schon beim Anlegen des Globus.
+     Gleiche Adresse wie bisher = globe.gl lädt nichts neu. */
+  function texturenSetzen() {
     var sat = state.mode === 'sat';
     var tex = sat ? satTexture() : schemTexture();
-    globe.globeImageUrl(tex);
-    scharfStellen(tex);
-    KACHELN.an = null; kachelnPruefen();
-    globe.bumpImageUrl(sat && GERAET.relief ? 'img/earth-topology.jpg' : '');
-    globe.backgroundImageUrl(sat && GERAET.himmel ? 'img/night-sky.jpg' : '');
+    if (globe.globeImageUrl() !== tex) { globe.globeImageUrl(tex); scharfStellen(tex); }
+    var relief = sat && GERAET.relief ? texturPfad('earth-topology', '.jpg') : '';
+    var himmel = sat && GERAET.himmel ? texturPfad('night-sky', '.jpg') : '';
+    if (globe.bumpImageUrl() !== relief) globe.bumpImageUrl(relief);
+    if (globe.backgroundImageUrl() !== himmel) globe.backgroundImageUrl(himmel);
     globe.backgroundColor(sat ? '#000010' : '#14202e');
     globe.showAtmosphere(true);
     globe.atmosphereColor(sat ? '#6fb1ff' : '#9fd0ee');
     globe.atmosphereAltitude(sat ? 0.17 : 0.09);
+  }
+  function applyMode() {
+    var sat = state.mode === 'sat';
+    texturenSetzen();
+    KACHELN.an = null; kachelnPruefen();
     $('#modeSat').classList.toggle('on', sat); $('#modeSat').setAttribute('aria-pressed', sat);
     $('#modeSchem').classList.toggle('on', !sat); $('#modeSchem').setAttribute('aria-pressed', !sat);
     globe.pathColor(pathColor).labelColor(labelColor);   // Handelsfarben an Hintergrund anpassen
@@ -325,10 +382,25 @@
     return mix(M(d.reich).farbe, '#ffffff', 0.7);
   }
   function labelIsTrade(d) { return d.kind === 'handel' || d.kind === 'zhhafen' || d.kind === 'karawane'; }
-  function initGlobe() {
-    LANDF = { type: 'Feature', properties: { kind: 'land' }, geometry: LAND.geometry };
+  /* Globus sofort anlegen, noch bevor die Daten da sind: Texturen und Sternenhimmel laden so parallel zu den
+     JSON-Dateien, und der Globus ist früher zu sehen. Alles, was Daten braucht, richtet initGlobe() danach ein. */
+  function globusAnlegen() {
     globe = Globe()($('#globe'))
-      .width(window.innerWidth).height(window.innerHeight)
+      .width(window.innerWidth).height(window.innerHeight);
+    // Pixeldichte begrenzen: Smartphones mit 3-facher Dichte müssten sonst neunmal so viele Bildpunkte rechnen
+    try { globe.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, GERAET.pixel)); } catch (e) {}
+    var c = globe.controls();
+    c.autoRotate = drehenAn(); c.autoRotateSpeed = 0.35;
+    c.minDistance = 106; c.maxDistance = 520;   // nah heran: dort greifen die 500-m-Kacheln
+    c.zoomSpeed = 0.9; c.enablePan = false;
+    globe.pointOfView({ lat: 36, lng: 62, altitude: homeAlt() }, 0);
+    texturenSetzen();
+    function sizeGlobe() { var g = $('#globe'); globe.width(g.clientWidth || window.innerWidth).height(g.clientHeight || window.innerHeight); }
+    window.addEventListener('resize', sizeGlobe);
+    if (window.ResizeObserver) new ResizeObserver(sizeGlobe).observe($('#globe'));
+  }
+  function initGlobe() {
+    globe
       .polygonGeoJsonGeometry(function (f) { return f.geometry; })
       .polygonCapColor(capColor)
       .polygonSideColor(function (f) { return f.properties.kind === 'land' ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,0.15)'; })
@@ -347,8 +419,6 @@
         t.appendChild(document.createTextNode((d.kind === 'karawane' ? d.hinweis : d.vermittler) + ' · Klick für Infos')); return t.outerHTML;
       })
       .htmlLat('lat').htmlLng('lng').htmlAltitude(function (d) { return d.zeiten ? 0.0013 : d.kind === 'waren' ? 0.0015 : 0.0016; }).htmlElement(htmlEl).htmlTransitionDuration(0);
-    // Pixeldichte begrenzen: Smartphones mit 3-facher Dichte müssten sonst neunmal so viele Bildpunkte rechnen
-    try { globe.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, GERAET.pixel)); } catch (e) {}
     initTradeGlobe();
     globe.pointLat('lat').pointLng('lng').pointAltitude(0.0025).pointResolution(10).pointsTransitionDuration(0)
       .pointRadius(function (s) { if (s.kolort) return 0.09; if (s.themaort) return (s.themaM.punkt || 0.13) * (s.o.groesse ? 0.7 + s.o.groesse * 0.16 : 1);   // Index-Feld „punkt“, Objekt-Feld „groesse“ (1–5)
@@ -361,21 +431,16 @@
         t.appendChild(el('b', null, s.py + ' (' + s.zh + ')')); t.appendChild(el('br'));
         t.appendChild(document.createTextNode(s.typ + ' · Seidenstraße der Han · Klick für Infos')); return t.outerHTML; })
       .onPointClick(function (s) { if (s && s.kolort) openKolonie(s.z); else if (s && s.themaort) openThemaObjekt(s.o, s.themaM); else if (s && s.hanstation) openHanStation(s); else if (s && s.netzort) openNetzOrt(s); });
+    globe.controls().addEventListener('start', kameraStromStopp);   // selbst drehen/zoomen: Wiedergabe der Lehrerkamera anhalten
     globe.controls().addEventListener('change', scheduleTagSides);
     globe.controls().addEventListener('change', karDrawSoon);
     globe.controls().addEventListener('change', zoomPruefen);
     globe.controls().addEventListener('change', vwDrehenBald);
     setInterval(function () { if (!document.hidden) zoomPruefen(); }, 500);   // Kameraflüge (pointOfView) melden kein 'change'; im Hintergrund-Tab ruhen
     window.addEventListener('resize', scheduleTagSides);
-    var c = globe.controls();
-    c.autoRotate = drehenAn(); c.autoRotateSpeed = 0.35;
-    c.minDistance = 106; c.maxDistance = 520;   // nah heran: dort greifen die 500-m-Kacheln
-    c.zoomSpeed = 0.9; c.enablePan = false;
-    globe.pointOfView({ lat: 36, lng: 62, altitude: homeAlt() }, 0);
+    globe.controls().autoRotate = drehenAn();
+    globe.pointOfView({ lat: 36, lng: 62, altitude: homeAlt() }, 0);   // wie bisher: Ausgangsblick, sobald die Daten da sind
     applyMode();
-    function sizeGlobe() { var g = $('#globe'); globe.width(g.clientWidth || window.innerWidth).height(g.clientHeight || window.innerHeight); }
-    window.addEventListener('resize', sizeGlobe);
-    if (window.ResizeObserver) new ResizeObserver(sizeGlobe).observe($('#globe'));
 
     // Klick auf eine Reichsfläche => Schriftrolle dieses Reichs entrollen
     globe.onPolygonClick(function (f) { var p = f && f.properties; if (p && p.reich && hatRolle(p.reich)) openMap(p.reich); });
@@ -745,11 +810,13 @@
   function rahmen(r) {
     if (M(r).rahmen) return M(r).rahmen;
     if (RAHMEN[r]) return RAHMEN[r];
-    var z = M(r).zentrum, feats = DATA.regionen.filter(function (f) { return f.properties.reich === r; });
+    var z = M(r).zentrum, alle = DATA.regionen.filter(function (f) { return f.properties.reich === r; }), feats = mitGeometrie(alle);
     var bb = feats.length ? d3.geoBounds({ type: 'FeatureCollection', features: feats }) : [[z[0] - 10, z[1] - 8], [z[0] + 10, z[1] + 8]];
     var w = bb[0][0], s = bb[0][1], e = bb[1][0], n = bb[1][1];
     var dx = Math.max(6, (e - w) * 0.22), dy = Math.max(5, (n - s) * 0.22);
-    return (RAHMEN[r] = [w - dx, Math.max(-60, s - dy), e + dx, Math.min(75, n + dy)]);
+    var b = [w - dx, Math.max(-60, s - dy), e + dx, Math.min(75, n + dy)];
+    if (feats.length === alle.length) RAHMEN[r] = b;   // erst merken, wenn alle Flächen geladen sind (drawMap lädt nach)
+    return b;
   }
   function makeProj(r) {
     var b = rahmen(r), w = b[0], s = b[1], e = b[2], n = b[3], p;
@@ -821,6 +888,13 @@
 
   function drawMap(r, soft) {
     var svg = d3.select('#flat'), y = state.year;
+    // Flächen des Reichs (alle Jahre, für den Ausschnitt) und der eingeblendeten Nachbarn: fehlen sie noch, jetzt
+    // zeichnen (ohne sie) und nach dem Laden noch einmal
+    var fehlt = DATA.reihen.filter(function (k) {
+      return !FLAECHEN_LADEN[k] && (k === r ? DATA.regionen.some(function (f) { return f.properties.reich === k && ohneGeometrie(f); })
+        : state.on[k] && regionsAt(k, y).some(ohneGeometrie));
+    });
+    if (fehlt.length) Promise.all(fehlt.map(geometrieLaden)).then(function () { if (mapOpen && mapReich === r) drawMap(r, true); });
     var ev = activeEvent(r, y), own = regionsAt(r, y);
     var proj = makeProj(r), path = d3.geoPath(proj);
     svg.selectAll('*').remove();
@@ -836,11 +910,14 @@
 
     svg.append('rect').attr('width', W).attr('height', H).attr('fill', 'url(#sea)');
     svg.append('path').attr('d', path(d3.geoGraticule().step([10, 10])())).attr('fill', 'none').attr('stroke', 'rgba(70,90,95,.28)').attr('stroke-width', 0.7);
-    svg.append('path').attr('d', path(LAND_FLAT[r] || LAND)).attr('fill', '#efe3c2').attr('stroke', '#8d7b57').attr('stroke-width', 1.1).attr('stroke-linejoin', 'round');
+    var landFlach = LAND_FLAT[r] || LAND;
+    if (landFlach) svg.append('path').attr('d', path(landFlach)).attr('fill', '#efe3c2').attr('stroke', '#8d7b57').attr('stroke-width', 1.1).attr('stroke-linejoin', 'round');
+    else LAND_P.then(function () { if (mapOpen && mapReich === r) drawMap(r, true); });   // Küsten kommen noch (landLaden)
 
     // Regionen: eigene + eingeblendete Nachbarn
     var feats = [];
     DATA.reihen.forEach(function (k) { if (k === r || state.on[k]) feats.push.apply(feats, regionsAt(k, y)); });
+    feats = mitGeometrie(feats);   // noch nicht geladene Flächen folgen (siehe oben)
     var nowIds = {}, inView = {};
     feats.forEach(function (ft) {
       nowIds[ft.properties.id] = ft;
@@ -1964,8 +2041,7 @@
 
   /* ---------- Große Ebenen erst bei Bedarf laden ----------
      Römerstraßen (1,2 MB), ORBIS, Han-Seidenstraße und Limes sind beim Start meist aus. Sie werden geladen, sobald
-     sie eingeschaltet oder ihre Infofenster geöffnet werden; im Profil „hoch“ zusätzlich kurz nach dem Start im
-     Hintergrund. Bis dahin sind STRASSEN/ORBIS/HANSEIDE/LIMES null (alle Zeichenfunktionen kommen damit zurecht). */
+     sie eingeschaltet oder ihre Infofenster geöffnet werden (in keinem Profil vorab im Hintergrund). Bis dahin sind STRASSEN/ORBIS/HANSEIDE/LIMES null (alle Zeichenfunktionen kommen damit zurecht). */
   var NACHLADEN = {
     strassen: { schl: 'roemerstrassen', url: 'data/roemerstrassen.json', noetig: function () { return TRADE.strassen; },
       fertig: function (d) {
@@ -1990,10 +2066,6 @@
   function ebeneGeladen(k) { return !!NACHLADEN[k].geladen; }
   function ebenenNachladen() {
     Object.keys(NACHLADEN).forEach(function (k) { if (!NACHLADEN[k].p && NACHLADEN[k].noetig()) ebeneLaden(k); });
-  }
-  function ebenenVorladen() {   // Profil „hoch“: ausgeschaltete Ebenen in Leerlaufzeit nachladen, damit das Einschalten sofort wirkt
-    var los = function () { Object.keys(NACHLADEN).forEach(ebeneLaden); };
-    if (window.requestIdleCallback) requestIdleCallback(los, { timeout: 2500 }); else setTimeout(los, 1500);
   }
 
   /* ---------- Layer „Schiffsverkehr (ORBIS)“: Küste, Hochsee, Fähren, Flüsse (data/orbis_schiff.json, build_orbis.py) ----------
@@ -2832,6 +2904,7 @@
       b.appendChild(bar); b.appendChild(inhalt);
       function zeichne() { inhalt.innerHTML = ''; Texte.render(inhalt, T, LIT, { land: LANDF, handel: HANDEL, zhenghe: ZHD }, { niveau: TX_NIV }); }
       zeichne();
+      if (!LANDF) LAND_P.then(function () { if (inhalt.isConnected) zeichne(); });   // Küsten der Textkarte kommen noch
     });
   }
   function textBtn(b, id) {
@@ -3539,7 +3612,7 @@
     globe.pointsData(netzeOrte().concat(themenOrte()));
     var zv = CUR_ZV || zhVisible(state.year);
     CUR_TV = { routes: [], parts: zv.aktiv.map(function (v) { return v.__p; }), places: [], kontakte: [], kar: { list: [] }, key: '' };
-    globe.polygonsData(visiblePolys().concat(mingAn() ? ZHD.ming.regionen.filter(function (f) { return f.properties.von <= state.year && state.year < f.properties.bis; }) : []));
+    globe.polygonsData(mitGeometrie(visiblePolys()).concat(mingAn() ? ZHD.ming.regionen.filter(function (f) { return f.properties.von <= state.year && state.year < f.properties.bis; }) : []));
     zhAnimPruefen(zv);
     refreshLabels();
     globe.htmlElementsData(zhHtml(zv));
@@ -4151,8 +4224,56 @@
       zeichnung: stiftZustand()
     };
   }
+  /* ---------- Kamera der Lehrkraft gleitend abspielen (Schüleransicht in Live-Sessions) ----------
+     Die Lehreransicht sendet Kamerapositionen nur wenige Male pro Sekunde (Sendetakt, js/synctakt.js). Ein eigener
+     Kameraflug je Update bremst an jedem Update ab und fährt wieder an: Das Bild ruckelt hin und her. Stattdessen
+     wie ein Video-Puffer: Die Positionen werden mit kleinem Verzug (etwa ein Takt) abgespielt und dazwischen in jedem
+     Bild gleichmäßig verbunden. Eine gleichmäßige Drehung der Lehrkraft bleibt so auch beim Schüler gleichmäßig.
+     Zeitbasis ist der Sendezeitpunkt (kamera.zeit, Uhr der Lehrkraft); Schwankungen im Netz gleicht der Verzug aus.
+     Die Uhren müssen nicht übereinstimmen: verwendet wird nur der kleinste beobachtete Versatz. */
+  var KSTROM = { punkte: [], raf: 0, verzug: 600, versatz: null };
+  function kameraStromStopp() {
+    if (KSTROM.raf) cancelAnimationFrame(KSTROM.raf);
+    KSTROM.raf = 0; KSTROM.punkte = [];
+  }
+  function kameraStrom(k, takt) {
+    var jetzt = performance.now(), P = KSTROM.punkte;
+    // Verzug: etwas mehr als ein Takt, damit fast immer schon der nächste Punkt da ist
+    KSTROM.verzug = Math.max(250, Math.min(2500, Math.round((takt || 600) * 1.3)));
+    var t = jetzt;
+    if (isFinite(k.zeit)) {
+      var v = jetzt - k.zeit;   // Laufzeit + Uhrenversatz; der kleinste Wert ist der „schnellste“ Weg
+      KSTROM.versatz = KSTROM.versatz == null ? v : Math.min(v, KSTROM.versatz + 2);   // langsam nachgeben, falls die Uhr driftet
+      t = Math.min(jetzt, k.zeit + KSTROM.versatz);
+    }
+    if (!KSTROM.raf || !P.length) {   // Ruhe vorher: von der aktuellen Ansicht aus losgleiten (ein Verzug lang)
+      var pov = globe.pointOfView();
+      P = KSTROM.punkte = [{ t: t - KSTROM.verzug, lat: pov.lat, lng: pov.lng, alt: pov.altitude }];
+    }
+    var vor = P[P.length - 1];
+    if (t <= vor.t) t = vor.t + 1;   // Reihenfolge sichern
+    var lng = k.lng;                 // kürzester Weg über die Datumsgrenze
+    while (lng - vor.lng > 180) lng -= 360;
+    while (lng - vor.lng < -180) lng += 360;
+    P.push({ t: t, lat: k.lat, lng: lng, alt: k.alt });
+    if (P.length > 40) P.splice(0, P.length - 40);
+    if (!KSTROM.raf) KSTROM.raf = requestAnimationFrame(kameraStromSchritt);
+  }
+  function kameraStromSchritt() {
+    KSTROM.raf = 0;
+    var P = KSTROM.punkte; if (!P.length) return;
+    var t = performance.now() - KSTROM.verzug;
+    while (P.length > 2 && P[1].t <= t) P.shift();
+    var a = P[0], b = P[1] || a, u = b.t > a.t ? Math.max(0, Math.min(1, (t - a.t) / (b.t - a.t))) : 1;
+    // Höhe logarithmisch: Zoomen wirkt dann gleichmäßig schnell
+    globe.pointOfView({ lat: a.lat + (b.lat - a.lat) * u, lng: a.lng + (b.lng - a.lng) * u,
+      altitude: a.alt > 0 && b.alt > 0 ? a.alt * Math.pow(b.alt / a.alt, u) : b.alt }, 0);
+    if (u >= 1 && P.length <= 2) { KSTROM.punkte = [b]; return; }   // am letzten Punkt angekommen: ruhen
+    KSTROM.raf = requestAnimationFrame(kameraStromSchritt);
+  }
   /* Teilzustand anwenden. opt.quelle: 'lokal' (eigene Bedienung), 'lehrer' (Live-Session), 'tafelbild' (Start);
-     opt.dauer: Kameraflug in ms; opt.schieber: Jahr kommt vom Schieber (Schieberwert nicht zurücksetzen). */
+     opt.dauer: Kameraflug in ms; opt.schieber: Jahr kommt vom Schieber (Schieberwert nicht zurücksetzen);
+     opt.strom: Kamera gleitend abspielen (kameraStrom), opt.takt: gemessener Abstand der Updates in ms. */
   function applyState(t, opt) {
     opt = opt || {}; if (!t) return;
     var fern = opt.quelle === 'lehrer' || opt.quelle === 'tafelbild';
@@ -4219,7 +4340,11 @@
       else if (neu) { lastKey = ''; setYear(state.year); }
       if (t.kamera && isFinite(t.kamera.lat) && isFinite(t.kamera.lng)) {
         KAMERA_GESETZT = Date.now();
-        globe.pointOfView({ lat: t.kamera.lat, lng: t.kamera.lng, altitude: t.kamera.alt || homeAlt() }, flugDauer(opt.dauer != null ? opt.dauer : 0));
+        if (opt.strom && !RUHIG.matches) kameraStrom({ lat: t.kamera.lat, lng: t.kamera.lng, alt: t.kamera.alt || homeAlt(), zeit: t.kamera.zeit }, opt.takt);
+        else {
+          kameraStromStopp();   // gezielter Sprung oder Flug (Fokus, „Alle zurück“, eigene Bedienung) hat Vorrang
+          globe.pointOfView({ lat: t.kamera.lat, lng: t.kamera.lng, altitude: t.kamera.alt || homeAlt() }, flugDauer(opt.dauer != null ? opt.dauer : 0));
+        }
       }
       if ('fenster' in t) fensterAnwenden(t.fenster || {});
       if ('zeichnung' in t) stiftAnwenden(t.zeichnung || []);
@@ -4606,19 +4731,27 @@
 
   function load(url) { return fetch(window.cgUrl ? cgUrl(url) : url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }); }
   function daten(k, url) { return window.CG && CG.daten ? CG.daten(k, url) : load(url); }
-  (window.CG && CG.bereit ? CG.bereit : Promise.resolve(null)).then(function () { return Promise.all([daten('reiche', 'data/reiche.json'), load('data/land.json'), load('data/land_rom.json'), load('data/land_han.json'), daten('handel', 'data/handel.json'), daten('zhenghe', 'data/zhenghe.json'),
+  var tl = $('#timeline'), setTlh = function () { document.documentElement.style.setProperty('--tlh', tl.offsetHeight + 'px'); };
+  if (window.ResizeObserver) new ResizeObserver(setTlh).observe(tl);
+  globusAnlegen();   // nicht auf die Daten warten (siehe globusAnlegen)
+  /* Weltküsten (data/land.json, ~450 KB) braucht nur die flache Karte der Nachbarreiche und die Karten in den
+     Schülertexten. Sie laden parallel, der Start wartet nicht darauf; drawMap und openText zeichnen nach. */
+  var LAND_P = load('data/land.json').then(function (x) {
+    LAND = x; LANDF = { type: 'Feature', properties: { kind: 'land' }, geometry: x.geometry }; return x;
+  }, function (e) { console.warn(e); return null; });
+  (window.CG && CG.bereit ? CG.bereit : Promise.resolve(null)).then(function () { return Promise.all([daten('reiche', 'data/kern/reiche.json'), null, load('data/land_rom.json'), load('data/land_han.json'), daten('handel', 'data/handel.json'), daten('zhenghe', 'data/zhenghe.json'),
     daten('texte', 'data/texte.json'), daten('literatur', 'data/literatur.json'),
     null,   // Römerstraßen, ORBIS, Han-Seidenstraße, Limes: bei Bedarf (siehe NACHLADEN)
     null,
-    daten('fruehe_reiche', 'data/fruehe_reiche.json').catch(function (e) { console.warn(e); return null; }),
+    daten('fruehe_reiche', 'data/kern/fruehe_reiche.json').catch(function (e) { console.warn(e); return null; }),
     null,
     null,
     daten('netze', 'data/netze/index.json').catch(function (e) { console.warn(e); return null; }),
     // Vignetten: fehlt die Datei, bleibt die Rolle mit leeren Platzhaltern nutzbar. ?vignetten=demo zeigt alle Bausteine.
     daten('vignetten', /[?&]vignetten=demo\b/.test(location.search) ? 'data/vignetten_demo.json' : 'data/vignetten.json').catch(function (e) { console.warn(e); return {}; }),
     daten('themen', 'data/ebenen/index.json').catch(function (e) { console.warn(e); return null; }),
-    daten('mittelalter_reiche', 'data/mittelalter_reiche.json').catch(function (e) { console.warn(e); return null; })]); }).then(function (res) {
-    DATA = res[0]; LAND = res[1]; LAND_FLAT.rom = res[2]; LAND_FLAT.han = res[3]; HANDEL = res[4]; ZHD = res[5];
+    daten('mittelalter_reiche', 'data/kern/mittelalter_reiche.json').catch(function (e) { console.warn(e); return null; })]); }).then(function (res) {
+    DATA = res[0]; LAND_FLAT.rom = res[2]; LAND_FLAT.han = res[3]; HANDEL = res[4]; ZHD = res[5];
     TEXTE = res[6]; res[7].titel.forEach(function (t) { LIT[t.id] = t; }); VIG = res[14];
     reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheFiltern(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
     initTrade(); initZh(); buildZhChips(); initNetze(res[13]); initThemen(res[15]); wbIndexLaden();
@@ -4632,8 +4765,6 @@
     DATA.regionen.forEach(function (f) { BYID[f.properties.id] = f; if (f.properties.bis > SEGS[1].von || (MA_DURCHGEHEND && f.properties.bis > ANTIKE_ENDE + 1)) MITTEL[f.properties.reich] = 1; });
     (DATA.wanderungen || []).forEach(function (w, i) { w.__lauf = lauf(w.pfad); vwVorbereiten(w, i); });
     alexVorbereiten();
-    var tl = $('#timeline'), setTlh = function () { document.documentElement.style.setProperty('--tlh', tl.offsetHeight + 'px'); };
-    if (window.ResizeObserver) new ResizeObserver(setTlh).observe(tl);
     initGlobe(); buildChips(); buildTicks(); buildLanes(); bind(); wbRolleBinden(); lastKey = ''; setYear(state.year);
     tafelbildAnwenden(window.CG ? CG.tafelbild : null);
     sucheEinrichten();
@@ -4643,7 +4774,6 @@
     }
     if (location.hash === '#hilfe') modalOeffnen('hilfe');
     setTimeout(startIntro, 600);
-    if (GERAET.vorladen) ebenenVorladen();
     window.__tafelbild = { strOpt: STR_OPT, strassen: function () { if (!STRASSEN) return { geladen: 0, fehler: 0, sichtbar: 0, aufGlobus: 0, stile: {} };
       return { geladen: STRASSEN.linien.length, fehler: STRASSEN.fehler.length,
         sichtbar: strassenPaths(state.year).length, aufGlobus: globe.pathsData().filter(function (d) { return d.strasse; }).length,

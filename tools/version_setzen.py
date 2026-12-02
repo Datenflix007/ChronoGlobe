@@ -4,6 +4,7 @@
 GitHub Pages lässt Dateien 10 Minuten im Browser-Cache. Ohne Versionsangabe kann ein Browser nach einem Deploy
 altes js/app.js mit neuen Daten mischen. Dieses Werkzeug
   1. hängt an jedes <script src="js|vendor/…"> und <link href="css/…"> in den HTML-Seiten ?v=<Inhalts-Hash>,
+  0. leitet vorher data/kern/ und data/geo/ aus den Reichsdaten ab (tools/geometrie_teilen.py),
   2. schreibt js/version.js mit den Hashes aller Dateien, die per fetch geladen werden (data/, tafelbilder/, …).
      window.cgUrl('data/reiche.json') ergibt dann 'data/reiche.json?v=<hash>'. Der Service Worker (sw.js) nutzt
      dieselbe Liste zum Vorladen.
@@ -22,7 +23,8 @@ MANIFEST = [('data', ('.json',)), ('tafelbilder', ('.json', '.md', '.png', '.jpg
 OHNE = ('img/tiles', 'img/tiles_schem', 'tafelbilder/_vorlage')
 # version.js steht nicht in sich selbst, die HTML-Seiten nicht im Manifest (sie verweisen auf version.js: sonst ein Zirkel)
 SELBST = 'js/version.js'
-VERWEIS = re.compile(r'((?:src|href)=")((?:js|css|vendor)/[^"?#]+)(?:\?v=[0-9a-f]+)?(")')
+# Daten-Preloads (<link rel="preload" href="data/…">) brauchen dieselbe Adresse wie cgUrl, sonst lädt der Browser doppelt
+VERWEIS = re.compile(r'((?:src|href)=")((?:js|css|vendor)/[^"?#]+|(?<=rel="preload" href=")data/[^"?#]+)(?:\?v=[0-9a-f]+)?(")')
 
 
 def kurz(pfad):
@@ -56,7 +58,10 @@ def version_js(m):
 
 def main():
     pruefen = '--pruefen' in sys.argv
-    veraltet = []
+    # Zuerst die geteilte Reichsgeometrie (data/kern, data/geo) aus den Quelldateien ableiten: sie steht im Manifest
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import geometrie_teilen
+    veraltet = geometrie_teilen.main(pruefen)
     neu = version_js(manifest())
     alt = open(ZIEL, encoding='utf-8').read() if os.path.exists(ZIEL) else ''
     if neu != alt:

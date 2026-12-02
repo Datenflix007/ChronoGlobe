@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Schematische Ansicht in hoher Auflösung:
-  - img/earth-schematic-8k.png   Grundkugel (Plattkarte 8192 × 4096)
+  - img/earth-schematic-8k.webp  Grundkugel (Plattkarte 8192 × 4096, verlustfrei; PNG-Rückfall in img/fallback/)
   - img/tiles_schem/{z}/{x}/{y}.png   Kacheln für die Nahansicht (Web-Mercator, 256 px), gleiche Abdeckung wie die
     Satelliten-Kacheln (build_kacheln.py): Stufe 6 weltweit bis ±72°, Stufen 7–8 in der REGION.
 
@@ -98,8 +98,12 @@ def basis(polys, ziel):
             yield [0, W * ss], [((90 - lat) / 180 * H * ss)] * 2
     im = male((W * ss, H * ss), proj, polys, (-540, 540, -90, 90), 3, 3, netz)
     im = im.resize((W, H), Image.LANCZOS)
-    im.quantize(colors=64, method=Image.Quantize.MEDIANCUT).save(ziel, optimize=True)
-    print('Basis:', ziel, round(os.path.getsize(ziel) / 1e6, 2), 'MB')
+    im = im.quantize(colors=64, method=Image.Quantize.MEDIANCUT)
+    im.save(ziel, 'WEBP', lossless=True, method=6)   # die App lädt die WebP-Fassung
+    rueckfall = os.path.join(os.path.dirname(ziel), 'fallback', os.path.basename(ziel)[:-5] + '.png')
+    os.makedirs(os.path.dirname(rueckfall), exist_ok=True)
+    im.save(rueckfall, optimize=True)                 # für Browser ohne WebP (Safari < 14)
+    print('Basis:', ziel, round(os.path.getsize(ziel) / 1e6, 2), 'MB; Rückfall:', rueckfall)
 
 def tile_range(z, box):
     n = 2 ** z
@@ -159,7 +163,7 @@ if __name__ == '__main__':
         for r in p: poly_bb[id(r)] = bbox(r)
     was = sys.argv[2] if len(sys.argv) > 2 else 'alles'
     if was in ('basis', 'alles'):
-        basis(polys, os.path.join(HERE, 'img', 'earth-schematic-8k.png'))
+        basis(polys, os.path.join(HERE, 'img', 'earth-schematic-8k.webp'))
     if was in ('kacheln', 'alles') or was.isdigit():
         ziel = os.path.join(HERE, 'img', 'tiles_schem')
         stufen = [int(was)] if was.isdigit() else [6] + list(STUFEN_REGION)

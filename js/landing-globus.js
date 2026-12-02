@@ -11,9 +11,19 @@
 
   var g = Globe({ animateIn: true })(box)
     .backgroundColor('rgba(0,0,0,0)')
-    .globeImageUrl('img/earth-blue-marble.jpg')
-    .bumpImageUrl('img/earth-topology.jpg')
     .showAtmosphere(true).atmosphereColor('#6fb1ff').atmosphereAltitude(0.2);
+  /* Für den kleinen Kopf-Globus reicht die 2048er-Vorschau als WebP (~150 KB statt 1,4 MB).
+     Browser ohne WebP (Safari < 14) bekommen die ursprünglichen Dateien aus img/fallback/. */
+  (function () {
+    var t = new Image();
+    function setzen(webp) {
+      g.globeImageUrl(webp ? 'img/earth-blue-marble-2k.webp' : 'img/fallback/earth-blue-marble.jpg')
+        .bumpImageUrl(webp ? 'img/earth-topology.webp' : 'img/fallback/earth-topology.jpg');
+    }
+    t.onload = function () { setzen(t.width > 0); };
+    t.onerror = function () { setzen(false); };
+    t.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA';
+  })();
   groesse();
   window.addEventListener('resize', groesse);
   var c = g.controls();
