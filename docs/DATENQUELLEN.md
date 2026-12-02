@@ -194,6 +194,14 @@ Ergänzt am 25.11.2026, damit Mitteleuropa keine Lücken mehr hat:
 - **Geprüft, nicht übernommen:** historical-basemaps (GPL), CShapes 2.0 (CC BY-NC-SA): Lizenzen passen nicht zu den Grundsätzen.
 - **Test:** `node tests/kolonialreiche.test.js` (u. a. keine umgedrehten Flächen an der Datumsgrenze).
 
+## Staaten und Großreiche der Neuzeit (seit 03.12.2026)
+
+`build_neuzeit_staaten.py` → `data/neuzeit_staaten.json`: Für die Zeitreise der Startseite bekommt jeder heutige Staat (Natural Earth) Phasen von 1453 bis heute – Zugehörigkeit zu einem Großreich (Osmanisches Reich, Habsburg, Heiliges Römisches Reich, Russland, Polen-Litauen, Schweden, Dänemark, China, Mogulreich, Persien, Jugoslawien, italienische Staaten) oder eigener Staat (gleiche Farbe wie „heute“). Kolonialzeiten kommen aus `data/kolonialreiche.json`; danach folgt automatisch der eigene Staat (Unabhängigkeit). So baut sich die heutige Staatenwelt Jahr für Jahr auf.
+
+- **Nur angedeutet:** heutige Grenzen, gerundete Eckdaten (Eroberung, Unabhängigkeit, Staatsgründung); Großreiche als Summe heutiger Staaten. Umstrittene Staatlichkeit (Palästina, Westsahara, Somaliland, Kosovo, Nordzypern) ohne eigene Phase; Taiwan mit Hinweis.
+- **Datumsgrenze:** Flächen über ±180° (Russland, Fidschi) werden an der Linie geteilt. `node tests/kolonialreiche.test.js` prüft, dass keine Fläche „umgedreht“ ist.
+- Bisher nur auf der Startseite genutzt, nicht im freien Modus.
+
 ## Grenzen bereinigen: `build_grenzen.py` (seit 25.11.2026)
 
 Die drei Reichsdateien (`data/reiche.json`, `data/fruehe_reiche.json`, `data/mittelalter_reiche.json`) entstehen unabhängig. `build_grenzen.py` läuft danach und schreibt sie zurück:

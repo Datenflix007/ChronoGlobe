@@ -2,7 +2,7 @@
    Inhalts-Hashes der per fetch geladenen Dateien: cgUrl(u) hängt ?v=<hash> an, damit nach einem Deploy
    keine veralteten Dateien aus dem Browser-Cache kommen. sw.js nutzt dieselbe Liste. */
 self.CG_VERSION = {
-  stand: "5f4aba5705",
+  stand: "a9331ab019",
   dateien: {
     "css/editor.css": "8c5f4caa33",
     "css/landing.css": "7d7d91d3a0",
@@ -110,10 +110,11 @@ self.CG_VERSION = {
     "data/netze/tang.json": "c63b47cd7d",
     "data/netze/thurayya.json": "2a8384bc23",
     "data/netze/viatariq.json": "0c4c427a2a",
+    "data/neuzeit_staaten.json": "f0e17975fa",
     "data/orbis_schiff.json": "8a07bb5a16",
     "data/reiche.json": "4815295342",
     "data/roemerstrassen.json": "368ee15915",
-    "data/sources.json": "379232b72c",
+    "data/sources.json": "b90e94fa61",
     "data/staaten_heute.json": "93d8e1f856",
     "data/texte.json": "fb56fc20c6",
     "data/vignetten.json": "880936d42f",
@@ -122,8 +123,8 @@ self.CG_VERSION = {
     "data/weltbilder/index.json": "0d98506165",
     "data/weltbilder/plinius.json": "007a101c16",
     "data/zhenghe.json": "a9eea009ab",
-    "docs/ARCHITEKTUR.md": "2d0856686a",
-    "docs/DATENQUELLEN.md": "81df5c6e5c",
+    "docs/ARCHITEKTUR.md": "90e5a2bcd9",
+    "docs/DATENQUELLEN.md": "f1d45e9eb8",
     "docs/EDITOR.md": "788ecdc442",
     "docs/GRUNDREGELN.md": "e05fde474d",
     "docs/HANDELSNETZE.md": "f33c79ee29",
@@ -152,7 +153,7 @@ self.CG_VERSION = {
     "js/csp.js": "192c99afda",
     "js/editor.js": "f7b6044f33",
     "js/ki.js": "ffa9e0abb1",
-    "js/landing-globus.js": "eac6e5a983",
+    "js/landing-globus.js": "92b2887031",
     "js/landing.js": "6d38b35d60",
     "js/lehrkraft.js": "3c6443d053",
     "js/markdown.js": "83d7c9416c",

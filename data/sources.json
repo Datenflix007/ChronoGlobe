@@ -142,6 +142,7 @@
         { "path": "build_schema_textur.py", "role": "Erzeugung der Rückfall-Textur" },
         { "path": "data/staaten_heute.json", "role": "heutige Staaten (Startseite, Zeitreise)" },
         { "path": "data/kolonialreiche.json", "role": "Flächen der Kolonialreiche (nach heutigen Grenzen)" },
+        { "path": "data/neuzeit_staaten.json", "role": "Staaten der Neuzeit (nach heutigen Grenzen)" },
         { "path": "build_staaten_heute.py", "role": "Erzeugung aus world-atlas countries-110m.json" }
       ],
       "used_by_layers": [
@@ -3332,6 +3333,30 @@
       "modifications": [],
       "limitations": [],
       "citation": "Jürgen Osterhammel, Jan C. Jansen: Kolonialismus. Geschichte, Formen, Folgen, München: C.H.Beck (Beck’sche Reihe), zuerst 1995, mehrere Neuauflagen."
+    },
+    {
+      "id": "neuzeit-staaten-eigene-zusammenstellung",
+      "title": "Staaten und Großreiche 1453 bis heute (eigene, angedeutete Zusammenstellung)",
+      "authors": [],
+      "institution": "ChronoGlobe",
+      "publication_year": 2026,
+      "description": "Phasen je heutigem Staat (Großreich oder eigener Staat) für die Zeitreise der Startseite: Osmanisches Reich, Habsburg, Heiliges Römisches Reich, Russland, Polen-Litauen, Schweden, Dänemark, China, Mogulreich, Persien, Jugoslawien, italienische Staaten; Unabhängigkeit und Staatsgründung.",
+      "historical_period": {"start": 1453, "end": 2026, "description": "Neuzeit bis heute"},
+      "geographic_scope": ["Welt"],
+      "categories": ["reiche_grenzen"],
+      "primary_category": "reiche_grenzen",
+      "source_type": "project_reconstruction",
+      "usage_status": "used",
+      "status_basis": "build_neuzeit_staaten.py erzeugt data/neuzeit_staaten.json; genutzt von js/landing-globus.js.",
+      "doi": null,
+      "dataset_url": null,
+      "canonical_url": null,
+      "license": {"name": "CC0 1.0", "url": "https://creativecommons.org/publicdomain/zero/1.0/", "note": "Eigene Zusammenstellung; Flächen aus Natural Earth (gemeinfrei)."},
+      "local_files": [{"path": "data/neuzeit_staaten.json", "role": "Phasen je Staat"}, {"path": "build_neuzeit_staaten.py", "role": "Erzeugung"}],
+      "used_by_layers": [{"id": "startseite", "label": "Startseite: Zeitreise auf dem Kopf-Globus", "description": "Neuzeit bis heute"}],
+      "modifications": ["Flächen nach heutigen Staatsgrenzen", "gerundete Eckdaten", "an der Datumsgrenze geteilt"],
+      "limitations": ["Nur angedeutet: heutige Grenzen statt historischer; Großreiche als Summe heutiger Staaten.", "Jahre aus Handbuchwissen gerundet, nicht einzeln belegt; zum Nachprüfen siehe Reinhard (2016).", "Umstrittene Staatlichkeit ohne eigene Phase (Palästina, Westsahara, Somaliland, Kosovo, Nordzypern)."],
+      "citation": "ChronoGlobe: Staaten und Großreiche 1453 bis heute, eigene Zusammenstellung (build_neuzeit_staaten.py), 2026, CC0."
     }
   ]
 }

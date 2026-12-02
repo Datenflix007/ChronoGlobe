@@ -1,4 +1,5 @@
-/* Kolonialreiche (data/kolonialreiche.json, build_kolonialreiche.py): Format, Jahre, Flächen.
+/* Kolonialreiche (data/kolonialreiche.json, build_kolonialreiche.py) und Staaten der Neuzeit (data/neuzeit_staaten.json,
+   build_neuzeit_staaten.py): Format, Jahre, Flächen.
    Prüft vor allem, dass keine Fläche „umgedreht“ ist (Außenlinie falsch herum oder Ring über die Datumsgrenze):
    Eine solche Fläche deckt auf dem Globus alles außer sich selbst.
 
@@ -46,6 +47,24 @@ test('5. Ereignisse gehören zu bekannten Reichen und liegen in deren Lebenszeit
     var m = K.meta[e.reich]; assert.ok(m, e.titel);
     assert.ok(e.jahr >= m.von - 10 && e.jahr <= m.bis, e.titel + ' (' + e.jahr + ')');
   });
+});
+
+// Staaten der Neuzeit (data/neuzeit_staaten.json, build_neuzeit_staaten.py) – gleiche Prüfungen
+var N = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'neuzeit_staaten.json'), 'utf8'));
+test('6. Neuzeit-Staaten: Phasen gültig, ohne Überlappung, Zugehörigkeit bekannt', function () {
+  N.staaten.forEach(function (s) {
+    var ende = -9999;
+    s.phasen.forEach(function (p) {
+      assert.ok(p.von < (p.bis || 9999), s.name + ': von/bis');
+      assert.ok(p.von >= ende, s.name + ': Phasen überlappen');
+      ende = p.bis || 9999;
+      assert.ok(p.reich === 'eigen' || N.meta[p.reich], s.name + ': unbekannt ' + p.reich);
+    });
+  });
+});
+test('7. Neuzeit-Staaten: keine umgedrehte Fläche (auch an der Datumsgrenze)', function () {
+  var gross = N.staaten.filter(function (s) { return d3.geoArea({ type: 'Feature', geometry: s.geometry }) > Math.PI / 2; }).map(function (s) { return s.name; });
+  assert.deepStrictEqual(gross, []);
 });
 
 console.log('\n' + ok + ' ok, ' + fehler + ' fehlgeschlagen');

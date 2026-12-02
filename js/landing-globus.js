@@ -93,19 +93,20 @@
      ineinander über. „Heute“: Staaten mit Neonrand, Seekabel, Flugzeuge, Schiffe, Raketenstarts und Satelliten. */
   var ZEIT = [   // lng = Längengrad der Blickmitte, ab dem das Jahr gilt; begriff gilt bis zum nächsten Stützpunkt
     { lng: 116, jahr: 117, begriff: 'Rom und Han' },
-    { lng: 86, jahr: 300, begriff: 'Spätantike' },
-    { lng: 70, jahr: 375, begriff: 'Völkerwanderung' },   // Wanderungswege als fließende Linien (bis um 570); Europa links im Blick
-    { lng: 58, jahr: 395, begriff: 'Reichsteilung' },
-    { lng: 48, jahr: 476, begriff: 'Ende Westroms' },
-    { lng: 40, jahr: 632, begriff: 'Islamische Expansion' },   // Blick auf Mekka
-    { lng: 24, jahr: 768, begriff: 'Karl der Große' },
-    { lng: 12, jahr: 1000, begriff: 'Hochmittelalter' },
-    { lng: -4, jahr: 1250, begriff: 'Spätmittelalter' },
-    { lng: -18, jahr: 1492, begriff: 'Kolonialisierung' },   // Blick auf den Atlantik: Amerika links, Afrika rechts
-    { lng: -36, jahr: 1780, begriff: 'Kolonialisierung', weiter: true },
-    { lng: -52, jahr: 1914, begriff: null }   // Ende der Geschichte; danach „Heute“ (Amerika, Pazifik)
+    { lng: 88, jahr: 300, begriff: 'Spätantike' },
+    { lng: 72, jahr: 375, begriff: 'Völkerwanderung' },   // Wanderungswege als fließende Linien (bis um 570); Europa links im Blick
+    { lng: 62, jahr: 395, begriff: 'Reichsteilung' },
+    { lng: 52, jahr: 476, begriff: 'Ende Westroms' },
+    { lng: 42, jahr: 632, begriff: 'Islamische Expansion', tempo: 0.8 },   // Blick auf Mekka
+    { lng: 30, jahr: 768, begriff: 'Karl der Große' },
+    { lng: 18, jahr: 1000, begriff: 'Hochmittelalter' },
+    { lng: 6, jahr: 1250, begriff: 'Spätmittelalter' },
+    { lng: -6, jahr: 1492, begriff: 'Kolonialisierung' },   // Blick auf den Atlantik: Amerika links, Afrika und Europa rechts
+    { lng: -22, jahr: 1800, begriff: 'Kolonialisierung', weiter: true },
+    { lng: -32, jahr: 1914, begriff: 'Weltkriege und Dekolonisation', tempo: 0.5 },   // Staaten erscheinen in ihrem Gründungsjahr
+    { lng: -58, jahr: 1991, begriff: null }   // Ende der Geschichte; danach „Heute“ (Amerika, Pazifik, Asien)
   ];
-  var DREHUNG = 1.15;  // OrbitControls.autoRotateSpeed; eine Umdrehung ≈ 52 s (bei 60 Bildern/s), Geschichte ≈ 28 s
+  var DREHUNG = 1.15;  // OrbitControls.autoRotateSpeed; eine Umdrehung ≈ 52 s (bei 60 Bildern/s); „tempo“ je Abschnitt verlangsamt
   var QUELLE_HEUTE = 'Staaten: Natural Earth · Seekabel: © OpenStreetMap-Mitwirkende (ODbL) und eigene Zusammenstellung';
 
   function zeitreise() {
@@ -117,10 +118,29 @@
     band.appendChild(zeile); band.appendChild(punkte); band.appendChild(bQuelle); band.appendChild(fort);
     (box.parentNode || document.body).appendChild(band);
 
-    var D = null, H = null, MA = null, KOL = null, STAATEN = null, KABEL = null;
+    /* Daten nach Bedarf: Antike sofort, Mittelalter gleich danach, Neuzeit (Kolonien, Staaten) ab dem Hochmittelalter,
+       heutige Staaten und Seekabel ab 1800 – so lädt die Startseite nur, was als Nächstes zu sehen ist. */
+    var D = null, H = null, MA = null, KOL = null, NZ = null, STAATEN = null, KABEL = null, LADEN = {};
     var basis = Promise.all([json('data/reiche.json'), json('data/handel.json')]).then(function (x) { D = x[0]; H = x[1]; });
-    var spaeter = basis.then(function () { return Promise.all([json('data/mittelalter_reiche.json'), json('data/staaten_heute.json'), json('data/netze/kabel.json'), json('data/kolonialreiche.json')]); })
-      .then(function (x) { MA = x[0]; STAATEN = x[1]; KABEL = x[2]; KOL = x[3]; });
+    function lade(teil) {
+      if (!LADEN[teil]) LADEN[teil] = ({
+        ma: function () { return json('data/mittelalter_reiche.json').then(function (x) { MA = x; }); },
+        nz: function () { return Promise.all([json('data/kolonialreiche.json'), json('data/neuzeit_staaten.json')]).then(function (x) { KOL = x[0]; NZ = x[1]; }); },
+        heute: function () { return Promise.all([json('data/staaten_heute.json'), json('data/netze/kabel.json')]).then(function (x) { STAATEN = x[0]; KABEL = x[1]; }); }
+      })[teil]().catch(function (e) { console.warn(e); delete LADEN[teil]; });
+      return LADEN[teil];
+    }
+    function bereit(z) {   // Daten für diesen Zeitpunkt da? Sonst laden (und das Nächste vorladen)
+      var j = z.heute ? 9999 : z.jahr;
+      lade('ma'); if (j >= 1000) lade('nz'); if (j >= 1800) lade('heute');
+      return !!MA && (j < 1453 || (KOL && NZ)) && (!z.heute || (STAATEN && KABEL));
+    }
+    function hslHex(h, s, l) {   // Farbe eines Staates wie „heute“ (Neon), als Hex für rgba()
+      s /= 100; l /= 100;
+      var f = function (n) { var k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
+      return '#' + [f(0), f(8), f(4)].map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
+    }
+    function farbeStaat(nr) { return hslHex((nr * 137.508) % 360, 62, 60); }
     function rgba(hex, a) {
       var n = parseInt((hex || '#888888').slice(1), 16);
       return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a.toFixed(3) + ')';
@@ -191,23 +211,34 @@
     }
     function flaechenIm(J) {
       var out = [];
-      if (J >= 1453 && KOL) {   // Kolonialreiche mit Mutterland (data/kolonialreiche.json)
+      if (J >= 1453 && KOL && NZ) {   // Kolonialreiche mit Mutterland und Staaten/Großreiche der Neuzeit
         KOL.regionen.forEach(function (f) { var p = f.properties; if (f.geometry && p.von <= J && J < p.bis) out.push(['k' + p.id, f, KOL.meta[p.reich]]); });
+        NZ.staaten.forEach(function (st) {
+          st.phasen.forEach(function (ph, i) {
+            if (!(ph.von <= J && J < (ph.bis || 9999))) return;
+            var farbe = ph.reich === 'eigen' ? farbeStaat(st.nr) : (NZ.meta[ph.reich] || KOL.meta[ph.reich] || {}).farbe;
+            out.push(['n' + st.nr + '-' + i, st, farbe]);
+          });
+        });
         return out;
       }
-      if (J < 481 || !MA) D.regionen.forEach(function (f) { var p = f.properties; if (f.geometry && p.von <= J && J < p.bis) out.push(['d' + p.id, f, D.meta[p.reich]]); });
-      else {
-        if (!MA.__reiche) { MA.__reiche = {}; MA.regionen.forEach(function (f) { MA.__reiche[f.properties.reich] = 1; }); }
-        MA.regionen.forEach(function (f) {
+      // Antike und Mittelalter zusammen: je Reich die passende Datei (vor 481 reiche.json, danach mittelalter_reiche.json),
+      // Reiche, die nur in der anderen Datei stehen, kommen dazu (z. B. China nach den Han ab 220)
+      var dV = D.regionen.filter(function (f) { var p = f.properties; return f.geometry && p.von <= J && J < p.bis; });
+      var mV = MA ? MA.regionen.filter(function (f) { var p = f.properties; return f.geometry && p.von <= J && J < p.bis; }) : [];
+      var vorn = J < 481 ? dV : mV, rest = J < 481 ? mV : dV, hat = {};
+      vorn.forEach(function (f) { hat[f.properties.reich] = 1; });
+      var alle = vorn.concat(rest.filter(function (f) { return !hat[f.properties.reich]; })), ausAntike = new Set(dV);
+      alle.forEach(function (f) {
+          var p = f.properties, ausD = ausAntike.has(f), meta = (ausD ? D.meta[p.reich] : MA.meta[p.reich]) || D.meta[p.reich] || (MA && MA.meta[p.reich]);
+          if (ausD) { out.push(['d' + p.id, f, meta]); return; }
           var p = f.properties; if (!f.geometry || !(p.von <= J && J < p.bis)) return;
           var r = p.reich === 'kalifat' ? mekkaRadius(J) : null;
-          if (r === null) { out.push(['m' + p.id, f, MA.meta[p.reich] || D.meta[p.reich]]); return; }
+          if (r === null) { out.push(['m' + p.id, f, meta]); return; }
           // Islamische Expansion: Phase des Kalifats, beschnitten mit einem von Mekka aus wachsenden Kreis (alle 4 Jahre neu)
           var schritt = Math.floor(J / 4), g = kreisSchnitt(f.geometry, mekkaRadius(schritt * 4 + 2));
-          if (g) out.push(['mk' + p.id + '-' + schritt, { geometry: g, properties: p }, MA.meta[p.reich], false, true]);   // sofort wechseln
-        });
-        D.regionen.forEach(function (f) { var p = f.properties; if (f.geometry && !MA.__reiche[p.reich] && p.von <= J && J < p.bis) out.push(['d' + p.id, f, D.meta[p.reich]]); });
-      }
+          if (g) out.push(['mk' + p.id + '-' + schritt, { geometry: g, properties: p }, meta, false, true]);   // sofort wechseln
+      });
       return out;
     }
     function ziele(eintraege, deck) {   // eintraege: [schluessel, feature, meta|farbe]; alle übrigen ausblenden
@@ -374,7 +405,7 @@
     if (g.htmlElementVisibilityModifier) g.htmlElementVisibilityModifier(function (el, sichtbar) { el.style.visibility = sichtbar ? '' : 'hidden'; });
 
     /* --- Takt: Zeit aus der Drehung, Flächen, Linien, Verkehr --- */
-    var stufe = -1, jahr = null, heute = null, start = null, gedreht = false, letzteHtml = 0;
+    var stufe = -1, jahr = null, heute = null, start = null, gedreht = false, richtung = 1, letzteHtml = 0;
     function anzeigen(z) {
       var text = z.heute ? 'Heute – Staaten, Seekabel und Verkehr' : jahrText(z.jahr) + ' – ' + ZEIT[z.stufe].begriff;
       if (zeile.textContent !== text) zeile.textContent = text;
@@ -392,7 +423,7 @@
         if (heute !== true && STAATEN && KABEL) {
           heute = true; jahr = null;
           ziele(STAATEN.features.map(function (f, k) { return ['s' + k, f, '#ffffff', true]; }), 1);
-          liste.forEach(function (x, k) { if (x.neon && x.hue == null) x.hue = (k * 137.508) % 360; });
+          STAATEN.features.forEach(function (f, k) { if (FL['s' + k]) FL['s' + k].hue = (k * 137.508) % 360; });   // gleiche Farbe wie die Staaten der Neuzeit
           linien('kabel'); g.atmosphereColor('#b46bff');
         }
         return;
@@ -413,10 +444,11 @@
       if (!gedreht && !ruhig) {   // Drehrichtung prüfen: Die Zeit soll vorwärts laufen (nach Westen drehen)
         if (start === null) start = lng;
         var d = ((lng - start + 540) % 360) - 180;
-        if (Math.abs(d) > 1.5) { gedreht = true; if (d > 0) c.autoRotateSpeed = -c.autoRotateSpeed; }
+        if (Math.abs(d) > 1.5) { gedreht = true; richtung = d > 0 ? -1 : 1; }
       }
       var z = zeitBei(lng);
-      if (z.heute || z.jahr >= 481) { if (!MA) return; }
+      if (gedreht && !ruhig) c.autoRotateSpeed = richtung * DREHUNG * (z.heute ? 1 : (ZEIT[z.stufe].tempo || 1));   // dichte Zeiten langsamer
+      if (!bereit(z) && (z.heute || z.jahr >= 481)) return;
       anzeigen(z); zustand(z); blenden(jetzt);
       if (heute && !ruhig && jetzt - letzteHtml > 33) {   // Verkehr mit etwa 30 Bildern/s
         letzteHtml = jetzt;
@@ -429,7 +461,7 @@
         var ziel = k < ZEIT.length - 1 ? ZEIT[k].lng : -120; k = (k + 1) % ZEIT.length;
         g.pointOfView({ lat: 30, lng: ziel, altitude: 2.25 }, 0); setTimeout(weiter, 6000);
       };
-      spaeter.then(function () { weiter(); requestAnimationFrame(takt); }).catch(function (e) { console.warn(e); });
+      Promise.all([basis, lade('ma'), lade('nz'), lade('heute')]).then(function () { weiter(); requestAnimationFrame(takt); }).catch(function (e) { console.warn(e); });
       return;
     }
     c.autoRotateSpeed = DREHUNG;
