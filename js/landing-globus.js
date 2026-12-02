@@ -135,7 +135,7 @@
     function jahrText(j) { return j < 1000 ? j + ' n. Chr.' : String(j); }
 
     /* --- Flächen mit weicher Überblendung (Schlüssel → Fläche mit Deckkraft a und Ziel z) --- */
-    var FL = {}, liste = [], stilNeu = true;
+    var FL = {}, liste = [], stilNeu = true, stufeHoehe = 0;
     function flaechenIm(J) {
       var out = [];
       if (J < 481 || !MA) D.regionen.forEach(function (f) { var p = f.properties; if (f.geometry && p.von <= J && J < p.bis) out.push(['d' + p.id, f, D.meta[p.reich]]); });
@@ -151,7 +151,13 @@
       eintraege.forEach(function (e) {
         da[e[0]] = 1;
         var x = FL[e[0]];
-        if (!x) { x = FL[e[0]] = { geometry: e[1].geometry, properties: e[1].properties, a: 0, neon: !!e[3] }; neu = true; }
+        if (!x) {
+          // eigene Höhe je Fläche, neuere über älteren: Beim Überblenden liegen alte und neue Fläche sonst exakt
+          // übereinander, und die Grafikkarte wechselt beim Drehen ständig, welche vorne ist (Flackern, Streifen)
+          stufeHoehe = (stufeHoehe + 1) % 24;
+          x = FL[e[0]] = { geometry: e[1].geometry, properties: e[1].properties, a: 0, neon: !!e[3], hoch: (e[3] ? 0.003 : 0.006) + stufeHoehe * 0.00045 };
+          neu = true;
+        }
         x.farbe = typeof e[2] === 'string' ? e[2] : (e[2] && e[2].farbe) || '#8899aa';
         x.z = typeof deck === 'function' ? deck(e) : deck;
       });
@@ -182,11 +188,11 @@
         }).polygonStrokeColor(function (x) {
           if (x.neon) { var h = (x.hue + puls * 25) % 360, l = 62 + 10 * Math.sin(puls * 2.4 + x.hue); return 'hsla(' + h.toFixed(0) + ',100%,' + l.toFixed(0) + '%,' + (0.95 * x.a).toFixed(3) + ')'; }
           return 'rgba(30,10,5,' + (0.4 * x.a).toFixed(3) + ')';
-        }).polygonSideColor(function (x) { return x.neon ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,' + (0.12 * x.a).toFixed(3) + ')'; });
+        }).polygonSideColor(function () { return 'rgba(0,0,0,0)'; });   // keine Seitenwände: die gestaffelten Höhen bleiben unsichtbar
       }
     }
-    g.polygonGeoJsonGeometry(function (f) { return f.geometry; }).polygonAltitude(function (x) { return x.neon ? 0.004 : 0.007; })
-      .polygonsTransitionDuration(ruhig ? 0 : 900);
+    g.polygonGeoJsonGeometry(function (f) { return f.geometry; }).polygonAltitude(function (x) { return x.hoch; })
+      .polygonsTransitionDuration(0);   // nicht aus der Kugel wachsen lassen (schneidet durch andere Flächen); überblendet wird über die Deckkraft
 
     /* --- Linien: Handelswege der Antike, Seekabel heute --- */
     var linienArt = '';
