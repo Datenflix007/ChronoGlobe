@@ -17,7 +17,7 @@
     {
       "id": "kommunikation",
       "name": "Kommunikation",
-      "hinweis": "Nachrichtenwege, keine Handelsrouten. Farbe nach Technik; Schlüsselkabel schematisch, alle übrigen mit Verlauf aus OpenStreetMap."
+      "hinweis": "Nachrichtenwege und Infrastruktur des Netzes, keine Handelsrouten. Seekabel farbig nach Technik (Schlüsselkabel schematisch, alle übrigen mit Verlauf aus OpenStreetMap); Satelliten nach GCAT; Rechenzentren nach OpenStreetMap."
     }
   ],
   "netze": [
@@ -229,6 +229,89 @@
           "farbe": "#9aa7b8"
         }
       ]
+    },
+    {
+      "id": "satelliten",
+      "status": "verfuegbar",
+      "gruppe": "kommunikation",
+      "name": "Satelliten im Erdorbit",
+      "art": "orbit",
+      "von": 1957,
+      "bis": 2026,
+      "datierung": "jahrgenau",
+      "farbe": "#6fe3ff",
+      "kurz": "Alle erfassten Satelliten, Raketenstufen und Trümmer seit Sputnik 1957: 69.214 Objekte",
+      "lizenz": "CC BY 4.0",
+      "quelle": "Daten aus GCAT (J. McDowell, planet4589.org/space/gcat), Release-Stand 2026 Dec  3 0002:40",
+      "datei": "data/netze/satelliten.json",
+      "legende": [
+        {
+          "id": "P",
+          "name": "Satelliten",
+          "farbe": "#fff1c2"
+        },
+        {
+          "id": "S",
+          "name": "davon Starlink",
+          "farbe": "#6fe3ff"
+        },
+        {
+          "id": "R",
+          "name": "Raketenstufen",
+          "farbe": "#ffaa55"
+        },
+        {
+          "id": "D",
+          "name": "Trümmerteile",
+          "farbe": "#ff5f73"
+        }
+      ]
+    },
+    {
+      "id": "rechenzentren",
+      "status": "verfuegbar",
+      "gruppe": "kommunikation",
+      "name": "Rechenzentren",
+      "art": "infrastruktur",
+      "von": 2026,
+      "bis": 2026,
+      "datierung": "jahrgenau",
+      "farbe": "#47e6c8",
+      "kurz": "Heutiger Bestand: 4.660 Rechenzentren an 875 Orten",
+      "lizenz": "ODbL",
+      "quelle": "Rechenzentren © OpenStreetMap-Mitwirkende; ergänzt aus Wikidata",
+      "datei": "data/netze/rechenzentren.json"
+    },
+    {
+      "id": "rechenzentren_peeringdb",
+      "status": "nicht_lizenziert",
+      "gruppe": "kommunikation",
+      "name": "Rechenzentren und Internetknoten (PeeringDB)",
+      "von": 2026,
+      "bis": 2026,
+      "quelle": "PeeringDB (peeringdb.com)",
+      "grund": "Lizenzangaben widersprüchlich; die Nutzungsbedingungen beschränken die Weitergabe der ganzen Datenbank. Nicht übernommen."
+    },
+    {
+      "id": "ixp_weltbank",
+      "status": "zurueckgestellt",
+      "gruppe": "kommunikation",
+      "name": "Internetknoten (Weltbank, nach PCH)",
+      "von": 2026,
+      "bis": 2026,
+      "lizenz": "CC BY 4.0",
+      "quelle": "World Bank Data Catalog: Internet Exchange Points (aus PCH, geokodiert mit GeoNames)",
+      "grund": "Lizenz passt (CC BY 4.0), aber abgeleitet aus PCH-Daten, die selbst nur nicht-kommerziell lizenziert sind (CC BY-NC-SA). Vor einer Übernahme klären."
+    },
+    {
+      "id": "satelliten_live",
+      "status": "zurueckgestellt",
+      "gruppe": "kommunikation",
+      "name": "Satelliten live (CelesTrak, NASA/Space-Track)",
+      "von": 2026,
+      "bis": 2026,
+      "quelle": "CelesTrak (celestrak.org, Bahndaten alle 2 Stunden); Space-Track.org (US Space Force, Konto nötig)",
+      "grund": "Live-Abfragen würden zur Laufzeit fremde Server laden (Datenschutzregel: keine fremden Server im freien Modus und in Tafelbildern). CelesTrak nennt keine Lizenz, Space-Track verbietet die Weitergabe. Stattdessen GCAT (CC BY 4.0) als Stand des Katalogs."
     },
     {
       "id": "kabel_telegeography",

@@ -437,17 +437,24 @@
       })
       .htmlLat('lat').htmlLng('lng').htmlAltitude(function (d) { return d.zeiten ? 0.0013 : d.kind === 'waren' ? 0.0015 : 0.0016; }).htmlElement(htmlEl).htmlTransitionDuration(0);
     initTradeGlobe();
-    globe.pointLat('lat').pointLng('lng').pointAltitude(0.0025).pointResolution(10).pointsTransitionDuration(0)
+    globe.pointLat('lat').pointLng('lng').pointResolution(10).pointsTransitionDuration(0)
+      .pointAltitude(function (s) { return s.anzahl ? rzHoehe(s) : 0.0025; })   // Rechenzentren: Säule nach Anzahl
       .pointRadius(function (s) { if (s.kolort) return 0.09; if (s.themaort) return (s.themaM.punkt || 0.13) * (s.o.groesse ? 0.7 + s.o.groesse * 0.16 : 1);   // Index-Feld „punkt“, Objekt-Feld „groesse“ (1–5)
+         if (s.anzahl) return 0.11 + Math.min(0.16, Math.sqrt(s.anzahl) * 0.012);
          if (s.netzort) return s.gross ? 0.14 : 0.08; return /Hauptstadt|Kommandantur|Poststation|Pass/.test(s.typ) ? 0.16 : 0.09; })
       .pointColor(function (s) { if (s.kolort) return kolFarbe(s.z, 0.95); if (s.themaort) return themaFarbe(s.themaM, 0.95); return s.netzort ? netzOrtFarbe(s) : HS_FARBE[s.typ] || '#d8c7a8'; })
       .pointLabel(function (s) { var t = el('div', 'gtip');
         if (s.kolort) { t.appendChild(el('b', null, s.z.kolonie)); t.appendChild(el('br')); t.appendChild(document.createTextNode('Kolonie von ' + s.z.mutter + ', gegründet ' + kolJahrText(s.z) + ' · Klick für Infos')); return t.outerHTML; }
         if (s.themaort) { t.appendChild(el('b', null, s.o.name)); t.appendChild(el('br')); t.appendChild(document.createTextNode(s.themaM.name + ' · ' + Themen.zeitText(s.o) + ' · Klick für Infos')); return t.outerHTML; }
+        if (s.netzort && s.anzahl) { t.appendChild(el('b', null, s.name)); t.appendChild(el('br')); t.appendChild(document.createTextNode(zahlText(s.anzahl) + (s.anzahl === 1 ? ' Rechenzentrum' : ' Rechenzentren') + (s.betreiber.length ? ' · u. a. ' + s.betreiber.slice(0, 3).map(function (b) { return b[0]; }).join(', ') : '') + ' · Klick für Infos')); return t.outerHTML; }
         if (s.netzort) { t.appendChild(el('b', null, netzOrtTitel(s))); t.appendChild(el('br')); t.appendChild(document.createTextNode(s.typ + ' · ' + s.netzM.name + ' · Klick für Infos')); return t.outerHTML; }
         t.appendChild(el('b', null, s.py + ' (' + s.zh + ')')); t.appendChild(el('br'));
         t.appendChild(document.createTextNode(s.typ + ' · Seidenstraße der Han · Klick für Infos')); return t.outerHTML; })
       .onPointClick(function (s) { if (s && s.kolort) openKolonie(s.z); else if (s && s.themaort) openThemaObjekt(s.o, s.themaM); else if (s && s.hanstation) openHanStation(s); else if (s && s.netzort) openNetzOrt(s); });
+    // Satelliten (ORBIT): Positionen schreibt orbitZeichnen selbst in den Puffer, die Liste reserviert nur den Platz
+    globe.particlesList(function (g) { return g.liste; }).particleLat(function () { return 0; }).particleLng(function () { return 0; })
+      .particleAltitude(function () { return 0; }).particlesSize(function (g) { return g.groesse; }).particlesSizeAttenuation(true)
+      .particlesColor(function (g) { return g.farbe; });
     globe.controls().addEventListener('start', kameraStromStopp);   // selbst drehen/zoomen: Wiedergabe der Lehrerkamera anhalten
     globe.controls().addEventListener('change', scheduleTagSides);
     globe.controls().addEventListener('change', karDrawSoon);
@@ -547,9 +554,15 @@
       c.appendChild(el('div', 'k', m.name + (t ? ' · ' + t.name : '')));
       c.appendChild(el('div', 't', l.name)); c.appendChild(el('div', 'y', 'Stand: ' + l.von));
       c.appendChild(el('p', null, l.meilenstein));
-      var n = Netze.linienImJahr(NETZE.daten[m.id], state.year).filter(function (x) { return x.stil === 'aktiv'; }).length;
-      c.appendChild(el('div', 'nk-zahl', n + (n === 1 ? ' Kabel' : ' Kabel') + ' dieser Auswahl in Betrieb'));
-      var bt = el('button', null, 'Mehr zu diesem Kabel'); bt.type = 'button'; bt.addEventListener('click', function () { openNetzLinie(l, m); }); c.appendChild(bt);
+      var orbit = NETZE.daten[m.id].art === 'orbit';
+      if (orbit) {
+        var z = Netze.objekteImJahr(NETZE.daten[m.id], state.year);
+        c.appendChild(el('div', 'nk-zahl', zahlText(z.alle) + ' Objekte im Erdorbit, davon ' + zahlText((z.P || 0) + (z.S || 0)) + ' Satelliten'));
+      } else {
+        var n = Netze.linienImJahr(NETZE.daten[m.id], state.year).filter(function (x) { return x.stil === 'aktiv'; }).length;
+        c.appendChild(el('div', 'nk-zahl', n + ' Kabel dieser Auswahl in Betrieb'));
+      }
+      var bt = el('button', null, orbit ? 'Mehr dazu' : 'Mehr zu diesem Kabel'); bt.type = 'button'; bt.addEventListener('click', function () { openNetzLinie(l, m); }); c.appendChild(bt);
       box.appendChild(c);
     });
     // Abschnitte ohne Reichsdaten (Frühe Neuzeit, Moderne): Hinweis statt leerem Infoband
@@ -854,6 +867,7 @@
     }
     else strassenAnteile(y);   // gleicher Stil, aber Netz wächst weiter
     visibleBattles(y).forEach(function (b) { if (b.__el) b.__el.classList.toggle('fresh', y - b.jahr <= 4); });
+    if (orbitAn() || ORBIT.gruppen) orbitSetzen();
     zustandGemeldet();
   }
   /* Wechsel zwischen den Abschnitten (über Zeitleiste, Play, ±10, Tastatur) */
@@ -2412,6 +2426,7 @@
     NETZE.an[id] = v; chipSetzen('.chip.netz[data-netz="' + id + '"]', v);
     if (v) netzLaden(id);
     if (NETZE.daten[id]) { buildLanes(); }
+    if (id === 'satelliten') orbitSetzen();
     netzLegende();
   }
   /* Legende über der Zeitleiste für eingeschaltete Netze mit Typen (auch im Präsentationsfenster sichtbar) */
@@ -2420,18 +2435,39 @@
     if (!box) { box = el('div', 'netz-legende'); box.id = 'netzLegende'; box.setAttribute('aria-label', 'Legende'); document.body.appendChild(box); }
     box.innerHTML = '';
     netzeVerfuegbar().forEach(function (m) {
-      if (!NETZE.an[m.id] || !m.legende) return;
-      var g = el('div', 'nl-gruppe'); g.appendChild(el('b', null, m.name));
-      m.legende.forEach(function (t) { var x = el('span', 'nl-typ'); x.style.setProperty('--c', t.farbe); x.appendChild(el('i')); x.appendChild(document.createTextNode(t.name)); g.appendChild(x); });
-      var b = el('span', 'nl-typ nl-blass'); b.appendChild(el('i')); b.appendChild(document.createTextNode('blass: Ende nicht belegt')); g.appendChild(b);
+      var d = NETZE.daten[m.id];
+      if (!NETZE.an[m.id] || !d || !(m.legende || d.art === 'infrastruktur')) return;
+      var g = el('div', 'nl-gruppe'); g.dataset.netz = m.id; g.appendChild(el('b', null, m.name));
+      function typ(farbe, text, punkt) { var x = el('span', 'nl-typ' + (punkt ? ' nl-punkt' : '')); x.style.setProperty('--c', farbe); x.appendChild(el('i')); x.appendChild(document.createTextNode(text)); g.appendChild(x); return x; }
+      if (d.art === 'orbit') {   // Anzahl je Typ im gezeigten Jahr
+        var z = ORBIT.jahr === state.year ? ORBIT.zahl : Netze.objekteImJahr(d, state.year);
+        m.legende.forEach(function (t) {
+          var n = t.id === 'P' ? (z.P || 0) + (z.S || 0) : z[t.id] || 0;
+          if (t.id === 'S' && !n) return;
+          typ(t.farbe, t.name + ' ' + zahlText(n), true).dataset.typ = t.id;
+        });
+        g.appendChild(el('span', 'nl-hinweis', 'Höhen gestaucht · Bahnlage schematisch · Zeitraffer'));
+      } else if (d.art === 'infrastruktur') {
+        var summe = d.orte.reduce(function (s, o) { return s + (o.anzahl || 0); }, 0);
+        typ(m.farbe, zahlText(summe) + ' an ' + zahlText(d.orte.length) + ' Orten', true);
+        g.appendChild(el('span', 'nl-hinweis', 'Säule = Anzahl im Umkreis von 40 km · heutiger Bestand'));
+      } else {
+        m.legende.forEach(function (t) { typ(t.farbe, t.name); });
+        var b = el('span', 'nl-typ nl-blass'); b.appendChild(el('i')); b.appendChild(document.createTextNode('blass: Ende nicht belegt')); g.appendChild(b);
+      }
+      var q = d.quelle, a = null;
+      if (q && q.lizenz === 'ODbL') a = el('a', 'nl-quelle', (d.art === 'infrastruktur' ? 'Daten' : 'Verläufe') + ' © OpenStreetMap-Mitwirkende (ODbL)');   // ODbL: Namensnennung sichtbar, solange OSM-Daten auf dem Globus liegen
+      else if (q && d.art === 'orbit') a = el('a', 'nl-quelle', 'Daten: GCAT (J. McDowell), CC BY 4.0');   // CC BY: Namensnennung
+      if (a) { a.href = q.url; a.target = '_blank'; a.rel = 'noopener'; g.appendChild(a); }
       box.appendChild(g);
     });
     box.hidden = !box.children.length;
+    box.classList.toggle('mehrere', box.children.length > 1);
   }
   /* Meilensteine eines Netzes (Linien mit „meilenstein“), nach Jahr */
   function netzMeilensteine(id) {
     var d = NETZE.daten[id]; if (!d) return [];
-    return d.linien.filter(function (l) { return l.meilenstein; }).sort(function (a, b) { return a.von - b.von; });
+    return d.linien.filter(function (l) { return l.meilenstein; }).concat(d.meilensteine || []).sort(function (a, b) { return a.von - b.von; });
   }
   function netzeSchluessel(y) {
     return Object.keys(NETZE.an).filter(function (id) { return NETZE.an[id] && NETZE.daten[id]; }).sort()
@@ -2578,6 +2614,113 @@
     e.style.opacity = '0';
     d.__el = e; return e;
   }
+  function zahlText(n) { return Number(n || 0).toLocaleString('de-DE'); }
+
+  /* ---------- Rechenzentren (data/netze/rechenzentren.json aus build_rechenzentren.py, OpenStreetMap + Wikidata) ----------
+     Heutiger Bestand, im Umkreis von etwa 40 km zu Orten gebündelt (Netzorte mit „anzahl“). Die Säule wächst mit der
+     Wurzel der Anzahl (Ashburn mit rund 170 Rechenzentren ist die höchste). */
+  var RZ_MAX = 170;
+  function rzHoehe(s) { return 0.004 + 0.075 * Math.min(1, Math.sqrt(s.anzahl / RZ_MAX)); }
+
+  /* ---------- Satelliten im Erdorbit (data/netze/satelliten.json aus build_satelliten.py; GCAT, CC BY 4.0) ----------
+     Je Objekt echte Bahnhöhe (Mittel aus Perigäum und Apogäum) und Bahnneigung aus GCAT. Lage der Bahnebene und Lage
+     auf der Bahn sind zufällig, aber je Objekt fest (schematisch); Bahnen als Kreise. Höhen gestaucht (orbitHoehe,
+     Erdradius = 1): Niedrige Bahnen, GPS und geostationärer Ring liegen sichtbar übereinander statt bis 5,6 Erdradien
+     weit draußen. Bewegung im Zeitraffer (ORBIT.ZEITRAFFER), erdfest gerechnet: Geostationäre Satelliten stehen still
+     über einem Ort. Gezeichnet mit der Partikel-Ebene von globe.gl, ein Punktobjekt je Typ; orbitZeichnen schreibt die
+     Positionen direkt in dessen Puffer (keine neuen Objekte je Bild). Bei „Bewegung reduzieren“ stehen sie still. */
+  var ORBIT = { bahn: null, gruppen: null, liste: {}, zahl: { alle: 0 }, jahr: null, raf: 0, last: 0, t0: 0, gezeichnet: false,
+    ZEITRAFFER: 240, GROESSE: { P: 0.95, S: 0.8, R: 0.9, D: 0.55 }, ALPHA: { P: 1, S: 0.95, R: 0.95, D: 0.7 } };
+  var ERD_OMEGA = 2 * Math.PI / 86164;   // Erddrehung je Sekunde (Sterntag)
+  function orbitHoehe(km) { return 0.035 + 0.32 * Math.log(1 + km / 600) / Math.log(61); }
+  function orbitAn() { return !!(NETZE.an.satelliten && NETZE.daten.satelliten); }
+  function orbitZufall(i, k) { var x = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
+  function orbitRuhig() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function orbitVorbereiten(d) {
+    var ob = d.objekte, n = ob.typ.length, R = globe.getGlobeRadius ? globe.getGlobeRadius() : 100, MU = 398600.4418;
+    var B = { r: new Float32Array(n), cf: new Float32Array(n), sf: new Float32Array(n), cO: new Float32Array(n), sO: new Float32Array(n), th: new Float32Array(n), w: new Float32Array(n) };
+    var anzahl = {};
+    for (var i = 0; i < n; i++) {
+      var hm = (ob.hp[i] + ob.ha[i]) * 5, phi = (ob.inc[i] / 10 - 90) * Math.PI / 180, om = orbitZufall(i, 1) * 2 * Math.PI, a = 6371 + hm;
+      B.r[i] = R * (1 + orbitHoehe(hm)); B.cf[i] = Math.cos(phi); B.sf[i] = Math.sin(phi);
+      B.cO[i] = Math.cos(om); B.sO[i] = Math.sin(om); B.th[i] = orbitZufall(i, 2) * 2 * Math.PI; B.w[i] = Math.sqrt(MU / (a * a * a));
+      anzahl[ob.typ[i]] = (anzahl[ob.typ[i]] || 0) + 1;
+    }
+    ORBIT.bahn = B;
+    // je Typ ein Punktobjekt mit Platz für alle Objekte dieses Typs; gezeichnet werden nur die im Jahr sichtbaren
+    ORBIT.gruppen = d.legende.filter(function (t) { return anzahl[t.id]; }).map(function (t) {
+      return { orbitTyp: t.id, farbe: netzRgba(t.farbe, ORBIT.ALPHA[t.id] || 1), groesse: ORBIT.GROESSE[t.id] || 0.7, liste: new Array(anzahl[t.id]).fill(0) };
+    });
+    ORBIT.t0 = performance.now();
+  }
+  function orbitSetzen() {
+    if (!orbitAn()) {
+      if (ORBIT.raf) cancelAnimationFrame(ORBIT.raf); ORBIT.raf = 0;
+      if (ORBIT.gruppen && globe.particlesData().length) globe.particlesData([]);
+      ORBIT.jahr = null; ORBIT.zahl = { alle: 0 };
+      return;
+    }
+    var d = NETZE.daten.satelliten;
+    if (!ORBIT.bahn) orbitVorbereiten(d);
+    if (globe.particlesData() !== ORBIT.gruppen) { globe.particlesData(ORBIT.gruppen); ORBIT.gezeichnet = false; }
+    if (ORBIT.jahr !== state.year) {
+      ORBIT.liste = {}; ORBIT.zahl = Netze.objekteImJahr(d, state.year, ORBIT.liste); ORBIT.jahr = state.year; ORBIT.gezeichnet = false;
+      netzLegende();
+    }
+    if (!ORBIT.raf) ORBIT.raf = requestAnimationFrame(orbitFrame);
+  }
+  function orbitFrame(now) {
+    ORBIT.raf = 0;
+    if (!orbitAn()) return;
+    if (now - ORBIT.last >= 33 || !ORBIT.gezeichnet) { ORBIT.last = now; orbitZeichnen(orbitRuhig() ? ORBIT.t0 : now); }
+    if (!orbitRuhig() || !ORBIT.gezeichnet) ORBIT.raf = requestAnimationFrame(orbitFrame);
+  }
+  function orbitZeichnen(now) {
+    var B = ORBIT.bahn, t = (now - ORBIT.t0) / 1000 * ORBIT.ZEITRAFFER, dE = -ERD_OMEGA * t, cE = Math.cos(dE), sE = Math.sin(dE), alle = true;
+    ORBIT.gruppen.forEach(function (g) {
+      var obj = g.__threeObjParticles, attr = obj && obj.geometry && obj.geometry.attributes.position;
+      if (!attr) { alle = false; return; }
+      if (!obj.__orbit) {   // einmal einrichten: leuchtend (additiv), ohne Tiefenpuffer-Schreiben, nicht anklickbar
+        obj.__orbit = true; obj.frustumCulled = false; obj.raycast = function () {};
+        obj.material.blending = 2; obj.material.depthWrite = false; obj.material.needsUpdate = true; obj.renderOrder = 2;
+      }
+      var a = attr.array, L = ORBIT.liste[g.orbitTyp] || [], n = 0;
+      for (var k = 0; k < L.length; k++) {
+        var i = L[k], th = B.th[i] + B.w[i] * t, c = Math.cos(th), s = Math.sin(th), r = B.r[i];
+        var x = r * c, y = r * s * B.cf[i], z = r * s * B.sf[i];
+        var co = B.cO[i] * cE - B.sO[i] * sE, so = B.sO[i] * cE + B.cO[i] * sE;   // Bahnebene dreht erdfest nach Westen
+        a[n++] = x * co + z * so; a[n++] = y; a[n++] = -x * so + z * co;
+      }
+      obj.geometry.setDrawRange(0, L.length); attr.needsUpdate = true;
+    });
+    ORBIT.gezeichnet = alle;
+  }
+  /* Infokarte zu einem Meilenstein der Raumfahrt (Satelliten-Ebene) */
+  var MONAT_EN = { Jan: 'Januar', Feb: 'Februar', Mar: 'März', Apr: 'April', May: 'Mai', Jun: 'Juni', Jul: 'Juli', Aug: 'August', Sep: 'September', Oct: 'Oktober', Nov: 'November', Dec: 'Dezember' };
+  function gcatDatum(s) { var m = /^(\d{4}) (\w{3})\s+(\d+)/.exec(s || ''); return m ? (+m[3]) + '. ' + (MONAT_EN[m[2]] || m[2]) + ' ' + m[1] : (s || ''); }
+  function orbitZahlen(b, d) {
+    var z = Netze.objekteImJahr(d, state.year), sat = (z.P || 0) + (z.S || 0);
+    row(b, 'Im Erdorbit ' + state.year, z.alle ? zahlText(z.alle) + ' erfasste Objekte: ' + zahlText(sat) + ' Satelliten' + (z.S ? ' (davon ' + zahlText(z.S) + ' Starlink)' : '') + ', ' + zahlText(z.R || 0) + ' Raketenstufen, ' + zahlText(z.D || 0) + ' Trümmerteile' : 'noch keine');
+  }
+  function openOrbitInfo(l, m) {
+    var d = NETZE.daten[m.id], t = netzTyp(m, l);
+    INFO_NEU = { art: 'netzlinie', netz: m.id, id: l.id };
+    showInfo(function (b) {
+      var k = el('div', 'tk komm', m.name + (t ? ' · ' + t.name : '')); if (t) k.style.setProperty('--c', t.farbe); b.appendChild(k);
+      var h = el('h3', null, l.name); h.id = 'tinfoTitle'; b.appendChild(h);
+      b.appendChild(el('p', 'nk-meilenstein', l.meilenstein));
+      row(b, /fengyun|iridium/.test(l.id) ? 'Ereignis' : 'Start', gcatDatum(l.datum) + ' (GCAT, Katalognummer ' + l.satcat + ')');
+      orbitZahlen(b, d);
+      row(b, 'Darstellung', d.hinweis);
+      var q = row(b, 'Belege', '');
+      (l.belege || []).forEach(function (u, i) {
+        var a = el('a', null, /planet4589/.test(u) ? 'GCAT' : decodeURIComponent(u.replace(/^.*\/wiki\//, '')).replace(/_/g, ' '));
+        a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (i) q.appendChild(document.createTextNode(' · ')); q.appendChild(a);
+      });
+      row(b, 'Daten', d.quelle.zitat + ' · ' + d.quelle.lizenz);
+      var x = el('button', 'small tmore', 'Alle Quellen der Netze'); x.type = 'button'; x.addEventListener('click', function () { openNetzQuellen(); }); b.appendChild(x);
+    });
+  }
   function netzFederEl(d) {
     if (d.__el) return d.__el;
     var t = netzTyp(d.m, d.l), e = el('div', 'zhschiff netzfeder'); e.style.setProperty('--c', t ? t.farbe : d.m.farbe);
@@ -2657,6 +2800,7 @@
   }
   function openNetzLinie(l, m) {
     if (!darfLokal('routen')) return; INFO_NEU = { art: 'netzlinie', netz: m.id, id: l.id };
+    if (NETZE.daten[m.id] && NETZE.daten[m.id].art === 'orbit') { openOrbitInfo(l, m); return; }
     if (m.legende) { openNetzTypLinie(l, m); return; }
     var d = NETZE.daten[m.id];
     showInfo(function (b) {
@@ -2715,6 +2859,7 @@
   function openNetzOrt(o) {
     if (!darfLokal('routen')) return; var m = o.netzM; INFO_NEU = { art: 'netzort', netz: m.id, id: o.id };
     var d = NETZE.daten[m.id];
+    if (o.anzahl) { openRzOrt(o, m, d); return; }
     showInfo(function (b) {
       b.appendChild(el('div', 'tk ' + NETZ_GRUPPE_TK[m.gruppe], m.name + ' · ' + o.typ));
       var h = el('h3', null, netzOrtTitel(o)); h.id = 'tinfoTitle'; b.appendChild(h);
@@ -2727,6 +2872,27 @@
       if (o.text) row(b, 'Beschreibung (aus dem Datensatz, englisch)', o.text);
       if (o.literatur) row(b, 'Forschung', o.literatur);
       netzZeile(b, m, d);
+    });
+  }
+  /* Infokarte eines gebündelten Rechenzentren-Orts */
+  function openRzOrt(o, m, d) {
+    showInfo(function (b) {
+      var k = el('div', 'tk komm', m.name); k.style.setProperty('--c', m.farbe); b.appendChild(k);
+      var h = el('h3', null, o.name); h.id = 'tinfoTitle'; b.appendChild(h);
+      row(b, 'Rechenzentren hier', zahlText(o.anzahl) + ' im Umkreis von etwa 40 km (Gebäude bzw. Anlagen, nicht Rechenleistung)');
+      if (o.namen.length) row(b, 'Namen', o.namen.join(' · ') + (o.namen_weitere ? ' · und ' + zahlText(o.namen_weitere) + ' weitere' : '') + (o.ohne_namen ? ' · ' + zahlText(o.ohne_namen) + ' ohne Namen' : ''));
+      if (o.betreiber.length) row(b, 'Betreiber', o.betreiber.map(function (x) { return x[0] + (x[1] > 1 ? ' (' + x[1] + ')' : ''); }).join(' · '));
+      if (o.jahre) row(b, 'Jahresangaben', (o.jahre[0] === o.jahre[1] ? o.jahre[0] : o.jahre[0] + ' bis ' + o.jahre[1]) + ' laut Datensatz. Oft ist das das Baujahr des Gebäudes, nicht der Beginn als Rechenzentrum; deshalb zeigt die Ebene keinen Zeitverlauf.').classList.add('twarn');
+      row(b, 'Stand', 'OpenStreetMap ' + d.stand + (o.wikidata ? ' · ' + o.wikidata + ' Eintrag/Einträge nur aus Wikidata' : ''));
+      var q = row(b, 'Belege', '');
+      o.belege.forEach(function (u, i) {
+        var w = u.match(/openstreetmap\.org\/(\w+)\/(\d+)/), a = el('a', null, w ? 'OSM ' + w[2] : 'Wikidata ' + u.replace(/^.*\//, ''));
+        a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (i) q.appendChild(document.createTextNode(' · ')); q.appendChild(a);
+      });
+      if (o.anzahl > o.belege.length) q.appendChild(document.createTextNode(' · …'));
+      row(b, 'Darstellung', d.hinweis);
+      row(b, 'Daten', d.quelle.zitat + ' · ' + d.quelle.lizenz);
+      var x = el('button', 'small tmore', 'Alle Quellen der Netze'); x.type = 'button'; x.addEventListener('click', function () { openNetzQuellen(); }); b.appendChild(x);
     });
   }
   /* ---------- Ehemalige Wege (Schalter „Ehemalige Trassen“, STR_OPT.ehemals) ----------
@@ -4750,7 +4916,7 @@
     else if (d.art === 'netzlinie' || d.art === 'netzort') netzLaden(d.netz).then(function (nd) {
       if (!nd) return;
       if (d.art === 'netzort') { var no = finde(nd.orte, d.id); if (no) openNetzOrt(no); }
-      else { var nl = finde(nd.linien, d.id); if (nl) openNetzLinie(nl, netzMeta(d.netz)); }
+      else { var nl = finde(nd.linien, d.id) || finde(nd.meilensteine || [], d.id); if (nl) openNetzLinie(nl, netzMeta(d.netz)); }
     });
     else if (d.art === 'text') openText(d.id, d.zurueck);
   }

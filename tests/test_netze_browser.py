@@ -16,7 +16,7 @@ U = 'http://localhost:8765/'
 T = '__tafelbild'
 ok, fehl = 0, 0
 ALLE = ['petra_gaza', 'tang', 'viatariq', 'thurayya', 'mongolen']   # Netze der Vormoderne (hier eingeschaltet)
-MODERN = ['kabel']   # Unterseekabel (Gruppe Kommunikation, eigener Test: tests/test_kabel_browser.py); bleibt hier aus
+MODERN = ['kabel', 'satelliten', 'rechenzentren']   # Gruppe Kommunikation (eigene Tests: tests/test_kabel_browser.py, tests/test_orbit_browser.py); bleibt hier aus
 ERWARTET = {-300: ['petra_gaza'], 100: ['petra_gaza'], 430: [], 700: ['tang', 'viatariq'], 850: ['tang', 'thurayya', 'viatariq'],
             1050: ['viatariq'], 1250: ['mongolen', 'viatariq'], 1350: ['mongolen', 'viatariq'], 1440: ['viatariq']}
 

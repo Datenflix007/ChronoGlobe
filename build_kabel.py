@@ -131,16 +131,20 @@ def register(netz):
         ix['gruppen'].append({'id': 'kommunikation', 'name': 'Kommunikation',
                               'hinweis': 'Nachrichtenwege, keine Handelsrouten. Farbe nach Technik.'})
     for g in ix['gruppen']:
-        if g['id'] == 'kommunikation': g['hinweis'] = 'Nachrichtenwege, keine Handelsrouten. Farbe nach Technik; Schlüsselkabel schematisch, alle übrigen mit Verlauf aus OpenStreetMap.'
-    eintrag = {'id': 'kabel', 'status': 'verfuegbar', 'gruppe': 'kommunikation', 'name': 'Unterseekabel',
+        if g['id'] == 'kommunikation': g['hinweis'] = 'Nachrichtenwege und Infrastruktur des Netzes, keine Handelsrouten. Seekabel farbig nach Technik (Schlüsselkabel schematisch, alle übrigen mit Verlauf aus OpenStreetMap); Satelliten nach GCAT; Rechenzentren nach OpenStreetMap.'
+    eintrag ={'id': 'kabel', 'status': 'verfuegbar', 'gruppe': 'kommunikation', 'name': 'Unterseekabel',
                'von': 1851, 'bis': HEUTE, 'datierung': 'jahrgenau', 'farbe': '#c48cff',
                'kurz': 'Seekabel für Telegrafie, Telefon und Internet von 1851 bis heute: ' + str(len(netz['linien'])) + ' Kabel',
                'lizenz': netz['quelle']['lizenz'], 'quelle': 'Eigene Zusammenstellung nach Wikipedia und Wikidata' + (' · Kabelverläufe © OpenStreetMap-Mitwirkende' if netz['quelle']['lizenz'] == 'ODbL' else ''),
                'datei': 'data/netze/kabel.json', 'legende': [{k: t[k] for k in ('id', 'name', 'farbe')} for t in LEGENDE]}
-    ix['netze'] = [n for n in ix['netze'] if n['id'] not in ('kabel', 'kabel_telegeography')] + [eintrag, {
-        'id': 'kabel_telegeography', 'status': 'nicht_lizenziert', 'gruppe': 'kommunikation', 'name': 'Seekabel nach TeleGeography (map.kmcd.dev)',
-        'von': 1858, 'bis': HEUTE, 'quelle': 'map.kmcd.dev (moderne Kabel nach TeleGeography, historische aus verschiedenen Quellen)',
-        'grund': 'Keine offene Lizenz: Die Rohdaten von TeleGeography sind nur gegen Lizenz erhältlich, map.kmcd.dev nennt keine Lizenz. Nur lokal geprüft.'}]
+    tg = {'id': 'kabel_telegeography', 'status': 'nicht_lizenziert', 'gruppe': 'kommunikation', 'name': 'Seekabel nach TeleGeography (map.kmcd.dev)',
+          'von': 1858, 'bis': HEUTE, 'quelle': 'map.kmcd.dev (moderne Kabel nach TeleGeography, historische aus verschiedenen Quellen)',
+          'grund': 'Keine offene Lizenz: Die Rohdaten von TeleGeography sind nur gegen Lizenz erhältlich, map.kmcd.dev nennt keine Lizenz. Nur lokal geprüft.'}
+    ids = [n['id'] for n in ix['netze']]   # vorhandene Einträge an ihrer Stelle ersetzen (Reihenfolge im Menü bleibt)
+    if 'kabel' in ids: ix['netze'][ids.index('kabel')] = eintrag
+    else: ix['netze'].append(eintrag)
+    if 'kabel_telegeography' in ids: ix['netze'][ids.index('kabel_telegeography')] = tg
+    else: ix['netze'].append(tg)
     io.open(INDEX, 'w', encoding='utf-8', newline='\n').write(json.dumps(ix, ensure_ascii=False, indent=2) + '\n')
 
 

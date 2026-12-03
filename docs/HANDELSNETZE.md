@@ -12,6 +12,8 @@ Stand: 02.12.2026. Menü „Handels- und Verkehrsnetze“ (aufklappbar), Gruppen
 | Wegenetz der islamischen Welt (al-Ṯurayyā) | Landwege | 800–1000 | Zeitraum des Atlas | 2053 Abschnitte, 126 große Orte | CC BY 4.0 |
 | Reisende der Mongolenzeit | Reiseberichte | 1218–1353 | Reisedaten (Monat) | 20 Reisen von 15 Reisenden | CC BY 4.0 |
 | Unterseekabel | Kommunikation | 1851–heute | jahrgenau | 275 Kabel: 35 Schlüsselkabel (schematisch), 240 aus OpenStreetMap (70 mit Jahr, 170 nur im heutigen Bestand); 82 Landepunkte | ODbL (`docs/KABEL.md`) |
+| Satelliten im Erdorbit | Kommunikation | 1957–heute | jahrgenau | 69 214 Objekte (Satelliten, Starlink, Raketenstufen, Trümmer) nach GCAT, 8 Meilensteine | CC BY 4.0 |
+| Rechenzentren | Kommunikation | nur heute | heutiger Bestand | 4 660 Rechenzentren (OpenStreetMap, ergänzt aus Wikidata) an 875 gebündelten Orten | ODbL |
 
 Daneben bestehen weiterhin (unter „Handel & Austausch“): Seidenstraße der Han, Römerstraßen (Itiner-e), Schiffsverkehr (ORBIS), Fahrten des Zheng He. Die Quellenübersicht im Menü listet alle Netze, auch die geprüften, aber nicht übernommenen.
 
@@ -51,7 +53,7 @@ Daneben bestehen weiterhin (unter „Handel & Austausch“): Seidenstraße der H
 ```js
 { id, name,
   gruppe: 'land' | 'wasser' | 'reise' | 'kommunikation',
-  art: 'handelsweg' | 'verkehrsnetz' | 'reiseroute' | 'kommunikationsnetz',
+  art: 'handelsweg' | 'verkehrsnetz' | 'reiseroute' | 'kommunikationsnetz' | 'infrastruktur' | 'orbit',
   legende?: [{ id, name, farbe, text, blass_ab }],   // Typen mit eigener Farbe (z. B. Unterseekabel); Linien tragen dann „typ“
                                                     // und ggf. „ende_offen“: ohne belegtes Ende ab blass_ab blass
   datierung: { typ: 'jahrgenau' | 'zeitraum' | 'reisedatum', von, bis, text, perioden?: [{ id, name, dynastien, von, bis }] },
@@ -64,6 +66,19 @@ Daneben bestehen weiterhin (unter „Handel & Austausch“): Seidenstraße der H
            }],
   orte:   [{ id, name, lng, lat, typ, von, bis, … }] }
 ```
+
+### Satelliten und Rechenzentren (Gruppe „Kommunikation“)
+
+- **Satelliten im Erdorbit** (`art: 'orbit'`, `build_satelliten.py`, Quelle GCAT von J. McDowell, CC BY 4.0):
+  - Keine `linien`/`orte`, sondern `objekte` in Spalten: `typ` (Zeichenkette, ein Zeichen je Objekt: `P` Satellit, `S` Starlink, `R` Raketenstufe, `D` Trümmer), `von`/`bis` (Jahr − 1957, `bis` −1 = noch im Orbit), `hp`/`ha` (Perigäum/Apogäum in 10 km), `inc` (Neigung in Zehntelgrad). Dazu `meilensteine` (`id`, `name`, `von`, `typ`, `satcat`, `datum`, `meilenstein`, `belege`): Spur in der Zeitleiste, Karte im Infoband, Infokarte `{ art: 'netzlinie', netz: 'satelliten', id }`.
+  - Sichtbar im Jahr y: Beginn der Phase (`SDate`, bei Trümmern der Zerfall) ≤ y ≤ Ende im Erdorbit (`Netze.objekteImJahr`).
+  - Darstellung (`ORBIT` in `js/app.js`): Partikel-Ebene von globe.gl, ein Punktobjekt je Typ; die Positionen werden direkt in den Puffer geschrieben. Echte Bahnhöhe (Mittel aus Perigäum und Apogäum) und Neigung, zufällige, aber feste Lage der Bahnebene und auf der Bahn (schematisch), Höhen gestaucht (`orbitHoehe`), 240-facher Zeitraffer, erdfest gerechnet (geostationäre Satelliten stehen still). Bei „Bewegung reduzieren“ stehen alle still.
+  - Keine Live-Daten: CelesTrak und Space-Track würden zur Laufzeit fremde Server laden (im Register als `satelliten_live`, zurückgestellt).
+- **Rechenzentren** (`art: 'infrastruktur'`, `build_rechenzentren.py`, OpenStreetMap ODbL + Wikidata CC0):
+  - Nur heutiger Bestand (`von = bis = heute`): `start_date` fehlt fast immer oder gilt dem Gebäude.
+  - Im Umkreis von 40 km zu Orten gebündelt (`anzahl`, `namen`, `betreiber`, `belege`); Säulenhöhe nach der Wurzel der Anzahl (`rzHoehe`). Infokarte `{ art: 'netzort', netz: 'rechenzentren', id }`.
+- **Legende** über der Zeitleiste: Zahlen je Typ im gezeigten Jahr, Hinweise zur Darstellung und Namensnennung (GCAT, © OpenStreetMap-Mitwirkende). Mehrere Ebenen stehen untereinander.
+- Test: `python tests/test_orbit_browser.py`.
 
 ### Zeitfilter (`js/netze.js`)
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Ebene „Unterseekabel“ im Browser: Tafelbild „Kommunikations-Entwicklung“ und freier Modus.
 Prüft: Filter an/aus, Testjahre 1850, 1870, 1902, 1956, 1990, 2025 (Linien, blasse Linien, Landepunkte), Farbe nach Typ,
-Legende, Meilenstein-Karte und Spur in der Zeitleiste, Infokarte eines Kabels, Menü nur mit dem Kabel-Filter,
+Legende, Meilenstein-Karte und Spur in der Zeitleiste, Infokarte eines Kabels, Menü nur mit den Kommunikations-Filtern,
 Zeitleiste nur „Moderne“, keine fremden Server, keine Skriptfehler.
 
     python tests/test_kabel_browser.py
@@ -78,7 +78,7 @@ with sync_playwright() as p:
     T = seite('app.html?tafelbild=kommunikations-entwicklung')
     check('Tafelbild: Start 1866, Kabel-Filter an', T.inner_text('#yearOut') == '1866' and T.evaluate('ChronoGlobe.getState().netze.kabel') is True)
     check('Tafelbild: Zeitleiste nur „Moderne“', T.evaluate("[...document.querySelectorAll('#epbar .ep')].map(e => e.querySelector('b').textContent)") == ['Moderne'])
-    check('Tafelbild: Menü nur mit dem Kabel-Filter', T.evaluate("[...document.querySelectorAll('.chip.netz')].filter(c => c.offsetParent).map(c => c.dataset.netz)") == ['kabel']
+    check('Tafelbild: Menü nur mit den Kommunikations-Filtern', T.evaluate("[...document.querySelectorAll('.chip.netz')].filter(c => c.offsetParent).map(c => c.dataset.netz)") == ['kabel', 'satelliten', 'rechenzentren']
           and T.is_hidden('#handelSec') and T.is_hidden('.ps-reiche'))
     for y, (n, blass) in JAHRE.items():
         z = jahr(T, y)
@@ -86,6 +86,8 @@ with sync_playwright() as p:
     z = jahr(T, 1990)
     check('Farbe nach Typ: 1990 Telefon und Glasfaser aktiv', z['farben'] == ['fiber'] or set(z['farben']) <= {'fiber', 'telephone'}, z['farben'])
     check('Legende sichtbar mit allen Typen', T.is_visible('#netzLegende') and T.locator('#netzLegende .nl-typ').count() == len(DATEN['legende']) + 1, T.locator('#netzLegende .nl-typ').count())
+    osm = T.evaluate("(() => { const a = document.querySelector('#netzLegende .nl-quelle'); return a ? [a.textContent, a.href] : null; })()")
+    check('Legende nennt OpenStreetMap (ODbL) mit Link', bool(osm) and 'OpenStreetMap' in osm[0] and 'openstreetmap.org/copyright' in osm[1], osm)
     check('Spur der Zeitleiste mit Meilensteinen', T.evaluate("[...document.querySelectorAll('.lane.netz-spur .mk')].map(m => +m.textContent)")[:3] == [1851, 1858, 1866])
     T.evaluate('ChronoGlobe.setState({ jahr: 1870 })'); T.wait_for_timeout(600)
     check('Infoband: Meilenstein 1870', 'Bombay' in T.inner_text('#cards .netz-karte'))

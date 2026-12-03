@@ -1145,10 +1145,17 @@ code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
 .netz-legende .nl-typ i{width:22px;height:4px;border-radius:2px;background:var(--c);box-shadow:0 0 8px var(--c)}
 .netz-legende .nl-blass{color:var(--mut)}
 .netz-legende .nl-blass i{background:rgba(200,210,225,.35);box-shadow:none}
+.netz-legende.mehrere{flex-direction:column;gap:6px;border-radius:16px;align-items:flex-start}
+.netz-legende .nl-punkt i{width:7px;height:7px;border-radius:50%}
+.netz-legende .nl-hinweis{font-size:.85em;color:var(--mut);white-space:nowrap}
+.netz-legende .nl-quelle{pointer-events:auto;font-size:.85em;color:var(--mut);text-decoration:none;white-space:nowrap;border-left:1px solid rgba(200,210,225,.25);padding-left:12px}
+.netz-legende .nl-quelle:hover{color:#fff;text-decoration:underline}
 .card.netz-karte .nk-zahl{font-size:12.5px;color:var(--mut);margin:-4px 0 10px}
 .tinfo .nk-meilenstein{margin:4px 0 10px;padding:10px 12px;border-left:3px solid var(--c,#c48cff);background:rgba(255,255,255,.05);border-radius:0 10px 10px 0;line-height:1.5}
 .lane.netz-spur .era{background:linear-gradient(90deg,rgba(240,180,76,.18),rgba(95,208,196,.18) 60%,rgba(196,140,255,.2));border-color:rgba(196,140,255,.35)}
 .lane.netz-spur .mk.netz-mk{width:auto;min-width:10px;height:15px;top:3px;padding:0 5px;font-size:10px;line-height:13px;border-radius:8px;font-weight:650}
+.lane.netz-spur[data-netz="satelliten"] .era{background:linear-gradient(90deg,rgba(255,241,194,.14),rgba(111,227,255,.22));border-color:rgba(111,227,255,.35)}
+.lane.netz-spur[data-netz="satelliten"] .mk.netz-mk{color:#0d1a26;text-shadow:none}   /* helle Typfarben: dunkle Schrift */
 .leer-hinweis p{font-size:13.5px;color:var(--mut)}
 .cg-praes .netz-legende{font-size:17px;padding:11px 20px}
 .cg-praes .netz-legende .nl-typ i{width:30px;height:5px}
