@@ -1,4 +1,4 @@
-/* ChronoGlobe · Landingpage: Galerie (tafelbilder/index.json), Session erstellen/fortsetzen, Session beitreten */
+/* ChronoGlobe · Landingpage: Galerie (tafelbilder/index.json), Bekannte Welt (data/weltbilder/index.json), Session erstellen/fortsetzen, Session beitreten */
 (function () {
   'use strict';
   var S = window.CGSession, lokal = S && S.lokal ? '&sync=lokal' : '';
@@ -23,7 +23,28 @@
       var o = el('option', null, t.titel); o.value = t.id; $('#tbWahl').appendChild(o);
     });
     if (!TB.length) g.appendChild(el('p', 'klein', 'Noch keine Tafelbilder eingetragen (tafelbilder/index.json).'));
+    return weltbilderZeigen();
   }).catch(function (e) { $('#galerie').innerHTML = ''; $('#galerie').appendChild(el('p', 'klein', 'Tafelbilder konnten nicht geladen werden: ' + e.message)); });
+
+  /* Bekannte Welt: jedes Weltbild (data/weltbilder/index.json) öffnet das Tafelbild,
+     das es zeigt (ebenen.aktiv.weltbild); ohne eigenes Tafelbild den freien Modus. */
+  var WB_ART = { text: 'Beschreibung', karte: 'Weltkarte' };
+  function weltbilderZeigen() {
+    var w = $('#weltbilder');
+    return json('data/weltbilder/index.json').then(function (ix) {
+      w.innerHTML = '';
+      (ix.weltbilder || []).forEach(function (wb) {
+        var t = TB.filter(function (x) { return x.ebenen && x.ebenen.aktiv && x.ebenen.aktiv.weltbild === wb.id; })[0];
+        var a = el('a', 'karte'); a.href = t ? 'app.html?tafelbild=' + encodeURIComponent(t.id) : 'app.html?modus=frei';
+        if (t && t.vorschaubild) { var img = el('img'); img.src = t.ordner + t.vorschaubild; img.alt = ''; img.loading = 'lazy'; a.appendChild(img); }
+        var tx = el('div', 'ktext'); tx.appendChild(el('b', null, wb.titel));
+        tx.appendChild(el('span', null, [wb.zeit, WB_ART[wb.art] || ''].filter(Boolean).join(' · ')));
+        if (!t) tx.appendChild(el('span', null, 'im freien Modus unter „Weltbilder“'));
+        a.appendChild(tx); w.appendChild(a);
+      });
+      if (!w.children.length) w.appendChild(el('p', 'klein', 'Noch keine Weltbilder vorhanden.'));
+    }).catch(function (e) { w.innerHTML = ''; w.appendChild(el('p', 'klein', 'Weltbilder konnten nicht geladen werden: ' + e.message)); });
+  }
 
   /* Sessions nur mit eingerichtetem Supabase (oder ?sync=lokal zum Testen) */
   (S ? S.konfiguriert() : Promise.resolve(false)).then(function (ok) {

@@ -183,6 +183,12 @@ Ergänzt am 25.11.2026, damit Mitteleuropa keine Lücken mehr hat:
 - Umrisse neu gezogen entlang der Linien, die die Handbücher nennen: Vertrag von Verdun 843 (Schelde, Maas, Saône, Rhône), Elbe und Saale, Enns, Alpenhauptkamm, Pyrenäen, Karpatenbogen, Erzgebirge, Sudeten, Böhmerwald. Stufen für HRR (880, 962, 1032, 1150, 1335), Polen (1138, 1320, 1349), Ungarn (1102 mit Kroatien), Bulgarien (Krum, Simeon, Samuel, Iwan Assen II.), Rus (Kiewer Rus, Nordost-Rus unter der Goldenen Horde), Mongolen-Khanate.
 - Zeitlich berichtigt: Byzanz in Italien erst im Gotenkrieg (535–552), Thrakien nach 1354 osmanisch (Adrianopel 1369), Seldschuken in Bagdad ab 1055, sasanidisches Mesopotamien bis 637 und Medien bis 642.
 
+Ergänzt am 03.12.2026 (Issue #10, „Islamische Expansion“):
+- Reich „kalifat“ beginnt mit der Hidschra 622: Medina (622–630), Hedschas (630–632), Arabien unter Abu Bakr (632–634), dann Stufen 634, 636, 641, 651, 661 (Kairouan), 698 (Karthago) und 711–750 (Iberien, Transoxanien, Sindh).
+- Neue Schlachten: Badr 624, Kadesia 636 (Datum umstritten, 636 oder 637), Nihawand 642. Neue Ereignisse: Hidschra 622, Mekka 630, Ägypten/Nihawand 642, Karthago 698, Iberien und Sindh 711.
+- Neue Züge (`wanderungen`, `gruppe: "islam"`, Schalter „Islamische Expansion“): Hidschra 622, Einzug in Mekka 629/30 und acht Eroberungszüge 633–720. Eckdaten nach Kennedy, Hugh: *The Great Arab Conquests. How the Spread of Islam Changed the World We Live In.* London 2007. Wege schematisch.
+- Jeder Eroberungszug hält fest: Eroberung hieß nicht Bekehrung. Die Mehrheit der Bevölkerung wurde erst über Jahrhunderte muslimisch.
+
 ## Kolonialreiche 1492–1984 (seit 03.12.2026)
 
 `build_kolonialreiche.py` → `data/kolonialreiche.json` (`abschnitt: "neuzeit"`): Spanien, Portugal, Niederlande, Großbritannien, Frankreich, Belgien, Deutschland, Italien, USA und Japan mit 112 Kolonialflächen, je einem Mutterland und 21 Ereignissen. Im freien Modus (Menüabschnitt „Kolonialreiche“, von Anfang an eingeschaltet) und in der Zeitreise der Startseite.

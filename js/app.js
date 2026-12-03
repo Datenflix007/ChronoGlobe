@@ -28,7 +28,7 @@
       leer: 'Für die Moderne zeigt ChronoGlobe noch keine Staaten. Blende im Menü Ebenen ein, z. B. unter „Handels- und Verkehrsnetze“.' }
   ];
   function SEG(ep) { return SEGS.filter(function (S) { return S.ep === ep; })[0]; }
-  var state = { mode: 'sat', on: {}, orte: false, rotate: true, schlachten: true, vw: false, alexander: false, kolonisation: false, limes: false, geo: false, year: 117, epoche: 'antike' };
+  var state = { mode: 'sat', on: {}, orte: false, rotate: true, schlachten: true, vw: false, alexander: false, islam: false, kolonisation: false, limes: false, geo: false, year: 117, epoche: 'antike' };
   var TRADE = { on: false, land: true, see: true, waren: true, gesandt: true, karawanen: false, strassen: false, schiff: false, hanseide: false };
   var STR_OPT = { ehemals: false, animieren: true, unsicherheit: false };   // Römerstraßen: Referenzmodus, Ausbau; unsicherheit bleibt aus (einfarbige Darstellung)
   var ZH = { on: true, fahrt: {} }, ZHD = null;
@@ -840,7 +840,7 @@
     var bs = visibleBattles(y).map(function (b) { return b.name; }).join(',');
     var nb = DATA.reihen.map(function (r) { return exists(r, y) ? 1 : 0; }).join('');
     var tv = tradeVisible(y); stateKey.tv = tv;
-    return state.epoche + '|' + ids.join(',') + '|' + ev + '|' + bs + '|' + nb + '|' + (y >= TEILUNG) + '|' + state.orte + '|' + state.schlachten + '|' + tv.key + '|' + state.vw + state.alexander + (state.geo && GEO ? 'g' : '') + '|' + limesSchluessel(y) + '|' + netzeSchluessel(y) + '|' + themenSchluessel(y) + '|' + ehemaligeSchluessel(y, tv) + '|' + kolSchluessel(y);
+    return state.epoche + '|' + ids.join(',') + '|' + ev + '|' + bs + '|' + nb + '|' + (y >= TEILUNG) + '|' + state.orte + '|' + state.schlachten + '|' + tv.key + '|' + state.vw + state.alexander + state.islam + (state.geo && GEO ? 'g' : '') + '|' + limesSchluessel(y) + '|' + netzeSchluessel(y) + '|' + themenSchluessel(y) + '|' + ehemaligeSchluessel(y, tv) + '|' + kolSchluessel(y);
   }
   function sliderPos(y) { return Math.round(pct(y) * 10); }   // Schieber 0..1000
   function setYear(y, fromSlider) {
@@ -1342,10 +1342,11 @@
   var VW_SPUR = 40, VW_ANKUNFT = 6;   // Jahre: Spur nach dem Ende; Ankunfts-Ring
   function vwFarbe(w) { return VW_FARBE[w.volk] || w.farbe; }
   /* Gruppen von Zügen mit eigenem Schalter: Völkerwanderung (state.vw), Alexanderzug, Griechische Kolonisation
-     (data/fruehe_reiche.json → wanderungen mit „gruppe“). „spur“: Jahre, die ein Zug nach der Ankunft sichtbar bleibt. */
-  var ZUG_GRUPPEN = { alexander: '#tglAlex' };
+     (data/fruehe_reiche.json → wanderungen mit „gruppe“), Islamische Expansion (data/mittelalter_reiche.json, gruppe „islam“).
+     „spur“: Jahre, die ein Zug nach der Ankunft sichtbar bleibt. */
+  var ZUG_GRUPPEN = { alexander: '#tglAlex', islam: '#tglIslam' };
   function zugAn(w) { var g = w.gruppe || 'vw'; return g === 'vw' ? state.vw : !!state[g]; }
-  function zuegeAn() { return state.vw || state.alexander; }
+  function zuegeAn() { return state.vw || state.alexander || state.islam; }
   function vwAnteil(w, y) { return y < w.von ? -1 : Math.min(1, (y - w.von + 1) / (w.bis - w.von + 1)); }
   function vwSichtbar(w, y) { return zugAn(w) && vwAnteil(w, y) > 0 && y <= w.bis + (w.spur || VW_SPUR); }
   function vwVorbereiten(w, i) {
@@ -4532,6 +4533,7 @@
     (function () {
       var tb = window.CG && CG.tafelbild, ev = tb && tb.ebenen && tb.ebenen.verfuegbar, nach = $('#tglVw');
       [['alexander', 'tglAlex', 'Alexander&shy;zug', 'Zug Alexanders des Großen 334–323 v. Chr. in acht Etappen (nach Arrian; Weg schematisch)', 'Alexanderzug: 334–323 v. Chr.'],
+       ['islam', 'tglIslam', 'Islamische Expansion', 'Hidschra 622 und arabische Eroberungszüge 633–720 (Eckdaten nach Kennedy 2007; Wege schematisch). Eroberung hieß nicht Bekehrung.', 'Islamische Expansion: Hidschra 622, Eroberungen vor allem 633–720'],
        ['kolonisation', 'tglKolon', 'Griechische Kolonisation', 'Gründungen von Kolonien durch griechische Mutterstädte, um 790–323 v. Chr. (Hansen/Nielsen 2004, Anhang 27; Wege schematisch)', 'Griechische Kolonisation: vor allem 750–550 v. Chr.']].forEach(function (z) {
         if (Array.isArray(ev) && ev.indexOf(z[0]) < 0) return;
         if (z[0] !== 'kolonisation' && !(DATA.wanderungen || []).some(function (w) { return w.gruppe === z[0]; })) return;
@@ -4706,7 +4708,7 @@
   /* Alle Anzeige-Schalter auf einmal: Reiche, Globus-Ebenen, Handel und Straßen, Zheng He, Netze, Themenebenen.
      Was im eingestellten Jahr keine Daten hat, bleibt trotzdem unsichtbar (jede Ebene filtert selbst nach Zeit). */
   function allesSetzen(v) {
-    var t = { reiche: {}, globus: { orte: v, schlachten: v, vw: v, alexander: v, kolonisation: v, limes: v, geo: v },
+    var t = { reiche: {}, globus: { orte: v, schlachten: v, vw: v, alexander: v, islam: v, kolonisation: v, limes: v, geo: v },
       handel: { on: v, land: v, see: v, waren: v, gesandt: v, karawanen: v, strassen: v, schiff: v, hanseide: v },
       zh: { on: v, fahrten: {} }, netze: {}, themen: {} };
     DATA.reihen.forEach(function (r) { t.reiche[r] = v; });
@@ -4730,7 +4732,7 @@
       kamera: { lat: Math.round(pov.lat * 1000) / 1000, lng: Math.round(pov.lng * 1000) / 1000, alt: Math.round(pov.altitude * 1000) / 1000 },
       drehen: state.rotate,
       reiche: reiche,
-      globus: { orte: state.orte, schlachten: state.schlachten, vw: state.vw, alexander: state.alexander, kolonisation: state.kolonisation, limes: state.limes, geo: state.geo },
+      globus: { orte: state.orte, schlachten: state.schlachten, vw: state.vw, alexander: state.alexander, islam: state.islam, kolonisation: state.kolonisation, limes: state.limes, geo: state.geo },
       handel: { on: TRADE.on, land: TRADE.land, see: TRADE.see, waren: TRADE.waren, gesandt: TRADE.gesandt, karawanen: TRADE.karawanen, strassen: TRADE.strassen, schiff: TRADE.schiff, hanseide: TRADE.hanseide },
       strassen: { ehemals: STR_OPT.ehemals, animieren: STR_OPT.animieren },
       zh: { on: ZH.on, fahrten: fahrten, bilder: BILDER.an },
@@ -5052,7 +5054,7 @@
   /* ---------- Tafelbild anwenden (js/tafelbild.js → window.CG.tafelbild) ----------
      Titel, verfügbare Reiche/Ebenen, Fokuspunkte, Lehrerhinweise, Zeitraum und Startzustand. */
   var EBENEN_SEL = { orte: '#tglOrte', schlachten: '#tglSchl', vw: '#tglVw', limes: '#tglLimes', geo: '#tglGeo', handel: '#tglHandel', land: '#tglLand', see: '#tglSee', waren: '#tglWaren',
-    gesandt: '#tglGes', karawanen: '#tglKar', strassen: '#tglStr', schiff: '#tglSchiff', hanseide: '#tglHanSeide', zh: '#tglZh', bilder: '#tglBilder', netze: '#netzSec', themen: '#themenSec', weltbild: '#wbSec', alexander: '#tglAlex', kolonisation: '#tglKolon' };
+    gesandt: '#tglGes', karawanen: '#tglKar', strassen: '#tglStr', schiff: '#tglSchiff', hanseide: '#tglHanSeide', zh: '#tglZh', bilder: '#tglBilder', netze: '#netzSec', themen: '#themenSec', weltbild: '#wbSec', alexander: '#tglAlex', islam: '#tglIslam', kolonisation: '#tglKolon' };
   function fokusKamera(f) { return { lat: f.lat, lng: f.lng, alt: f.alt === 'standard' || f.alt == null ? homeAlt() : f.alt }; }
   /* Teilzustand eines Fokuspunkts: Kamera, optional Jahr und Filter (Teilzustand wie getState) */
   function fokusZustand(f) {
@@ -5068,7 +5070,7 @@
     var k = st.kamera, fp = (tb.fokuspunkte || []).filter(function (f) { return f.id === k; })[0];
     if (fp) t.kamera = fokusKamera(fp); else if (k && typeof k === 'object') t.kamera = fokusKamera(k);
     if (tb.reiche && tb.reiche.aktiv) { t.reiche = {}; DATA.reihen.forEach(function (r) { t.reiche[r] = tb.reiche.aktiv.indexOf(r) >= 0; }); }
-    t.globus = {}; ['orte', 'schlachten', 'vw', 'alexander', 'kolonisation', 'limes', 'geo'].forEach(function (x) { if (x in a) t.globus[x] = !!a[x]; });
+    t.globus = {}; ['orte', 'schlachten', 'vw', 'alexander', 'islam', 'kolonisation', 'limes', 'geo'].forEach(function (x) { if (x in a) t.globus[x] = !!a[x]; });
     t.handel = {}; ['land', 'see', 'waren', 'gesandt', 'karawanen', 'strassen', 'schiff', 'hanseide'].forEach(function (x) { if (x in a) t.handel[x] = !!a[x]; });
     if ('handel' in a) t.handel.on = !!a.handel;
     t.strassen = {}; if ('strassen_ehemals' in a) t.strassen.ehemals = !!a.strassen_ehemals; if ('strassen_animieren' in a) t.strassen.animieren = !!a.strassen_animieren;

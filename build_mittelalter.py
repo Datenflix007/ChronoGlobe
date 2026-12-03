@@ -22,7 +22,7 @@ P = lambda pts: Polygon(pts).buffer(0)   # buffer(0): gültige Fläche auch bei 
 
 META = {
     'langob': dict(name='Langobardenreich (ab 774 Fürstentum Benevent)', von=568, bis=1077, farbe='#9c7b4e', kontext=True, kurz='Germanisches Königreich in Italien mit Hauptstadt Pavia; 774 von Karl dem Großen erobert. Im Süden besteht das langobardische Fürstentum Benevent bis 1077.'),
-    'kalifat': dict(name='Kalifat (Raschidun, Umayyaden, Abbasiden)', von=632, bis=1258, farbe='#2e8b57', kurz='Nach Mohammeds Tod 632 entsteht ein Reich vom Atlantik bis zum Indus; ab 750 regieren die Abbasiden von Bagdad aus, bis die Mongolen 1258 die Stadt zerstören.'),
+    'kalifat': dict(name='Medina und Kalifat (Raschidun, Umayyaden, Abbasiden)', von=622, bis=1258, farbe='#2e8b57', kurz='622 zieht Mohammed von Mekka nach Medina (Hidschra); bis 632 schließen sich große Teile Arabiens an. Unter den Kalifen entsteht in rund hundert Jahren ein Reich vom Atlantik bis zum Indus; ab 750 regieren die Abbasiden von Bagdad aus, bis die Mongolen 1258 die Stadt zerstören. Eroberung hieß nicht Bekehrung: Die Mehrheit der Bevölkerung wurde erst über Jahrhunderte muslimisch.'),
     'andalus': dict(name='al-Andalus (muslimisches Spanien)', von=711, bis=1453, farbe='#3cb371', kurz='Muslimische Herrschaft auf der Iberischen Halbinsel: Emirat und Kalifat von Córdoba, Taifa-Reiche, Almoraviden, Almohaden, zuletzt Granada (bis 1492).'),
     'iberien': dict(name='Christliche Reiche Iberiens', von=718, bis=1453, farbe='#c0504d', kontext=True, kurz='Asturien, León, Kastilien, Navarra, Aragón und Portugal dehnen sich in der „Reconquista“ nach Süden aus.'),
     'china_ma': dict(name='China: Teilung, Sui, Tang, Song, Yuan', von=220, bis=1400, farbe='#e09e0c', kurz='Nach den Han: Drei Reiche, Jin, Nord- und Süddynastien; Wiedervereinigung unter Sui und Tang; Song; mongolische Yuan-Dynastie; ab 1368 Ming.'),
@@ -78,6 +78,11 @@ LEVANTE = P([[34.2, 31.3], [35.9, 36.8], [40.0, 37.0], [44.0, 37.3], [48.5, 30.0
 IRAN = P([[44.0, 37.3], [48.0, 39.5], [54.0, 38.0], [61.0, 37.0], [62.5, 34.0], [61.5, 29.0], [57.5, 25.5], [52.0, 27.5], [48.5, 30.0]])
 TRANSOX = P([[60.0, 40.5], [69.0, 42.5], [72.0, 40.0], [70.0, 37.0], [66.0, 36.0], [61.0, 35.0]])
 SINDH = P([[66.5, 25.5], [71.5, 28.0], [71.5, 24.0], [68.0, 23.8]])
+# Frühe islamische Zeit: Medina (622), Hedschas (630), Etappen der arabischen Eroberungen (Eckdaten nach Kennedy 2007)
+MEDINA = P([[38.9, 25.0], [40.3, 25.0], [40.3, 23.9], [38.9, 23.9]])
+HEDSCHAS = P([[35.0, 29.5], [38.0, 29.5], [41.5, 24.5], [42.5, 20.0], [41.5, 17.5], [39.0, 19.5], [37.5, 22.5], [36.5, 25.0]])
+SYRIEN_SUED = P([[34.2, 31.3], [35.5, 33.6], [36.8, 33.8], [38.5, 32.5], [38.0, 30.0], [35.0, 29.5]])   # Palästina, Ostjordanland, Damaskus
+IRAK_SUED = P([[43.5, 32.3], [46.0, 31.5], [48.0, 30.0], [46.5, 29.5], [43.0, 31.0]])   # Hira und das untere Euphratland (633)
 IRAK = P([[41.0, 37.0], [46.0, 35.5], [48.5, 30.0], [46.5, 29.5], [43.0, 31.0], [40.5, 34.0]])
 CHINA = P([[98, 25], [100, 33], [104, 36], [110, 41], [118, 41.5], [122, 40], [122.5, 37], [121, 31.5], [122, 29], [119, 24], [117, 23.5], [113, 22], [109.5, 21.5], [106, 22], [101, 22]])
 CHINA_N, CHINA_S = CHINA.intersection(box(90, 33, 130, 45)), CHINA.intersection(box(90, 15, 130, 33))
@@ -263,10 +268,16 @@ REGIONEN = [
     ('ostgot', 'Ostgotenreich in Italien', 493, 553, ITALIEN.union(SIZILIEN)),
     ('langob', 'Langobardenreich', 568, 774, ITALIEN_NORD.union(P([[12.3, 43.0], [14.5, 42.5], [15.5, 41.0], [14.8, 40.6], [13.2, 41.8]]))),
     # --- Kalifat ---
-    ('kalifat', 'Arabien unter Mohammed und Abu Bakr', 632, 634, ARABIEN),
-    ('kalifat', 'Kalifat der Raschidun: Syrien, Irak, Ägypten', 634, 651, ARABIEN.union(LEVANTE).union(NIL)),
+    ('kalifat', 'Medina: Gemeinde Mohammeds nach der Hidschra', 622, 630, MEDINA),
+    ('kalifat', 'Mohammed: Medina, Mekka und der Hedschas (Bündnisse mit Stämmen Arabiens)', 630, 632, HEDSCHAS),
+    ('kalifat', 'Arabien unter Abu Bakr (Ridda-Kriege 632/33)', 632, 634, ARABIEN),
+    ('kalifat', 'Kalifat der Raschidun: Palästina, Damaskus, Hira', 634, 636, unary_union([ARABIEN, SYRIEN_SUED, IRAK_SUED])),
+    ('kalifat', 'Kalifat der Raschidun: Syrien und Irak (Jarmuk 636, Kadesia 636/37)', 636, 641, ARABIEN.union(LEVANTE)),
+    ('kalifat', 'Kalifat der Raschidun: Ägypten und Westiran (Nihawand 642)', 641, 651, unary_union([ARABIEN, LEVANTE, NIL, IRAN.intersection(box(44, 25, 53, 40))])),
     ('kalifat', 'Kalifat der Raschidun: bis Iran', 651, 661, ARABIEN.union(LEVANTE).union(NIL).union(IRAN)),
-    ('kalifat', 'Kalifat der Umayyaden (Damaskus)', 661, 750, ARABIEN.union(LEVANTE).union(NIL).union(IRAN).union(MAGHREB).union(TRANSOX).union(SINDH)),
+    ('kalifat', 'Kalifat der Umayyaden (Damaskus): bis Ifrīqiya (Kairouan 670)', 661, 698, unary_union([ARABIEN, LEVANTE, NIL, IRAN, MAGHREB.intersection(box(9, 25, 30, 38))])),
+    ('kalifat', 'Kalifat der Umayyaden (Damaskus): ganzer Maghreb (Karthago 698)', 698, 711, unary_union([ARABIEN, LEVANTE, NIL, IRAN, MAGHREB])),
+    ('kalifat', 'Kalifat der Umayyaden (Damaskus): bis Transoxanien und Sindh', 711, 750, ARABIEN.union(LEVANTE).union(NIL).union(IRAN).union(MAGHREB).union(TRANSOX).union(SINDH)),
     ('kalifat', 'Kalifat der Abbasiden (Bagdad)', 750, 909, ARABIEN.union(LEVANTE).union(NIL).union(IRAN).union(MAGHREB.intersection(box(5, 20, 40, 40))).union(TRANSOX)),
     ('kalifat', 'Abbasiden: Macht bei Statthaltern und Emiren', 909, 1055, IRAK.union(IRAN).union(ARABIEN).union(LEVANTE.intersection(box(36, 30, 50, 40)))),
     ('kalifat', 'Abbasiden-Kalifat in Bagdad (unter seldschukischem Schutz)', 1055, 1258, IRAK),
@@ -423,9 +434,14 @@ EREIGNISSE = [
     ('ostgot', 535, '535–553', 'Gotenkrieg', 'Byzanz erobert Italien in einem langen, verheerenden Krieg zurück.'),
     ('langob', 568, '568', 'Langobarden ziehen nach Italien', 'Unter König Alboin erobern die Langobarden Norditalien.'),
     ('langob', 774, '774', 'Karl der Große erobert Pavia', 'Das Langobardenreich wird Teil des Frankenreichs.'),
+    ('kalifat', 622, '622', 'Hidschra', 'Mohammed zieht mit seinen Anhängern von Mekka nach Medina. Mit diesem Jahr beginnt die islamische Zeitrechnung.'),
+    ('kalifat', 630, '630', 'Mekka', 'Mekka ergibt sich Mohammed fast kampflos; die Kaaba wird zum zentralen Heiligtum des Islam.'),
     ('kalifat', 632, '632', 'Tod Mohammeds', 'Nach dem Tod des Propheten führen Kalifen („Nachfolger“) die Gemeinschaft der Muslime.'),
     ('kalifat', 636, '636–651', 'Arabische Eroberungen', 'Siege am Jarmuk und bei Kadesia: Syrien, Irak, Ägypten und das Sasanidenreich werden erobert.'),
+    ('kalifat', 642, '642', 'Ägypten und Nihawand', 'Alexandria wird übergeben, Fustat (Alt-Kairo) gegründet. Bei Nihawand unterliegt das letzte große Heer der Sasaniden.'),
     ('kalifat', 661, '661', 'Umayyaden in Damaskus', 'Die Umayyaden machen das Kalifat erblich; es reicht bald vom Atlantik bis zum Indus.'),
+    ('kalifat', 698, '698', 'Karthago', 'Arabische Heere nehmen Karthago ein; Kairouan (gegründet 670) wird Zentrum Nordafrikas. Der Widerstand der Berber hält lange an.'),
+    ('kalifat', 711, '711', 'Iberien und Sindh', 'Arabische und berberische Heere setzen nach Spanien über; im Osten erobert Muhammad ibn Qasim Sindh bis Multan.'),
     ('kalifat', 750, '750', 'Abbasiden', 'Die Abbasiden stürzen die Umayyaden; 762 gründen sie Bagdad.'),
     ('kalifat', 830, 'um 830', 'Haus der Weisheit', 'In Bagdad werden griechische, persische und indische Schriften übersetzt und weiterentwickelt.'),
     ('kalifat', 1258, '1258', 'Mongolen zerstören Bagdad', 'Hülegü erobert Bagdad; der letzte Abbasiden-Kalif wird getötet.'),
@@ -517,7 +533,41 @@ EREIGNISSE = [
     ('indien_ma', 1206, '1206', 'Sultanat Delhi', 'Türkische Heerführer gründen das Sultanat Delhi.'),
     ('indien_ma', 1398, '1398', 'Timur plündert Delhi', 'Das Sultanat verliert danach viel von seiner Macht.'),
 ]
+# Islamische Expansion: Hidschra und Eroberungszüge als Züge (wie Alexanderzug und Völkerwanderung), eigener Schalter
+# „Islamische Expansion“ (getState().globus.islam). Wege schematisch über bekannte Orte; Eckdaten gerundet nach
+# Kennedy, The Great Arab Conquests (2007). Eroberung ist nicht Bekehrung (Hinweis im Text).
+ISLAM_FARBE, HIDSCHRA_FARBE = '#3fd08a', '#ffd75a'
+MEKKA, MEDINA_O = [39.83, 21.42], [39.61, 24.47]
+ISLAM_ZUEGE = [
+    dict(volk='Hidschra', farbe=HIDSCHRA_FARBE, von=622, bis=622, spur=30, pfad=[MEKKA, [39.55, 22.3], [39.2, 23.2], [39.3, 24.0], MEDINA_O],
+         text='622: Mohammed und seine Anhänger ziehen von Mekka nach Medina (Hidschra). Mit diesem Jahr beginnt die islamische Zeitrechnung.'),
+    dict(volk='Einzug in Mekka', farbe=HIDSCHRA_FARBE, von=629, bis=630, spur=12, pfad=[MEDINA_O, [39.75, 23.6], [39.85, 22.5], MEKKA],
+         text='630: Mohammed zieht mit einem großen Heer nach Mekka; die Stadt ergibt sich fast kampflos.'),
+    dict(volk='nach Syrien', von=634, bis=636, pfad=[MEDINA_O, [37.9, 26.6], [36.57, 28.38], [36.0, 30.2], [36.48, 32.52], [35.95, 32.8], [36.29, 33.51]],
+         text='634–636: Arabische Heere erobern Palästina und Syrien von Byzanz; Damaskus fällt 634/35, am Jarmuk siegen sie 636.'),
+    dict(volk='in den Irak', von=633, bis=637, pfad=[MEDINA_O, [41.5, 26.5], [43.0, 28.6], [44.4, 31.9], [44.3, 32.3], [44.58, 33.09]],
+         text='633–637: Arabische Heere erobern das untere Euphratland (Hira 633), siegen bei Kadesia (636 oder 637, Datum umstritten) und nehmen die Sasanidenhauptstadt Ktesiphon ein.'),
+    dict(volk='nach Ägypten', von=639, bis=642, pfad=[[34.45, 31.5], [33.3, 31.1], [32.57, 31.04], [31.23, 30.01], [30.4, 30.8], [29.92, 31.2]],
+         text='639–642: Unter Amr ibn al-As erobern arabische Heere Ägypten; Alexandria wird 642 übergeben, Fustat (Alt-Kairo) gegründet.'),
+    dict(volk='nach Iran', von=642, bis=651, pfad=[[44.58, 33.09], [46.5, 34.2], [48.4, 34.2], [51.67, 32.65], [51.43, 35.6], [55.0, 36.4], [58.8, 36.2], [61.83, 37.6]],
+         text='642–651: Nach dem Sieg bei Nihawand (642) fällt Iran Provinz um Provinz; 651 stirbt der letzte Sasanidenkönig Yazdegerd III. bei Merw.'),
+    dict(volk='nach Nordafrika', von=647, bis=698, spur=20, pfad=[[29.92, 31.2], [25.0, 31.6], [20.9, 32.5], [15.1, 32.4], [13.18, 32.9], [10.1, 35.68], [10.32, 36.85]],
+         text='647–698: Erste Feldzüge nach Ifrīqiya, 670 Gründung von Kairouan, 698 Einnahme Karthagos. Der Widerstand der Berber hält lange an.'),
+    dict(volk='nach Iberien', von=711, bis=720, spur=20, pfad=[[-5.8, 35.77], [-5.35, 36.14], [-4.78, 37.88], [-4.02, 39.86], [-0.88, 41.65], [3.0, 43.18]],
+         text='711–720: Tariq ibn Ziyad setzt mit einem arabisch-berberischen Heer nach Spanien über; Toledo fällt 711, um 720 Narbonne. 732 wird ein Heer bei Tours und Poitiers zurückgeschlagen.'),
+    dict(volk='nach Transoxanien', von=705, bis=715, spur=20, pfad=[[61.83, 37.6], [63.5, 39.1], [64.42, 39.77], [66.97, 39.65], [69.3, 40.3], [71.78, 40.38]],
+         text='705–715: Unter Qutaiba ibn Muslim erobern arabische Heere Buchara, Samarkand und das Ferghanatal.'),
+    dict(volk='nach Sindh', von=711, bis=713, spur=20, pfad=[[57.08, 30.28], [60.0, 27.2], [62.3, 25.3], [67.4, 24.8], [68.75, 25.9], [70.0, 28.0], [71.47, 30.2]],
+         text='711–713: Muhammad ibn Qasim erobert über Makran die Provinz Sindh bis Multan.'),
+]
+for _z in ISLAM_ZUEGE:
+    _z.setdefault('farbe', ISLAM_FARBE); _z.setdefault('spur', 25); _z['gruppe'] = 'islam'
+    _z['text'] += ' Eroberung hieß nicht Bekehrung: Die Mehrheit wurde erst über Jahrhunderte muslimisch.' if _z['volk'] not in ('Hidschra', 'Einzug in Mekka') else ''
+
 SCHLACHTEN = [
+    dict(name='Badr', jahr=624, lng=38.78, lat=23.73, reiche=['kalifat'], note='Mohammeds Anhänger aus Medina besiegen ein Heer aus Mekka.'),
+    dict(name='Kadesia', jahr=636, lng=44.40, lat=31.75, reiche=['kalifat', 'sasan'], note='Arabische Heere besiegen die Sasaniden (636 oder 637, Datum umstritten).'),
+    dict(name='Nihawand', jahr=642, lng=48.40, lat=34.20, reiche=['kalifat', 'sasan'], note='Das letzte große Heer der Sasaniden unterliegt.'),
     dict(name='Jarmuk', jahr=636, lng=35.95, lat=32.80, reiche=['rom', 'kalifat'], note='Arabische Heere besiegen Byzanz.'),
     dict(name='Tours und Poitiers', jahr=732, lng=0.45, lat=46.80, reiche=['andalus'], note='Karl Martell schlägt ein Heer aus al-Andalus zurück.'),
     dict(name='Talas', jahr=751, lng=72.0, lat=42.5, reiche=['kalifat', 'china_ma'], note='Abbasiden besiegen ein Tang-Heer in Zentralasien.'),
@@ -560,6 +610,7 @@ def main():
         'regionen': runden(regionen),
         'ereignisse': [dict(reich=r, jahr=j, label=l, titel=t, note=n) for r, j, l, t, n in EREIGNISSE],
         'schlachten': SCHLACHTEN, 'orte': [],
+        'wanderungen': ISLAM_ZUEGE,
     }
     with io.open(ZIEL, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(daten, f, ensure_ascii=False, separators=(',', ':'))

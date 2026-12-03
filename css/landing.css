@@ -87,6 +87,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .kachel.lehrer{border-top:4px solid var(--han)}
 .kachel.schueler{border-top:4px solid #3bd17a}
 .kachel.galerie{border-top:4px solid var(--rom);grid-column:1/-1}
+.kachel.weltbilder{border-top:4px solid #d9b25a;grid-column:1/-1}
 .knopf{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--txt);text-decoration:none;font-weight:600;cursor:pointer;align-self:flex-start}
 .knopf.prim{background:var(--acc);border-color:var(--acc);color:#05213a}
 .knopf:disabled{opacity:.6;cursor:wait}
