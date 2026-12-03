@@ -1,14 +1,13 @@
 /* ChronoGlobe · Landingpage: lebender Globus im Kopfbereich (rein dekorativ).
-   Zwei Darstellungen, umschaltbar über DARSTELLUNG (unten) oder zum Ausprobieren über die Adresse:
-     index.html?globus=zeitreise   – Zeitreise beim Drehen: 117 bis 1914 n. Chr. stetig von Eurasien bis zum Atlantik (Zerfall
-                                      Roms, islamische Expansion, Mittelalter, Kolonialisierung), dann „Heute“ mit Staaten, Seekabeln und Verkehr
-     index.html?globus=klassisch   – bisherige Darstellung: Römisches Reich und Han-Reich um 117 n. Chr. mit Handelswegen
+   Standard: Römisches Reich und Han-Reich um 117 n. Chr. mit Handelswegen.
+   Die experimentelle Zeitreise lässt sich zum Ausprobieren über
+   index.html?globus=zeitreise aufrufen.
    Lädt nur Dateien dieses Servers. Bei „Bewegung reduzieren“ dreht der Globus nicht und die Bilder wechseln ohne Übergang. */
 (function () {
   'use strict';
 
-  /* ===== Debug-Schalter: 'zeitreise' (neu) oder 'klassisch' (bisherige Darstellung) ===== */
-  var DARSTELLUNG = 'zeitreise';
+  /* ===== Standard ist die bisherige Darstellung; die Zeitreise bleibt per URL testbar. ===== */
+  var DARSTELLUNG = 'klassisch';
 
   var box = document.getElementById('heldGlobus');
   if (!box || !window.Globe) return;
