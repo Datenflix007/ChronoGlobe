@@ -101,7 +101,7 @@ Nicht übernommen:
 
 ## Unterseekabel (seit 02.12.2026)
 
-- Eigene Zusammenstellung von 31 Schlüsselkabeln 1851–heute mit Beleg je Kabel (englische Wikipedia) und Ortslagen nach Wikidata; Verläufe schematisch. Dazu 57 datierte Glasfaserkabel ab 1991 aus OpenStreetMap (ODbL, Jahre nach Wikidata). Ausführlich: `docs/KABEL.md`.
+- Eigene Zusammenstellung von 35 Schlüsselkabeln 1851–heute mit Beleg je Kabel (englische Wikipedia) und Ortslagen nach Wikidata; Verläufe schematisch. Dazu 240 Kabel aus OpenStreetMap (ODbL): 70 mit Jahr (nach OpenStreetMap, Wikidata oder Wikipedia), 170 ohne Jahr nur im heutigen Bestand. Ausführlich: `docs/KABEL.md`.
 - Geprüft, nicht übernommen: map.kmcd.dev (moderne Kabel nach TeleGeography). Keine offene Lizenz; nur lokal unter `rohdaten/` zum Vergleich der Abdeckung.
 
 ## Was eine Übernahme bedeuten würde
@@ -182,6 +182,25 @@ Ergänzt am 25.11.2026, damit Mitteleuropa keine Lücken mehr hat:
 - Neu: Awaren (568–796), Lotharingien und Burgund/Arelat (843–1032), Regnum Italiae (843–962), Kirchenstaat (756–1453), Fürstentum Benevent (bis 1077, beim Reich „langob“), Sizilien und Süditalien (902–1453), Serbien (1180–1453), Litauen (1240–1453), Deutscher Orden (1230–1453), englische Besitzungen in Frankreich (1154–1453), Galizien-Wolhynien (1240–1349).
 - Umrisse neu gezogen entlang der Linien, die die Handbücher nennen: Vertrag von Verdun 843 (Schelde, Maas, Saône, Rhône), Elbe und Saale, Enns, Alpenhauptkamm, Pyrenäen, Karpatenbogen, Erzgebirge, Sudeten, Böhmerwald. Stufen für HRR (880, 962, 1032, 1150, 1335), Polen (1138, 1320, 1349), Ungarn (1102 mit Kroatien), Bulgarien (Krum, Simeon, Samuel, Iwan Assen II.), Rus (Kiewer Rus, Nordost-Rus unter der Goldenen Horde), Mongolen-Khanate.
 - Zeitlich berichtigt: Byzanz in Italien erst im Gotenkrieg (535–552), Thrakien nach 1354 osmanisch (Adrianopel 1369), Seldschuken in Bagdad ab 1055, sasanidisches Mesopotamien bis 637 und Medien bis 642.
+
+## Kolonialreiche 1492–1984 (seit 03.12.2026)
+
+`build_kolonialreiche.py` → `data/kolonialreiche.json` (`abschnitt: "neuzeit"`): Spanien, Portugal, Niederlande, Großbritannien, Frankreich, Belgien, Deutschland, Italien, USA und Japan mit 112 Kolonialflächen, je einem Mutterland und 21 Ereignissen. Im freien Modus (Menüabschnitt „Kolonialreiche“, von Anfang an eingeschaltet) und in der Zeitreise der Startseite.
+
+- **Nur angedeutet:** Flächen nach heutigen Staatsgrenzen (Natural Earth 1:110 Mio., gemeinfrei); grobe eigene Umrisse nur für die dreizehn Kolonien, Neufrankreich und die Kapkolonie. Die Mutterländer ebenfalls nach heutigen Grenzen.
+- **Jahre:** gerundete Eckdaten aus Handbuchwissen, Beginn der Kolonialherrschaft über den Großteil des heutigen Staatsgebiets bzw. Gründung der Kolonie bis Unabhängigkeit, Abtretung oder Verlust. Nicht einzeln belegt; zum Nachprüfen: Reinhard, *Die Unterwerfung der Welt* (2016), Osterhammel/Jansen, *Kolonialismus* (beide im Register).
+- **Bekannte Vereinfachungen:** Viele Kolonien waren lange nur Küstenstützpunkte (Angola, Mosambik, Indonesien, Indien vor 1818); die Notiz je Fläche nennt das. Protektorate und Mandate sind wie Kolonien gezeichnet. Nicht enthalten: russische Expansion über Land, Stützpunkte und kleine Inseln (Goa, Macau, Hongkong, Karibik).
+- **Bewertung:** Der Krieg gegen Herero und Nama 1904–1908 ist als Völkermord bezeichnet; die Bundesregierung hat ihn 2021 als solchen anerkannt.
+- **Geprüft, nicht übernommen:** historical-basemaps (GPL), CShapes 2.0 (CC BY-NC-SA): Lizenzen passen nicht zu den Grundsätzen.
+- **Test:** `node tests/kolonialreiche.test.js` (u. a. keine umgedrehten Flächen an der Datumsgrenze).
+
+## Staaten und Großreiche der Neuzeit (seit 03.12.2026)
+
+`build_neuzeit_staaten.py` → `data/neuzeit_staaten.json`: Für die Zeitreise der Startseite bekommt jeder heutige Staat (Natural Earth) Phasen von 1453 bis heute – Zugehörigkeit zu einem Großreich (Osmanisches Reich, Habsburg, Heiliges Römisches Reich, Russland, Polen-Litauen, Schweden, Dänemark, China, Mogulreich, Persien, Jugoslawien, italienische Staaten) oder eigener Staat (gleiche Farbe wie „heute“). Kolonialzeiten kommen aus `data/kolonialreiche.json`; danach folgt automatisch der eigene Staat (Unabhängigkeit). So baut sich die heutige Staatenwelt Jahr für Jahr auf.
+
+- **Nur angedeutet:** heutige Grenzen, gerundete Eckdaten (Eroberung, Unabhängigkeit, Staatsgründung); Großreiche als Summe heutiger Staaten. Umstrittene Staatlichkeit (Palästina, Westsahara, Somaliland, Kosovo, Nordzypern) ohne eigene Phase; Taiwan mit Hinweis.
+- **Datumsgrenze:** Flächen über ±180° (Russland, Fidschi) werden an der Linie geteilt. `node tests/kolonialreiche.test.js` prüft, dass keine Fläche „umgedreht“ ist.
+- Bisher nur auf der Startseite genutzt, nicht im freien Modus.
 
 ## Grenzen bereinigen: `build_grenzen.py` (seit 25.11.2026)
 

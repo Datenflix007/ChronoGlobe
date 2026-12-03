@@ -1145,10 +1145,17 @@ code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
 .netz-legende .nl-typ i{width:22px;height:4px;border-radius:2px;background:var(--c);box-shadow:0 0 8px var(--c)}
 .netz-legende .nl-blass{color:var(--mut)}
 .netz-legende .nl-blass i{background:rgba(200,210,225,.35);box-shadow:none}
+.netz-legende.mehrere{flex-direction:column;gap:6px;border-radius:16px;align-items:flex-start}
+.netz-legende .nl-punkt i{width:7px;height:7px;border-radius:50%}
+.netz-legende .nl-hinweis{font-size:.85em;color:var(--mut);white-space:nowrap}
+.netz-legende .nl-quelle{pointer-events:auto;font-size:.85em;color:var(--mut);text-decoration:none;white-space:nowrap;border-left:1px solid rgba(200,210,225,.25);padding-left:12px}
+.netz-legende .nl-quelle:hover{color:#fff;text-decoration:underline}
 .card.netz-karte .nk-zahl{font-size:12.5px;color:var(--mut);margin:-4px 0 10px}
 .tinfo .nk-meilenstein{margin:4px 0 10px;padding:10px 12px;border-left:3px solid var(--c,#c48cff);background:rgba(255,255,255,.05);border-radius:0 10px 10px 0;line-height:1.5}
 .lane.netz-spur .era{background:linear-gradient(90deg,rgba(240,180,76,.18),rgba(95,208,196,.18) 60%,rgba(196,140,255,.2));border-color:rgba(196,140,255,.35)}
 .lane.netz-spur .mk.netz-mk{width:auto;min-width:10px;height:15px;top:3px;padding:0 5px;font-size:10px;line-height:13px;border-radius:8px;font-weight:650}
+.lane.netz-spur[data-netz="satelliten"] .era{background:linear-gradient(90deg,rgba(255,241,194,.14),rgba(111,227,255,.22));border-color:rgba(111,227,255,.35)}
+.lane.netz-spur[data-netz="satelliten"] .mk.netz-mk{color:#0d1a26;text-shadow:none}   /* helle Typfarben: dunkle Schrift */
 .leer-hinweis p{font-size:13.5px;color:var(--mut)}
 .cg-praes .netz-legende{font-size:17px;padding:11px 20px}
 .cg-praes .netz-legende .nl-typ i{width:30px;height:5px}
@@ -1157,9 +1164,15 @@ code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
 /* Unterseekabel: Federspitze mit Schild (netzFederEl) und Infoschilder wie die Waren (kabelTagEl) */
 .netzfeder .nf-punkt{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.25),0 0 14px 3px var(--c)}
 .netzfeder .kol-schild{position:absolute;left:12px;top:-11px;white-space:nowrap;font:650 12px var(--ui,inherit);color:#fff;background:rgba(10,18,28,.85);border:1px solid var(--c);border-radius:8px;padding:2px 8px;text-shadow:none}
-.kabeltag .wtag{display:block;max-width:220px;padding:5px 9px;border-color:var(--c);box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.kabelblitz{position:relative;width:0;height:0;pointer-events:none;opacity:0;will-change:opacity}
+.kabelblitz::before{content:"";position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 2px 2px #fff,0 0 7px 4px rgba(230,250,255,.95),0 0 16px 7px rgba(140,225,255,.6),0 0 30px 10px rgba(80,190,255,.28);animation:kabelblitz 140ms ease-in-out infinite alternate}
+@keyframes kabelblitz{to{transform:scale(1.25);filter:brightness(1.3)}}
+.kabelblitz.kb-spur::before{left:-2px;top:-2px;width:4px;height:4px;animation:none;box-shadow:0 0 2px 1px #fff,0 0 7px 3px rgba(200,240,255,.75),0 0 14px 5px rgba(100,200,255,.3)}
+.kabelblitz.kb-spur2::before{left:-1.5px;top:-1.5px;width:3px;height:3px;box-shadow:0 0 5px 2px rgba(190,240,255,.6),0 0 10px 3px rgba(100,200,255,.22)}
+.kabelblitz.kb-spur3::before{left:-1px;top:-1px;width:2px;height:2px;box-shadow:0 0 5px 2px rgba(150,225,255,.4)}.kabeltag .wtag{display:block;max-width:220px;padding:5px 9px;border-color:var(--c);box-shadow:0 2px 10px rgba(0,0,0,.45)}
 .kabeltag .wstem{background:var(--c);opacity:.8}
 .kabeltag .kt-jahr{display:inline-block;margin-right:6px;font-size:12px;color:var(--c);filter:brightness(1.25)}
 .kabeltag .kt-text{font-size:12px;line-height:1.35;color:#e8eef5}
 .cg-praes .kabeltag .kt-jahr,.cg-praes .kabeltag .kt-text,.cg-praes .netzfeder .kol-schild{font-size:15px}
 @media (max-width:760px){.kabeltag .wtag{max-width:160px}.kabeltag .kt-text{font-size:10.5px}}
+@media (prefers-reduced-motion:reduce){.kabelblitz{display:none}}

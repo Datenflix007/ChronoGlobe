@@ -504,6 +504,79 @@
       "lng": 15.4,
       "lat": -29.0,
       "weg": true
+    },
+    "toulon": {
+      "name": "Toulon",
+      "lng": 5.93,
+      "lat": 43.1
+    },
+    "djibouti": {
+      "name": "Dschibuti",
+      "lng": 43.15,
+      "lat": 11.59
+    },
+    "karachi": {
+      "name": "Karatschi",
+      "lng": 66.98,
+      "lat": 24.85
+    },
+    "matara": {
+      "name": "Matara (Sri Lanka)",
+      "lng": 80.54,
+      "lat": 5.95
+    },
+    "genua": {
+      "name": "Genua",
+      "lng": 8.93,
+      "lat": 44.4
+    },
+    "dschidda": {
+      "name": "Dschidda",
+      "lng": 39.17,
+      "lat": 21.49
+    },
+    "mombasa": {
+      "name": "Mombasa",
+      "lng": 39.67,
+      "lat": -4.05
+    },
+    "yzerfontein": {
+      "name": "Yzerfontein",
+      "lng": 18.16,
+      "lat": -33.35
+    },
+    "shima": {
+      "name": "Shima (Japan)",
+      "lng": 136.8,
+      "lat": 34.3
+    },
+    "chikura": {
+      "name": "Chikura (Japan)",
+      "lng": 139.95,
+      "lat": 34.95
+    },
+    "bandon": {
+      "name": "Bandon (Oregon)",
+      "lng": -124.41,
+      "lat": 43.12
+    },
+    "w-kap-agulhas": {
+      "name": "südlich vom Kap Agulhas",
+      "lng": 20.0,
+      "lat": -35.6,
+      "weg": true
+    },
+    "w-golf-aden": {
+      "name": "Golf von Aden",
+      "lng": 48.0,
+      "lat": 12.8,
+      "weg": true
+    },
+    "w-arabisches-meer": {
+      "name": "Arabisches Meer",
+      "lng": 62.0,
+      "lat": 15.5,
+      "weg": true
     }
   },
   "kabel": [
@@ -1162,6 +1235,146 @@
       "uncertain": true,
       "notiz": "Weitere Landepunkte (u. a. Togo, St. Helena); Jahr der vollen Inbetriebnahme 2022/23 nicht eindeutig.",
       "kurz": "Europa–West- und Südafrika"
+    },
+    {
+      "id": "sea-me-we-5",
+      "name": "SEA-ME-WE 5",
+      "von": 2016,
+      "bis": null,
+      "typ": "fiber",
+      "punkte": [
+        "toulon",
+        "w-sardinien-sued",
+        "w-sizilien-sued",
+        "w-ionisch",
+        "alexandria",
+        "suez",
+        "w-bab-el-mandeb",
+        "djibouti",
+        "w-golf-aden",
+        "w-arabisches-meer",
+        "karachi",
+        "w-indien-sued",
+        "matara",
+        "w-andamanen",
+        "w-malakka-nord",
+        "w-malakka-sued",
+        "w-singapur-west",
+        "singapur"
+      ],
+      "wiki": "SEA-ME-WE 5",
+      "pruefen": [
+        "2016",
+        "Karachi",
+        "Singapore"
+      ],
+      "uncertain": true,
+      "notiz": "Europäischer Landepunkt (Toulon) im Beleg nicht genannt. Weitere Landepunkte (u. a. Italien, Saudi-Arabien, Bangladesch, Myanmar, Malaysia, Indonesien); hier nur Hauptstationen. Landweg durch Ägypten schematisch.",
+      "kurz": "Europa–Südostasien, rund 20 000 km"
+    },
+    {
+      "id": "peace",
+      "name": "PEACE",
+      "von": 2022,
+      "bis": null,
+      "typ": "fiber",
+      "punkte": [
+        "marseille",
+        "w-sardinien-sued",
+        "malta",
+        "w-ionisch",
+        "alexandria",
+        "suez",
+        "w-bab-el-mandeb",
+        "djibouti",
+        "w-golf-aden",
+        "w-arabisches-meer",
+        "karachi",
+        "w-indien-sued",
+        "w-ceylon-sued",
+        "w-andamanen",
+        "w-malakka-nord",
+        "w-malakka-sued",
+        "w-singapur-west",
+        "singapur"
+      ],
+      "wiki": "PEACE Cable",
+      "pruefen": [
+        "2022",
+        "Marseille",
+        "Pakistan",
+        "Kenya"
+      ],
+      "uncertain": true,
+      "notiz": "Abzweig nach Mombasa (Kenia) nicht gezeichnet; Abschnitte gingen nacheinander in Betrieb.",
+      "kurz": "Pakistan und Ostafrika–Europa, rund 15 000 km"
+    },
+    {
+      "id": "2africa",
+      "name": "2Africa",
+      "von": 2025,
+      "bis": null,
+      "typ": "fiber",
+      "punkte": [
+        "genua",
+        "w-sardinien-sued",
+        "w-algerien",
+        "gibraltar",
+        "w-st-vincent",
+        "carcavelos",
+        "w-senegal",
+        "w-liberia",
+        "w-elfenbein",
+        "lagos",
+        "w-oranje",
+        "yzerfontein",
+        "w-kap-agulhas",
+        "mtunzini",
+        "w-maputo",
+        "w-mosambik-sued",
+        "mosambik",
+        "mombasa",
+        "w-kenia",
+        "w-somalia",
+        "w-guardafui",
+        "w-bab-el-mandeb",
+        "djibouti",
+        "dschidda",
+        "suez",
+        "alexandria",
+        "w-ionisch",
+        "w-sizilien-sued",
+        "genua"
+      ],
+      "wiki": "2Africa",
+      "pruefen": [
+        "2025"
+      ],
+      "uncertain": true,
+      "notiz": "Ring um Afrika mit über 40 Landepunkten; Hauptstationen hier nach Betreiberangaben, im Beleg nicht einzeln genannt. Kernsystem laut Beleg im November 2025 fertiggestellt, Abschnitte gingen nacheinander in Betrieb. Landweg durch Ägypten schematisch.",
+      "meilenstein": "Rund um Afrika: 2Africa ist mit rund 45 000 km eines der längsten Seekabel der Welt und verbindet Afrika, Europa und den Nahen Osten.",
+      "kurz": "Ring um Afrika, rund 45 000 km"
+    },
+    {
+      "id": "faster",
+      "name": "FASTER",
+      "von": 2016,
+      "bis": null,
+      "typ": "fiber",
+      "punkte": [
+        "shima",
+        "chikura",
+        "bandon"
+      ],
+      "wiki": "FASTER (cable system)",
+      "pruefen": [
+        "2016",
+        "Oregon",
+        "Shima"
+      ],
+      "uncertain": true,
+      "notiz": "Abzweig nach Taiwan nicht gezeichnet.",
+      "kurz": "USA–Japan, rund 11 600 km"
     }
   ]
 }

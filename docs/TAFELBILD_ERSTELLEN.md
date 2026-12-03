@@ -38,6 +38,7 @@ Ein Tafelbild ist ein Ordner `tafelbilder/<id>/`. Er legt fest, was vom Kern (Gl
 | `ebenen` | ja | `{ verfuegbar: "alle" \| [ebenen], aktiv: { ebene: true/false } }`, siehe unten |
 | `fokuspunkte` | ja | Liste `{ id, name, knopf, lat, lng, alt, jahr?, filter? }` |
 | `lehrerhinweise` | nein | `{ ordner, reiter: [{ id, titel, datei }] }`; fehlt das Feld, gibt es keinen Knopf „Lehrerhinweise“ |
+| `hauptreiche` | nein | `["rom", "han"]`: Rom und Han als hervorgehobene Hauptreiche (eigene Schalter oben im Menü, breite Spuren in der Zeitleiste, große Infokarten, Linien vom Menü zum Reich beim Start). Fehlt das Feld, sind beide gewöhnliche Reiche wie alle anderen (so auch im freien Modus). Gesetzt in „Rom – Zentrum der Welt?“ und „Aufbruch aus Europa?“. |
 | `netze_verfuegbar` | nein | Liste von Netz-ids (`data/netze/index.json`), z. B. `["kabel"]`: Nur diese Netze stehen im Menü „Handels- und Verkehrsnetze“. Dafür muss `ebenen.verfuegbar` `"netze"` enthalten. |
 | `schueler_ui` | nein | Voreinstellung „Schüleransicht anpassen“ für Live-Sessions, z. B. `{ "ebenen": true, "infokarten": false }`. Schlüssel: `reiche`, `ebenen`, `suche` (Standard `false`), `spuren`, `infokarten` (Standard `true`); siehe `docs/ARCHITEKTUR.md` |
 | `daten` | nein | Daten-Overlays, siehe unten |

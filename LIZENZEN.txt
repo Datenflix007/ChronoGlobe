@@ -13,7 +13,14 @@ Drittkomponenten (alle lokal eingebunden, keine externen Anfragen)
   21600×10800-Fassung, Stufen 7–8 aus den 500-m-Teilbildern world.topo.bathy.200407.3x21600x21600.{B1,B2,C1,C2,D1,D2}.jpg,
   umgerechnet in Web-Mercator-Kacheln mit build_kacheln.py.
 - Küstenlinien: Natural Earth (gemeinfrei) über world-atlas (ISC), vereinfacht -> data/land*.json
+- Heutige Staaten (Startseite, Zeitreise): Natural Earth Admin 0 – Countries 1:110 Mio. (gemeinfrei) über world-atlas 2.0.2
+  (ISC), countries-110m.json -> data/staaten_heute.json (build_staaten_heute.py). De-facto-Grenzen; umstrittene Gebiete vereinfacht.
+- Seekabel auf der Startseite: data/netze/kabel.json (© OpenStreetMap-Mitwirkende, ODbL; siehe docs/KABEL.md).
 - Reichsgrenzen (data/reiche.json): eigene, handgezeichnete, stark vereinfachte Näherungen. KEINE Atlasdaten.
+- Kolonialreiche (data/kolonialreiche.json): eigene, angedeutete Zusammenstellung (CC0) nach heutigen Staatsgrenzen aus Natural Earth
+  (gemeinfrei) und groben eigenen Umrissen; build_kolonialreiche.py.
+- Staaten der Neuzeit (data/neuzeit_staaten.json, Startseite): eigene, angedeutete Zusammenstellung (CC0) nach heutigen
+  Staatsgrenzen aus Natural Earth (gemeinfrei); build_neuzeit_staaten.py.
 - Handelsverbindungen (data/handel.json): eigene, schematisch handgezeichnete Routen und eigene Zusammenstellung.
   Inhalte gestützt auf antike Quellen (u. a. Periplus Maris Erythraei, Plinius d. Ä., Strabon, Ptolemaios, Isidor von Charax,
   Shiji, Hanshu, Hou Hanshu); die Quellenangaben stehen bei jedem Eintrag. Keine Atlas- oder Kartendaten Dritter.

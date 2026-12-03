@@ -20,7 +20,11 @@
 
   var NACHLEUCHTEN = 3;
   var GRUPPEN = ['land', 'wasser', 'reise', 'kommunikation'];
-  var ARTEN = ['handelsweg', 'verkehrsnetz', 'reiseroute', 'kommunikationsnetz'];
+  var ARTEN = ['handelsweg', 'verkehrsnetz', 'reiseroute', 'kommunikationsnetz', 'infrastruktur', 'orbit'];
+  /* art „orbit“ (Satelliten, build_satelliten.py): keine Linien und Orte, sondern objekte in Spalten
+     { typ: 'PSRD…' (ein Zeichen je Objekt), von/bis: Jahr − ORBIT_START (bis −1 = noch im Orbit), hp/ha: Perigäum/Apogäum
+     in 10 km, inc: Bahnneigung in Zehntelgrad } und meilensteine. Sichtbar im Jahr y: von ≤ y ≤ bis. */
+  var ORBIT_START = 1957;
   var TYPEN = ['jahrgenau', 'zeitraum', 'reisedatum'];
   var MONAT = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'];
 
@@ -63,7 +67,33 @@
       if (!punktOk([o.lng, o.lat])) f.push(w + ': ungültige Lage');
       if (!zahl(o.von) || !zahl(o.bis) || o.von > o.bis) f.push(w + ': von/bis ungültig');
     });
+    if (n.art === 'orbit') {
+      var ob = n.objekte, len = ob && typeof ob.typ === 'string' ? ob.typ.length : -1;
+      if (len < 1) f.push('orbit: objekte.typ fehlt');
+      else ['von', 'bis', 'hp', 'ha', 'inc'].forEach(function (k) { if (!Array.isArray(ob[k]) || ob[k].length !== len) f.push('orbit: objekte.' + k + ' passt nicht zu typ'); });
+      if (!f.length) for (var i = 0; i < len; i++) {
+        if (!typen[ob.typ[i]]) { f.push('orbit: Objekt ' + i + ' typ fehlt in der Legende: ' + ob.typ[i]); break; }
+        var a = ob.von[i] + ORBIT_START, b = ob.bis[i] < 0 ? d.bis : ob.bis[i] + ORBIT_START;
+        if (a < d.von || b > d.bis || a > b) { f.push('orbit: Objekt ' + i + ' Jahre außerhalb der Datierung'); break; }
+        if (ob.hp[i] > ob.ha[i] || ob.hp[i] < 8 || ob.inc[i] < 0 || ob.inc[i] > 1800) { f.push('orbit: Objekt ' + i + ' Bahn ungültig'); break; }
+      }
+      (n.meilensteine || []).forEach(function (m) { if (!m.id || !m.name || !zahl(m.von) || !m.meilenstein || !typen[m.typ]) f.push('meilenstein ' + (m.id || '?') + ' unvollständig'); });
+    }
     return f;
+  }
+
+  /* Orbit: Anzahl je Typ im Jahr y ({ P: …, S: …, R: …, D: …, alle }) und – wenn liste übergeben – die Indizes
+     der sichtbaren Objekte je Typ (liste[typ] = [i, …]) */
+  function objekteImJahr(n, y, liste) {
+    var ob = n && n.objekte, z = { alle: 0 };
+    if (!ob || y < n.datierung.von || y > n.datierung.bis) return z;
+    var o = y - ORBIT_START;
+    for (var i = 0, len = ob.typ.length; i < len; i++) {
+      if (ob.von[i] > o || (ob.bis[i] >= 0 && ob.bis[i] < o)) continue;
+      var t = ob.typ[i]; z[t] = (z[t] || 0) + 1; z.alle++;
+      if (liste) (liste[t] || (liste[t] = [])).push(i);
+    }
+    return z;
   }
 
   /* Bereitet eine geladene Netzdatei vor (Verweise auf Reisen, Periodengrenzen). Gibt das Netz zurück. */
@@ -130,5 +160,6 @@
   }
 
   return { pruefen: pruefen, vorbereiten: vorbereiten, linienImJahr: linienImJahr, orteImJahr: orteImJahr, periode: periode,
-           schluessel: schluessel, zeitText: zeitText, spanne: spanne, jahrText: jahrText, NACHLEUCHTEN: NACHLEUCHTEN };
+           schluessel: schluessel, zeitText: zeitText, spanne: spanne, jahrText: jahrText, NACHLEUCHTEN: NACHLEUCHTEN,
+           objekteImJahr: objekteImJahr, ORBIT_START: ORBIT_START };
 });

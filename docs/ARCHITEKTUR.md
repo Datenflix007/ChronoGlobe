@@ -4,7 +4,7 @@
 
 | Adresse | Inhalt |
 |---|---|
-| `index.html` | Startseite: Freies Nutzen · Session erstellen · Session beitreten · Galerie |
+| `index.html` | Startseite: Freies Nutzen · Session erstellen · Session beitreten · Galerie. Kopf-Globus `js/landing-globus.js`: Zeitreise beim Drehen – das Jahr folgt stetig dem Längengrad der Blickmitte (Stützpunkte `ZEIT`, 117 bis 1914 von Eurasien bis zum Atlantik, zuletzt die Kolonialisierung mit `data/kolonialreiche.json`, dann „Heute“ mit Neon-Staaten, Seekabeln, Flugzeugen, Schiffen, Raketenstarts und Satelliten); Reichsflächen blenden weich ein und aus (`ziele`, `blenden`); Völkerwanderung als fließende Wege (`data/reiche.json` → `wanderungen`); islamische Expansion: jede Phase des Kalifats mit einem von Mekka aus wachsenden Kreis beschnitten (`mekkaRadius`, `kreisSchnitt`); ab 1453 Kolonialreiche und Staaten der Neuzeit (`data/neuzeit_staaten.json`), 1914–1991 langsamer („tempo“), damit sich die heutige Staatenwelt sichtbar aufbaut; Daten werden erst kurz vor ihrer Zeit geladen (`lade`, `bereit`), Geschwindigkeit `DREHUNG`. Bisherige Darstellung (Rom und Han 117) über `DARSTELLUNG = 'klassisch'` am Anfang der Datei oder `index.html?globus=klassisch`; `window.__landingGlobus` für Tests |
 | `index.html?code=XXXXXX` | Link aus dem QR-Code; leitet sofort zum Beitritt weiter |
 | `app.html?modus=frei` | Freies Nutzen „Menschheitsgeschichte“: Kern mit vollem Menü, ohne Lehrerhinweise und Tafelbild-Vignetten |
 | `app.html?tafelbild=<id>` | ein Tafelbild aus `tafelbilder/<id>/` |
@@ -37,9 +37,11 @@ Wenn alles steht, löst `app.js` das Ereignis `chronoglobe:bereit` aus. Darauf s
   - `"art": "ersetzen"`: die Tafelbild-Datei statt der Kerndatei.
   - `"art": "ergaenzen"`: Objekte werden rekursiv gemischt, Listen angehängt; ein Eintrag mit gleicher `id` ersetzt den Kerneintrag.
 - **Freier Modus:** ein eingebautes Tafelbild ohne `id` (`FREI` in `js/tafelbild.js`).
+- **Hauptreiche:** Rom und Han werden nur hervorgehoben, wenn das Tafelbild `hauptreiche` setzt („Rom – Zentrum der Welt?“, „Aufbruch aus Europa?“). Dann gibt es oben im Menü eigene Schalter, breite Spuren, große Infokarten und beim Start Linien vom Menü zum Reich (`hauptreicheSetzen`, `HAUPT_MARKIERT` in `js/app.js`). Sonst, auch im freien Modus, setzt `hauptreicheSetzen` `meta.haupt` auf `false`: Rom und Han sind gewöhnliche Chips unter „Reiche und Kulturen“.
 - **Relevanter Ausschnitt:** Ein Tafelbild lädt nur Reiche, deren Lebenszeit in seinen `zeitraum` fällt (`reicheFiltern` in `js/app.js`).
   - Frühe Hochkulturen (`data/fruehe_reiche.json`, `meta.frueh`) kommen nur dazu, wenn der Zeitraum vor 300 v. Chr. beginnt oder das Tafelbild sie in `reiche.verfuegbar` ausdrücklich nennt.
   - Der freie Modus lädt alles.
+  - Kolonialreiche (`data/kolonialreiche.json`, `abschnitt: "neuzeit"`, `meta.neuzeit`, Menüabschnitt „Kolonialreiche“): angedeutet nach heutigen Staatsgrenzen, erzeugt mit `build_kolonialreiche.py`. Im freien Modus von Anfang an eingeschaltet; Tafelbilder sehen sie nur, wenn ihr Zeitraum in die Kolonialzeit reicht.
 - **Zeitleiste:** Abschnitte stehen als Liste in `SEGS` (`js/app.js`). Ein Abschnitt kann mehrere lineare Teile mit eigenem Maßstab haben (`teile`).
   - **Leitbild:** Der freie Modus soll einmal die ganze Menschheitsgeschichte von der Urzeit bis heute zeigen; Tafelbilder zeigen nur ihren Zeitraum.
   - Abschnitte heute: Antike (im freien Modus mit frühen Hochkulturen, Archaik/Klassik und Mittelalter als Teile), Spätmittelalter (1400–1453, Zheng He), Frühe Neuzeit (1453–1850), Moderne (1850–heute). Ein neuer Abschnitt ist ein weiterer Eintrag mit `von`, `bis`, `gewicht` (Breite), Maßstab (`tick`, `major`, `alt`), `takt`, `start`, `blick` und Beschriftung.

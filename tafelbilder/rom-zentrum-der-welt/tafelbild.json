@@ -18,6 +18,7 @@
     "kamera": "eurasien",
     "drehen": true
   },
+  "hauptreiche": ["rom", "han"],
   "reiche": {
     "verfuegbar": "alle",
     "aktiv": [

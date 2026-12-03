@@ -317,7 +317,7 @@
   function refreshHtml() {
     if (state.epoche === 'ming') { globe.htmlElementsData(zhHtml(CUR_ZV || zhVisible(state.year)).concat(geoSchilder())); return; }
     var tv = CUR_TV || tradeVisible(state.year);
-    globe.htmlElementsData(geoSchilder().concat(visibleCities(), visibleBattles(state.year), tv.kontakte, wareTags(tv), netzSchilder(), vwTags(), vwStationen(), alexStationen(), limesKastelle(), kolSchiffe(), netzFedern(), [STANDORT || JENA]));
+    globe.htmlElementsData(geoSchilder().concat(visibleCities(), visibleBattles(state.year), tv.kontakte, wareTags(tv), netzSchilder(), vwTags(), vwStationen(), alexStationen(), limesKastelle(), kolSchiffe(), netzFedern(), netzBlitze(), [STANDORT || JENA]));
     scheduleTagSides();
   }
   function battleEl(d) {
@@ -437,17 +437,24 @@
       })
       .htmlLat('lat').htmlLng('lng').htmlAltitude(function (d) { return d.zeiten ? 0.0013 : d.kind === 'waren' ? 0.0015 : 0.0016; }).htmlElement(htmlEl).htmlTransitionDuration(0);
     initTradeGlobe();
-    globe.pointLat('lat').pointLng('lng').pointAltitude(0.0025).pointResolution(10).pointsTransitionDuration(0)
+    globe.pointLat('lat').pointLng('lng').pointResolution(10).pointsTransitionDuration(0)
+      .pointAltitude(function (s) { return s.anzahl ? rzHoehe(s) : 0.0025; })   // Rechenzentren: Säule nach Anzahl
       .pointRadius(function (s) { if (s.kolort) return 0.09; if (s.themaort) return (s.themaM.punkt || 0.13) * (s.o.groesse ? 0.7 + s.o.groesse * 0.16 : 1);   // Index-Feld „punkt“, Objekt-Feld „groesse“ (1–5)
+         if (s.anzahl) return 0.11 + Math.min(0.16, Math.sqrt(s.anzahl) * 0.012);
          if (s.netzort) return s.gross ? 0.14 : 0.08; return /Hauptstadt|Kommandantur|Poststation|Pass/.test(s.typ) ? 0.16 : 0.09; })
       .pointColor(function (s) { if (s.kolort) return kolFarbe(s.z, 0.95); if (s.themaort) return themaFarbe(s.themaM, 0.95); return s.netzort ? netzOrtFarbe(s) : HS_FARBE[s.typ] || '#d8c7a8'; })
       .pointLabel(function (s) { var t = el('div', 'gtip');
         if (s.kolort) { t.appendChild(el('b', null, s.z.kolonie)); t.appendChild(el('br')); t.appendChild(document.createTextNode('Kolonie von ' + s.z.mutter + ', gegründet ' + kolJahrText(s.z) + ' · Klick für Infos')); return t.outerHTML; }
         if (s.themaort) { t.appendChild(el('b', null, s.o.name)); t.appendChild(el('br')); t.appendChild(document.createTextNode(s.themaM.name + ' · ' + Themen.zeitText(s.o) + ' · Klick für Infos')); return t.outerHTML; }
+        if (s.netzort && s.anzahl) { t.appendChild(el('b', null, s.name)); t.appendChild(el('br')); t.appendChild(document.createTextNode(zahlText(s.anzahl) + (s.anzahl === 1 ? ' Rechenzentrum' : ' Rechenzentren') + (s.betreiber.length ? ' · u. a. ' + s.betreiber.slice(0, 3).map(function (b) { return b[0]; }).join(', ') : '') + ' · Klick für Infos')); return t.outerHTML; }
         if (s.netzort) { t.appendChild(el('b', null, netzOrtTitel(s))); t.appendChild(el('br')); t.appendChild(document.createTextNode(s.typ + ' · ' + s.netzM.name + ' · Klick für Infos')); return t.outerHTML; }
         t.appendChild(el('b', null, s.py + ' (' + s.zh + ')')); t.appendChild(el('br'));
         t.appendChild(document.createTextNode(s.typ + ' · Seidenstraße der Han · Klick für Infos')); return t.outerHTML; })
       .onPointClick(function (s) { if (s && s.kolort) openKolonie(s.z); else if (s && s.themaort) openThemaObjekt(s.o, s.themaM); else if (s && s.hanstation) openHanStation(s); else if (s && s.netzort) openNetzOrt(s); });
+    // Satelliten (ORBIT): Positionen schreibt orbitZeichnen selbst in den Puffer, die Liste reserviert nur den Platz
+    globe.particlesList(function (g) { return g.liste; }).particleLat(function () { return 0; }).particleLng(function () { return 0; })
+      .particleAltitude(function () { return 0; }).particlesSize(function (g) { return g.groesse; }).particlesSizeAttenuation(true)
+      .particlesColor(function (g) { return g.farbe; });
     globe.controls().addEventListener('start', kameraStromStopp);   // selbst drehen/zoomen: Wiedergabe der Lehrerkamera anhalten
     globe.controls().addEventListener('change', scheduleTagSides);
     globe.controls().addEventListener('change', karDrawSoon);
@@ -547,9 +554,15 @@
       c.appendChild(el('div', 'k', m.name + (t ? ' · ' + t.name : '')));
       c.appendChild(el('div', 't', l.name)); c.appendChild(el('div', 'y', 'Stand: ' + l.von));
       c.appendChild(el('p', null, l.meilenstein));
-      var n = Netze.linienImJahr(NETZE.daten[m.id], state.year).filter(function (x) { return x.stil === 'aktiv'; }).length;
-      c.appendChild(el('div', 'nk-zahl', n + (n === 1 ? ' Kabel' : ' Kabel') + ' dieser Auswahl in Betrieb'));
-      var bt = el('button', null, 'Mehr zu diesem Kabel'); bt.type = 'button'; bt.addEventListener('click', function () { openNetzLinie(l, m); }); c.appendChild(bt);
+      var orbit = NETZE.daten[m.id].art === 'orbit';
+      if (orbit) {
+        var z = Netze.objekteImJahr(NETZE.daten[m.id], state.year);
+        c.appendChild(el('div', 'nk-zahl', zahlText(z.alle) + ' Objekte im Erdorbit, davon ' + zahlText((z.P || 0) + (z.S || 0)) + ' Satelliten'));
+      } else {
+        var n = Netze.linienImJahr(NETZE.daten[m.id], state.year).filter(function (x) { return x.stil === 'aktiv'; }).length;
+        c.appendChild(el('div', 'nk-zahl', n + ' Kabel dieser Auswahl in Betrieb'));
+      }
+      var bt = el('button', null, orbit ? 'Mehr dazu' : 'Mehr zu diesem Kabel'); bt.type = 'button'; bt.addEventListener('click', function () { openNetzLinie(l, m); }); c.appendChild(bt);
       box.appendChild(c);
     });
     // Abschnitte ohne Reichsdaten (Frühe Neuzeit, Moderne): Hinweis statt leerem Infoband
@@ -598,7 +611,7 @@
   function buildChips() {
     DATA.reihen.forEach(function (r) {
       var m = M(r); if (m.haupt) return;
-      var box = m.mittelalter ? $('#maChips') : m.frueh ? $('#fruehChips') : m.kontext ? $('#kxChips') : $('#nbChips');
+      var box = m.neuzeit ? $('#nzChips') : m.mittelalter ? $('#maChips') : m.frueh ? $('#fruehChips') : m.kontext ? $('#kxChips') : $('#nbChips');
       var b = document.createElement('button'); b.type = 'button'; b.className = 'chip nb' + (m.kontext ? ' kx' : ''); b.dataset.r = r;
       b.style.setProperty('--c', m.farbe); b.style.setProperty('--cbg', rgba(m.farbe, 0.28));
       b.setAttribute('aria-pressed', 'false');
@@ -608,10 +621,22 @@
       box.appendChild(b);
     });
   }
+  /* Rom und Han als hervorgehobene Hauptreiche (eigene Schalter, breite Spuren, große Infokarten, Startlinien) nur in
+     Tafelbildern mit „hauptreiche“ (tafelbild.json). Sonst, auch im freien Modus, sind sie gewöhnliche Reiche. */
+  var HAUPT_MARKIERT = false;
+  function hauptreicheSetzen(tb) {
+    var h = tb && tb.hauptreiche;
+    HAUPT_MARKIERT = Array.isArray(h) && h.length > 0;
+    ['rom', 'han'].forEach(function (r) { if (DATA.meta[r]) DATA.meta[r].haupt = HAUPT_MARKIERT && h.indexOf(r) >= 0; });
+    var paar = $('.reich-paar'); if (paar) paar.hidden = !HAUPT_MARKIERT;
+    if ($('#nbTitel')) $('#nbTitel').textContent = HAUPT_MARKIERT ? 'Nachbarreiche' : 'Reiche und Kulturen';
+    document.body.classList.toggle('ohne-hauptreiche', !HAUPT_MARKIERT);
+  }
+  function reichKnopf(r) { return M(r).haupt ? $(r === 'rom' ? '#tglRom' : '#tglHan') : $('.chip.nb[data-r="' + r + '"]'); }
   function setOn(r, v, batch) {
     state.on[r] = v;
-    var b = r === 'rom' ? $('#tglRom') : r === 'han' ? $('#tglHan') : $('.chip.nb[data-r="' + r + '"]');
-    b.classList.toggle('on', v); b.setAttribute('aria-pressed', v);
+    var b = reichKnopf(r);
+    if (b) { b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); }
     if (batch) return;
     if (!M(r).haupt) buildLanes();
     lastKey = ''; setYear(state.year);
@@ -784,7 +809,7 @@
     lanes.classList.toggle('dicht', nThin > 7);   // viele Nachbarreiche: Spuren enger, damit der Globus Platz behält
     var lt = $('#lanesToggle');
     lt.hidden = nThin === 0;
-    lt.querySelector('span').textContent = 'Nachbarreiche (' + nThin + ')';
+    lt.querySelector('span').textContent = (HAUPT_MARKIERT ? 'Nachbarreiche (' : 'Reiche (') + nThin + ')';
     updateMarkers();
   }
   function updateMarkers() {
@@ -842,6 +867,7 @@
     }
     else strassenAnteile(y);   // gleicher Stil, aber Netz wächst weiter
     visibleBattles(y).forEach(function (b) { if (b.__el) b.__el.classList.toggle('fresh', y - b.jahr <= 4); });
+    if (orbitAn() || ORBIT.gruppen) orbitSetzen();
     zustandGemeldet();
   }
   /* Wechsel zwischen den Abschnitten (über Zeitleiste, Play, ±10, Tastatur) */
@@ -1569,7 +1595,7 @@
     });
   }
   function vwDrehenBald() { if (!VW_DREH) VW_DREH = requestAnimationFrame(vwDrehen); }
-  function htmlEl(d) { return d.zeiten ? ortEl(d) : d.kind === 'geo' ? geoEl(d) : d.kind === 'wb' ? wbEl(d) : d.kind === 'vw' ? vwEl(d) : d.kind === 'vwstation' ? vwStationEl(d) : d.kind === 'alexstation' ? alexStationEl(d) : d.kind === 'kolschiff' ? kolSchiffEl(d) : d.kind === 'kastell' ? kastellEl(d) : d.kind === 'zhschiff' ? zhSchiffEl(d) : d.kind === 'europa' ? europaEl(d) : d.kind === 'standort' ? standortEl(d) : d.kind === 'zhflag' ? zhFlagEl(d) : d.kind === 'kontakt' ? kontaktEl(d) : d.kind === 'waren' ? warenEl(d) : d.kind === 'kabeltag' ? kabelTagEl(d) : d.kind === 'netzfeder' ? netzFederEl(d) : battleEl(d); }
+  function htmlEl(d) { return d.zeiten ? ortEl(d) : d.kind === 'geo' ? geoEl(d) : d.kind === 'wb' ? wbEl(d) : d.kind === 'vw' ? vwEl(d) : d.kind === 'vwstation' ? vwStationEl(d) : d.kind === 'alexstation' ? alexStationEl(d) : d.kind === 'kolschiff' ? kolSchiffEl(d) : d.kind === 'kastell' ? kastellEl(d) : d.kind === 'zhschiff' ? zhSchiffEl(d) : d.kind === 'europa' ? europaEl(d) : d.kind === 'standort' ? standortEl(d) : d.kind === 'zhflag' ? zhFlagEl(d) : d.kind === 'kontakt' ? kontaktEl(d) : d.kind === 'waren' ? warenEl(d) : d.kind === 'kabeltag' ? kabelTagEl(d) : d.kind === 'netzfeder' ? netzFederEl(d) : d.kind === 'kabelblitz' ? kabelBlitzEl(d) : battleEl(d); }
 
   /* ---------- Weltbilder (data/weltbilder/, build_weltbilder.py) ----------
      Die Welt, wie ein Autor oder eine Karte sie zeigt: Plinius (77 n. Chr.), Ebstorfer Weltkarte (um 1300).
@@ -2350,6 +2376,21 @@
   }
   function netzMeta(id) { return NETZE.index ? NETZE.index.netze.filter(function (n) { return n.id === id; })[0] : null; }
   function netzeVerfuegbar() { return NETZE.index ? NETZE.index.netze.filter(function (n) { return n.status === 'verfuegbar'; }) : []; }
+  function kabelAmDatumswechselTeilen(pts) {
+    if (pts.length < 2) return [pts];
+    var teile = [[pts[0]]];
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], delta = b[0] - a[0];
+      if (Math.abs(delta) > 180) {
+        var rand = delta > 0 ? -180 : 180, lngB = delta > 0 ? b[0] - 360 : b[0] + 360;
+        var deltaLng = lngB - a[0], anteil = deltaLng ? (rand - a[0]) / deltaLng : 0.5;
+        var lat = a[1] + (b[1] - a[1]) * anteil;
+        teile[teile.length - 1].push([rand, lat]);
+        teile.push([[-rand, lat], b]);
+      } else teile[teile.length - 1].push(b);
+    }
+    return teile.filter(function (t) { return t.length > 1; });
+  }
   function netzLaden(id) {
     var m = netzMeta(id); if (!m || !m.datei) return Promise.resolve(null);
     if (NETZE.daten[id]) return Promise.resolve(NETZE.daten[id]);
@@ -2359,7 +2400,19 @@
         var fehler = Netze.pruefen(d); if (fehler.length) console.warn('Netz ' + id + ': ' + fehler.length + ' Hinweise', fehler.slice(0, 10));
         NETZE.daten[id] = Netze.vorbereiten(d);
         var obj = {};   // Pfadobjekte je Linie (bleiben dieselben, nur der Stil ändert sich)
-        d.linien.forEach(function (l) { obj[l.id] = l.teile.map(function (t, i) { return { id: 'n-' + l.id + '-' + i, netzlinie: l, netzM: m, pts: t, stil: 'aktiv' }; }); });
+        d.linien.forEach(function (l) {
+          obj[l.id] = [];
+          l.teile.forEach(function (t, i) {
+            var segmente = id === 'kabel' ? kabelAmDatumswechselTeilen(t) : [t];
+            segmente.forEach(function (pts, j) {
+              var o = { id: 'n-' + l.id + '-' + i + (segmente.length > 1 ? '-d' + j : ''), netzlinie: l, netzM: m, pts: pts, stil: 'aktiv', schematisch: (l.teile_schematisch || []).indexOf(i) >= 0 };
+              if (id === 'kabel' && l.typ === 'fiber') {
+                o.lichtspur = { id: o.id + '-halo', netzlinie: l, netzM: m, pts: pts.map(function (p) { return [p[0], p[1], 0.001] }), stil: 'aktiv', kabelHalo: true, schematisch: o.schematisch };
+              }
+              obj[l.id].push(o);
+            });
+          });
+        });
         (d.orte || []).forEach(function (o) { o.netzort = true; o.netzM = m; });
         NETZE.obj[id] = obj;
         if (chip) chip.classList.remove('laedt');
@@ -2373,6 +2426,7 @@
     NETZE.an[id] = v; chipSetzen('.chip.netz[data-netz="' + id + '"]', v);
     if (v) netzLaden(id);
     if (NETZE.daten[id]) { buildLanes(); }
+    if (id === 'satelliten') orbitSetzen();
     netzLegende();
   }
   /* Legende über der Zeitleiste für eingeschaltete Netze mit Typen (auch im Präsentationsfenster sichtbar) */
@@ -2381,18 +2435,39 @@
     if (!box) { box = el('div', 'netz-legende'); box.id = 'netzLegende'; box.setAttribute('aria-label', 'Legende'); document.body.appendChild(box); }
     box.innerHTML = '';
     netzeVerfuegbar().forEach(function (m) {
-      if (!NETZE.an[m.id] || !m.legende) return;
-      var g = el('div', 'nl-gruppe'); g.appendChild(el('b', null, m.name));
-      m.legende.forEach(function (t) { var x = el('span', 'nl-typ'); x.style.setProperty('--c', t.farbe); x.appendChild(el('i')); x.appendChild(document.createTextNode(t.name)); g.appendChild(x); });
-      var b = el('span', 'nl-typ nl-blass'); b.appendChild(el('i')); b.appendChild(document.createTextNode('blass: Ende nicht belegt')); g.appendChild(b);
+      var d = NETZE.daten[m.id];
+      if (!NETZE.an[m.id] || !d || !(m.legende || d.art === 'infrastruktur')) return;
+      var g = el('div', 'nl-gruppe'); g.dataset.netz = m.id; g.appendChild(el('b', null, m.name));
+      function typ(farbe, text, punkt) { var x = el('span', 'nl-typ' + (punkt ? ' nl-punkt' : '')); x.style.setProperty('--c', farbe); x.appendChild(el('i')); x.appendChild(document.createTextNode(text)); g.appendChild(x); return x; }
+      if (d.art === 'orbit') {   // Anzahl je Typ im gezeigten Jahr
+        var z = ORBIT.jahr === state.year ? ORBIT.zahl : Netze.objekteImJahr(d, state.year);
+        m.legende.forEach(function (t) {
+          var n = t.id === 'P' ? (z.P || 0) + (z.S || 0) : z[t.id] || 0;
+          if (t.id === 'S' && !n) return;
+          typ(t.farbe, t.name + ' ' + zahlText(n), true).dataset.typ = t.id;
+        });
+        g.appendChild(el('span', 'nl-hinweis', 'Höhen gestaucht · Bahnlage schematisch · Zeitraffer'));
+      } else if (d.art === 'infrastruktur') {
+        var summe = d.orte.reduce(function (s, o) { return s + (o.anzahl || 0); }, 0);
+        typ(m.farbe, zahlText(summe) + ' an ' + zahlText(d.orte.length) + ' Orten', true);
+        g.appendChild(el('span', 'nl-hinweis', 'Säule = Anzahl im Umkreis von 40 km · heutiger Bestand'));
+      } else {
+        m.legende.forEach(function (t) { typ(t.farbe, t.name); });
+        var b = el('span', 'nl-typ nl-blass'); b.appendChild(el('i')); b.appendChild(document.createTextNode('blass: Ende nicht belegt')); g.appendChild(b);
+      }
+      var q = d.quelle, a = null;
+      if (q && q.lizenz === 'ODbL') a = el('a', 'nl-quelle', (d.art === 'infrastruktur' ? 'Daten' : 'Verläufe') + ' © OpenStreetMap-Mitwirkende (ODbL)');   // ODbL: Namensnennung sichtbar, solange OSM-Daten auf dem Globus liegen
+      else if (q && d.art === 'orbit') a = el('a', 'nl-quelle', 'Daten: GCAT (J. McDowell), CC BY 4.0');   // CC BY: Namensnennung
+      if (a) { a.href = q.url; a.target = '_blank'; a.rel = 'noopener'; g.appendChild(a); }
       box.appendChild(g);
     });
     box.hidden = !box.children.length;
+    box.classList.toggle('mehrere', box.children.length > 1);
   }
   /* Meilensteine eines Netzes (Linien mit „meilenstein“), nach Jahr */
   function netzMeilensteine(id) {
     var d = NETZE.daten[id]; if (!d) return [];
-    return d.linien.filter(function (l) { return l.meilenstein; }).sort(function (a, b) { return a.von - b.von; });
+    return d.linien.filter(function (l) { return l.meilenstein; }).concat(d.meilensteine || []).sort(function (a, b) { return a.von - b.von; });
   }
   function netzeSchluessel(y) {
     return Object.keys(NETZE.an).filter(function (id) { return NETZE.an[id] && NETZE.daten[id]; }).sort()
@@ -2409,14 +2484,14 @@
       var m = netzMeta(id);
       Netze.linienImJahr(NETZE.daten[id], y).forEach(function (x) {
         var objs = NETZE.obj[id][x.linie.id];
-        objs.forEach(function (o) { o.stil = x.stil; out.push(o); });
+        objs.forEach(function (o) { o.stil = x.stil; if (o.lichtspur) { o.lichtspur.stil = x.stil; out.push(o.lichtspur); } out.push(o); });
         if (m && m.legende) { var k = id + ':' + x.linie.id; jetzt[k] = 1; if (!NETZFEDER.prev[k] && NETZFEDER.prev.__) neu.push({ l: x.linie, m: m, objs: objs }); }
       });
     });
-    NETZFEDER.pens = NETZFEDER.pens.filter(function (q) { var k = q.m.id + ':' + q.l.id; if (jetzt[k]) return true; q.objs.forEach(function (o) { o.__pen = null; }); return false; });
+    NETZFEDER.pens = NETZFEDER.pens.filter(function (q) { var k = q.m.id + ':' + q.l.id; if (jetzt[k]) return true; q.objs.forEach(function (o) { o.__pen = null; if (o.lichtspur) o.lichtspur.__pen = null; }); return false; });
     var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (neu.length && neu.length <= NETZFEDER.MAX && !ruhig) neu.forEach(function (q) {
-      q.objs.forEach(function (o) { o.__pen = 0.00001; });
+      q.objs.forEach(function (o) { o.__pen = 0.00001; if (o.lichtspur) o.lichtspur.__pen = 0.00001; });
       var p0 = q.l.teile[0][0];
       q.tip = { kind: 'netzfeder', l: q.l, m: q.m, lng: p0[0], lat: p0[1] };
       q.lauf = q.objs.map(function (o) { return lauf(o.pts); });
@@ -2425,6 +2500,7 @@
     });
     jetzt.__ = 1; NETZFEDER.prev = jetzt;
     if (NETZFEDER.pens.length && !NETZFEDER.raf) NETZFEDER.raf = requestAnimationFrame(netzFederFrame);
+    kabelBlitzPlanen();
     return out;
   }
   function netzFederFrame(now) {
@@ -2441,13 +2517,210 @@
     });
     refreshHtml();
     if (fertig.length) {
-      fertig.forEach(function (q) { q.objs.forEach(function (o) { o.__pen = null; }); });
+      fertig.forEach(function (q) { q.objs.forEach(function (o) { o.__pen = null; if (o.lichtspur) o.lichtspur.__pen = null; }); });
       NETZFEDER.pens = NETZFEDER.pens.filter(function (q) { return fertig.indexOf(q) < 0; });
       if (state.epoche !== 'ming') pfadeSetzen(antikePfade(CUR_TV || tradeVisible(state.year)));   // Strichmuster zurücksetzen
       refreshHtml();
     }
   }
   function netzFedern() { return NETZFEDER.pens.map(function (q) { return q.tip; }); }
+  /* Lichtimpulse auf Glasfaserkabeln: viele kleine, helle Pulse gleichzeitig. Jeder Puls läuft ein Teilstück
+     eines aktiven Glasfaserkabels von Landepunkt zu Landepunkt ganz durch (auch über den 180-Grad-Meridian, daher
+     die ungeteilten Punkte aus l.teile), mit fester Geschwindigkeit: Atlantik etwa 1,5 s, Pazifik länger.
+     Lange Routen werden nach Länge gewichtet häufiger gewählt. Kopf und drei Schweifpunkte (kind 'kabelblitz');
+     SPUR ist der Abstand der Schweifpunkte zum Kopf in Bogenmaß. */
+  var KABELBLITZ = { pulse: [], tips: [], raf: 0, timer: 0, last: 0, erster: true, MAX: 14, SPUR: [0, 0.018, 0.04, 0.066] };
+  function kabelBlitzKandidaten() {
+    if (!NETZE.an.kabel || !NETZE.daten.kabel) return [];
+    var sichtbar = Netze.linienImJahr(NETZE.daten.kabel, state.year), out = [];
+    sichtbar.forEach(function (x) {
+      var l = x.linie;
+      if (l.typ !== 'fiber' || x.stil !== 'aktiv') return;
+      if (!l.__blitzRouten) l.__blitzRouten = l.teile.filter(function (t) { return t.length > 1; }).map(function (t) { return { netzlinie: l, pts: t }; });
+      out.push.apply(out, l.__blitzRouten);
+    });
+    return out;
+  }
+  function kabelBlitzStoppen() {
+    if (KABELBLITZ.timer) clearTimeout(KABELBLITZ.timer);
+    if (KABELBLITZ.raf) cancelAnimationFrame(KABELBLITZ.raf);
+    var hatte = KABELBLITZ.tips.length;
+    KABELBLITZ.pulse = []; KABELBLITZ.tips = []; KABELBLITZ.timer = 0; KABELBLITZ.raf = 0;
+    if (hatte) refreshHtml();
+  }
+  function kabelBlitzLauf(o) { return o.__lauf || (o.__lauf = lauf(o.pts)); }
+  function kabelBlitzZiehen(kand) {   // nach Länge gewichtet: Ozeankabel blitzen öfter als kurze Küstenstücke
+    var summe = 0, w = kand.map(function (o) { var g = Math.sqrt(kabelBlitzLauf(o).len) + 0.05; summe += g; return g; });
+    var r = Math.random() * summe;
+    for (var i = 0; i < kand.length; i++) { r -= w[i]; if (r <= 0) return kand[i]; }
+    return kand[kand.length - 1];
+  }
+  function kabelBlitzStarten(kand) {
+    var o = kabelBlitzZiehen(kand), L = kabelBlitzLauf(o), rueck = Math.random() < 0.5;
+    // ganzes Kabelstück, Richtung zufällig; etwa 1,1 s je 1.000 km Bogen ≈ 0,16 rad, mindestens 0,5 s, höchstens 3,2 s
+    var dauer = Math.max(500, Math.min(3200, 250 + L.len * (1100 + Math.random() * 300)));
+    var p = { route: o, lauf: L, von: rueck ? 1 : 0, bis: rueck ? 0 : 1, t0: performance.now(), dauer: dauer, tips: [] };
+    KABELBLITZ.SPUR.forEach(function (lag, i) { p.tips.push({ kind: 'kabelblitz', stufe: i, lag: lag / L.len, netzlinie: o.netzlinie, lng: o.pts[0][0], lat: o.pts[0][1] }); });
+    KABELBLITZ.pulse.push(p);
+    if (!KABELBLITZ.raf) KABELBLITZ.raf = requestAnimationFrame(kabelBlitzFrame);
+  }
+  function kabelBlitzPlanen() {
+    var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var kandidaten = ruhig ? [] : kabelBlitzKandidaten();
+    if (!kandidaten.length) { kabelBlitzStoppen(); return; }
+    KABELBLITZ.pulse = KABELBLITZ.pulse.filter(function (p) { return kandidaten.indexOf(p.route) >= 0; });
+    if (KABELBLITZ.timer) return;
+    var warte = KABELBLITZ.erster ? 400 : 120 + Math.random() * 380;
+    KABELBLITZ.erster = false;
+    KABELBLITZ.timer = setTimeout(function () {
+      KABELBLITZ.timer = 0;
+      var aktuell = ruhig ? [] : kabelBlitzKandidaten();
+      if (!aktuell.length) { kabelBlitzStoppen(); return; }
+      if (KABELBLITZ.pulse.length < KABELBLITZ.MAX && !document.hidden) {
+        kabelBlitzStarten(aktuell);
+        if (Math.random() < 0.25 && KABELBLITZ.pulse.length < KABELBLITZ.MAX) kabelBlitzStarten(aktuell);   // ab und zu zwei auf einmal
+      }
+      kabelBlitzPlanen();
+    }, warte);
+  }
+  function kabelBlitzFrame(now) {
+    KABELBLITZ.raf = 0;
+    if (!KABELBLITZ.pulse.length) { if (KABELBLITZ.tips.length) { KABELBLITZ.tips = []; refreshHtml(); } return; }
+    if (now - KABELBLITZ.last >= 25) {
+      KABELBLITZ.last = now;
+      var tips = [];
+      KABELBLITZ.pulse = KABELBLITZ.pulse.filter(function (p) {
+        // der Kopf erreicht das Ende bei t = 1, danach läuft der Schweif noch ins Ziel und verlischt
+        var nach = 0.12, t = (now - p.t0) / p.dauer; if (t >= 1 + nach) return false;
+        t = Math.max(0, t);
+        var e = t < 1 ? t * t * (3 - 2 * t) * 0.35 + t * 0.65 : 1;   // fast gleichmäßig, leicht weich an den Enden
+        var hell = Math.min(1, t / 0.06, t <= 1 ? 1 : (1 + nach - t) / nach);
+        p.tips.forEach(function (d) {
+          var f = Math.max(0, Math.min(1, (t < 1 ? e : 1 + (t - 1) * 0.6) - d.lag)), q = punktBei(p.lauf, p.von + (p.bis - p.von) * f);
+          d.lng = q[0]; d.lat = q[1];
+          if (d.__el) d.__el.style.opacity = (hell * (1 - d.stufe * 0.22)).toFixed(2);
+          tips.push(d);
+        });
+        return true;
+      });
+      KABELBLITZ.tips = tips; refreshHtml();
+    }
+    KABELBLITZ.raf = requestAnimationFrame(kabelBlitzFrame);
+  }
+  function netzBlitze() { return KABELBLITZ.tips; }
+  function kabelBlitzEl(d) {
+    if (d.__el) return d.__el;
+    var e = el('div', 'kabelblitz' + (d.stufe ? ' kb-spur kb-spur' + d.stufe : '')); e.setAttribute('aria-hidden', 'true');
+    e.style.opacity = '0';
+    d.__el = e; return e;
+  }
+  function zahlText(n) { return Number(n || 0).toLocaleString('de-DE'); }
+
+  /* ---------- Rechenzentren (data/netze/rechenzentren.json aus build_rechenzentren.py, OpenStreetMap + Wikidata) ----------
+     Heutiger Bestand, im Umkreis von etwa 40 km zu Orten gebündelt (Netzorte mit „anzahl“). Die Säule wächst mit der
+     Wurzel der Anzahl (Ashburn mit rund 170 Rechenzentren ist die höchste). */
+  var RZ_MAX = 170;
+  function rzHoehe(s) { return 0.004 + 0.075 * Math.min(1, Math.sqrt(s.anzahl / RZ_MAX)); }
+
+  /* ---------- Satelliten im Erdorbit (data/netze/satelliten.json aus build_satelliten.py; GCAT, CC BY 4.0) ----------
+     Je Objekt echte Bahnhöhe (Mittel aus Perigäum und Apogäum) und Bahnneigung aus GCAT. Lage der Bahnebene und Lage
+     auf der Bahn sind zufällig, aber je Objekt fest (schematisch); Bahnen als Kreise. Höhen gestaucht (orbitHoehe,
+     Erdradius = 1): Niedrige Bahnen, GPS und geostationärer Ring liegen sichtbar übereinander statt bis 5,6 Erdradien
+     weit draußen. Bewegung im Zeitraffer (ORBIT.ZEITRAFFER), erdfest gerechnet: Geostationäre Satelliten stehen still
+     über einem Ort. Gezeichnet mit der Partikel-Ebene von globe.gl, ein Punktobjekt je Typ; orbitZeichnen schreibt die
+     Positionen direkt in dessen Puffer (keine neuen Objekte je Bild). Bei „Bewegung reduzieren“ stehen sie still. */
+  var ORBIT = { bahn: null, gruppen: null, liste: {}, zahl: { alle: 0 }, jahr: null, raf: 0, last: 0, t0: 0, gezeichnet: false,
+    ZEITRAFFER: 240, GROESSE: { P: 0.95, S: 0.8, R: 0.9, D: 0.55 }, ALPHA: { P: 1, S: 0.95, R: 0.95, D: 0.7 } };
+  var ERD_OMEGA = 2 * Math.PI / 86164;   // Erddrehung je Sekunde (Sterntag)
+  function orbitHoehe(km) { return 0.035 + 0.32 * Math.log(1 + km / 600) / Math.log(61); }
+  function orbitAn() { return !!(NETZE.an.satelliten && NETZE.daten.satelliten); }
+  function orbitZufall(i, k) { var x = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
+  function orbitRuhig() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function orbitVorbereiten(d) {
+    var ob = d.objekte, n = ob.typ.length, R = globe.getGlobeRadius ? globe.getGlobeRadius() : 100, MU = 398600.4418;
+    var B = { r: new Float32Array(n), cf: new Float32Array(n), sf: new Float32Array(n), cO: new Float32Array(n), sO: new Float32Array(n), th: new Float32Array(n), w: new Float32Array(n) };
+    var anzahl = {};
+    for (var i = 0; i < n; i++) {
+      var hm = (ob.hp[i] + ob.ha[i]) * 5, phi = (ob.inc[i] / 10 - 90) * Math.PI / 180, om = orbitZufall(i, 1) * 2 * Math.PI, a = 6371 + hm;
+      B.r[i] = R * (1 + orbitHoehe(hm)); B.cf[i] = Math.cos(phi); B.sf[i] = Math.sin(phi);
+      B.cO[i] = Math.cos(om); B.sO[i] = Math.sin(om); B.th[i] = orbitZufall(i, 2) * 2 * Math.PI; B.w[i] = Math.sqrt(MU / (a * a * a));
+      anzahl[ob.typ[i]] = (anzahl[ob.typ[i]] || 0) + 1;
+    }
+    ORBIT.bahn = B;
+    // je Typ ein Punktobjekt mit Platz für alle Objekte dieses Typs; gezeichnet werden nur die im Jahr sichtbaren
+    ORBIT.gruppen = d.legende.filter(function (t) { return anzahl[t.id]; }).map(function (t) {
+      return { orbitTyp: t.id, farbe: netzRgba(t.farbe, ORBIT.ALPHA[t.id] || 1), groesse: ORBIT.GROESSE[t.id] || 0.7, liste: new Array(anzahl[t.id]).fill(0) };
+    });
+    ORBIT.t0 = performance.now();
+  }
+  function orbitSetzen() {
+    if (!orbitAn()) {
+      if (ORBIT.raf) cancelAnimationFrame(ORBIT.raf); ORBIT.raf = 0;
+      if (ORBIT.gruppen && globe.particlesData().length) globe.particlesData([]);
+      ORBIT.jahr = null; ORBIT.zahl = { alle: 0 };
+      return;
+    }
+    var d = NETZE.daten.satelliten;
+    if (!ORBIT.bahn) orbitVorbereiten(d);
+    if (globe.particlesData() !== ORBIT.gruppen) { globe.particlesData(ORBIT.gruppen); ORBIT.gezeichnet = false; }
+    if (ORBIT.jahr !== state.year) {
+      ORBIT.liste = {}; ORBIT.zahl = Netze.objekteImJahr(d, state.year, ORBIT.liste); ORBIT.jahr = state.year; ORBIT.gezeichnet = false;
+      netzLegende();
+    }
+    if (!ORBIT.raf) ORBIT.raf = requestAnimationFrame(orbitFrame);
+  }
+  function orbitFrame(now) {
+    ORBIT.raf = 0;
+    if (!orbitAn()) return;
+    if (now - ORBIT.last >= 33 || !ORBIT.gezeichnet) { ORBIT.last = now; orbitZeichnen(orbitRuhig() ? ORBIT.t0 : now); }
+    if (!orbitRuhig() || !ORBIT.gezeichnet) ORBIT.raf = requestAnimationFrame(orbitFrame);
+  }
+  function orbitZeichnen(now) {
+    var B = ORBIT.bahn, t = (now - ORBIT.t0) / 1000 * ORBIT.ZEITRAFFER, dE = -ERD_OMEGA * t, cE = Math.cos(dE), sE = Math.sin(dE), alle = true;
+    ORBIT.gruppen.forEach(function (g) {
+      var obj = g.__threeObjParticles, attr = obj && obj.geometry && obj.geometry.attributes.position;
+      if (!attr) { alle = false; return; }
+      if (!obj.__orbit) {   // einmal einrichten: leuchtend (additiv), ohne Tiefenpuffer-Schreiben, nicht anklickbar
+        obj.__orbit = true; obj.frustumCulled = false; obj.raycast = function () {};
+        obj.material.blending = 2; obj.material.depthWrite = false; obj.material.needsUpdate = true; obj.renderOrder = 2;
+      }
+      var a = attr.array, L = ORBIT.liste[g.orbitTyp] || [], n = 0;
+      for (var k = 0; k < L.length; k++) {
+        var i = L[k], th = B.th[i] + B.w[i] * t, c = Math.cos(th), s = Math.sin(th), r = B.r[i];
+        var x = r * c, y = r * s * B.cf[i], z = r * s * B.sf[i];
+        var co = B.cO[i] * cE - B.sO[i] * sE, so = B.sO[i] * cE + B.cO[i] * sE;   // Bahnebene dreht erdfest nach Westen
+        a[n++] = x * co + z * so; a[n++] = y; a[n++] = -x * so + z * co;
+      }
+      obj.geometry.setDrawRange(0, L.length); attr.needsUpdate = true;
+    });
+    ORBIT.gezeichnet = alle;
+  }
+  /* Infokarte zu einem Meilenstein der Raumfahrt (Satelliten-Ebene) */
+  var MONAT_EN = { Jan: 'Januar', Feb: 'Februar', Mar: 'März', Apr: 'April', May: 'Mai', Jun: 'Juni', Jul: 'Juli', Aug: 'August', Sep: 'September', Oct: 'Oktober', Nov: 'November', Dec: 'Dezember' };
+  function gcatDatum(s) { var m = /^(\d{4}) (\w{3})\s+(\d+)/.exec(s || ''); return m ? (+m[3]) + '. ' + (MONAT_EN[m[2]] || m[2]) + ' ' + m[1] : (s || ''); }
+  function orbitZahlen(b, d) {
+    var z = Netze.objekteImJahr(d, state.year), sat = (z.P || 0) + (z.S || 0);
+    row(b, 'Im Erdorbit ' + state.year, z.alle ? zahlText(z.alle) + ' erfasste Objekte: ' + zahlText(sat) + ' Satelliten' + (z.S ? ' (davon ' + zahlText(z.S) + ' Starlink)' : '') + ', ' + zahlText(z.R || 0) + ' Raketenstufen, ' + zahlText(z.D || 0) + ' Trümmerteile' : 'noch keine');
+  }
+  function openOrbitInfo(l, m) {
+    var d = NETZE.daten[m.id], t = netzTyp(m, l);
+    INFO_NEU = { art: 'netzlinie', netz: m.id, id: l.id };
+    showInfo(function (b) {
+      var k = el('div', 'tk komm', m.name + (t ? ' · ' + t.name : '')); if (t) k.style.setProperty('--c', t.farbe); b.appendChild(k);
+      var h = el('h3', null, l.name); h.id = 'tinfoTitle'; b.appendChild(h);
+      b.appendChild(el('p', 'nk-meilenstein', l.meilenstein));
+      row(b, /fengyun|iridium/.test(l.id) ? 'Ereignis' : 'Start', gcatDatum(l.datum) + ' (GCAT, Katalognummer ' + l.satcat + ')');
+      orbitZahlen(b, d);
+      row(b, 'Darstellung', d.hinweis);
+      var q = row(b, 'Belege', '');
+      (l.belege || []).forEach(function (u, i) {
+        var a = el('a', null, /planet4589/.test(u) ? 'GCAT' : decodeURIComponent(u.replace(/^.*\/wiki\//, '')).replace(/_/g, ' '));
+        a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (i) q.appendChild(document.createTextNode(' · ')); q.appendChild(a);
+      });
+      row(b, 'Daten', d.quelle.zitat + ' · ' + d.quelle.lizenz);
+      var x = el('button', 'small tmore', 'Alle Quellen der Netze'); x.type = 'button'; x.addEventListener('click', function () { openNetzQuellen(); }); b.appendChild(x);
+    });
+  }
   function netzFederEl(d) {
     if (d.__el) return d.__el;
     var t = netzTyp(d.m, d.l), e = el('div', 'zhschiff netzfeder'); e.style.setProperty('--c', t ? t.farbe : d.m.farbe);
@@ -2502,6 +2775,7 @@
   function netzLinienFarbe(d) {
     var l = d.netzlinie, m = d.netzM, hex = m.farbe, t = netzTyp(m, l);
     if (t) hex = t.farbe;   // Farbe nach Typ (Legende)
+    if (d.kabelHalo) return netzRgba(hex, d.stil === 'blass' ? 0.06 : 0.16);
     if (m.id === 'viatariq') hex = l.post ? '#8fc7ff' : l.hadsch ? '#9be89b' : hex;   // Post und Pilgerweg eigens gekennzeichnet
     var a = d.stil === 'blass' ? (t ? 0.28 : 0.45) : d.stil === 'gereist' ? 0.6 : (m.id === 'viatariq' && !l.haupt) || m.id === 'thurayya' ? 0.62 : 0.92;
     return netzRgba(hex, a);
@@ -2509,6 +2783,7 @@
   function netzUnsicher(l) { return l.lage === 'hypothetisch' || l.beleg === 'gering'; }
   function netzStrich(d) {
     var m = d.netzM.id;
+    if (d.kabelHalo) return d.stil === 'blass' ? 2.2 : 5.5;
     if (m === 'thurayya' || m === 'viatariq') return null;   // viele kurze Abschnitte: dünne Linie
     if (m === 'mongolen') return d.stil === 'aktiv' ? 2 : d.stil === 'gereist' ? 1.3 : 0.9;
     if (d.netzM.legende) return d.stil === 'blass' ? 0.8 : 1.8;
@@ -2525,6 +2800,7 @@
   }
   function openNetzLinie(l, m) {
     if (!darfLokal('routen')) return; INFO_NEU = { art: 'netzlinie', netz: m.id, id: l.id };
+    if (NETZE.daten[m.id] && NETZE.daten[m.id].art === 'orbit') { openOrbitInfo(l, m); return; }
     if (m.legende) { openNetzTypLinie(l, m); return; }
     var d = NETZE.daten[m.id];
     showInfo(function (b) {
@@ -2561,15 +2837,20 @@
       var k = el('div', 'tk komm', m.name + (t ? ' · ' + t.name : '')); if (t) k.style.setProperty('--c', t.farbe); b.appendChild(k);
       var h = el('h3', null, l.name); h.id = 'tinfoTitle'; b.appendChild(h);
       if (l.meilenstein) b.appendChild(el('p', 'nk-meilenstein', l.meilenstein));
-      row(b, 'In Betrieb', l.ende_offen ? (l.typ === 'fiber' ? 'seit ' + l.von : 'ab ' + l.von + ' · Ende der Nutzung nicht belegt') : (l.von === l.bis ? l.von : l.von + ' bis ' + l.bis));
+      if (l.jahr_unbekannt) row(b, 'In Betrieb', 'Jahr unbekannt · in OpenStreetMap als heute vorhanden erfasst, aber ohne Baujahr. Deshalb nur im heutigen Bestand gezeigt.').classList.add('twarn');
+      else row(b, 'In Betrieb', l.ende_offen ? (l.typ === 'fiber' ? 'seit ' + l.von : 'ab ' + l.von + ' · Ende der Nutzung nicht belegt') : (l.von === l.bis ? l.von : l.von + ' bis ' + l.bis));
       var tt = t && (d.legende || []).filter(function (x) { return x.id === t.id; })[0];   // Erklärtext steht in der Netzdatei
-      if (tt && tt.text) row(b, 'Technik', tt.text);
+      if (tt && tt.text && !l.jahr_unbekannt) row(b, 'Technik', tt.text + (l.typ_abgeleitet ? ' (aus dem Baujahr abgeleitet)' : ''));
       if (l.landepunkte && l.landepunkte.length) row(b, 'Landepunkte', l.landepunkte.join(' – '));
-      if (l.km) row(b, 'Länge', 'rund ' + l.km.toLocaleString('de-DE') + ' km (schematischer Verlauf)');
+      if (l.km) row(b, 'Länge', 'rund ' + l.km.toLocaleString('de-DE') + ' km ' + (l.osm ? '(Verlauf nach OpenStreetMap, soweit dort erfasst)' : '(schematischer Verlauf)'));
       if (l.unsicher) row(b, 'Unsicher', l.notiz || 'Angaben nicht eindeutig belegt.').classList.add('twarn');
+      if (l.osm && l.quelle) row(b, 'Herkunft', l.quelle);
       if (d.hinweis) row(b, 'Darstellung', d.hinweis);
       var q = row(b, 'Belege', '');
-      (l.belege || []).forEach(function (u, i) { var a = el('a', null, decodeURIComponent(u.replace(/^.*\/wiki\//, '')).replace(/_/g, ' ')); a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (i) q.appendChild(document.createTextNode(' · ')); q.appendChild(a); });
+      (l.belege || []).forEach(function (u, i) {
+        var w = u.match(/openstreetmap\.org\/way\/(\d+)/), a = el('a', null, w ? 'OSM-Weg ' + w[1] : decodeURIComponent(u.replace(/^.*\/wiki\//, '')).replace(/_/g, ' '));
+        a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (i) q.appendChild(document.createTextNode(' · ')); q.appendChild(a);
+      });
       if (!(l.belege || []).length) q.textContent = l.quelle || '–';
       row(b, 'Daten', d.quelle.zitat + ' · ' + d.quelle.lizenz);
       var x = el('button', 'small tmore', 'Alle Quellen der Netze'); x.type = 'button'; x.addEventListener('click', function () { openNetzQuellen(); }); b.appendChild(x);
@@ -2578,6 +2859,7 @@
   function openNetzOrt(o) {
     if (!darfLokal('routen')) return; var m = o.netzM; INFO_NEU = { art: 'netzort', netz: m.id, id: o.id };
     var d = NETZE.daten[m.id];
+    if (o.anzahl) { openRzOrt(o, m, d); return; }
     showInfo(function (b) {
       b.appendChild(el('div', 'tk ' + NETZ_GRUPPE_TK[m.gruppe], m.name + ' · ' + o.typ));
       var h = el('h3', null, netzOrtTitel(o)); h.id = 'tinfoTitle'; b.appendChild(h);
@@ -2590,6 +2872,27 @@
       if (o.text) row(b, 'Beschreibung (aus dem Datensatz, englisch)', o.text);
       if (o.literatur) row(b, 'Forschung', o.literatur);
       netzZeile(b, m, d);
+    });
+  }
+  /* Infokarte eines gebündelten Rechenzentren-Orts */
+  function openRzOrt(o, m, d) {
+    showInfo(function (b) {
+      var k = el('div', 'tk komm', m.name); k.style.setProperty('--c', m.farbe); b.appendChild(k);
+      var h = el('h3', null, o.name); h.id = 'tinfoTitle'; b.appendChild(h);
+      row(b, 'Rechenzentren hier', zahlText(o.anzahl) + ' im Umkreis von etwa 40 km (Gebäude bzw. Anlagen, nicht Rechenleistung)');
+      if (o.namen.length) row(b, 'Namen', o.namen.join(' · ') + (o.namen_weitere ? ' · und ' + zahlText(o.namen_weitere) + ' weitere' : '') + (o.ohne_namen ? ' · ' + zahlText(o.ohne_namen) + ' ohne Namen' : ''));
+      if (o.betreiber.length) row(b, 'Betreiber', o.betreiber.map(function (x) { return x[0] + (x[1] > 1 ? ' (' + x[1] + ')' : ''); }).join(' · '));
+      if (o.jahre) row(b, 'Jahresangaben', (o.jahre[0] === o.jahre[1] ? o.jahre[0] : o.jahre[0] + ' bis ' + o.jahre[1]) + ' laut Datensatz. Oft ist das das Baujahr des Gebäudes, nicht der Beginn als Rechenzentrum; deshalb zeigt die Ebene keinen Zeitverlauf.').classList.add('twarn');
+      row(b, 'Stand', 'OpenStreetMap ' + d.stand + (o.wikidata ? ' · ' + o.wikidata + ' Eintrag/Einträge nur aus Wikidata' : ''));
+      var q = row(b, 'Belege', '');
+      o.belege.forEach(function (u, i) {
+        var w = u.match(/openstreetmap\.org\/(\w+)\/(\d+)/), a = el('a', null, w ? 'OSM ' + w[2] : 'Wikidata ' + u.replace(/^.*\//, ''));
+        a.href = u; a.target = '_blank'; a.rel = 'noopener'; if (i) q.appendChild(document.createTextNode(' · ')); q.appendChild(a);
+      });
+      if (o.anzahl > o.belege.length) q.appendChild(document.createTextNode(' · …'));
+      row(b, 'Darstellung', d.hinweis);
+      row(b, 'Daten', d.quelle.zitat + ' · ' + d.quelle.lizenz);
+      var x = el('button', 'small tmore', 'Alle Quellen der Netze'); x.type = 'button'; x.addEventListener('click', function () { openNetzQuellen(); }); b.appendChild(x);
     });
   }
   /* ---------- Ehemalige Wege (Schalter „Ehemalige Trassen“, STR_OPT.ehemals) ----------
@@ -3165,7 +3468,7 @@
     if (d.kol) return [1, 0][i];
     if (d.ehemals) return ehemDash(d, i);
     if (d.themalinie) return d.themalinie.unsicher ? [0.07, 0.06][i] : [1, 0][i];
-    if (d.netzlinie) return netzUnsicher(d.netzlinie) ? [0.07, 0.06][i] : [1, 0][i];
+    if (d.netzlinie) return d.schematisch || netzUnsicher(d.netzlinie) ? [0.07, 0.06][i] : [1, 0][i];
     if (d.alexGesamt) return [0.004, 0.006][i];   // ganzer Feldzug, schwach gestrichelt
     if (d.vw) return d.vwArt === 'fluss' ? [0.02, 0.045][i] : [1, 0][i];   // fließende Partikel auf dem Strom
     if (d.eu) return [1, 0][i];
@@ -3235,7 +3538,7 @@
         if (d.netzlinie) {
           var nl = d.netzlinie, rz = nl.__reise;
           t.appendChild(el('b', null, (rz ? rz.reisender + ': ' : '') + (nl.name || d.netzM.name))); t.appendChild(el('br'));
-          t.appendChild(document.createTextNode(d.netzM.name + ' · ' + Netze.zeitText(nl) + (nl.post ? ' · staatliche Post' : nl.hadsch ? ' · Pilgerweg' : '') + (netzUnsicher(nl) ? ' · unsicher' : '') + ' · Klick für Infos'));
+          t.appendChild(document.createTextNode(d.netzM.name + ' · ' + (nl.jahr_unbekannt ? 'Jahr unbekannt' : nl.ende_offen && nl.typ ? 'ab ' + nl.von : Netze.zeitText(nl)) + (nl.post ? ' · staatliche Post' : nl.hadsch ? ' · Pilgerweg' : '') + (d.schematisch ? ' · schematisch ergänzt' : netzUnsicher(nl) ? ' · unsicher' : '') + ' · Klick für Infos'));
           return t.outerHTML;
         }
         if (d.strasse) {
@@ -3692,7 +3995,10 @@
   var PENS = [], PEN = { raf: 0, last: 0, prevAkt: {}, prevEu: {} };
   function penVon(ziel) { return PENS.filter(function (q) { return q.ziel === ziel; })[0]; }
   function penMat(d) { var g = d && d.__threeObjPath, m = g && g.children[0] && g.children[0].material; return m && 'dashSize' in m ? m : null; }
-  function setPen(d, f) { d.__pen = Math.max(0.00001, f); var m = penMat(d); if (m) m.dashSize = d.__pen; }
+  function setPen(d, f) {
+    d.__pen = Math.max(0.00001, f); var m = penMat(d); if (m) m.dashSize = d.__pen;
+    if (d.lichtspur) { d.lichtspur.__pen = d.__pen; var h = penMat(d.lichtspur); if (h) h.dashSize = d.lichtspur.__pen; }
+  }
   function penEnde(q) { q.haupt.__pen = null; q.teile.forEach(function (a) { a.obj.__pen = null; }); }
   function penStopAlle() { PENS.forEach(penEnde); PENS = []; cancelAnimationFrame(PEN.raf); PEN.raf = 0; }
   function punktBei(L, f) { var x = schnitt(L, f); return x[x.length - 1]; }
@@ -4108,9 +4414,10 @@
   /* ---------- Start: Linien von der Legende zum Reich ---------- */
   var intro = { on: false, raf: 0, timer: 0, els: {} };
   function startIntro() {
+    if (!HAUPT_MARKIERT) return;   // Linien vom Menü zu Rom und Han nur in Tafelbildern mit Hauptreichen
     var svg = $('#intro'), NS = 'http://www.w3.org/2000/svg';
     function mk(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; }
-    ['rom', 'han'].filter(function (r) { return !!DATA.meta[r]; }).forEach(function (r) {
+    ['rom', 'han'].filter(function (r) { return !!DATA.meta[r] && M(r).haupt; }).forEach(function (r) {
       intro.els[r] = {
         path: mk('path', { pathLength: 1 }),
         start: mk('circle', { r: 3.5, 'class': 'start' }),
@@ -4609,7 +4916,7 @@
     else if (d.art === 'netzlinie' || d.art === 'netzort') netzLaden(d.netz).then(function (nd) {
       if (!nd) return;
       if (d.art === 'netzort') { var no = finde(nd.orte, d.id); if (no) openNetzOrt(no); }
-      else { var nl = finde(nd.linien, d.id); if (nl) openNetzLinie(nl, netzMeta(d.netz)); }
+      else { var nl = finde(nd.linien, d.id) || finde(nd.meilensteine || [], d.id); if (nl) openNetzLinie(nl, netzMeta(d.netz)); }
     });
     else if (d.art === 'text') openText(d.id, d.zurueck);
   }
@@ -4644,7 +4951,8 @@
      deren Lebenszeit in seinen Zeitraum fällt („relevanter Ausschnitt“); der freie Modus zeigt alles. */
   function reicheErgaenzen(f) {
     if (!f || !f.meta) return;
-    Object.keys(f.meta).forEach(function (r) { DATA.meta[r] = Object.assign({ frueh: true }, f.abschnitt === 'mittelalter' ? { mittelalter: true } : {}, f.meta[r]); });
+    // Zusatzdateien: frühe Hochkulturen und Mittelalter tragen „frueh“, die Kolonialreiche (abschnitt neuzeit) „neuzeit“
+    Object.keys(f.meta).forEach(function (r) { DATA.meta[r] = Object.assign(f.abschnitt === 'neuzeit' ? { neuzeit: true } : { frueh: true }, f.abschnitt === 'mittelalter' ? { mittelalter: true } : {}, f.meta[r]); });
     DATA.reihen = DATA.reihen.concat(f.reihen || Object.keys(f.meta));
     ['regionen', 'ereignisse', 'schlachten', 'orte', 'wanderungen', 'epochen', 'alexander_stationen'].forEach(function (k) { DATA[k] = (DATA[k] || []).concat(f[k] || []); });
     if (f.epochen_quelle) DATA.epochen_quelle = f.epochen_quelle;
@@ -4679,6 +4987,7 @@
     if (tb && tb.zeitraum) frueh = Math.max(frueh, tb.zeitraum.von);
     $('#fruehSec').hidden = !DATA.reihen.some(function (r) { return DATA.meta[r].frueh && !DATA.meta[r].mittelalter; });
     $('#maSec').hidden = !DATA.reihen.some(function (r) { return DATA.meta[r].mittelalter; });
+    $('#nzSec').hidden = !DATA.reihen.some(function (r) { return DATA.meta[r].neuzeit; });
     if (frueh >= SEGS[0].von) return;
     var von = Math.floor(frueh / 500) * 500, S = SEGS[0];
     var antike = { von: S.von, bis: S.bis, a: 0.2, b: S.b, takt: S.takt, tick: S.tick, major: S.major, alt: S.alt, start: S.start, name: S.name, sub: S.sub };
@@ -4775,10 +5084,10 @@
     if (tb.zeitraum) { YMIN = Math.max(YMIN, tb.zeitraum.von); YMAX = Math.min(YMAX, tb.zeitraum.bis); }
     // verfügbare Reiche und Ebenen
     var rv = tb.reiche && tb.reiche.verfuegbar;
-    ['rom', 'han'].forEach(function (r) { if (!DATA.meta[r]) $(r === 'rom' ? '#tglRom' : '#tglHan').hidden = true; });   // außerhalb des Zeitraums
+    ['rom', 'han'].forEach(function (r) { if (!DATA.meta[r] || !M(r).haupt) $(r === 'rom' ? '#tglRom' : '#tglHan').hidden = true; });   // außerhalb des Zeitraums oder nicht hervorgehoben
     if (Array.isArray(rv)) DATA.reihen.forEach(function (r) {
       if (rv.indexOf(r) >= 0) return;
-      var b = r === 'rom' ? $('#tglRom') : r === 'han' ? $('#tglHan') : $('.chip.nb[data-r="' + r + '"]'); if (b) b.hidden = true;
+      var b = reichKnopf(r); if (b) b.hidden = true;
     });
     var ev = tb.ebenen && tb.ebenen.verfuegbar;
     if (Array.isArray(ev)) Object.keys(EBENEN_SEL).forEach(function (k) { if (ev.indexOf(k) < 0) { var b = $(EBENEN_SEL[k]); if (b) b.hidden = true; } });
@@ -4982,10 +5291,11 @@
     // Vignetten: fehlt die Datei, bleibt die Rolle mit leeren Platzhaltern nutzbar. ?vignetten=demo zeigt alle Bausteine.
     daten('vignetten', /[?&]vignetten=demo\b/.test(location.search) ? 'data/vignetten_demo.json' : 'data/vignetten.json').catch(function (e) { console.warn(e); return {}; }),
     daten('themen', 'data/ebenen/index.json').catch(function (e) { console.warn(e); return null; }),
-    daten('mittelalter_reiche', 'data/kern/mittelalter_reiche.json').catch(function (e) { console.warn(e); return null; })]); }).then(function (res) {
+    daten('mittelalter_reiche', 'data/kern/mittelalter_reiche.json').catch(function (e) { console.warn(e); return null; }),
+    daten('kolonialreiche', 'data/kern/kolonialreiche.json').catch(function (e) { console.warn(e); return null; })]); }).then(function (res) {
     DATA = res[0]; LAND_FLAT.rom = res[2]; LAND_FLAT.han = res[3]; HANDEL = res[4]; ZHD = res[5];
     TEXTE = res[6]; res[7].titel.forEach(function (t) { LIT[t.id] = t; }); VIG = res[14];
-    reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheFiltern(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
+    reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheErgaenzen(res[17]); reicheFiltern(window.CG && CG.tafelbild); hauptreicheSetzen(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
     initTrade(); initZh(); buildZhChips(); initNetze(res[13]); initThemen(res[15]); wbIndexLaden();
     Vignetten.beiWechsel(function (r, wo) { if (FENSTER.rolle && FENSTER.rolle.reich === r && FENSTER.rolle.vignette !== wo) { FENSTER.rolle.vignette = wo; zustandGemeldet(); } });
     document.querySelectorAll('.camel-ico').forEach(function (x) { x.innerHTML = CAMEL; });

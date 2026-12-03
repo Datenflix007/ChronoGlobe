@@ -2,8 +2,8 @@
   "id": "kommunikations-entwicklung",
   "titel": "Kommunikations-Entwicklung",
   "kopf": "Digitales Tafelbild",
-  "untertitel": "Seekabel von 1851 bis heute",
-  "beschreibung": "Von der ersten Telegrafenleitung durch den Ärmelkanal über das erste Transatlantik-Telefonkabel bis zu den Glasfaserkabeln des Internets: Wie Seekabel Nachrichten immer schneller um die Welt tragen.",
+  "untertitel": "Seekabel, Satelliten und Rechenzentren von 1851 bis heute",
+  "beschreibung": "Von der ersten Telegrafenleitung durch den Ärmelkanal über das erste Transatlantik-Telefonkabel und Sputnik bis zu den Glasfaserkabeln, Satellitenschwärmen und Rechenzentren des Internets: Wie Nachrichten immer schneller um die Welt kommen.",
   "vorschaubild": "vorschau.jpg",
   "zeitraum": {
     "von": 1850,
@@ -33,7 +33,9 @@
     }
   },
   "netze_verfuegbar": [
-    "kabel"
+    "kabel",
+    "satelliten",
+    "rechenzentren"
   ],
   "fokuspunkte": [
     {
@@ -73,13 +75,31 @@
       "jahr": 1902
     },
     {
+      "id": "sputnik",
+      "name": "Sputnik 1957",
+      "knopf": "Sputnik",
+      "lat": 30,
+      "lng": 60,
+      "alt": 3.2,
+      "jahr": 1957
+    },
+    {
+      "id": "orbit",
+      "name": "Erdorbit heute",
+      "knopf": "Orbit",
+      "lat": 15,
+      "lng": -40,
+      "alt": 3.6,
+      "jahr": 2026
+    },
+    {
       "id": "welt",
       "name": "Welt heute",
       "knopf": "Welt",
       "lat": 20,
       "lng": 20,
       "alt": "standard",
-      "jahr": 2025
+      "jahr": 2026
     }
   ],
   "lehrerhinweise": {

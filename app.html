@@ -8,7 +8,7 @@
 <title>ChronoGlobe</title>
 <meta name="description" content="Interaktiver Globus mit Zeitleiste: Römisches Reich und Han-Reich im Vergleich (Entwurf).">
 <link rel="icon" href="img/icons/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/style.css?v=28299585d0">
+<link rel="stylesheet" href="css/style.css?v=0d0a1b9b2a">
 <!-- Früh anfordern: Startdaten und Vorschau-Textur laden parallel zu den Bibliotheken (gleiche Adressen wie
      cgUrl in js/app.js; die ?v=-Angaben setzt tools/version_setzen.py). Die Skripte laufen mit defer in derselben
      Reihenfolge wie bisher, nach dem Aufbau der Seite. -->
@@ -20,28 +20,28 @@
 <link rel="preload" href="data/texte.json?v=fb56fc20c6" as="fetch" crossorigin>
 <link rel="preload" href="data/literatur.json?v=a8bfe6b128" as="fetch" crossorigin>
 <link rel="preload" href="data/kern/fruehe_reiche.json?v=f5de6c779c" as="fetch" crossorigin>
-<link rel="preload" href="data/netze/index.json?v=dcdd4d893b" as="fetch" crossorigin>
+<link rel="preload" href="data/netze/index.json?v=63f762c889" as="fetch" crossorigin>
 <link rel="preload" href="data/vignetten.json?v=880936d42f" as="fetch" crossorigin>
 <link rel="preload" href="data/ebenen/index.json?v=d7dea19835" as="fetch" crossorigin>
 <link rel="preload" href="data/kern/mittelalter_reiche.json?v=c821100478" as="fetch" crossorigin>
 <link rel="preload" href="data/land.json?v=8af6f461cc" as="fetch" crossorigin>
 <link rel="preload" href="img/earth-blue-marble-2k.webp" as="image" type="image/webp" crossorigin>
-<script defer src="js/version.js?v=e54fcc99ef"></script>
+<script defer src="js/version.js?v=0c21093f28"></script>
 <script defer src="js/offline.js?v=dcd0fc8076"></script>
 <script defer src="vendor/globe.gl.min.js?v=c245d2f7cd"></script>
 <script defer src="vendor/d3.min.js?v=7d28c4f53c"></script>
 <script defer src="js/texte.js?v=7915028169"></script>
 <script defer src="js/vignetten.js?v=b94f94e910"></script>
 <script defer src="js/strassenzeit.js?v=0284d1c2cb"></script>
-<script defer src="js/netze.js?v=42f462d1da"></script>
+<script defer src="js/netze.js?v=a95a544876"></script>
 <script defer src="js/synctakt.js?v=3f7ae8c1e0"></script>
 <script defer src="js/session.js?v=c4703319ef"></script>
 <script defer src="js/praesentation.js?v=d7d644ee09"></script>
-<script defer src="js/tafelbild.js?v=3dd5247d8f"></script>
+<script defer src="js/tafelbild.js?v=5e703f3284"></script>
 <script defer src="js/themen.js?v=2b9969dcc6"></script>
 <script defer src="js/suche.js?v=3acd7c3454"></script>
 <script defer src="js/markdown.js?v=83d7c9416c"></script>
-<script defer src="js/app.js?v=aa6106bb3d"></script>
+<script defer src="js/app.js?v=d646e4e612"></script>
 </head>
 <body>
 <div id="globe" aria-label="Drehbarer Globus"></div>
@@ -102,7 +102,7 @@
       <button id="tglHan" class="chip han on" aria-pressed="true"><i></i>Han-Reich</button>
     </div>
     <details class="aufklapp" open>
-      <summary><h3>Nachbarreiche</h3></summary>
+      <summary><h3 id="nbTitel">Nachbarreiche</h3></summary>
       <div class="nb-grid" id="nbChips"></div>
       <div class="row allrow">
         <button id="allOn" class="small" title="Alle Reiche einblenden">Alle einblenden</button>
@@ -113,6 +113,11 @@
       <summary><h3>Mittelalter</h3><small>480–1453</small></summary>
       <p class="hint kx-hint">Nur angedeutet: grobe Umrisse und gerundete Jahreszahlen. Byzanz steht unter „Römisches Reich“.</p>
       <div class="nb-grid" id="maChips"></div>
+    </details>
+    <details class="aufklapp" id="nzSec" hidden open>
+      <summary><h3>Kolonialreiche</h3><small>1492–1984</small></summary>
+      <p class="hint kx-hint">Nur angedeutet: Flächen nach heutigen Staatsgrenzen, gerundete Jahreszahlen (Beginn der Kolonialherrschaft bis Unabhängigkeit). Viele Kolonien waren lange nur Küstenstützpunkte.</p>
+      <div class="nb-grid" id="nzChips"></div>
     </details>
     <details class="aufklapp" id="fruehSec" hidden open>
       <summary><h3>Frühe Hochkulturen</h3><small>3500–300 v. Chr.</small></summary>
@@ -345,7 +350,7 @@
     <ol class="steps">
       <li><b>Globus bewegen:</b> mit der Maus ziehen (oder wischen) dreht den Globus, Mausrad bzw. zwei Finger zoomen. „→ Rom“, „→ China“ und „Eurasien“ im Menü springen zu festen Ansichten.</li>
       <li><b>Zeit wählen:</b> Schieber der Zeitleiste ziehen, ▶ spielt ab, „−10/+10“ springen um zehn Jahre. Tastatur: ←/→ ein Jahr, mit Shift zehn Jahre, Leertaste Abspielen. Punkte auf der Zeitleiste sind Ereignisse, Schwerter Schlachten.</li>
-      <li><b>Reiche ein- und ausblenden:</b> im Menü links Rom, Han und die Nachbarreiche. Rechts erklären Infokarten, was im gewählten Jahr geschieht.</li>
+      <li><b>Reiche ein- und ausblenden:</b> im Menü links (in Tafelbildern zu Rom und China oben eigene Schalter für Rom und Han). Rechts erklären Infokarten, was im gewählten Jahr geschieht.</li>
       <li><b>Schriftrolle öffnen:</b> Klick auf ein Reich auf dem Globus oder „Schriftrolle öffnen“ in der Infokarte. Dort stehen Vignetten (bei Rom: Wiederholung mit Aufgaben) und die Karte des Reichs.</li>
       <li><b>Handel &amp; Austausch:</b> „Handelsverbindungen anzeigen“ blendet Land- und Seewege, Waren und Gesandtschaften ein. Klick auf eine Route öffnet eine Infokarte und einen Schülertext in drei Niveaus. Darunter: Römerstraßen und die Fahrten des Zheng He.</li>
       <li><b>Spätmittelalter:</b> Rechts auf der Zeitleiste liegt der Abschnitt 1400–1453 mit den Fahrten des Zheng He und den portugiesischen Fahrten.</li>

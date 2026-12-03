@@ -113,6 +113,8 @@ for tid in ids:
         elif x == 'weltbild':
             if w is not None and w not in WELTBILD_IDS: F(tid, 'ebenen.aktiv.weltbild: id aus data/weltbilder/index.json (%s) oder null' % ', '.join(sorted(WELTBILD_IDS)))
         elif not isinstance(w, bool): F(tid, 'ebenen.aktiv.%s muss true/false sein' % x)
+    hr = t.get('hauptreiche')   # Rom und Han hervorheben (eigene Schalter, breite Spuren, Startlinien); sonst gewöhnliche Reiche
+    if hr is not None and (not isinstance(hr, list) or any(x not in ('rom', 'han') for x in hr)): F(tid, 'hauptreiche: Liste aus "rom", "han"')
     nv = t.get('netze_verfuegbar')   # Netze im Menü einschränken (Ids aus data/netze/index.json)
     if nv is not None:
         if not isinstance(nv, list) or any(i not in NETZ_IDS for i in nv): F(tid, 'netze_verfuegbar: Liste bekannter Netz-ids (%s)' % ', '.join(sorted(NETZ_IDS)))

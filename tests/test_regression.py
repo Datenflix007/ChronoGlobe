@@ -69,7 +69,7 @@ with sync_playwright() as p:
     klick('#tglRot'); fp('start')
     klick('#modeSchem'); fp('schematisch'); klick('#modeSat')
     klick('.chip.nb[data-r="parth"]'); fp('parther an')
-    klick('#allOff'); fp('alle aus'); klick('#allOn'); fp('alle an'); klick('#allOff'); klick('#tglRom'); klick('#tglHan'); fp('nur rom han')
+    klick('#allOff'); fp('alle aus'); klick('#allOn'); fp('alle an'); klick('#allOff'); klick('#tglRom:visible, .chip.nb[data-r="rom"]:visible'); klick('#tglHan:visible, .chip.nb[data-r="han"]:visible'); fp('nur rom han')   # ohne Hauptreiche: gewöhnliche Chips
     klick('#tglOrte'); fp('orte'); klick('#tglVw'); fp('vw'); klick('#tglSchl'); fp('schlachten aus'); klick('#tglSchl'); klick('#tglVw')
     pg.evaluate(T + '.setYear(-100)'); fp('jahr -100')
     klick('#yPlus'); fp('+10'); klick('#yMinus'); klick('#yMinus'); fp('-10 -10')
