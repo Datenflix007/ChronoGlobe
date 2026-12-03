@@ -7,6 +7,7 @@ Stand: 02.12.2026. Ebene **„Unterseekabel“** im Menü „Handels- und Verkeh
 | Datei | Inhalt |
 |---|---|
 | `kuratiert/kabel.json` | eigene Zusammenstellung: Kabel (Name, Jahre, Typ, Landepunkte, Beleg-Artikel, Prüfwörter, Meilenstein, `uncertain`, Notiz) und Orte (Landepunkte, Wegpunkte im Meer mit `weg: true`) |
+| `kuratiert/kabel_ergaenzungen.json` | grobe, ausdrücklich unsichere Großkreis-Brücken zu drei benannten OSM-Kabeln; keine kopierten Kartenverläufe |
 | `tools/kabel_pruefen.py` | Abgleich mit den Belegen → `kuratiert/kabel_pruefung.json` |
 | `kuratiert/kabel_jahre_osm.json` | Baujahre für OpenStreetMap-Kabel ohne Jahr, von Hand nach Wikipedia geprüft (je Kabel Artikel und Belegstelle) |
 | `build_kabel.py` | erzeugt `data/netze/kabel.json` und den Registereintrag in `data/netze/index.json` |
@@ -20,7 +21,8 @@ Alle Quellen der Ebene stehen in `data/sources.json`, Kategorie **„Kommunikati
 
 - **Verwendet:** eigene Zusammenstellung der Schlüsselkabel, OpenStreetMap-Seekabel (ODbL), Wikidata (CC0).
 - **Literatur:** 31 Wikipedia-Artikel (en) als Belege der Schlüsselkabel und 5 als Belege der Baujahre von OpenStreetMap-Kabeln, je Artikel ein Eintrag mit den belegten Kabeln. Dazu die Wikipedia-Liste der internationalen Seekabel als Nachschlagewerk und die Infografik „Das Nervensystem der modernen Welt“ (Kleine Zeitung, 14.09.2025): Nach ihr sind 2Africa, SEA-ME-WE 5, PEACE und FASTER in die Auswahl gekommen, belegt nach Wikipedia. Das dort ebenfalls genannte Jupiter fehlt, weil es weder in Wikipedia noch in Wikidata belegt ist. Aus der Grafik selbst werden keine Linien oder Zahlen übernommen (Karte nach TeleGeography, nicht frei lizenziert).
-- **Geprüft, nicht übernommen:** map.kmcd.dev, TeleGeography Submarine Cable Map, EMODnet (actual routes), Hotham (Zenodo), lintaojlu (GitHub); dazu der Beitrag „Internet Map 2026“ von kmcd.dev als Beleg der Lizenzprüfung.
+- **Geprüft, nicht übernommen:** [Internet Infrastructure Map von kmcd.dev](https://map.kmcd.dev/?year=1858), [TeleGeography Submarine Cable Map](https://www.submarinecablemap.com/), EMODnet (actual routes), Hotham (Zenodo), lintaojlu (GitHub); dazu der Beitrag „Internet Map 2026“ von kmcd.dev als Beleg der Lizenzprüfung. Deren Kartenverläufe werden nicht nachgebildet. Der freie Modus und das Tafelbild verwenden stattdessen die lizenzierten OpenStreetMap-Kabel.
+- **Schematische Ergänzungen und Bereinigungen:** AC-1 verbindet zwei offshore endende OSM-Teilstücke per Großkreis. Hibernia 'A' und 'D' erhalten gestrichelte Fortsetzungen zu dokumentierten Hibernia-Landestellen; ihre genaue Zuordnung bleibt unsicher. Bei SAm-1 und PAN-AM ersetzen gestrichelte Verbindungen grobe, kreuzende OSM-Stücke durch eine schematische Folge belegter Landepunkte. Beim Southeast Asia-Japan Cable wird ein 2.300-km-Sprung durch eine gestrichelte Verbindung mit groben Zwischenpunkten ersetzt. Die Quellen belegen Landepunkte, nicht die genaue Trasse oder Reihenfolge; deshalb bleiben alle Ergänzungen als unsicher gekennzeichnet. FLAG Atlantic South bleibt mangels belastbarer Landepunkt-Zuordnung unverändert. Keine Verläufe von kmcd.dev oder TeleGeography übernommen.
 
 ## Neu erzeugen
 
@@ -44,16 +46,21 @@ Netzformat wie bei den Handelsnetzen, dazu:
   - `landepunkte`, `km`, `meilenstein` (Begleittext), `kurz` (Infoschild auf dem Globus), `belege` (Links), `unsicher`, `notiz`, `quelle`.
   - OpenStreetMap-Kabel: `osm: true`, Verlauf aus OpenStreetMap (mehrere `teile`), `belege` mit Links auf die OSM-Abschnitte, Wikidata und Wikipedia, `typ_abgeleitet` (ab 1988 Glasfaser), `quelle` nennt die Herkunft des Jahres.
   - `jahr_unbekannt`: OpenStreetMap-Kabel ohne Jahr. `von` = `bis` = heute, Typ `unbekannt`; die Infokarte zeigt „Jahr unbekannt“.
+  - `teile_schematisch`: Indizes von Großkreis-Teilstücken, die nur eine unsichere Lücke überbrücken; diese Abschnitte werden gestrichelt gezeichnet.
 - `orte`: Landepunkte (`typ: Landepunkt`), sichtbar vom ersten bis zum letzten Kabel an diesem Ort.
 
 **Darstellungsregel:** Kabel ohne belegtes Ende werden ab dem Wechsel der Technik blass gezeichnet: Telegrafie ab 1960, Telefon ab 1990. Das ist kein belegtes Datum, sondern macht sichtbar, dass die alte Technik abgelöst wurde.
 
 ## Darstellung
 
+- Im freien Modus und im Tafelbild „Kommunikations-Entwicklung“ erscheint die Kabel-Ebene im Globus zeitlich passend. Sie enthält eigene historische Schlüsselkabel und lizenzierte OpenStreetMap-Verläufe; die aktuellen OSM-Kabel sind im heutigen Bestand sichtbar. Der Tafelbild-Fokus „Welt heute“ springt auf 2026, damit auch die Kabel ohne bekanntes Baujahr sichtbar sind. Die Startseite zeigt keine Kabel-Ebene.
 - **Federstrich:** Kabel, die beim Vorrücken der Zeitleiste neu erscheinen, zeichnet eine Feder (wie bei der Kolonisation). An der Spitze fährt ein Schild mit Jahr und Name mit. Bei mehr als 15 neuen Kabeln auf einmal (große Sprünge) und bei „weniger Bewegung“ erscheinen sie sofort. Beim Abspielen wartet die Zeitleiste auf die Feder (`NETZFEDER` in `js/app.js`).
 - **Infoschilder** wie die Waren an der Seidenstraße: die neuesten Schritte mit Kurztext (`kurz`), Kabel der letzten fünf Jahre, höchstens vier, Meilensteine zuerst. Ein Klick öffnet die Infokarte (`netzSchilder` in `js/app.js`).
 - **Jahr unbekannt:** Die meisten Kabel in OpenStreetMap haben kein Baujahr. Damit trotzdem alle erfassten Kabel zu sehen sind, erscheinen sie im heutigen Jahr grau. Kürzer als 20 km werden sie nicht übernommen (meist Fluss- und Hafenquerungen, auf dem Globus ohnehin nicht sichtbar).
 - **Vollständigkeit:** `tests/test_kabel_browser.py` prüft in 15 Jahren, dass jedes Kabel der Datei mit allen Teilstücken gezeichnet ist und keins zu viel.
+- **Unsichere Ergänzungen:** Ergänzungen und ersetzte grobe Teilstücke sind in `kuratiert/kabel_ergaenzungen.json` festgehalten. Sie werden im Globus gestrichelt gezeichnet und in der Infokarte erklärt.
+- **Küstenbetonung und Internetimpulse:** Die vorhandenen Glasfaser-Verläufe erhalten eine weiche Lichtspur, die besonders die Linienführung bis zu den Landepunkten hervorhebt; es werden keine neuen Trassen erfunden. Ein kleiner, eng an der Linie geführter Lichtimpuls läuft jeweils einzeln über ein aktives Glasfaserkabel; nach dem ersten folgen die Impulse etwa alle fünf bis neun Sekunden. Bei aktivierter Systemeinstellung für reduzierte Bewegung bleiben sie aus.
+- **180-Grad-Meridian:** Kabelstücke werden am Datumswechsel getrennt, damit ein kurzer Pazifikabschnitt nicht als weltumspannender Sprung erscheint.
 - **Keine Übergänge:** Linien „fliegen“ in Neuzeit und Moderne nicht mehr aus ihrem ersten Punkt heraus (`pathTransitionDuration` nur in der Antike).
 
 ## Prüfung der Angaben
@@ -66,7 +73,7 @@ Netzformat wie bei den Handelsnetzen, dazu:
 - Ortslagen werden per Wikidata-Suche abgeglichen. Alle liegen innerhalb weniger Kilometer des nächsten Treffers. Ausnahmen: Trinity Bay (Bull Arm liegt 60 km vom Mittelpunkt der Bucht) und Gallanach Bay (kein Wikidata-Treffer mit Koordinate).
 - Übernommen werden nur Fakten (Jahre, Orte). Es werden keine Texte aus Wikipedia übernommen; die Begleittexte sind eigene Formulierungen.
 
-## Geprüfte Quelle: map.kmcd.dev
+## Geprüfte Quelle: [map.kmcd.dev](https://map.kmcd.dev/?year=1858)
 
 - Daten: `https://data.map.kmcd.dev/all_cables.json` und `year-summaries.json`. Die Adressen `map.kmcd.dev/data/…` liefern nur die Startseite der Anwendung.
 - **Struktur:** 728 Kabel als GeoJSON-MultiLineString, alle mit `rfs_year` (1858–2026), 119 mit Stilllegungsjahr, rund 92 000 Punkte. Felder u. a. `owners` und `landing_points` mit Koordinaten. Es gibt keinen Typ (Telegrafie/Telefon/Glasfaser).

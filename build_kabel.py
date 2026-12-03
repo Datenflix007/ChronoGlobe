@@ -33,6 +33,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 HEUTE = max(2026, time.localtime().tm_year)
 QUELLE = os.path.join(ROOT, 'kuratiert', 'kabel.json')
 PRUEF = os.path.join(ROOT, 'kuratiert', 'kabel_pruefung.json')
+ERGAENZUNGEN = os.path.join(ROOT, 'kuratiert', 'kabel_ergaenzungen.json')
 ZIEL = os.path.join(ROOT, 'data', 'netze', 'kabel.json')
 INDEX = os.path.join(ROOT, 'data', 'netze', 'index.json')
 
@@ -349,6 +350,60 @@ def osm_kabel(kuratierte_namen):
     return linien, z
 
 
+def osm_kabel_ergaenzen(linien):
+    """Ersetzt grobe OSM-Sprünge oder ergänzt Lücken mit ausdrücklich schematischen Abschnitten."""
+    d = json.load(io.open(ERGAENZUNGEN, encoding='utf-8'))
+    nach_id = {l['id']: l for l in linien}
+    def gleich(a, b):
+        return len(a) == len(b) and all(abs(x - y) <= 0.001 for x, y in zip(a, b))
+    for e in d['ergaenzungen']:
+        l = nach_id.get(e['kabel'])
+        if not l:
+            sys.exit('Kabel-Ergänzung: OSM-Linie %s nicht gefunden' % e['kabel'])
+        if e.get('teile_ersetzen'):
+            entfernen = set()
+            for enden in e['teile_ersetzen']:
+                treffer = [i for i, p in enumerate(l['teile'])
+                           if (gleich(p[0], enden[0]) and gleich(p[-1], enden[1]))
+                           or (gleich(p[0], enden[1]) and gleich(p[-1], enden[0]))]
+                if len(treffer) != 1:
+                    sys.exit('Kabel-Ergänzung: OSM-Teilstück %s bei %s nicht eindeutig gefunden' % (enden, e['kabel']))
+                entfernen.add(treffer[0])
+            l['teile'] = [p for i, p in enumerate(l['teile']) if i not in entfernen]
+        if e.get('kante_ersetzen'):
+            a, b = e['kante_ersetzen']
+            teile, gefunden = [], False
+            for p in l['teile']:
+                treffer = [i for i in range(len(p) - 1)
+                           if (gleich(p[i], a) and gleich(p[i + 1], b))
+                           or (gleich(p[i], b) and gleich(p[i + 1], a))]
+                if treffer:
+                    if len(treffer) != 1 or gefunden:
+                        sys.exit('Kabel-Ergänzung: OSM-Kante %s bei %s nicht eindeutig' % (e['kante_ersetzen'], e['kabel']))
+                    i = treffer[0]
+                    teile.extend(x for x in (p[:i + 1], p[i + 1:]) if len(x) >= 2)
+                    gefunden = True
+                else:
+                    teile.append(p)
+            if not gefunden:
+                sys.exit('Kabel-Ergänzung: OSM-Kante %s bei %s nicht gefunden' % (e['kante_ersetzen'], e['kabel']))
+            l['teile'] = teile
+        wegpunkte = e.get('wegpunkte') or [e.get('anschluss'), e.get('ziel')]
+        if len(wegpunkte) < 2 or any(p is None for p in wegpunkte):
+            sys.exit('Kabel-Ergänzung: Wegpunkte für %s fehlen' % e['kabel'])
+        teil = []
+        for a, b in zip(wegpunkte, wegpunkte[1:]):
+            abschnitt, _ = gross_kreis(a, b)
+            teil.extend(abschnitt if not teil else abschnitt[1:])
+        l['teile'].append(teil)
+        l.setdefault('teile_schematisch', []).append(len(l['teile']) - 1)
+        l['km'] = int(round(sum(gross_kreis(a, b, 90)[1] for p in l['teile'] for a, b in zip(p, p[1:])) / 10.0) * 10)
+        l['unsicher'] = True
+        l['notiz'] = ' '.join(x for x in (l.get('notiz'), e['notiz']) if x)
+        if e['beleg'] not in l['belege']: l['belege'].append(e['beleg'])
+    return linien
+
+
 if __name__ == '__main__':
     if '--osm-laden' in sys.argv: osm_laden()
     netz, nb = kuratiert()
@@ -356,12 +411,14 @@ if __name__ == '__main__':
     kur = [k for k in kur if len(k) >= 4] + ['tat8', 'tat14', 'marea', 'dunant', 'seamewe4', 'eassy', 'equiano', 'southerncross', 'tat1']
     osm, oz = osm_kabel(kur)
     if osm:
+        osm_kabel_ergaenzen(osm)
         netz['linien'].extend(osm)
         netz['hinweis'] = ('Schlüsselkabel mit Meilenstein: Verläufe schematisch (Großkreise zwischen den Landepunkten). '
-                           'Alle übrigen Kabel aus OpenStreetMap mit echtem Verlauf, soweit dort erfasst; Kabel ohne bekanntes Jahr nur im heutigen Bestand (grau).')
+                           'OpenStreetMap-Verläufe, soweit erfasst; einzelne Lücken benannter Kabel schematisch ergänzt (gestrichelt). '
+                           'Kabel ohne bekanntes Jahr nur im heutigen Bestand (grau).')
         netz['quelle'] = {'zitat': 'Eigene Zusammenstellung (ChronoGlobe) nach Wikipedia-Artikeln je Kabel; Kabelverläufe ab 1988 © OpenStreetMap-Mitwirkende; Jahre nach OpenStreetMap und Wikidata',
                           'url': 'https://www.openstreetmap.org/copyright', 'lizenz': 'ODbL', 'lizenz_url': 'https://opendatacommons.org/licenses/odbl/1-0/',
-                          'geaendert': 'Eigene Auswahl schematisch (Großkreise); OpenStreetMap-Abschnitte je Kabel zusammengefasst, vereinfacht (Douglas-Peucker 0,02°); nur Nachrichtenkabel, ohne bekanntes Jahr erst ab %d km Länge' % MIN_KM_OHNE_JAHR}
+                          'geaendert': 'Eigene Auswahl schematisch (Großkreise); OpenStreetMap-Abschnitte je Kabel zusammengefasst, vereinfacht (Douglas-Peucker 0,02°); sechs benannte OSM-Kabel mit gestrichelten Großkreis-Ergänzungen oder Ersetzungen; nur Nachrichtenkabel, ohne bekanntes Jahr erst ab %d km Länge' % MIN_KM_OHNE_JAHR}
         io.open(ZIEL, 'w', encoding='utf-8', newline='\n').write(json.dumps(netz, ensure_ascii=False, separators=(',', ':')) + '\n')
         print('OpenStreetMap:', ', '.join('%s: %d' % x for x in oz.items()))
     register(netz)

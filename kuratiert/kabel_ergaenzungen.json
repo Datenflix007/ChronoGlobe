@@ -1,0 +1,71 @@
+{
+  "_hinweis": "Schematische Ergänzungen und Ersetzungen grober Teilstücke benannter OSM-Kabel. Keine Geometrie aus kmcd.dev oder der TeleGeography-Karte übernommen; genaue Trassen und Zuordnungen sind nicht belegt.",
+  "ergaenzungen": [
+    {
+      "kabel": "osm-q756383",
+      "anschluss": [-20.071, 56.179],
+      "ziel": [-20.6, 46.996],
+      "beleg": "https://en.wikipedia.org/wiki/Atlantic_Crossing_1",
+      "notiz": "Gestrichelte Großkreis-Brücke zwischen zwei Offshore-Enden in OpenStreetMap. Der genaue Verlauf des fehlenden Abschnitts ist nicht belegt."
+    },
+    {
+      "kabel": "osm-hiberniaa-u",
+      "anschluss": [-20.052, 53.517],
+      "ziel": [-63.561, 44.561],
+      "beleg": "https://en.wikipedia.org/wiki/Hibernia_Networks",
+      "notiz": "Gestrichelte schematische Fortsetzung zur dokumentierten Hibernia-Landestelle Herring Cove. Die genaue Zuordnung dieses OSM-Teils zur Landestelle ist nicht belegt."
+    },
+    {
+      "kabel": "osm-hiberniad-u",
+      "anschluss": [-19.07, 49.026],
+      "ziel": [-70.961, 42.459],
+      "beleg": "https://en.wikipedia.org/wiki/Hibernia_Networks",
+      "notiz": "Gestrichelte schematische Fortsetzung zur dokumentierten Hibernia-Landestelle Lynn. Die genaue Zuordnung dieses OSM-Teils zur Landestelle ist nicht belegt."
+    },
+    {
+      "kabel": "osm-q7388904",
+      "teile_ersetzen": [
+        [[-84.221, -6.665], [-80.929, -2.27]],
+        [[-81.455, -3.481], [-81.458, -2.575]],
+        [[-80.929, -2.27], [-80.927, -2.268]],
+        [[-84.155, -3.025], [-86.287, 0.33]]
+      ],
+      "wegpunkte": [
+        [-80.954, -2.227],
+        [-81.052, -4.108],
+        [-76.872, -12.276],
+        [-70.313, -18.478],
+        [-71.627, -33.047]
+      ],
+      "beleg": "https://en.wikipedia.org/wiki/SAm-1",
+      "notiz": "Die sehr groben OSM-Teilstücke vor Ecuador und Peru wurden durch eine gestrichelte, schematische Verbindung dokumentierter SAm-1-Landestellen (Salinas, Máncora, Lurín, Arica und Valparaíso) ersetzt. Die Reihenfolge und Trasse zwischen den Orten sind nicht belegt."
+    },
+    {
+      "kabel": "osm-q5688599-u",
+      "teile_ersetzen": [
+        [[-82.749, 0.483], [-80.929, -2.27]],
+        [[-82.337, -3.014], [-82.354, -5.463]]
+      ],
+      "wegpunkte": [
+        [-80.955, -2.255],
+        [-76.872, -12.276],
+        [-70.313, -18.478]
+      ],
+      "beleg": "https://en.wikipedia.org/wiki/PAN_AM_(cable_system)",
+      "notiz": "Die groben OSM-Stücke vor Ecuador und Peru wurden durch eine gestrichelte, schematische Verbindung der belegten PAN-AM-Landestellen Punta Carnero, Lurín und Arica ersetzt. Die Reihenfolge und Trasse zwischen den Orten sind nicht belegt."
+    },
+    {
+      "kabel": "osm-q7390539",
+      "kante_ersetzen": [[140.339, 32.556], [123.267, 18.646]],
+      "wegpunkte": [
+        [140.339, 32.556],
+        [136.8, 29.8],
+        [132.8, 26.8],
+        [128.8, 23.2],
+        [123.267, 18.646]
+      ],
+      "beleg": "https://en.wikipedia.org/wiki/SJC_(cable_system)",
+      "notiz": "Ein sehr langer, direkt gezeichneter OSM-Sprung zwischen Japan und den Philippinen wurde durch eine gestrichelte schematische Verbindung ersetzt. Die Zwischenpunkte sind keine belegte Kabeltrasse."
+    }
+  ]
+}

@@ -317,7 +317,7 @@
   function refreshHtml() {
     if (state.epoche === 'ming') { globe.htmlElementsData(zhHtml(CUR_ZV || zhVisible(state.year)).concat(geoSchilder())); return; }
     var tv = CUR_TV || tradeVisible(state.year);
-    globe.htmlElementsData(geoSchilder().concat(visibleCities(), visibleBattles(state.year), tv.kontakte, wareTags(tv), netzSchilder(), vwTags(), vwStationen(), alexStationen(), limesKastelle(), kolSchiffe(), netzFedern(), [STANDORT || JENA]));
+    globe.htmlElementsData(geoSchilder().concat(visibleCities(), visibleBattles(state.year), tv.kontakte, wareTags(tv), netzSchilder(), vwTags(), vwStationen(), alexStationen(), limesKastelle(), kolSchiffe(), netzFedern(), netzBlitze(), [STANDORT || JENA]));
     scheduleTagSides();
   }
   function battleEl(d) {
@@ -1581,7 +1581,7 @@
     });
   }
   function vwDrehenBald() { if (!VW_DREH) VW_DREH = requestAnimationFrame(vwDrehen); }
-  function htmlEl(d) { return d.zeiten ? ortEl(d) : d.kind === 'geo' ? geoEl(d) : d.kind === 'wb' ? wbEl(d) : d.kind === 'vw' ? vwEl(d) : d.kind === 'vwstation' ? vwStationEl(d) : d.kind === 'alexstation' ? alexStationEl(d) : d.kind === 'kolschiff' ? kolSchiffEl(d) : d.kind === 'kastell' ? kastellEl(d) : d.kind === 'zhschiff' ? zhSchiffEl(d) : d.kind === 'europa' ? europaEl(d) : d.kind === 'standort' ? standortEl(d) : d.kind === 'zhflag' ? zhFlagEl(d) : d.kind === 'kontakt' ? kontaktEl(d) : d.kind === 'waren' ? warenEl(d) : d.kind === 'kabeltag' ? kabelTagEl(d) : d.kind === 'netzfeder' ? netzFederEl(d) : battleEl(d); }
+  function htmlEl(d) { return d.zeiten ? ortEl(d) : d.kind === 'geo' ? geoEl(d) : d.kind === 'wb' ? wbEl(d) : d.kind === 'vw' ? vwEl(d) : d.kind === 'vwstation' ? vwStationEl(d) : d.kind === 'alexstation' ? alexStationEl(d) : d.kind === 'kolschiff' ? kolSchiffEl(d) : d.kind === 'kastell' ? kastellEl(d) : d.kind === 'zhschiff' ? zhSchiffEl(d) : d.kind === 'europa' ? europaEl(d) : d.kind === 'standort' ? standortEl(d) : d.kind === 'zhflag' ? zhFlagEl(d) : d.kind === 'kontakt' ? kontaktEl(d) : d.kind === 'waren' ? warenEl(d) : d.kind === 'kabeltag' ? kabelTagEl(d) : d.kind === 'netzfeder' ? netzFederEl(d) : d.kind === 'kabelblitz' ? kabelBlitzEl(d) : battleEl(d); }
 
   /* ---------- Weltbilder (data/weltbilder/, build_weltbilder.py) ----------
      Die Welt, wie ein Autor oder eine Karte sie zeigt: Plinius (77 n. Chr.), Ebstorfer Weltkarte (um 1300).
@@ -2362,6 +2362,21 @@
   }
   function netzMeta(id) { return NETZE.index ? NETZE.index.netze.filter(function (n) { return n.id === id; })[0] : null; }
   function netzeVerfuegbar() { return NETZE.index ? NETZE.index.netze.filter(function (n) { return n.status === 'verfuegbar'; }) : []; }
+  function kabelAmDatumswechselTeilen(pts) {
+    if (pts.length < 2) return [pts];
+    var teile = [[pts[0]]];
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], delta = b[0] - a[0];
+      if (Math.abs(delta) > 180) {
+        var rand = delta > 0 ? -180 : 180, lngB = delta > 0 ? b[0] - 360 : b[0] + 360;
+        var deltaLng = lngB - a[0], anteil = deltaLng ? (rand - a[0]) / deltaLng : 0.5;
+        var lat = a[1] + (b[1] - a[1]) * anteil;
+        teile[teile.length - 1].push([rand, lat]);
+        teile.push([[-rand, lat], b]);
+      } else teile[teile.length - 1].push(b);
+    }
+    return teile.filter(function (t) { return t.length > 1; });
+  }
   function netzLaden(id) {
     var m = netzMeta(id); if (!m || !m.datei) return Promise.resolve(null);
     if (NETZE.daten[id]) return Promise.resolve(NETZE.daten[id]);
@@ -2371,7 +2386,19 @@
         var fehler = Netze.pruefen(d); if (fehler.length) console.warn('Netz ' + id + ': ' + fehler.length + ' Hinweise', fehler.slice(0, 10));
         NETZE.daten[id] = Netze.vorbereiten(d);
         var obj = {};   // Pfadobjekte je Linie (bleiben dieselben, nur der Stil ändert sich)
-        d.linien.forEach(function (l) { obj[l.id] = l.teile.map(function (t, i) { return { id: 'n-' + l.id + '-' + i, netzlinie: l, netzM: m, pts: t, stil: 'aktiv' }; }); });
+        d.linien.forEach(function (l) {
+          obj[l.id] = [];
+          l.teile.forEach(function (t, i) {
+            var segmente = id === 'kabel' ? kabelAmDatumswechselTeilen(t) : [t];
+            segmente.forEach(function (pts, j) {
+              var o = { id: 'n-' + l.id + '-' + i + (segmente.length > 1 ? '-d' + j : ''), netzlinie: l, netzM: m, pts: pts, stil: 'aktiv', schematisch: (l.teile_schematisch || []).indexOf(i) >= 0 };
+              if (id === 'kabel' && l.typ === 'fiber') {
+                o.lichtspur = { id: o.id + '-halo', netzlinie: l, netzM: m, pts: pts.map(function (p) { return [p[0], p[1], 0.001] }), stil: 'aktiv', kabelHalo: true, schematisch: o.schematisch };
+              }
+              obj[l.id].push(o);
+            });
+          });
+        });
         (d.orte || []).forEach(function (o) { o.netzort = true; o.netzM = m; });
         NETZE.obj[id] = obj;
         if (chip) chip.classList.remove('laedt');
@@ -2421,14 +2448,14 @@
       var m = netzMeta(id);
       Netze.linienImJahr(NETZE.daten[id], y).forEach(function (x) {
         var objs = NETZE.obj[id][x.linie.id];
-        objs.forEach(function (o) { o.stil = x.stil; out.push(o); });
+        objs.forEach(function (o) { o.stil = x.stil; if (o.lichtspur) { o.lichtspur.stil = x.stil; out.push(o.lichtspur); } out.push(o); });
         if (m && m.legende) { var k = id + ':' + x.linie.id; jetzt[k] = 1; if (!NETZFEDER.prev[k] && NETZFEDER.prev.__) neu.push({ l: x.linie, m: m, objs: objs }); }
       });
     });
-    NETZFEDER.pens = NETZFEDER.pens.filter(function (q) { var k = q.m.id + ':' + q.l.id; if (jetzt[k]) return true; q.objs.forEach(function (o) { o.__pen = null; }); return false; });
+    NETZFEDER.pens = NETZFEDER.pens.filter(function (q) { var k = q.m.id + ':' + q.l.id; if (jetzt[k]) return true; q.objs.forEach(function (o) { o.__pen = null; if (o.lichtspur) o.lichtspur.__pen = null; }); return false; });
     var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (neu.length && neu.length <= NETZFEDER.MAX && !ruhig) neu.forEach(function (q) {
-      q.objs.forEach(function (o) { o.__pen = 0.00001; });
+      q.objs.forEach(function (o) { o.__pen = 0.00001; if (o.lichtspur) o.lichtspur.__pen = 0.00001; });
       var p0 = q.l.teile[0][0];
       q.tip = { kind: 'netzfeder', l: q.l, m: q.m, lng: p0[0], lat: p0[1] };
       q.lauf = q.objs.map(function (o) { return lauf(o.pts); });
@@ -2437,6 +2464,7 @@
     });
     jetzt.__ = 1; NETZFEDER.prev = jetzt;
     if (NETZFEDER.pens.length && !NETZFEDER.raf) NETZFEDER.raf = requestAnimationFrame(netzFederFrame);
+    kabelBlitzPlanen();
     return out;
   }
   function netzFederFrame(now) {
@@ -2453,13 +2481,103 @@
     });
     refreshHtml();
     if (fertig.length) {
-      fertig.forEach(function (q) { q.objs.forEach(function (o) { o.__pen = null; }); });
+      fertig.forEach(function (q) { q.objs.forEach(function (o) { o.__pen = null; if (o.lichtspur) o.lichtspur.__pen = null; }); });
       NETZFEDER.pens = NETZFEDER.pens.filter(function (q) { return fertig.indexOf(q) < 0; });
       if (state.epoche !== 'ming') pfadeSetzen(antikePfade(CUR_TV || tradeVisible(state.year)));   // Strichmuster zurücksetzen
       refreshHtml();
     }
   }
   function netzFedern() { return NETZFEDER.pens.map(function (q) { return q.tip; }); }
+  /* Lichtimpulse auf Glasfaserkabeln: viele kleine, helle Pulse gleichzeitig. Jeder Puls läuft ein Teilstück
+     eines aktiven Glasfaserkabels von Landepunkt zu Landepunkt ganz durch (auch über den 180-Grad-Meridian, daher
+     die ungeteilten Punkte aus l.teile), mit fester Geschwindigkeit: Atlantik etwa 1,5 s, Pazifik länger.
+     Lange Routen werden nach Länge gewichtet häufiger gewählt. Kopf und drei Schweifpunkte (kind 'kabelblitz');
+     SPUR ist der Abstand der Schweifpunkte zum Kopf in Bogenmaß. */
+  var KABELBLITZ = { pulse: [], tips: [], raf: 0, timer: 0, last: 0, erster: true, MAX: 14, SPUR: [0, 0.018, 0.04, 0.066] };
+  function kabelBlitzKandidaten() {
+    if (!NETZE.an.kabel || !NETZE.daten.kabel) return [];
+    var sichtbar = Netze.linienImJahr(NETZE.daten.kabel, state.year), out = [];
+    sichtbar.forEach(function (x) {
+      var l = x.linie;
+      if (l.typ !== 'fiber' || x.stil !== 'aktiv') return;
+      if (!l.__blitzRouten) l.__blitzRouten = l.teile.filter(function (t) { return t.length > 1; }).map(function (t) { return { netzlinie: l, pts: t }; });
+      out.push.apply(out, l.__blitzRouten);
+    });
+    return out;
+  }
+  function kabelBlitzStoppen() {
+    if (KABELBLITZ.timer) clearTimeout(KABELBLITZ.timer);
+    if (KABELBLITZ.raf) cancelAnimationFrame(KABELBLITZ.raf);
+    var hatte = KABELBLITZ.tips.length;
+    KABELBLITZ.pulse = []; KABELBLITZ.tips = []; KABELBLITZ.timer = 0; KABELBLITZ.raf = 0;
+    if (hatte) refreshHtml();
+  }
+  function kabelBlitzLauf(o) { return o.__lauf || (o.__lauf = lauf(o.pts)); }
+  function kabelBlitzZiehen(kand) {   // nach Länge gewichtet: Ozeankabel blitzen öfter als kurze Küstenstücke
+    var summe = 0, w = kand.map(function (o) { var g = Math.sqrt(kabelBlitzLauf(o).len) + 0.05; summe += g; return g; });
+    var r = Math.random() * summe;
+    for (var i = 0; i < kand.length; i++) { r -= w[i]; if (r <= 0) return kand[i]; }
+    return kand[kand.length - 1];
+  }
+  function kabelBlitzStarten(kand) {
+    var o = kabelBlitzZiehen(kand), L = kabelBlitzLauf(o), rueck = Math.random() < 0.5;
+    // ganzes Kabelstück, Richtung zufällig; etwa 1,1 s je 1.000 km Bogen ≈ 0,16 rad, mindestens 0,5 s, höchstens 3,2 s
+    var dauer = Math.max(500, Math.min(3200, 250 + L.len * (1100 + Math.random() * 300)));
+    var p = { route: o, lauf: L, von: rueck ? 1 : 0, bis: rueck ? 0 : 1, t0: performance.now(), dauer: dauer, tips: [] };
+    KABELBLITZ.SPUR.forEach(function (lag, i) { p.tips.push({ kind: 'kabelblitz', stufe: i, lag: lag / L.len, netzlinie: o.netzlinie, lng: o.pts[0][0], lat: o.pts[0][1] }); });
+    KABELBLITZ.pulse.push(p);
+    if (!KABELBLITZ.raf) KABELBLITZ.raf = requestAnimationFrame(kabelBlitzFrame);
+  }
+  function kabelBlitzPlanen() {
+    var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var kandidaten = ruhig ? [] : kabelBlitzKandidaten();
+    if (!kandidaten.length) { kabelBlitzStoppen(); return; }
+    KABELBLITZ.pulse = KABELBLITZ.pulse.filter(function (p) { return kandidaten.indexOf(p.route) >= 0; });
+    if (KABELBLITZ.timer) return;
+    var warte = KABELBLITZ.erster ? 400 : 120 + Math.random() * 380;
+    KABELBLITZ.erster = false;
+    KABELBLITZ.timer = setTimeout(function () {
+      KABELBLITZ.timer = 0;
+      var aktuell = ruhig ? [] : kabelBlitzKandidaten();
+      if (!aktuell.length) { kabelBlitzStoppen(); return; }
+      if (KABELBLITZ.pulse.length < KABELBLITZ.MAX && !document.hidden) {
+        kabelBlitzStarten(aktuell);
+        if (Math.random() < 0.25 && KABELBLITZ.pulse.length < KABELBLITZ.MAX) kabelBlitzStarten(aktuell);   // ab und zu zwei auf einmal
+      }
+      kabelBlitzPlanen();
+    }, warte);
+  }
+  function kabelBlitzFrame(now) {
+    KABELBLITZ.raf = 0;
+    if (!KABELBLITZ.pulse.length) { if (KABELBLITZ.tips.length) { KABELBLITZ.tips = []; refreshHtml(); } return; }
+    if (now - KABELBLITZ.last >= 25) {
+      KABELBLITZ.last = now;
+      var tips = [];
+      KABELBLITZ.pulse = KABELBLITZ.pulse.filter(function (p) {
+        // der Kopf erreicht das Ende bei t = 1, danach läuft der Schweif noch ins Ziel und verlischt
+        var nach = 0.12, t = (now - p.t0) / p.dauer; if (t >= 1 + nach) return false;
+        t = Math.max(0, t);
+        var e = t < 1 ? t * t * (3 - 2 * t) * 0.35 + t * 0.65 : 1;   // fast gleichmäßig, leicht weich an den Enden
+        var hell = Math.min(1, t / 0.06, t <= 1 ? 1 : (1 + nach - t) / nach);
+        p.tips.forEach(function (d) {
+          var f = Math.max(0, Math.min(1, (t < 1 ? e : 1 + (t - 1) * 0.6) - d.lag)), q = punktBei(p.lauf, p.von + (p.bis - p.von) * f);
+          d.lng = q[0]; d.lat = q[1];
+          if (d.__el) d.__el.style.opacity = (hell * (1 - d.stufe * 0.22)).toFixed(2);
+          tips.push(d);
+        });
+        return true;
+      });
+      KABELBLITZ.tips = tips; refreshHtml();
+    }
+    KABELBLITZ.raf = requestAnimationFrame(kabelBlitzFrame);
+  }
+  function netzBlitze() { return KABELBLITZ.tips; }
+  function kabelBlitzEl(d) {
+    if (d.__el) return d.__el;
+    var e = el('div', 'kabelblitz' + (d.stufe ? ' kb-spur kb-spur' + d.stufe : '')); e.setAttribute('aria-hidden', 'true');
+    e.style.opacity = '0';
+    d.__el = e; return e;
+  }
   function netzFederEl(d) {
     if (d.__el) return d.__el;
     var t = netzTyp(d.m, d.l), e = el('div', 'zhschiff netzfeder'); e.style.setProperty('--c', t ? t.farbe : d.m.farbe);
@@ -2514,6 +2632,7 @@
   function netzLinienFarbe(d) {
     var l = d.netzlinie, m = d.netzM, hex = m.farbe, t = netzTyp(m, l);
     if (t) hex = t.farbe;   // Farbe nach Typ (Legende)
+    if (d.kabelHalo) return netzRgba(hex, d.stil === 'blass' ? 0.06 : 0.16);
     if (m.id === 'viatariq') hex = l.post ? '#8fc7ff' : l.hadsch ? '#9be89b' : hex;   // Post und Pilgerweg eigens gekennzeichnet
     var a = d.stil === 'blass' ? (t ? 0.28 : 0.45) : d.stil === 'gereist' ? 0.6 : (m.id === 'viatariq' && !l.haupt) || m.id === 'thurayya' ? 0.62 : 0.92;
     return netzRgba(hex, a);
@@ -2521,6 +2640,7 @@
   function netzUnsicher(l) { return l.lage === 'hypothetisch' || l.beleg === 'gering'; }
   function netzStrich(d) {
     var m = d.netzM.id;
+    if (d.kabelHalo) return d.stil === 'blass' ? 2.2 : 5.5;
     if (m === 'thurayya' || m === 'viatariq') return null;   // viele kurze Abschnitte: dünne Linie
     if (m === 'mongolen') return d.stil === 'aktiv' ? 2 : d.stil === 'gereist' ? 1.3 : 0.9;
     if (d.netzM.legende) return d.stil === 'blass' ? 0.8 : 1.8;
@@ -3182,7 +3302,7 @@
     if (d.kol) return [1, 0][i];
     if (d.ehemals) return ehemDash(d, i);
     if (d.themalinie) return d.themalinie.unsicher ? [0.07, 0.06][i] : [1, 0][i];
-    if (d.netzlinie) return netzUnsicher(d.netzlinie) ? [0.07, 0.06][i] : [1, 0][i];
+    if (d.netzlinie) return d.schematisch || netzUnsicher(d.netzlinie) ? [0.07, 0.06][i] : [1, 0][i];
     if (d.alexGesamt) return [0.004, 0.006][i];   // ganzer Feldzug, schwach gestrichelt
     if (d.vw) return d.vwArt === 'fluss' ? [0.02, 0.045][i] : [1, 0][i];   // fließende Partikel auf dem Strom
     if (d.eu) return [1, 0][i];
@@ -3252,7 +3372,7 @@
         if (d.netzlinie) {
           var nl = d.netzlinie, rz = nl.__reise;
           t.appendChild(el('b', null, (rz ? rz.reisender + ': ' : '') + (nl.name || d.netzM.name))); t.appendChild(el('br'));
-          t.appendChild(document.createTextNode(d.netzM.name + ' · ' + (nl.jahr_unbekannt ? 'Jahr unbekannt' : nl.ende_offen && nl.typ ? 'ab ' + nl.von : Netze.zeitText(nl)) + (nl.post ? ' · staatliche Post' : nl.hadsch ? ' · Pilgerweg' : '') + (netzUnsicher(nl) ? ' · unsicher' : '') + ' · Klick für Infos'));
+          t.appendChild(document.createTextNode(d.netzM.name + ' · ' + (nl.jahr_unbekannt ? 'Jahr unbekannt' : nl.ende_offen && nl.typ ? 'ab ' + nl.von : Netze.zeitText(nl)) + (nl.post ? ' · staatliche Post' : nl.hadsch ? ' · Pilgerweg' : '') + (d.schematisch ? ' · schematisch ergänzt' : netzUnsicher(nl) ? ' · unsicher' : '') + ' · Klick für Infos'));
           return t.outerHTML;
         }
         if (d.strasse) {
@@ -3709,7 +3829,10 @@
   var PENS = [], PEN = { raf: 0, last: 0, prevAkt: {}, prevEu: {} };
   function penVon(ziel) { return PENS.filter(function (q) { return q.ziel === ziel; })[0]; }
   function penMat(d) { var g = d && d.__threeObjPath, m = g && g.children[0] && g.children[0].material; return m && 'dashSize' in m ? m : null; }
-  function setPen(d, f) { d.__pen = Math.max(0.00001, f); var m = penMat(d); if (m) m.dashSize = d.__pen; }
+  function setPen(d, f) {
+    d.__pen = Math.max(0.00001, f); var m = penMat(d); if (m) m.dashSize = d.__pen;
+    if (d.lichtspur) { d.lichtspur.__pen = d.__pen; var h = penMat(d.lichtspur); if (h) h.dashSize = d.lichtspur.__pen; }
+  }
   function penEnde(q) { q.haupt.__pen = null; q.teile.forEach(function (a) { a.obj.__pen = null; }); }
   function penStopAlle() { PENS.forEach(penEnde); PENS = []; cancelAnimationFrame(PEN.raf); PEN.raf = 0; }
   function punktBei(L, f) { var x = schnitt(L, f); return x[x.length - 1]; }
