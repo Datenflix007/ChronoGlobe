@@ -122,6 +122,21 @@
         "id": "drehbuch",
         "titel": "Freigabe-Drehbuch",
         "datei": "07_freigabe_drehbuch.md"
+      },
+      {
+        "id": "irritationen",
+        "titel": "Irritationen",
+        "datei": "08_irritationen.md"
+      },
+      {
+        "id": "material",
+        "titel": "Material (M1, M2)",
+        "datei": "09_material.md"
+      },
+      {
+        "id": "literatur",
+        "titel": "Literatur",
+        "datei": "10_literatur.md"
       }
     ]
   },
