@@ -265,13 +265,30 @@
     var p = f.properties || {};
     if (p.kind === 'land') return '#e7dcc0';
     var c = regionColor(f, state.year), a = p.art === 'einfluss' ? 0.3 : M(p.reich).haupt ? 0.62 : M(p.reich).kontext ? 0.4 : 0.55;
+    if (p.glied) c = mischHex(c, p.nr % 2 ? '#ffffff' : '#000000', [0.06, 0.22, 0.14][p.nr % 3]);   // Glieder: Töne der Bundesfarbe
     if (f.__flash && Date.now() - f.__flash < 1300) return rgba(c, Math.min(0.9, a + 0.25));
     return rgba(c, a);
   }
   function visiblePolys() {
     var a = [];
     DATA.reihen.forEach(function (r) { if (state.on[r]) a.push.apply(a, regionsAt(r, state.year)); });
-    return a;
+    return GLIED.an ? gliedern(a, state.year) : a;
+  }
+  /* ---------- Bündnisse: weit weg eine Fläche, nah die Glieder ----------
+     data/buende.json (build_buende.py): Mitglieder des Peloponnesischen Bundes, Tributbezirke des Seebunds,
+     Herzogtümer des HRR. Ab der Zoomstufe der Provinzorte (zoomPruefen) ersetzt die App eine Bundesfläche durch ihre
+     Glieder. Kein eigener Schalter: Die Kamera steht im Zustand, Live-Sessions und Präsentation folgen also mit. */
+  var GLIED = { an: false, je: {} };
+  function gliederLaden(d) {
+    (d && d.glieder || []).forEach(function (g) { g.properties.glied = true; (GLIED.je[g.properties.flaeche] = GLIED.je[g.properties.flaeche] || []).push(g); });
+  }
+  function gliederAt(f, y) {
+    return (GLIED.je[f.properties.id] || []).filter(function (g) { return g.properties.von <= y && y < g.properties.bis; });
+  }
+  function gliedern(a, y) {
+    var out = [];
+    a.forEach(function (f) { var gs = gliederAt(f, y); if (gs.length) out.push.apply(out, gs); else out.push(f); });
+    return out;
   }
   /* Ort sichtbar, solange sein Gebiet zum Reich gehört (zeiten aus build_reiche.py) */
   function ortAktiv(o, y) { return o.zeiten.some(function (z) { return y >= z[0] && y < z[1]; }); }
@@ -292,6 +309,8 @@
     // Standard nur Weltstädte, mittel große Provinzzentren, nah weitere Hauptstädte und Wirtschaftszentren, ganz nah alle Orte
     var rel = alt * 2.7 / homeAlt();
     var stufe = rel > 3.3 ? 0 : rel > 1.3 ? 1 : rel > 0.55 ? 2 : rel > 0.28 ? 3 : 4;
+    var glied = stufe >= 2;   // ab den Provinzorten: Bündnisse in ihre Glieder teilen
+    if (glied !== GLIED.an) { GLIED.an = glied; if (DATA) refreshGlobe(); }
     var s = Math.max(0.11, Math.min(1.7, alt / 1.7));   // weit weg größer, damit die Weltstädte lesbar sind
     s = Math.pow(2, Math.round(Math.log(s) / Math.LN2 * 3) / 3);   // in Stufen, damit nicht bei jeder Bewegung neu gezeichnet wird
     var key = stufe + '|' + s;
@@ -333,7 +352,7 @@
     ebenenNachladen(); geometrienNachladen();
     if (state.epoche === 'ming') { refreshGlobeMing(); return; }
     var polys = mitGeometrie(visiblePolys()), now = Date.now();
-    if (prevVis) polys.forEach(function (f) { if (f.properties.id !== undefined && !prevVis.has(f)) f.__flash = now; });
+    if (prevVis) polys.forEach(function (f) { if (f.properties.id !== undefined && !f.properties.glied && !prevVis.has(f)) f.__flash = now; });
     prevVis = new Set(polys);
     globe.polygonsData(polys);
     var tv = CUR_TV || tradeVisible(state.year);
@@ -380,6 +399,11 @@
   }
   function polyLabel(f) {
     var p = f.properties; if (p.kind === 'land') return '';
+    if (p.glied) {
+      var t = el('div', 'gtip'); t.appendChild(el('b', null, p.name)); t.appendChild(el('br'));
+      t.appendChild(document.createTextNode(p.art + ' · ' + p.bund)); t.appendChild(el('br'));
+      t.appendChild(el('small', null, p.hinweis)); return t.outerHTML;
+    }
     var reich = (p.reich === 'rom' && state.year > ANTIKE_ENDE) ? 'Byzantinisches Reich (Ostrom)'
       : (p.reich === 'rom' && state.year >= TEILUNG) ? (p.seite === 'o' ? 'Ostrom' : 'Westrom') : M(p.reich).name;
     var d = document.createElement('div');
@@ -389,6 +413,7 @@
       : reich + (p.art === 'einfluss' ? ' (Einfluss)' : '') + ' · ' + fmtYear(p.von) + (p.bis < M(p.reich).bis ? ' bis ' + fmtYear(p.bis) : '')));
     d.appendChild(document.createElement('br'));
     var k = document.createElement('small'); k.textContent = hatRolle(p.reich) ? 'Klick: Schriftrolle öffnen' : 'Europa (Kontext) · keine Schriftrolle'; d.appendChild(k);
+    if (gliederAt(f, state.year).length) { d.appendChild(document.createElement('br')); d.appendChild(el('small', null, 'Näher heranzoomen: Glieder einzeln')); }
     return '<div class="gtip">' + d.innerHTML + '</div>';
   }
   function labelColor(d) {
@@ -508,7 +533,13 @@
           var fe = activeEvent(r, state.year), q = d.querySelector('p');
           q.textContent = '';
           if (m.frueh) {
-            var ep = regionsAt(r, state.year).map(function (f) { return f.properties.name; }).join(' · ');
+            // nach 1453 (data/neuzeit_reiche.json) heißen die Flächen „Gebiet des heutigen Staates …“: kurz zusammenfassen
+            var PRE = 'Gebiet des heutigen Staates ', namen = regionsAt(r, state.year).map(function (f) { return f.properties.name; });
+            var heute = namen.filter(function (n) { return n.indexOf(PRE) === 0; }).map(function (n) { return n.slice(PRE.length); });
+            namen = namen.filter(function (n) { return n.indexOf(PRE) !== 0; });
+            if (heute.length === 1) namen.push(PRE + heute[0]);
+            else if (heute.length) namen.push('Gebiet der heutigen Staaten ' + heute.slice(0, 5).join(', ') + (heute.length > 5 ? ' und ' + (heute.length - 5) + ' weiterer' : ''));
+            var ep = namen.join(' · ');
             var et = document.createElement('div'); et.className = 'epoche'; et.textContent = ep; d.insertBefore(et, q);
           }
           if (fe) {
@@ -5303,10 +5334,11 @@
     daten('themen', 'data/ebenen/index.json').catch(function (e) { console.warn(e); return null; }),
     daten('mittelalter_reiche', 'data/kern/mittelalter_reiche.json').catch(function (e) { console.warn(e); return null; }),
     daten('kolonialreiche', 'data/kern/kolonialreiche.json').catch(function (e) { console.warn(e); return null; }),
-    daten('neuzeit_reiche', 'data/kern/neuzeit_reiche.json').catch(function (e) { console.warn(e); return null; })]); }).then(function (res) {
+    daten('neuzeit_reiche', 'data/kern/neuzeit_reiche.json').catch(function (e) { console.warn(e); return null; }),
+    daten('buende', 'data/buende.json').catch(function (e) { console.warn(e); return null; })]); }).then(function (res) {
     DATA = res[0]; LAND_FLAT.rom = res[2]; LAND_FLAT.han = res[3]; HANDEL = res[4]; ZHD = res[5];
     TEXTE = res[6]; res[7].titel.forEach(function (t) { LIT[t.id] = t; }); VIG = res[14];
-    reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheErgaenzen(res[17]); reicheErgaenzen(res[18]); reicheFiltern(window.CG && CG.tafelbild); hauptreicheSetzen(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
+    reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheErgaenzen(res[17]); reicheErgaenzen(res[18]); gliederLaden(res[19]); reicheFiltern(window.CG && CG.tafelbild); hauptreicheSetzen(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
     initTrade(); initZh(); buildZhChips(); initNetze(res[13]); initThemen(res[15]); wbIndexLaden();
     Vignetten.beiWechsel(function (r, wo) { if (FENSTER.rolle && FENSTER.rolle.reich === r && FENSTER.rolle.vignette !== wo) { FENSTER.rolle.vignette = wo; zustandGemeldet(); } });
     document.querySelectorAll('.camel-ico').forEach(function (x) { x.innerHTML = CAMEL; });

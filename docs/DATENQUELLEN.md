@@ -212,6 +212,18 @@ Ergänzt am 03.12.2026 (Issue #10, „Islamische Expansion“):
 - **Grob zugeschnitten (nur App):** Mit heutigen Grenzen wären vier Großreiche zu Beginn viel zu groß. Russland: Moskau 1453, Nowgorod 1478, Kasan/Astrachan 1552, Sibirien ab 1582, ganz ab 1639. China: Ming ohne Tibet, Xinjiang, Mongolei und Mandschurei bis 1644, Qing ohne Xinjiang bis 1759. Mogulreich: Hindustan 1526, Bengalen 1576, bis zum Dekkan ab 1600. Osmanen in Anatolien: Osten erst ab 1515. Grenzen als gerade Linien, Eckdaten gerundet.
 - USA erst ab 1783 (Frieden von Paris); vorher zeigt `data/kolonialreiche.json` die Dreizehn Kolonien.
 
+## Bündnisse und ihre Glieder: `build_buende.py` → `data/buende.json` (seit 04.12.2026)
+
+Weit herausgezoomt erscheint ein Bündnis als eine Fläche, nah herangezoomt (ab der Zoomstufe der Provinzorte) ersetzt die App sie durch ihre Glieder. Läuft nach `build_grenzen.py`; die groben Umrisse werden mit der bereinigten Bundesfläche geschnitten, der Rest wird zum Glied „weitere Gebiete“.
+
+| Bund | Glieder | Quelle |
+|---|---|---|
+| Peloponnesischer Bund (550–371 v. Chr.) | Sparta mit Messenien, Elis, Korinth, Sikyon und Phleius, Arkadien, Achaia und weitere | Thukydides I und V; Kagan, Yale CLCV 205. Wechsel (Elis 420–400, Mantineia 420–418) nur im Text |
+| Delisch-Attischer Seebund (443/2–404 v. Chr.) | Attika und die Tributbezirke: hellespontisch, thrakisch, ionisch, karisch (438/7 mit dem ionischen vereint), Inseln | Meiggs, The Athenian Empire (1972). Vor 443/2 ohne Einteilung |
+| Heiliges Römisches Reich (919–1180) | Sachsen, Franken, Lothringen (ab 925), Schwaben, Bayern, Kärnten (ab 976), Österreich (ab 1156), Böhmen, Reichsitalien (ab 962), Burgund (ab 1032) | Keller/Althoff, Gebhardt Bd. 3 (2008). Nach 1180 ohne Gliederung |
+
+Umrisse grob; **Seitenzahlen nicht einzeln geprüft**. Test: `python tests/test_buende_browser.py`.
+
 ## Grenzen bereinigen: `build_grenzen.py` (seit 25.11.2026)
 
 Die drei Reichsdateien (`data/reiche.json`, `data/fruehe_reiche.json`, `data/mittelalter_reiche.json`) entstehen unabhängig. `build_grenzen.py` läuft danach und schreibt sie zurück:
