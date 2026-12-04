@@ -8,7 +8,7 @@
 <title>ChronoGlobe</title>
 <meta name="description" content="Interaktiver Globus mit Zeitleiste: Römisches Reich und Han-Reich im Vergleich (Entwurf).">
 <link rel="icon" href="img/icons/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/style.css?v=86244e6696">
+<link rel="stylesheet" href="css/style.css?v=4ccdecaa43">
 <!-- Früh anfordern: Startdaten und Vorschau-Textur laden parallel zu den Bibliotheken (gleiche Adressen wie
      cgUrl in js/app.js; die ?v=-Angaben setzt tools/version_setzen.py). Die Skripte laufen mit defer in derselben
      Reihenfolge wie bisher, nach dem Aufbau der Seite. -->
@@ -26,7 +26,7 @@
 <link rel="preload" href="data/kern/mittelalter_reiche.json?v=a03273d0c2" as="fetch" crossorigin>
 <link rel="preload" href="data/land.json?v=8af6f461cc" as="fetch" crossorigin>
 <link rel="preload" href="img/earth-blue-marble-2k.webp" as="image" type="image/webp" crossorigin>
-<script defer src="js/version.js?v=2cebe9ccf0"></script>
+<script defer src="js/version.js?v=e01220bbfa"></script>
 <script defer src="js/offline.js?v=dcd0fc8076"></script>
 <script defer src="vendor/globe.gl.min.js?v=c245d2f7cd"></script>
 <script defer src="vendor/d3.min.js?v=7d28c4f53c"></script>
@@ -41,7 +41,7 @@
 <script defer src="js/themen.js?v=2b9969dcc6"></script>
 <script defer src="js/suche.js?v=3acd7c3454"></script>
 <script defer src="js/markdown.js?v=83d7c9416c"></script>
-<script defer src="js/app.js?v=8e652936ce"></script>
+<script defer src="js/app.js?v=7644e7b95b"></script>
 </head>
 <body>
 <div id="globe" aria-label="Drehbarer Globus"></div>
@@ -97,17 +97,22 @@
   </section>
   <section class="ps-reiche">
     <h2>Reiche</h2>
+    <div class="row allrow">
+      <button id="allOn" class="small" title="Alle Reiche aller Zeiten einblenden">Alle Reiche an</button>
+      <button id="allOff" class="small" title="Alle Reiche aller Zeiten ausblenden">Alle Reiche aus</button>
+    </div>
     <div class="reich-paar">
       <button id="tglRom" class="chip rom on" aria-pressed="true"><i></i>Römisches Reich</button>
       <button id="tglHan" class="chip han on" aria-pressed="true"><i></i>Han-Reich</button>
     </div>
-    <details class="aufklapp" open>
-      <summary><h3 id="nbTitel">Nachbarreiche</h3></summary>
+    <details class="aufklapp" id="fruehSec" hidden open>
+      <summary><h3>Frühe Hochkulturen</h3><small>3500–300 v. Chr.</small></summary>
+      <p class="hint kx-hint">Nur angedeutet: grobe Umrisse und gerundete Jahreszahlen (Zeitleiste ganz links).</p>
+      <div class="nb-grid" id="fruehChips"></div>
+    </details>
+    <details class="aufklapp" id="nbSec" open>
+      <summary><h3 id="nbTitel">Nachbarreiche</h3><small id="nbZeit"></small></summary>
       <div class="nb-grid" id="nbChips"></div>
-      <div class="row allrow">
-        <button id="allOn" class="small" title="Alle Reiche einblenden">Alle einblenden</button>
-        <button id="allOff" class="small" title="Alle Reiche ausblenden">Alle ausblenden</button>
-      </div>
     </details>
     <details class="aufklapp" id="maSec" hidden open>
       <summary><h3>Mittelalter</h3><small>480–1453</small></summary>
@@ -118,11 +123,6 @@
       <summary><h3>Neuzeit: Großreiche, Staaten, Kolonien</h3><small>1453–heute</small></summary>
       <p class="hint kx-hint">Nur angedeutet: Flächen nach heutigen Staatsgrenzen, gerundete Jahreszahlen (Eroberung, Beginn der Kolonialherrschaft, Unabhängigkeit, Staatsgründung). Viele Kolonien waren lange nur Küstenstützpunkte; Grenzänderungen innerhalb eines Staates sind nicht dargestellt.</p>
       <div class="nb-grid" id="nzChips"></div>
-    </details>
-    <details class="aufklapp" id="fruehSec" hidden open>
-      <summary><h3>Frühe Hochkulturen</h3><small>3500–300 v. Chr.</small></summary>
-      <p class="hint kx-hint">Nur angedeutet: grobe Umrisse und gerundete Jahreszahlen (Zeitleiste ganz links).</p>
-      <div class="nb-grid" id="fruehChips"></div>
     </details>
     <details class="aufklapp">
       <summary><h3>Europa (Kontext)</h3><small>ohne Schriftrolle</small></summary>

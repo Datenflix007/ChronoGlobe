@@ -2,12 +2,12 @@
    Inhalts-Hashes der per fetch geladenen Dateien: cgUrl(u) hängt ?v=<hash> an, damit nach einem Deploy
    keine veralteten Dateien aus dem Browser-Cache kommen. sw.js nutzt dieselbe Liste. */
 self.CG_VERSION = {
-  stand: "fd2c066265",
+  stand: "4541a81f08",
   dateien: {
     "css/editor.css": "8c5f4caa33",
     "css/landing.css": "d722083260",
     "css/quellen.css": "c09d90a377",
-    "css/style.css": "86244e6696",
+    "css/style.css": "4ccdecaa43",
     "data/buende.json": "e727864f12",
     "data/ebenen/archaeologische-funde.json": "a30fbf8217",
     "data/ebenen/delisch-attischer-seebund.json": "3058a747fc",
@@ -165,7 +165,7 @@ self.CG_VERSION = {
     "img/night-sky.webp": "af517955cf",
     "img/weltbilder/ebstorf_projektion.webp": "cff2a4a36e",
     "img/weltbilder/plinius_projektion.webp": "aa7d43cfee",
-    "js/app.js": "8e652936ce",
+    "js/app.js": "7644e7b95b",
     "js/config.js": "eaffd7811c",
     "js/csp.js": "192c99afda",
     "js/editor.js": "f7b6044f33",

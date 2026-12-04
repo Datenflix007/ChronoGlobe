@@ -4346,7 +4346,8 @@
   /* ---------- Karawanenhandel: Kamel-Karawanen auf kurzen Etappen (handel.json → karawanen) ----------
      Vor dem Wendepunkt (Standard 220) ziehen sie auf den Etappen der Mittelroute, danach regional verteilt über Eurasien.
      Pause: langsames Ziehen. Play: schneller. Sprung (±10, Schieber): Karawanen rücken entsprechend weiter. */
-  var CAMEL = '<svg viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M2 6.5L4.2 4h2.6l.8 1.6.8 4.9 2.1.7C11.5 6.8 13.4 5 15 5c1.8 0 2.6 2 3.2 3.6.6-2 2-3.2 3.6-3.2 2.8 0 4.4 3.2 5.2 6.2l2.5 1.8-.5 1-1.8-1c-.2 1.8-.8 3-1.6 3.6l.2 5.5h-1.6l-.4-4.9h-1.4l-.4 4.9h-1.6v-5.1h-5.8l-.4 5.1h-1.6l-.2-5.3-1.2-.2-.4 5.5H9.2l.2-6.5c-1-1-2-2.4-2.6-4L5.6 7.4l-2 .2z"/></svg>';
+  // Trampeltier (zwei Höcker, wie auf der Seidenstraße), Blick nach links; .camel.flip spiegelt es in Laufrichtung
+  var CAMEL = '<svg viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M1.4 5.6C1.4 4.5 2.3 3.6 3.5 3.5L4.4 2.8L4.9 3.6C6 3.9 6.7 4.7 7.1 6C7.6 8 8.4 9.9 9.8 10.9C10.4 8.6 11.5 5.8 13.4 5.8C15 5.8 15.8 7.6 16.4 9.1C17 7 18.4 5.6 20.2 5.6C22.3 5.6 23.5 7.8 24.5 10.4C25.7 10.8 26.7 11.8 27.1 13.2C27.7 13.8 28.6 14.1 29.4 15.5L28.9 15.9C28.2 15.1 27.7 14.9 27.2 14.7C27.1 15.9 26.7 16.7 26.1 17.3L26.5 20.4L27 22.6L25.6 22.6L25 20.5L24.5 17.9L23.7 18L23.7 20.6L24 22.6L22.6 22.6L22.2 20.6L22.1 17.7C19.6 17.9 16.6 17.9 14.1 17.5L13.7 20.6L14 22.6L12.6 22.6L12.2 20.6L12.1 17.3L11.3 17.1L10.7 20.6L11 22.6L9.6 22.6L9.3 20.6L9.6 16.5C8.7 15.6 8.1 14.4 7.9 13.1C7.3 10.9 5.8 9.2 5.1 7.4C4.7 6.8 4.2 6.6 3.5 6.8C2.6 7 1.7 6.7 1.4 5.6Z"/></svg>';
   var KAR = { nodes: {}, etappen: [], els: [], clock: 0, last: 0, raf: 0, plan: null, prevY: null };
   var KAR_SPRUNG = 0.035, KAR_PLAY = 0.25, KAR_RUHE = 0.025;   // Zyklen je Jahr bzw. je Sekunde
   function initKarawanen() {
@@ -5047,6 +5048,16 @@
     }
     S.von = von; YMIN = Math.min(YMIN, von);
   }
+  /* Menü im freien Modus: über 80 Reiche in fünf Abschnitten. Beim Start ist nur der Abschnitt der eingestellten Zeit
+     aufgeklappt, sonst wird das Menü endlos lang. Auf- und Zuklappen ist Bedienung, kein sichtbarer Zustand (nicht in getState). */
+  function reichAbschnitteOrdnen() {
+    if (!MA_DURCHGEHEND) return;
+    $('#nbZeit').textContent = 'Antike';
+    var y = state.year;
+    [['#fruehSec', -99999, -300], ['#nbSec', -300, 480], ['#maSec', 480, 1453], ['#nzSec', 1453, 99999]].forEach(function (a) {
+      var d = $(a[0]); if (d && !d.hidden) d.open = y >= a[1] && y < a[2];
+    });
+  }
   /* Freies Erkunden (ohne Tafelbild-Zeitraum): Die Lücke 480–1400 wird zum Teil „Mittelalter“ mit eigenem Maßstab,
      damit die mittelalterlichen Netze (Tang, Levante, Mongolenzeit …) erreichbar sind. Tafelbilder behalten ihren Zuschnitt. */
   function mittelalterEinrichten() {
@@ -5352,6 +5363,7 @@
     alexVorbereiten();
     initGlobe(); buildChips(); buildTicks(); buildLanes(); bind(); wbRolleBinden(); lastKey = ''; setYear(state.year);
     tafelbildAnwenden(window.CG ? CG.tafelbild : null);
+    reichAbschnitteOrdnen();
     sucheEinrichten();
     // freier Modus mit vielen Reichen: Spuren zunächst eingeklappt, damit der Globus groß bleibt (eigene Wahl geht vor)
     if (!LANES_OFFEN_GEWAEHLT && MA_DURCHGEHEND && DATA.reihen.filter(function (r) { return !M(r).haupt && state.on[r]; }).length > 12) {
