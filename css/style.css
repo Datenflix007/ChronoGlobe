@@ -120,6 +120,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 
 .track{position:relative;padding:0 13px;--pf:.5}
 .lanes{position:relative;display:flex;flex-direction:column;gap:5px}
+/* Viele Spuren (freier Modus): Höhe begrenzen, Rest scrollen, damit die Zeitleiste den Globus nicht überdeckt */
+.lanes{max-height:30vh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding-top:2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.lanes>.lane{flex:none}
 .lane{position:relative;height:22px}
 .lane.thin{height:14px}
 .lane.thin .era{border-radius:7px}
