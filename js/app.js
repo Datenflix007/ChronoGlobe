@@ -48,7 +48,7 @@
 
   function $(s) { return document.querySelector(s); }
   var esc = Markdown.esc, markdown = Markdown.html;   // js/markdown.js
-  function fmtYear(y) { return y < 0 ? (-y) + ' v. Chr.' : y >= 1500 ? String(y) : y + ' n. Chr.'; }   // ab der Neuzeit ohne Zusatz
+  function fmtYear(y) { return y < 0 ? (-y) + ' v. Chr.' : y >= 9999 ? 'heute' : y >= 1500 ? String(y) : y + ' n. Chr.'; }   // ab der Neuzeit ohne Zusatz; 9999 = bis heute (data/neuzeit_reiche.json)
   function shortYear(y) { return y < 0 ? (-y) + ' v.' : y + ' n.'; }
   function toast(msg) {
     var t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -4954,8 +4954,16 @@
   function reicheErgaenzen(f) {
     if (!f || !f.meta) return;
     // Zusatzdateien: frühe Hochkulturen und Mittelalter tragen „frueh“, die Kolonialreiche (abschnitt neuzeit) „neuzeit“
-    Object.keys(f.meta).forEach(function (r) { DATA.meta[r] = Object.assign(f.abschnitt === 'neuzeit' ? { neuzeit: true } : { frueh: true }, f.abschnitt === 'mittelalter' ? { mittelalter: true } : {}, f.meta[r]); });
-    DATA.reihen = DATA.reihen.concat(f.reihen || Object.keys(f.meta));
+    // Reiche, die es schon gibt (data/neuzeit_reiche.json: Osmanen, HRR, Mamluken nach 1453), behalten Eintrag und Spur;
+    // nur ihre Zeitspanne wird verlängert
+    var neu = [];
+    Object.keys(f.meta).forEach(function (r) {
+      var alt = DATA.meta[r];
+      if (alt) { alt.von = Math.min(alt.von, f.meta[r].von); alt.bis = Math.max(alt.bis, f.meta[r].bis); return; }
+      DATA.meta[r] = Object.assign(f.abschnitt === 'neuzeit' ? { neuzeit: true } : { frueh: true }, f.abschnitt === 'mittelalter' ? { mittelalter: true } : {}, f.meta[r]);
+      neu.push(r);
+    });
+    DATA.reihen = DATA.reihen.concat((f.reihen || Object.keys(f.meta)).filter(function (r) { return neu.indexOf(r) >= 0; }));
     ['regionen', 'ereignisse', 'schlachten', 'orte', 'wanderungen', 'epochen', 'alexander_stationen'].forEach(function (k) { DATA[k] = (DATA[k] || []).concat(f[k] || []); });
     if (f.epochen_quelle) DATA.epochen_quelle = f.epochen_quelle;
   }
@@ -5294,10 +5302,11 @@
     daten('vignetten', /[?&]vignetten=demo\b/.test(location.search) ? 'data/vignetten_demo.json' : 'data/vignetten.json').catch(function (e) { console.warn(e); return {}; }),
     daten('themen', 'data/ebenen/index.json').catch(function (e) { console.warn(e); return null; }),
     daten('mittelalter_reiche', 'data/kern/mittelalter_reiche.json').catch(function (e) { console.warn(e); return null; }),
-    daten('kolonialreiche', 'data/kern/kolonialreiche.json').catch(function (e) { console.warn(e); return null; })]); }).then(function (res) {
+    daten('kolonialreiche', 'data/kern/kolonialreiche.json').catch(function (e) { console.warn(e); return null; }),
+    daten('neuzeit_reiche', 'data/kern/neuzeit_reiche.json').catch(function (e) { console.warn(e); return null; })]); }).then(function (res) {
     DATA = res[0]; LAND_FLAT.rom = res[2]; LAND_FLAT.han = res[3]; HANDEL = res[4]; ZHD = res[5];
     TEXTE = res[6]; res[7].titel.forEach(function (t) { LIT[t.id] = t; }); VIG = res[14];
-    reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheErgaenzen(res[17]); reicheFiltern(window.CG && CG.tafelbild); hauptreicheSetzen(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
+    reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheErgaenzen(res[17]); reicheErgaenzen(res[18]); reicheFiltern(window.CG && CG.tafelbild); hauptreicheSetzen(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
     initTrade(); initZh(); buildZhChips(); initNetze(res[13]); initThemen(res[15]); wbIndexLaden();
     Vignetten.beiWechsel(function (r, wo) { if (FENSTER.rolle && FENSTER.rolle.reich === r && FENSTER.rolle.vignette !== wo) { FENSTER.rolle.vignette = wo; zustandGemeldet(); } });
     document.querySelectorAll('.camel-ico').forEach(function (x) { x.innerHTML = CAMEL; });

@@ -15,7 +15,7 @@ Erzeugt aus den Quelldateien (die unverändert bleiben – Editor, Landing-Seite
 import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-QUELLEN = ['reiche', 'fruehe_reiche', 'mittelalter_reiche', 'kolonialreiche']
+QUELLEN = ['reiche', 'fruehe_reiche', 'mittelalter_reiche', 'kolonialreiche', 'neuzeit_reiche']
 KERN = os.path.join(ROOT, 'data', 'kern')
 GEO = os.path.join(ROOT, 'data', 'geo')
 

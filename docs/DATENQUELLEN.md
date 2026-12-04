@@ -208,7 +208,9 @@ Ergänzt am 03.12.2026 (Issue #10, „Islamische Expansion“):
 
 - **Nur angedeutet:** heutige Grenzen, gerundete Eckdaten (Eroberung, Unabhängigkeit, Staatsgründung); Großreiche als Summe heutiger Staaten. Umstrittene Staatlichkeit (Palästina, Westsahara, Somaliland, Kosovo, Nordzypern) ohne eigene Phase; Taiwan mit Hinweis.
 - **Datumsgrenze:** Flächen über ±180° (Russland, Fidschi) werden an der Linie geteilt. `node tests/kolonialreiche.test.js` prüft, dass keine Fläche „umgedreht“ ist.
-- Bisher nur auf der Startseite genutzt, nicht im freien Modus.
+- **Freier Modus (seit 04.12.2026):** Dasselbe Skript schreibt `data/neuzeit_reiche.json` im Format der Kolonialreiche (je Staat und Phase eine Fläche, deutsche Namen). Vorher endeten im freien Modus 1453 fast alle Reiche Europas und Asiens; bis heute waren nur die Kolonialreiche zu sehen. Osmanen, HRR, Mamluken (Ägypten und Syrien 1453–1516/17) und Britische Krone laufen in ihrer bisherigen Spur weiter, eigenständige Staaten bilden eine gemeinsame Spur.
+- **Grob zugeschnitten (nur App):** Mit heutigen Grenzen wären vier Großreiche zu Beginn viel zu groß. Russland: Moskau 1453, Nowgorod 1478, Kasan/Astrachan 1552, Sibirien ab 1582, ganz ab 1639. China: Ming ohne Tibet, Xinjiang, Mongolei und Mandschurei bis 1644, Qing ohne Xinjiang bis 1759. Mogulreich: Hindustan 1526, Bengalen 1576, bis zum Dekkan ab 1600. Osmanen in Anatolien: Osten erst ab 1515. Grenzen als gerade Linien, Eckdaten gerundet.
+- USA erst ab 1783 (Frieden von Paris); vorher zeigt `data/kolonialreiche.json` die Dreizehn Kolonien.
 
 ## Grenzen bereinigen: `build_grenzen.py` (seit 25.11.2026)
 
