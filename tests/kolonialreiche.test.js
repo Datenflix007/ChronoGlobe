@@ -67,5 +67,39 @@ test('7. Neuzeit-Staaten: keine umgedrehte Fläche (auch an der Datumsgrenze)', 
   assert.deepStrictEqual(gross, []);
 });
 
+// Staaten und Großreiche für die App (data/neuzeit_reiche.json, build_neuzeit_staaten.py): Ohne sie endeten im freien
+// Modus 1453 fast alle Reiche Europas und Asiens („Reiche verschwinden“, Issue #10).
+var A = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'neuzeit_reiche.json'), 'utf8'));
+var andere = {};
+['reiche', 'mittelalter_reiche', 'kolonialreiche'].forEach(function (n) {
+  Object.assign(andere, JSON.parse(fs.readFileSync(path.join(ROOT, 'data', n + '.json'), 'utf8')).meta);
+});
+test('8. Neuzeit-Reiche (App): ids eindeutig (8001–8999), Reiche bekannt, Flächen nicht umgedreht, deutsche Namen', function () {
+  var ids = {};
+  A.regionen.forEach(function (f) {
+    var p = f.properties;
+    assert.ok(p.id >= 8001 && p.id <= 8999 && !ids[p.id], 'id: ' + p.id); ids[p.id] = 1;
+    assert.ok(A.meta[p.reich], 'unbekanntes Reich: ' + p.reich);
+    assert.ok(p.von < p.bis, p.name + ': von/bis');
+    assert.ok(d3.geoArea(f) < Math.PI / 2, p.name + ': umgedreht');
+    assert.ok(!/Rep\.|Is\.|Herz\.| of |United |Republic|Kingdom|North |South |Côte|eSwatini|Czechia|Timor-Leste/.test(p.name), p.name + ': englischer Name (Natural Earth)?');
+  });
+  Object.keys(A.meta).forEach(function (r) {
+    var m = A.meta[r];
+    assert.ok(m.name || andere[r], r + ': ohne Namen und in keiner anderen Datei');
+  });
+});
+test('9. Neuzeit-Reiche: Reiche, die 1453 im Mittelalter enden, gehen weiter (Osmanen, HRR, Mamluken)', function () {
+  [['osman', 1600], ['hrr', 1700], ['aeg_ma', 1500], ['russland', 1600], ['china', 1700]].forEach(function (x) {
+    assert.ok(A.regionen.some(function (f) { return f.properties.reich === x[0] && f.properties.von <= x[1] && x[1] < f.properties.bis; }), x[0] + ' fehlt ' + x[1]);
+  });
+});
+test('10. Freier Modus: alle neuen Reiche sind aktiv (js/tafelbild.js)', function () {
+  var tb = fs.readFileSync(path.join(ROOT, 'js', 'tafelbild.js'), 'utf8');
+  A.reihen.filter(function (r) { return A.meta[r].name; }).forEach(function (r) {
+    assert.ok(tb.indexOf("'" + r + "'") >= 0, r + ' fehlt in der aktiv-Liste des freien Modus');
+  });
+});
+
 console.log('\n' + ok + ' ok, ' + fehler + ' fehlgeschlagen');
 process.exit(fehler ? 1 : 0);

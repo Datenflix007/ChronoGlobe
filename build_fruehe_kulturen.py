@@ -94,6 +94,20 @@ LATIUM = Polygon([[12.15, 42.1], [12.95, 42.15], [13.4, 41.75], [13.6, 41.3], [1
 VEJI = Polygon([[11.9, 42.4], [12.6, 42.35], [12.7, 42.05], [12.1, 42.0]])
 KAMPANIEN = Polygon([[13.6, 41.4], [14.4, 41.4], [14.8, 40.8], [14.3, 40.55], [13.8, 40.9]])
 MITTELITALIEN = Polygon([[10.8, 43.3], [12.4, 43.6], [13.9, 42.6], [14.7, 41.9], [15.3, 41.2], [14.9, 40.6], [14.3, 40.55], [12.0, 41.8], [11.0, 42.6]])
+# Hethiter in Stufen (grob): Kerngebiet im Halysbogen um Hattuša; Kizzuwatna = Ebene von Kilikien
+HATTI = Polygon([[31.5, 41.0], [36.0, 41.6], [38.5, 40.5], [37.8, 38.6], [35.5, 37.7], [33.0, 37.8], [31.5, 39.2]])
+KIZZUWATNA = Polygon([[33.8, 37.4], [35.5, 37.8], [36.6, 37.2], [36.2, 36.5], [34.6, 36.6], [33.8, 36.9]])
+# Neuassyrisches Reich in Stufen (grob): Kernland am Tigris bis zum Chabur, bis zum Euphratbogen (Til Barsip 856),
+# mit Nordsyrien, Damaskus und Babylonien (Tiglat-Pileser III.), mit Samaria und der Küste bis Gaza (ab 722/720)
+ASSYRIEN_911 = Polygon([[39.2, 37.2], [42.0, 37.6], [44.5, 37.3], [45.3, 35.3], [44.2, 34.3], [42.0, 34.4], [40.5, 35.0], [39.2, 36.0]])
+ASSYRIEN_856 = Polygon([[37.9, 37.1], [42.0, 37.6], [44.5, 37.3], [45.3, 35.3], [44.2, 34.0], [41.0, 34.3], [38.0, 35.8]])
+ASSYRIEN_745 = Polygon([[35.8, 37.3], [37.9, 37.3], [42.0, 37.8], [44.5, 37.5], [45.6, 35.3], [47.0, 33.5], [48.0, 30.5], [46.6, 29.9],
+                        [44.0, 31.5], [41.0, 33.0], [38.5, 33.0], [36.5, 32.6], [35.3, 32.6], [35.9, 34.5], [35.8, 35.8]])
+ASSYRIEN_722 = Polygon([[35.8, 37.5], [44.5, 38.0], [47.5, 34.0], [48.3, 30.2], [46.5, 29.8], [44.0, 31.5], [39.5, 33.0], [36.5, 32.0],
+                        [35.2, 31.8], [34.3, 31.3], [34.6, 32.2], [35.9, 34.5], [35.8, 35.8]])
+HARRAN = Polygon([[37.8, 37.4], [40.2, 37.4], [40.2, 36.2], [37.8, 36.2]])
+BABYLONIEN_626 = Polygon([[43.5, 34.3], [45.5, 34.0], [48.0, 30.5], [46.6, 29.9], [44.0, 31.0], [42.6, 33.0]])   # Nabopolassar
+ASSYRIEN_626 = ASSYRIEN_722.difference(BABYLONIEN_626)
 # (reich, name, von, bis, umriss [lng, lat] oder shapely-Fläche)
 # Ägypten und Mesopotamien nach Epochen; Jahreszahlen gerundet nach der konventionellen Chronologie
 # (Ägypten: Shaw 2000; Mesopotamien: Van De Mieroop 2016, mittlere Chronologie). Grenzen nur angedeutet.
@@ -129,8 +143,11 @@ REGIONEN = [
     ('mesopotamien', 'Babylonisches Reich (Hammurabi)', -1792, -1595, [[42.5, 36.5], [45.5, 35.8], [48.0, 30.5], [46.6, 29.9], [44.0, 31.0], [42.0, 33.5]]),
     ('mesopotamien', 'Babylonien unter den Kassiten', -1595, -1155, [[43.0, 34.3], [45.5, 34.0], [48.0, 30.5], [46.6, 29.9], [44.0, 31.0], [42.6, 33.0]]),
     ('mesopotamien', 'Mittelassyrisches Reich', -1365, -1050, [[38.0, 37.0], [42.0, 37.6], [44.8, 37.2], [45.5, 35.0], [43.6, 34.2], [40.5, 34.4], [38.0, 35.6]]),
-    ('mesopotamien', 'Neuassyrisches Reich', -911, -609, [[35.8, 37.5], [44.5, 38.0], [47.5, 34.0], [48.3, 30.2], [46.5, 29.8], [39.0, 32.5], [35.8, 30.0], [34.2, 31.3], [35.8, 35.8]]),
-    ('mesopotamien', 'Neubabylonisches Reich', -626, -539, [[38.5, 36.5], [44.0, 36.3], [47.8, 31.0], [48.0, 29.8], [46.0, 29.0], [39.0, 31.0], [35.5, 29.8], [34.2, 31.3], [35.8, 35.5]]),
+    # Neuassyrisches Reich in Stufen (Van De Mieroop 2016): Kernland 911, Euphrat 856, Syrien und Babylonien unter
+    # Tiglat-Pileser III. (745), Samaria 722, ohne Babylonien ab 626, Rest um Harran 612–609 (Stufen davor: am Ende der Liste).
+    # Juda, Edom und Ägypten (671–664) sind tributpflichtig bzw. nur zeitweise besetzt: im Text, nicht als Fläche.
+    ('mesopotamien', 'Neuassyrisches Reich (Höhepunkt)', -722, -626, ASSYRIEN_722),
+    ('mesopotamien', 'Neubabylonisches Reich', -612, -539, [[38.5, 36.5], [44.0, 36.3], [47.8, 31.0], [48.0, 29.8], [46.0, 29.0], [39.0, 31.0], [35.5, 29.8], [34.2, 31.3], [35.8, 35.5]]),
     # --- Nubien ---
     ('nubien', 'Königreich Kerma', -2400, -1450, [[29.8, 21.3], [31.0, 21.3], [32.2, 19.6], [32.0, 18.3], [30.6, 18.6], [29.8, 19.8]]),
     ('nubien', 'Königreich Kusch (Napata)', -800, -300, [[30.4, 20.8], [31.6, 20.8], [33.8, 19.4], [34.2, 16.5], [32.6, 16.0], [31.4, 18.0], [30.2, 19.5]]),
@@ -162,7 +179,9 @@ REGIONEN = [
     ('makedonien', 'Makedonien der Antigoniden', -300, -168, MAKEDONIEN.union(Polygon([[21.0, 39.6], [23.3, 39.9], [23.0, 38.7], [21.2, 38.6]]))),
     # --- weitere frühe Reiche ---
     ('indus', 'Kerngebiet der Indus-Kultur', -2600, -1900, [[66.5, 30.5], [70.0, 32.5], [74.5, 32.5], [76.5, 30.0], [74.0, 27.0], [72.0, 24.0], [70.5, 22.0], [68.5, 23.2], [67.0, 25.0], [66.5, 28.0]]),
-    ('hethiter', 'Hethiterreich (Anatolien)', -1650, -1180, [[27.5, 40.5], [36.0, 41.5], [40.5, 40.3], [40.0, 37.5], [36.5, 36.0], [34.0, 36.5], [30.0, 37.0], [27.5, 38.0]]),
+    # Hethiter in Stufen (Van De Mieroop 2016): Kerngebiet im Halysbogen (um 1650), mit Kizzuwatna/Kilikien (um 1400),
+    # Nordsyrien unter Šuppiluliuma I. (um 1350), Arzawa im Westen unter Muršili II. (um 1318). Stufen davor: am Ende der Liste.
+    ('hethiter', 'Hethiterreich: Anatolien mit Arzawa (Großreich)', -1318, -1180, [[27.5, 40.5], [36.0, 41.5], [40.5, 40.3], [40.0, 37.5], [36.5, 36.0], [34.0, 36.5], [30.0, 37.0], [27.5, 38.0]]),
     ('hethiter', 'Nordsyrien (hethitisch)', -1350, -1180, [[36.0, 37.0], [39.5, 37.0], [38.5, 35.0], [36.0, 35.0]]),
     ('shang', 'Shang-Reich', -1600, -1046, [[111.0, 37.0], [117.0, 37.5], [118.0, 34.0], [116.0, 32.5], [112.0, 33.0], [110.5, 35.0]]),
     ('shang', 'Westliche Zhou', -1046, -771, [[105.0, 36.5], [112.0, 38.5], [118.0, 37.5], [120.0, 35.0], [118.0, 32.0], [111.0, 31.5], [106.0, 33.0]]),
@@ -190,6 +209,15 @@ REGIONEN = [
     ('rom', 'Rom und Latium mit Veji', -396, -338, LATIUM.union(VEJI)),
     ('rom', 'Rom nach dem Latinerkrieg: Latium und Kampanien', -338, -304, LATIUM.union(VEJI).union(KAMPANIEN)),
     ('rom', 'Rom nach dem Zweiten Samnitenkrieg (Mittelitalien)', -304, -300, MITTELITALIEN),
+    # Hethiter und Neuassyrer in Stufen (Van De Mieroop 2016); am Ende, damit die ids der Flächen davor gleich bleiben
+    ('hethiter', 'Hethiterreich: Kerngebiet im Halysbogen (Altes und Mittleres Reich)', -1650, -1400, HATTI),
+    ('hethiter', 'Hethiterreich mit Kizzuwatna (Kilikien)', -1400, -1318, HATTI.union(KIZZUWATNA)),
+    ('mesopotamien', 'Neuassyrisches Reich: Kernland am Tigris', -911, -856, ASSYRIEN_911),
+    ('mesopotamien', 'Neuassyrisches Reich bis zum Euphrat', -856, -745, ASSYRIEN_856),
+    ('mesopotamien', 'Neuassyrisches Reich mit Syrien und Babylonien (Tiglat-Pileser III.)', -745, -722, ASSYRIEN_745),
+    ('mesopotamien', 'Rest-Assyrien um Harran', -612, -609, HARRAN),
+    ('mesopotamien', 'Babylonien unter Nabopolassar', -626, -612, BABYLONIEN_626),
+    ('mesopotamien', 'Neuassyrisches Reich ohne Babylonien (Niedergang)', -626, -612, ASSYRIEN_626),
 ]
 GK = 'Grundkurs „Alte Geschichte“, Skript FSU Jena, WS 2022/23, S. %s'
 EREIGNISSE = [
@@ -208,10 +236,16 @@ EREIGNISSE = [
     ('mesopotamien', -1595, 'um 1595 v. Chr.', 'Hethiter plündern Babylon', 'Der Hethiterkönig Muršili I. erobert Babylon. Danach herrschen die Kassiten über Babylonien – über 400 Jahre lang.'),
     ('mesopotamien', -1365, 'um 1365 v. Chr.', 'Assyrien wird Großmacht', 'Unter Aššur-uballiṭ I. steigt Assyrien zur Großmacht auf und schreibt Briefe an den Pharao (Amarna-Briefe).'),
     ('mesopotamien', -911, 'um 911 v. Chr.', 'Neuassyrisches Reich', 'Mit jährlichen Feldzügen beginnen die assyrischen Könige, ein Großreich aufzubauen.'),
-    ('mesopotamien', -745, 'um 745 v. Chr.', 'Tiglat-Pileser III.', 'Er schafft ein stehendes Heer und siedelt unterworfene Völker um. Assyrien wird zum größten Reich seiner Zeit.'),
+    ('mesopotamien', -856, '856 v. Chr.', 'Assyrien erreicht den Euphrat', 'Salmanassar III. erobert Til Barsip am Euphrat und macht es zur assyrischen Festung. Westlich davon fordert er nur Tribut.'),
+    ('mesopotamien', -745, 'um 745 v. Chr.', 'Tiglat-Pileser III.', 'Er schafft ein stehendes Heer und siedelt unterworfene Völker um. Nordsyrien, Damaskus (732) und Babylonien (729) werden assyrisch; Assyrien wird zum größten Reich seiner Zeit.'),
+    ('mesopotamien', -722, '722 v. Chr.', 'Fall Samarias', 'Assyrien erobert Samaria, die Hauptstadt des Königreichs Israel, und verschleppt Teile der Bevölkerung. Juda bleibt als tributpflichtiger Staat bestehen.'),
     ('mesopotamien', -705, 'um 705 v. Chr.', 'Sanherib baut Ninive aus', 'Ninive wird prächtige Hauptstadt mit Palästen und Wasserleitungen. 701 v. Chr. belagert Sanherib Jerusalem.'),
+    ('mesopotamien', -671, '671 v. Chr.', 'Asarhaddon erobert Memphis', 'Assyrien vertreibt die kuschitischen Pharaonen aus Unterägypten. Die Herrschaft über Ägypten bleibt umkämpft und kurz: 664/663 plündert Assurbanipal Theben, um 656 v. Chr. macht sich Psammetich I. von Saïs unabhängig.'),
     ('mesopotamien', -668, 'um 668 v. Chr.', 'Assurbanipal und seine Bibliothek', 'In Ninive lässt Assurbanipal Tausende Keilschrifttafeln sammeln – darunter das Gilgamesch-Epos.'),
+    ('mesopotamien', -647, 'um 647 v. Chr.', 'Zerstörung von Susa', 'Assurbanipal zerstört Susa, die Hauptstadt von Elam. Das genaue Jahr ist umstritten (646 oder 647 v. Chr.).'),
+    ('mesopotamien', -626, '626 v. Chr.', 'Nabopolassar in Babylon', 'Nabopolassar wird König von Babylon und kämpft Babylonien von Assyrien frei.'),
     ('mesopotamien', -612, '612 v. Chr.', 'Fall Ninives', 'Babylonier und Meder zerstören die assyrische Hauptstadt Ninive.'),
+    ('mesopotamien', -609, '610/609 v. Chr.', 'Ende Assyriens bei Harran', 'Der letzte assyrische König Aššur-uballiṭ II. verliert Harran; das Neuassyrische Reich ist untergegangen.'),
     ('mesopotamien', -605, 'um 605 v. Chr.', 'Nebukadnezar II.', 'Babylon wird prächtig ausgebaut: Ischtar-Tor, Prozessionsstraße und der Tempelturm Etemenanki.'),
     ('mesopotamien', -587, 'um 587 v. Chr.', 'Zerstörung Jerusalems', 'Nebukadnezar erobert Jerusalem; ein Teil der Bevölkerung wird nach Babylon verschleppt (Babylonisches Exil). Das genaue Jahr – 587 oder 586 – ist umstritten.'),
     # --- Ägypten ---
@@ -303,6 +337,9 @@ EREIGNISSE = [
     ('indus', -2600, 'um 2600 v. Chr.', 'Städte am Indus', 'Harappa und Mohenjo-Daro wachsen zu großen, planmäßig angelegten Städten.'),
     ('indus', -1900, 'um 1900 v. Chr.', 'Niedergang', 'Die großen Städte werden nach und nach aufgegeben; die Gründe sind umstritten.'),
     ('hethiter', -1650, 'um 1650 v. Chr.', 'Hattuša wird Hauptstadt', 'Das Hethiterreich in Anatolien entsteht.'),
+    ('hethiter', -1400, 'um 1400 v. Chr.', 'Kizzuwatna wird hethitisch', 'Unter Tudḫaliya I. kommt Kizzuwatna (die Ebene von Kilikien) zum Hethiterreich. Danach gerät das Reich in eine schwere Krise; Feinde dringen bis Hattuša vor.'),
+    ('hethiter', -1344, 'um 1344 v. Chr.', 'Šuppiluliuma I. erobert Nordsyrien', 'Der König besiegt Mitanni und macht Karkemiš und Aleppo zu Sitzen hethitischer Vizekönige. Die Datierung schwankt in der Forschung um einige Jahre.'),
+    ('hethiter', -1318, 'um 1318 v. Chr.', 'Muršili II. unterwirft Arzawa', 'Das Reich Arzawa im Westen Kleinasiens wird in hethitische Vasallenstaaten aufgeteilt. Das Hethiterreich hat damit seine größte Ausdehnung.'),
     ('hethiter', -1259, 'um 1259 v. Chr.', 'Friedensvertrag mit Ägypten', 'Nach der Schlacht bei Kadesch schließen Hethiter und Ägypter einen der ältesten erhaltenen Friedensverträge.'),
     ('shang', -1600, 'um 1600 v. Chr.', 'Shang-Dynastie', 'Erste durch Funde belegte Dynastie Chinas; Orakelknochen tragen frühe Schriftzeichen.'),
     ('shang', -1046, 'um 1046 v. Chr.', 'Die Zhou stürzen die Shang', 'Die Zhou-Dynastie übernimmt die Herrschaft am Gelben Fluss.'),

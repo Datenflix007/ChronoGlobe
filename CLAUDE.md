@@ -36,6 +36,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
      - `python tests/test_weltbilder.py` (Weltbilder, Schriftrolle, Hülle auf dem Globus)
      - `python tests/test_editor.py`, `node tests/ki.test.js` und `node tools/check_beitraege.js` (Editor, KI-Assistent, Themenebenen, Beiträge)
      - `node tests/kolonialreiche.test.js` (Kolonialreiche und Staaten der Neuzeit, `build_kolonialreiche.py`, `build_neuzeit_staaten.py`)
+     - `python tests/test_buende_browser.py` (Bündnisse und ihre Glieder in der Nahansicht, `build_buende.py`; Reiche nach 1453 im freien Modus)
 3. **Neue Tafelbilder:**
    - Aus `tafelbilder/_vorlage/` anlegen und in `tafelbilder/index.json` eintragen.
    - Anleitung: `docs/TAFELBILD_ERSTELLEN.md`.

@@ -46,7 +46,7 @@ with sync_playwright() as p:
 
     # --- Landingpage und Session starten ---
     L = neu(); L.goto(URL + 'index.html?sync=lokal'); L.wait_for_timeout(800)
-    check('Landing: vier Bereiche', L.locator('.kachel').count() == 4)
+    check('Landing: fünf Bereiche (mit „Bekannte Welt“)', L.locator('.kachel').count() == 5)
     check('Landing: Galerie zeigt das Tafelbild', warte(L, "document.querySelectorAll('#galerie .karte').length >= 1"))
     check('Landing: Session-Bereich aktiv (lokal)', L.is_visible('#btnStarten'))
     L.click('#btnStarten'); warte(L, "document.querySelector('#nsCode').textContent.length >= 4")
