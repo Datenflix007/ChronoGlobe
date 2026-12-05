@@ -142,6 +142,8 @@ Erzeugt mit `build_fruehe_kulturen.py` → `data/fruehe_reiche.json`. Gebiete si
 | Delisch-Attischer Seebund | Kagan, Yale CLCV 205, Handout „The Athenian Empire“ | 478/7 Gründung, 460 Talente, Kasse auf Delos, Naxos um 470, Kasse 454/3 nach Athen, Kalliasfrieden 449 (umstritten), Dreißigjähriger Frieden 445, Schlangensäule mit 31 Städten |
 | Peloponnesischer Krieg | Thukydides (Übers. Crawley); Xenophon, Hellenika (Loeb 1918) | Sphakteria (Thuk. IV), Sizilien (VI–VII), Aigospotamoi (Hell. II 1), Königsfrieden, Leuktra |
 | Zweiter Attischer Seebund | Marshall, The Second Athenian Confederacy (1905) | 378/7 Gründung (Aristoteles-Dekret, Synhedrion), Bundesgenossenkrieg 357–355 |
+| Hethiter und Neuassyrer in Stufen (seit 04.12.2026) | Van De Mieroop, A History of the Ancient Near East (3. Aufl. 2016), mittlere Chronologie | Hethiter: Kerngebiet im Halysbogen um 1650, Kizzuwatna um 1400, Nordsyrien unter Šuppiluliuma I. um 1344, Arzawa unter Muršili II. um 1318. Assyrien: Kernland 911, Til Barsip 856, Tiglat-Pileser III. 745 (Damaskus 732, Babylonien 729), Samaria 722, Memphis 671, Susa um 647, Nabopolassar 626, Ninive 612, Harran 610/609. Ägypten (671–656), Juda und Arzawa-Vasallen: nur im Text bzw. als Teil der Großreichsfläche, Umrisse grob. Eckdaten aus dem Lehrbuchwissen übernommen, **Seitenzahlen nicht einzeln geprüft** |
+| Ebene „Seevölker und der Zusammenbruch um 1200 v. Chr.“ (`data/ebenen/seevoelker-um-1200.json`, seit 04.12.2026) | Breasted, Ancient Records III und IV (1906); Breasted, History of Egypt (1905), S. 464–480; Knapp/Manning, AJA 120 (2016); Cline, 1177 B.C. (2014) | Nur belegte Orte, keine Wanderwege: Merenptah 5. Jahr (um 1208), Ramses III. 8. Jahr (um 1177, umstritten), Ugarit und Emar (um 1185), Hattuša, Pylos, Mykene, Enkomi, die fünf Philisterstädte (Beginn umstritten). Verursacher der Zerstörungen meist unbekannt. Cline 2014 nach Kenntnisstand, **Seitenzahlen nicht einzeln geprüft** |
 
 Nicht abrufbar waren am 25.11.2026 (Server lieferte HTML statt PDF): ISAC OIP 8 und SAOC 12, Murnane (Medinet Habu), Brown-Reader, UMass- und Utah-Vorlesungen, OAPEN (Knodell). Sie sind nicht eingeflossen.
 
@@ -206,7 +208,21 @@ Ergänzt am 03.12.2026 (Issue #10, „Islamische Expansion“):
 
 - **Nur angedeutet:** heutige Grenzen, gerundete Eckdaten (Eroberung, Unabhängigkeit, Staatsgründung); Großreiche als Summe heutiger Staaten. Umstrittene Staatlichkeit (Palästina, Westsahara, Somaliland, Kosovo, Nordzypern) ohne eigene Phase; Taiwan mit Hinweis.
 - **Datumsgrenze:** Flächen über ±180° (Russland, Fidschi) werden an der Linie geteilt. `node tests/kolonialreiche.test.js` prüft, dass keine Fläche „umgedreht“ ist.
-- Bisher nur auf der Startseite genutzt, nicht im freien Modus.
+- **Freier Modus (seit 04.12.2026):** Dasselbe Skript schreibt `data/neuzeit_reiche.json` im Format der Kolonialreiche (je Staat und Phase eine Fläche, deutsche Namen). Vorher endeten im freien Modus 1453 fast alle Reiche Europas und Asiens; bis heute waren nur die Kolonialreiche zu sehen. Osmanen, HRR, Mamluken (Ägypten und Syrien 1453–1516/17) und Britische Krone laufen in ihrer bisherigen Spur weiter, eigenständige Staaten bilden eine gemeinsame Spur.
+- **Grob zugeschnitten (nur App):** Mit heutigen Grenzen wären vier Großreiche zu Beginn viel zu groß. Russland: Moskau 1453, Nowgorod 1478, Kasan/Astrachan 1552, Sibirien ab 1582, ganz ab 1639. China: Ming ohne Tibet, Xinjiang, Mongolei und Mandschurei bis 1644, Qing ohne Xinjiang bis 1759. Mogulreich: Hindustan 1526, Bengalen 1576, bis zum Dekkan ab 1600. Osmanen in Anatolien: Osten erst ab 1515. Grenzen als gerade Linien, Eckdaten gerundet.
+- USA erst ab 1783 (Frieden von Paris); vorher zeigt `data/kolonialreiche.json` die Dreizehn Kolonien.
+
+## Bündnisse und ihre Glieder: `build_buende.py` → `data/buende.json` (seit 04.12.2026)
+
+Weit herausgezoomt erscheint ein Bündnis als eine Fläche, nah herangezoomt (ab der Zoomstufe der Provinzorte) ersetzt die App sie durch ihre Glieder. Läuft nach `build_grenzen.py`; die groben Umrisse werden mit der bereinigten Bundesfläche geschnitten, der Rest wird zum Glied „weitere Gebiete“.
+
+| Bund | Glieder | Quelle |
+|---|---|---|
+| Peloponnesischer Bund (550–371 v. Chr.) | Sparta mit Messenien, Elis, Korinth, Sikyon und Phleius, Arkadien, Achaia und weitere | Thukydides I und V; Kagan, Yale CLCV 205. Wechsel (Elis 420–400, Mantineia 420–418) nur im Text |
+| Delisch-Attischer Seebund (443/2–404 v. Chr.) | Attika und die Tributbezirke: hellespontisch, thrakisch, ionisch, karisch (438/7 mit dem ionischen vereint), Inseln | Meiggs, The Athenian Empire (1972). Vor 443/2 ohne Einteilung |
+| Heiliges Römisches Reich (919–1180) | Sachsen, Franken, Lothringen (ab 925), Schwaben, Bayern, Kärnten (ab 976), Österreich (ab 1156), Böhmen, Reichsitalien (ab 962), Burgund (ab 1032) | Keller/Althoff, Gebhardt Bd. 3 (2008). Nach 1180 ohne Gliederung |
+
+Umrisse grob; **Seitenzahlen nicht einzeln geprüft**. Test: `python tests/test_buende_browser.py`.
 
 ## Grenzen bereinigen: `build_grenzen.py` (seit 25.11.2026)
 

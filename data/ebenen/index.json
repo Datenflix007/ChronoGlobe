@@ -38,6 +38,15 @@
       "kurz": "Gipfelheiligtümer, Orakel, Festspielorte und Tempel von Kreta bis Athen"
     },
     {
+      "id": "seevoelker-um-1200",
+      "name": "Seevölker und der Zusammenbruch um 1200 v. Chr.",
+      "farbe": "#ff8a5c",
+      "datei": "data/ebenen/seevoelker-um-1200.json",
+      "von": -1208,
+      "bis": -1000,
+      "kurz": "Merenptah und Ramses III. gegen die „Völker des Meeres“, zerstörte Paläste von Pylos bis Ugarit, die Städte der Philister"
+    },
+    {
       "id": "griechische-poleis",
       "name": "Griechische Poleis (alle Stadtstaaten)",
       "farbe": "#7fd1ff",

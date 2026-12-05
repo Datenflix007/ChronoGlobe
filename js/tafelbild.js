@@ -33,7 +33,9 @@
       'seldsch', 'aeg_ma', 'hrr', 'frankreich', 'england', 'rus', 'bulgarien', 'ungarn', 'polen', 'indien_ma',
       'awaren', 'lothar', 'italien_ma', 'kirchenstaat', 'sizilien_ma', 'serbien', 'litauen', 'orden',
       // Kolonialreiche (data/kolonialreiche.json): Frühe Neuzeit und Moderne
-      'spanien_kol', 'portugal_kol', 'niederlande_kol', 'britisch_kol', 'frankreich_kol', 'belgien_kol', 'deutsch_kol', 'italien_kol', 'usa_kol', 'japan_kol'] },
+      'spanien_kol', 'portugal_kol', 'niederlande_kol', 'britisch_kol', 'frankreich_kol', 'belgien_kol', 'deutsch_kol', 'italien_kol', 'usa_kol', 'japan_kol',
+      // Staaten und Großreiche nach 1453 (data/neuzeit_reiche.json): sonst sind Europa und Asien nach dem Mittelalter leer
+      'russland', 'china', 'mogul', 'persien', 'habsburg', 'polen_litauen', 'schweden', 'daenemark', 'italien_staaten', 'jugoslawien', 'staaten'] },
     ebenen: { verfuegbar: 'alle' },
     fokuspunkte: [
       { id: 'rom', name: 'Mittelmeer', knopf: '→ Mittelmeer', lat: 41.5, lng: 14, alt: 1.0 },
