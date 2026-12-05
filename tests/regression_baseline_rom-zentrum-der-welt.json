@@ -131,7 +131,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -271,7 +274,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -411,7 +417,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -552,7 +561,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": []
   }
@@ -689,7 +701,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -832,7 +847,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -972,7 +990,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -1112,7 +1133,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -1252,7 +1276,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -1392,7 +1419,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -1532,7 +1562,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -1672,7 +1705,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -1812,7 +1848,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -1952,7 +1991,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -2092,7 +2134,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -2232,7 +2277,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -2372,7 +2420,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -2512,7 +2563,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -2652,7 +2706,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -2792,7 +2849,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -2932,7 +2992,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -3072,7 +3135,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -3212,7 +3278,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -3352,7 +3421,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -3492,7 +3564,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -3632,7 +3707,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -3772,7 +3850,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -3912,7 +3993,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -4052,7 +4136,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -4192,7 +4279,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -4332,7 +4422,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -4472,7 +4565,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -4612,7 +4708,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -4755,7 +4854,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -4898,7 +5000,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -4975,7 +5080,7 @@
    "tinfo": null,
    "rolle": {
     "tab": "true",
-    "kopf": "Stunde 1+2: Vom Stadtstaat zum Weltreich"
+    "kopf": "Aufgabe 1 · Vom Dorf zum Weltreich"
    },
    "waren": null,
    "modal": false,
@@ -5041,7 +5146,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -5181,7 +5289,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -5321,7 +5432,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -5477,7 +5591,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -5617,7 +5734,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",
@@ -5767,7 +5887,10 @@
     "netz:tang=false",
     "netz:viatariq=false",
     "netz:thurayya=false",
-    "netz:mongolen=false"
+    "netz:mongolen=false",
+    "netz:kabel=false",
+    "netz:satelliten=false",
+    "netz:rechenzentren=false"
    ],
    "karten": [
     "Römisches Reich",

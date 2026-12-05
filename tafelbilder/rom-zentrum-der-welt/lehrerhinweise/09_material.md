@@ -8,6 +8,7 @@
 | ChronoGlobe (Anleitung im Reiter Freigabe-Drehbuch) | – | gesamte Stunde | Schriftrollen der sieben Reiche prüfen, Freigabe-Drehbuch mit zwei Geräten testen |
 | Lehrerrechner mit Beamer | 1 | gesamte Stunde | Startseite von ChronoGlobe geöffnet |
 | Tablets | Klassensatz + 2 | ab Anmeldung | geladen, QR-Scanner getestet |
+| Kopfhörer (optional) | je Gruppe 1–2 | Erarbeitung | für die Hörproben in den Schriftrollen (Han, Gupta, Xiongnu, Rom-Bonus); ohne Kopfhörer Ton leise stellen |
 | **Druckmaterial** | | | |
 | M1 Arbeitsblatt mit Exit-Ticket | Klassensatz + 2 | Einstieg bis Urteil | doppelseitig |
 | M2 Vergleichsmatrix (Lösung) | 1 + Klassensatz | Sicherungscheck, Ende | A4 quer, ein Exemplar als Kontrollstreifen zerschneiden |

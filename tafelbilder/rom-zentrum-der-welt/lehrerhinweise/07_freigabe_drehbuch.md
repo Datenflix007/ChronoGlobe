@@ -53,7 +53,7 @@ L = Lehreransicht (die SuS folgen), **S** = selbst bedienen.
 
 - **„Geöffnete Fenster mitsenden“** einschalten.
 - Auf die Fläche des Römischen Reiches klicken (oder „Schriftrolle öffnen“ in der Infokarte), Reiter **„Wiederholung“**.
-- Recht **„Reiche anklicken (Schriftrolle)“** auf **selbst bedienen**. 3-Minuten-Countdown.
+- Recht **„Reiche anklicken (Schriftrolle)“** auf **selbst bedienen**. 3-Minuten-Countdown. Jede Aufgabe hat ein Bild oder einen kurzen Quellensatz als Einstieg; die Hörprobe in Aufgabe 5 ist ein Bonus für schnelle Tandems.
 - Danach das Recht zurück auf **Lehreransicht** und **„Alle zurück zu meiner Ansicht“**. Schriftrolle schließen (Esc oder „Zurück zum Globus“).
 
 ### 15–24 min: Kriterien, Irritation, Arbeitsauftrag
@@ -69,6 +69,7 @@ L = Lehreransicht (die SuS folgen), **S** = selbst bedienen.
 - Für alle einblenden: alle Reiche, Ebene **„Handel“** mit **Land- und Seewegen** sowie **„Gesandtschaften“**.
 - Reihum zu den Gruppen gehen. Lenken mehrere Gruppen ab: alle Rechte kurz auf „Lehreransicht“ und „Alle zurück zu meiner Ansicht“.
 - „Fokus für alle“ (Rom, China/Han, Eurasien) wirkt auch jetzt.
+- Die Schriftrollen enthalten Bilder, Quellenauszüge und kurze Hörproben (höchstens 1 Minute). Die Einleitung jeder Rolle sagt den Gruppen, wer welche Vignette übernimmt (2 Herrscher, 4 Ende, 5 Glaube und Mitte der Welt, 1 für alle zur Karte, 3 als Profi-Aufgabe). Hörproben nur mit Kopfhörern oder leise.
 
 ### 50–54 min: Sicherungscheck
 

@@ -3,13 +3,22 @@
 ## Quellen
 
 - Augustus: *Res gestae. Tatenbericht. Lateinisch, griechisch und deutsch.* Hrsg. und übers. von Marion Giebel. Stuttgart 1975.
+- *Corpus Inscriptionum Latinarum* XV: *Inscriptiones urbis Romae Latinae. Instrumentum domesticum.* Hrsg. von Heinrich Dressel. Berlin 1891–1899, Nr. 7194 (Halsband des Zoninus).
 - Casson, Lionel: *The Periplus Maris Erythraei. Text with Introduction, Translation, and Commentary.* Princeton 1989.
 - Faxian: *A Record of Buddhistic Kingdoms. Being an Account by the Chinese Monk Fâ-Hien of His Travels in India and Ceylon (A.D. 399–414).* Übers. von James Legge. Oxford 1886.
+- Fan Ye: *Hou Hanshu* [Geschichte der Späteren Han], Kap. 88 (Bericht über die Westgebiete). Chinesischer Text nach Wikisource (zh.wikisource.org, „後漢書/卷88“); Übersetzung: Hill, Jade Gate.
 - Fleet, John Faithfull: *Inscriptions of the Early Gupta Kings and Their Successors.* Corpus Inscriptionum Indicarum 3. Calcutta 1888.
+- Hieronymus: *Epistulae*. Hrsg. von Isidor Hilberg. Bd. 3 (CSEL 56). Wien/Leipzig 1918, Brief 127. Englisch: *The Principal Works of St. Jerome.* Übers. von W. H. Fremantle (NPNF, 2. Reihe, Bd. 6). New York 1893.
 - Hill, John E.: *Through the Jade Gate to Rome. A Study of the Silk Routes during the Later Han Dynasty, 1st to 2nd Centuries CE. An Annotated Translation of the Chronicle on the „Western Regions“ in the Hou Hanshu.* Charleston 2009.
+- Iustinus: *Epitoma historiarum Philippicarum Pompei Trogi.* Hrsg. von Otto Seel. Stuttgart 1972, Buch 41.
 - Lüders, Heinrich: The Inscription of Ara. In: *The Indian Antiquary* 42 (1913), S. 132–137.
 - Plinius der Ältere: *Naturkunde. Lateinisch–deutsch. Buch XII/XIII: Botanik. Bäume.* Hg. v. Roderich König/Gerhard Winkler. München 1977.
+- Šāpūr I.: Inschrift an der Kaʿba-ye Zartošt (ŠKZ). Edition: Huyse, Philip: *Die dreisprachige Inschrift Šābuhrs I. an der Kaʿba-i Zardušt (ŠKZ).* 2 Bde. London 1999. Englische Übersetzung nach: Sasanika, „Šāpūr I’s Inscription at Kaʿba-ye Zartošt (ŠKZ)“, sites.uci.edu/sasanika.
+- Schoff, Wilfred H. (Übers.): *The Periplus of the Erythraean Sea. Travel and Trade in the Indian Ocean by a Merchant of the First Century.* New York 1912.
+- Seikilos-Inschrift: Grabstele mit Lied und Notenzeichen, Kleinasien (Nationalmuseum Kopenhagen).
 - Sima Qian: *Records of the Grand Historian. Han Dynasty II.* Übers. von Burton Watson. 2. Aufl. New York 1993.
+- Sima Qian: *Shiji* [Aufzeichnungen des Historikers], Kap. 110 (Bericht über die Xiongnu). Chinesischer Text nach Wikisource (zh.wikisource.org, „史記 (維基文庫點校本)/卷110“).
+- Tacitus: *Germania. Lateinisch/Deutsch.* Übers. von Manfred Fuhrmann. Stuttgart 1972.
 - Theophylaktos Simokates: *The History of Theophylact Simocatta. An English Translation with Introduction and Notes.* Übers. von Michael und Mary Whitby. Oxford 1986.
 - Vergil: *Aeneis. Lateinisch/Deutsch.* Übers. von Edith und Gerhard Binder. Stuttgart 2008.
 
@@ -55,6 +64,13 @@
 - Schwabe, Astrid/Gundermann, Christine: Medien. In: Barricelli/Lücke (Hg.): *Handbuch Praxis des Geschichtsunterrichts.* 2. Aufl. Frankfurt am Main 2026, S. 370–380.
 - Sieberkrob, Matthias/Wickner, Mareike-Cathrine: Sprachbildung im Geschichtsunterricht. In: Barricelli/Lücke (Hg.): *Handbuch Praxis des Geschichtsunterrichts.* 2. Aufl. Frankfurt am Main 2026, S. 463–478.
 - Thapar, Romila: *Early India. From the Origins to AD 1300.* Berkeley/Los Angeles 2003.
+- Trimble, Jennifer: The Zoninus Collar and the Archaeology of Roman Slavery. In: *American Journal of Archaeology* 120 (2016), H. 3, S. 447–472 [Endseite prüfen].
 - Twitchett, Denis/Loewe, Michael (Hg.): *The Cambridge History of China.* Bd. 1. Cambridge 1986.
+- UNESCO: *Guqin and its Music.* Immaterielles Kulturerbe der Menschheit, ich.unesco.org (2003 ausgerufen, 2008 eingetragen).
 - Wiesehöfer, Josef: *Das antike Persien. Von 550 v. Chr. bis 650 n. Chr.* München/Zürich 1994.
 - Winter, Engelbert/Dignas, Beate: *Rom und das Perserreich. Zwei Weltmächte zwischen Konfrontation und Koexistenz.* Berlin 2001.
+- Yatsenko, Sergey A.: Yuezhi on Bactrian Embroidery from Textiles Found at Noyon uul, Mongolia. In: *The Silk Road* 10 (2012) [Seiten prüfen].
+
+## Bilder und Tonaufnahmen
+
+Nachweise und Lizenzen aller Bilder und Hörproben in den Schriftrollen: `media/LIZENZEN.md` im Ordner dieses Tafelbilds (alle aus Wikimedia Commons, frei lizenziert oder gemeinfrei).
