@@ -143,7 +143,12 @@
   "daten": {
     "vignetten": {
       "datei": "vignetten.json",
-      "art": "ersetzen"
+      "art": "ersetzen",
+      "sprachen": {
+        "en": "vignetten.en.json",
+        "fr": "vignetten.fr.json",
+        "fa": "vignetten.fa.json"
+      }
     }
   }
 }

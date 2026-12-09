@@ -145,6 +145,19 @@ for tid in ids:
         if not os.path.isfile(dp): F(tid, 'Datendatei fehlt: %s' % dd['datei']); continue
         try: lade(dp)
         except Exception as ex: F(tid, 'Datendatei %s ist kein gültiges JSON: %s' % (dd['datei'], ex))
+        # Übersetzungen (nur Schriftrollen): {"en": "vignetten.en.json", …}, Sprachen wie in data/sprache.json
+        sp = dd.get('sprachen')
+        if sp is not None:
+            if key != 'vignetten' or not isinstance(sp, dict): F(tid, 'daten.%s.sprachen: nur bei vignetten, als {sprache: datei}' % key); continue
+            for code, datei in sp.items():
+                if code not in ('en', 'fr', 'fa'): F(tid, 'daten.vignetten.sprachen: unbekannte Sprache „%s“ (erlaubt: en, fr, fa)' % code); continue
+                up = os.path.join(ordner, datei or '')
+                if not datei or not os.path.isfile(up): F(tid, 'Übersetzung fehlt: %s' % datei); continue
+                try:
+                    u = lade(up)
+                    for r in (u.get('reiche') or {}):
+                        if r not in (lade(dp).get('reiche') or {}): W(tid, '%s: Reich „%s“ gibt es in %s nicht' % (datei, r, dd['datei']))
+                except Exception as ex: F(tid, 'Übersetzung %s ist kein gültiges JSON: %s' % (datei, ex))
 
 for w in warnungen: print('WARNUNG ' + w)
 for f in fehler: print('FEHLER  ' + f)

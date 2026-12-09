@@ -1,0 +1,963 @@
+{
+  "_hinweis": "Übersetzung (en) der Schriftrollen „Römisches Reich“ und „Am Limes“. Grundlage: vignetten.json. Belege (quellen, nachweis) bleiben deutsch.",
+  "sprache": "en",
+  "reiche": {
+    "rom": {
+      "name": "Roman Empire",
+      "schriftrolle": true,
+      "modus": "wiederholung",
+      "titel": "",
+      "einleitung": "**Quick round: Rome in five stations.** Over the last lessons you travelled through the history of Rome, from its founding to the end of the Western Empire. Now you go over the route once more at top speed: each station stands for one lesson of our unit.\n\nSolve the tasks in pairs. How many stations can you manage in three minutes?\n\nHint: First look closely at the picture or the source. You can tap the red numbers in the picture.",
+      "vignetten": [
+        {
+          "id": "rom-1",
+          "titel": "Station 1 · How it all began",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Station 1: How it all began.** Do you remember our first lesson? The Romans told a story about the beginning of their city: the **legend of Romulus and Remus**.\n\nA legend is a very old story. Sometimes it has a true core, but much of it is made up. Nobody knows whether Romulus and Remus really existed."
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_woelfin.jpg",
+              "alt": "Bronze figure of a she-wolf with two little boys sitting under her",
+              "titel": "The she-wolf with the twins",
+              "markierungen": [
+                {
+                  "x": 13,
+                  "y": 26,
+                  "kurz": "She-wolf",
+                  "text": "The **she-wolf**: she found the twins on the bank of the Tiber and fed them with her milk."
+                },
+                {
+                  "x": 58,
+                  "y": 62,
+                  "kurz": "Romulus and Remus",
+                  "text": "The twins **Romulus and Remus**. As babies they were supposed to die in the river. Romulus is said to have founded the city of Rome later."
+                }
+              ],
+              "unterschrift": "Bronze figure in the Capitoline Museums, Rome.",
+              "lizenz": "Foto: Wilfredo Rodríguez, Wikimedia Commons, CC0."
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Look closely!",
+              "aufgaben": [
+                {
+                  "text": "The Romans said their founder had been raised by a she-wolf. Why a she-wolf of all animals? What did they want to say about themselves?",
+                  "hilfe": "A she-wolf is strong and wild and protects her young. How did the Romans probably like to see themselves?"
+                }
+              ]
+            },
+            {
+              "typ": "text",
+              "text": "What is certain: over many centuries a small settlement on the Tiber became a world empire. How did that happen, step by step?"
+            },
+            {
+              "typ": "reihenfolge",
+              "frage": "Put the steps from village to world empire in the right order.",
+              "oben": "earlier",
+              "unten": "later",
+              "elemente": [
+                {
+                  "text": "Romulus founds the city of Rome. That is what the legend says.",
+                  "zusatz": "753 BC"
+                },
+                {
+                  "text": "Rome fights against Carthage. Hannibal crosses the Alps with elephants, but in the end Rome wins.",
+                  "zusatz": "218–146 BC"
+                },
+                {
+                  "text": "Augustus becomes the first emperor.",
+                  "zusatz": "27 BC"
+                },
+                {
+                  "text": "The empire is bigger than ever: from the Atlantic to the Euphrates.",
+                  "zusatz": "AD 117"
+                }
+              ],
+              "tipp": "Here are the years, but mixed up: **27 BC · AD 117 · 753 BC · 218 BC** First put the numbers in order. For “BC” the rule is: the bigger the number, the earlier it was.",
+              "feedback": {
+                "richtig": "That is exactly how Rome grew!",
+                "falsch": "Pay attention to BC and AD."
+              },
+              "erklaerung": "The small city first became the strongest power in Italy. After the wars against Carthage, Rome ruled the Mediterranean. Under Emperor Trajan the empire was at its largest in AD 117.¹",
+              "zusatz_verdeckt": true
+            },
+            {
+              "typ": "details",
+              "titel": "Find out more: How old is the she-wolf?",
+              "text": "For a long time people thought the she-wolf was an Etruscan work of art from around 500 BC. Investigations have called this into question: it might only have been cast in the Middle Ages. This is **disputed**.²\n\nWhat is certain: the two boys were only added around AD 1500. So the picture shows how people imagined the legend much later."
+            },
+            {
+              "typ": "text",
+              "text": "*Rome has become huge. But who actually lived in this empire, and did everyone have the same rights? On to station 2.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Christ, Kaiserzeit.",
+            "Vgl. Kapitolinische Museen, Lupa Capitolina (Objektbeschreibung); zur Datierung umstritten."
+          ],
+          "source_ids": [
+            "christ2009"
+          ]
+        },
+        {
+          "id": "rom-2",
+          "titel": "Station 2 · Who lived in the empire?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Station 2: Who lived in the empire?** In the third lesson you saw that Roman society was like a staircase. At the top were senators and knights, at the very bottom the enslaved. An object found in Rome shows what life was like for them."
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_halsband.jpg",
+              "alt": "Metal ring with a square tag bearing Latin letters",
+              "titel": "A bronze collar",
+              "unterschrift": "An enslaved person had to wear a collar like this. It dates from the late Roman period (4th/5th century AD). Museo Nazionale Romano, Rome.",
+              "lizenz": "Foto: Mark Landon, Wikimedia Commons, CC BY 4.0.",
+              "markierungen": [
+                {
+                  "x": 50,
+                  "y": 10,
+                  "kurz": "Ring around the neck",
+                  "text": "A **metal ring**. It was put around the neck and could not simply be taken off.",
+                  "seite": "l"
+                },
+                {
+                  "x": 50,
+                  "y": 80,
+                  "kurz": "Tag with writing",
+                  "text": "A **tag** with a Latin inscription. Translated: “I have run away. Hold me! If you bring me back to my master Zoninus, you will get a gold coin.”¹",
+                  "seite": "r"
+                }
+              ]
+            },
+            {
+              "typ": "wahrfalsch",
+              "frage": "Who wore a collar like this? True or false?",
+              "aussagen": [
+                {
+                  "text": "All people in the Roman Empire had the same rights.",
+                  "richtig": false,
+                  "feedback": "Society was graded like a staircase. Not everyone had the same rights."
+                },
+                {
+                  "text": "Senators and knights were at the top of society.",
+                  "richtig": true
+                },
+                {
+                  "text": "Enslaved people were allowed to go wherever they wanted at any time.",
+                  "richtig": false,
+                  "feedback": "The collar shows the opposite: anyone who ran away was to be brought back."
+                },
+                {
+                  "text": "In Italy, enslaved people were a large part of the population.",
+                  "richtig": true,
+                  "feedback": "It is true: a great many enslaved people lived in Italy."
+                }
+              ],
+              "feedback": {
+                "richtig": "All correct!",
+                "falsch": "Think of the levels of Roman society."
+              },
+              "erklaerung": "At the top were senators and knights, then the Roman citizens. At the very bottom were the enslaved. They belonged to their masters like an object. Anyone who ran away was hunted and punished.²"
+            },
+            {
+              "typ": "details",
+              "titel": "Find out more: the inscription in Latin",
+              "text": "*Fugi. Tene me. Cum revocaveris me domino meo Zonino, accipis solidum.*\n\nA *solidus* was a gold coin of the late imperial period. The collar shows that slavery still existed even when the empire was already Christian.²"
+            },
+            {
+              "typ": "text",
+              "text": "*Many enslaved people were prisoners of war from beyond the borders. Who lived there? On to station 3.*"
+            }
+          ],
+          "quellen": [
+            "CIL XV 7194 [Übers. d. Verf.]; vgl. Trimble, Zoninus Collar.",
+            "Vgl. Woolf, Rome."
+          ],
+          "source_ids": [
+            "woolf2012"
+          ]
+        },
+        {
+          "id": "rom-3",
+          "titel": "Station 3 · Wall or marketplace?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Station 3: Who lived at the borders?** The fourth lesson was about the **Limes**, the Roman frontier running right through the area of present-day Germany. On the other side lived people whom the Romans called “Germani”. Was the Limes more of a wall or more of a marketplace?"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_saalburg.jpg",
+              "alt": "Stone gate with two towers and a wooden bridge in front of it",
+              "titel": "A gate in the Limes",
+              "unterschrift": "The main gate of the Roman fort Saalburg in the Taunus hills. The fort lay on the Limes.",
+              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0.",
+              "markierungen": [
+                {
+                  "x": 22,
+                  "y": 24,
+                  "kurz": "Tower",
+                  "text": "Two **towers**: from up there the guards could see far into the land."
+                },
+                {
+                  "x": 52,
+                  "y": 36,
+                  "kurz": "Battlements",
+                  "text": "**Battlements** on the wall: soldiers could take cover behind them."
+                },
+                {
+                  "x": 41,
+                  "y": 62,
+                  "kurz": "Gate",
+                  "text": "The **gate**: this is where traders and travellers entered the fort, but only under supervision."
+                },
+                {
+                  "x": 54,
+                  "y": 54,
+                  "kurz": "Statue of the emperor",
+                  "text": "A **statue** of Emperor Antoninus Pius. It was only put up around 1900."
+                },
+                {
+                  "x": 72,
+                  "y": 76,
+                  "kurz": "Bridge over the ditch",
+                  "text": "A **bridge** over the ditch in front of the wall."
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Find out more: Is the gate real?",
+              "text": "Not quite. Only the foundations of the Saalburg were left. Emperor Wilhelm II had the fort rebuilt around 1900, the way people imagined it at the time. So the photo shows a **reconstruction**.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "A Roman reports on the Hermunduri (around AD 98)",
+              "autor": "Tacitus, a Roman senator. In Rome he wrote a book about the lands beyond the Rhine and the Danube.",
+              "text": "The Hermunduri are loyal to the Romans. That is why they are the only ones who trade not just on the bank [of the Danube] but deep inside the country, in the most splendid city of the province of Raetia [probably Augsburg]. They cross everywhere and without a guard.",
+              "nachweis": "Tacitus, Germania 41,1.¹",
+              "woerter": [
+                {
+                  "wort": "Hermunduri",
+                  "erklaerung": "a group that lived north of the Danube, roughly in present-day Franconia and Thuringia"
+                },
+                {
+                  "wort": "Province of Raetia",
+                  "erklaerung": "Roman territory in present-day southern Germany and Switzerland"
+                }
+              ]
+            },
+            {
+              "typ": "mehrfach",
+              "frage": "Wall or marketplace? How did the Romans and the people beyond the Limes live with each other? Choose all correct answers.",
+              "antworten": [
+                {
+                  "text": "They waged war against each other.",
+                  "richtig": true
+                },
+                {
+                  "text": "They traded with each other.",
+                  "richtig": true
+                },
+                {
+                  "text": "They took over things and ideas from each other.",
+                  "richtig": true
+                },
+                {
+                  "text": "They had no contact at all. The Limes separated them completely.",
+                  "feedback": "Look at the gate and read the source: there was trade across the border."
+                }
+              ],
+              "tipp": "More than one answer is correct. Look at the gate: what does a border need a gate for?",
+              "feedback": {
+                "richtig": "Right: war, trade and exchange all existed side by side.",
+                "falsch": "Think of the lesson about the Limes."
+              },
+              "erklaerung": "The Romans fought their neighbours. But they also traded and learned from each other. The Limes was a border, but not the end of all contact."
+            },
+            {
+              "typ": "merke",
+              "titel": "More about the Limes",
+              "text": "On the globe, switch on “Frontier walls” and click on the Limes. A scroll of its own is waiting there: **“On the Limes”**."
+            },
+            {
+              "typ": "text",
+              "text": "*For centuries Rome held its borders. But then the empire got into trouble. On to station 4.*"
+            }
+          ],
+          "quellen": [
+            "Tac. Germ. 41,1 [Übers. d. Verf.].",
+            "Vgl. Schallmayer, Limes."
+          ],
+          "source_ids": [
+            "tacitus-germania",
+            "schallmayer2011"
+          ]
+        },
+        {
+          "id": "rom-4",
+          "titel": "Station 4 · How it ended",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Station 4: How it ended.** In the fifth lesson you saw that quarrels inside the empire and the migrations of peoples weakened it. Then in the year 410 something happened that deeply shocked many people: the city of Rome itself was captured and plundered. A man who lived far away wrote about it:"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Terrible news reaches Jerome in Bethlehem (letter from AD 412)",
+              "text": "My voice sticks in my throat, and sobs interrupt my words: the city is captured that captured the whole world.",
+              "nachweis": "Hieronymus, Brief 127,12.¹",
+              "autor": "Jerome, a Christian scholar. At that time he lived in Bethlehem, far away from Rome, and heard about the capture in a letter.",
+              "woerter": [
+                {
+                  "wort": "sobs",
+                  "erklaerung": "loud, jerky crying"
+                }
+              ]
+            },
+            {
+              "typ": "einfach",
+              "frage": "In which year did the Western Roman line of emperors end?",
+              "antworten": [
+                {
+                  "text": "AD 476",
+                  "richtig": true
+                },
+                {
+                  "text": "AD 410",
+                  "feedback": "In 410 the Visigoths captured the city of Rome (see source). But there were still emperors in the West until 476."
+                },
+                {
+                  "text": "AD 395",
+                  "feedback": "In 395 the empire was divided into West Rome and East Rome. The end of the Western Empire came later."
+                },
+                {
+                  "text": "AD 117",
+                  "feedback": "In AD 117 the empire was at its largest, not at its end."
+                }
+              ],
+              "tipp": "First the empire was divided, then Rome was plundered, and finally the line of emperors in the West ended.",
+              "feedback": {
+                "richtig": "Correct!",
+                "falsch": "Not yet."
+              },
+              "erklaerung": "Crises inside the empire and the migrations of peoples weakened it. In 395 it was divided. In 410 the Visigoths plundered the city of Rome. In AD 476 the Western Roman line of emperors ended. The Eastern Empire continued.²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Think about it!",
+              "aufgaben": [
+                {
+                  "text": "Jerome was not there. Even so, he is deeply shaken. Why was the news so terrible for him?",
+                  "hilfe": "Read the last part of the sentence again: what had Rome itself done before?"
+                }
+              ]
+            },
+            {
+              "typ": "text",
+              "text": "*The Western Empire fell. But did nothing at all remain of Rome? On to station 5.*"
+            }
+          ],
+          "quellen": [
+            "Hier. epist. 127,12 [Übers. d. Verf.].",
+            "Vgl. Demandt, Spätantike."
+          ],
+          "source_ids": [
+            "demandt2007"
+          ]
+        },
+        {
+          "id": "rom-5",
+          "titel": "Station 5 · What remained of Rome?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Station 5: What remained of Rome?** The sixth lesson was about Rome’s legacy. A religion that was banned at first became the religion of the whole empire and lives on today: **Christianity**."
+            },
+            {
+              "typ": "reihenfolge",
+              "frage": "From ban to state religion: put the cards in the right order.",
+              "oben": "earlier",
+              "unten": "later",
+              "elemente": [
+                {
+                  "text": "Christians are persecuted because they do not make sacrifices to the emperor.",
+                  "zusatz": "before AD 313"
+                },
+                {
+                  "text": "Christians may practise their faith openly.",
+                  "zusatz": "AD 313"
+                },
+                {
+                  "text": "Christianity becomes the state religion.",
+                  "zusatz": "AD 380"
+                },
+                {
+                  "text": "The empire is divided into West Rome and East Rome.",
+                  "zusatz": "AD 395"
+                }
+              ],
+              "tipp": "The years, mixed up: **380 · 313 · 395 AD** Persecution came first. First banned, then allowed, then the religion of the whole state.",
+              "feedback": {
+                "richtig": "Everything in the right order!",
+                "falsch": "Look at the years again."
+              },
+              "erklaerung": "In the 4th century Christianity was first allowed and then became the religion of the state. Christianity and many Roman traces are still a foundation of European culture today.¹",
+              "zusatz_verdeckt": true
+            },
+            {
+              "typ": "details",
+              "titel": "Find out more: What are the decisions called?",
+              "text": "In 313 the emperors Constantine and Licinius agreed in Milan to tolerate all religions (**Edict of Milan**). In 380 Emperor Theodosius issued the law *Cunctos populos*: all people in the empire were to adopt the Christian faith.¹"
+            },
+            {
+              "typ": "audio",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_seikilos.mp3",
+              "titel": "Bonus for fast teams: Listen!",
+              "unterschrift": "The Seikilos song is one of the oldest songs whose words and music have survived complete. It is written on a gravestone from Asia Minor, which belonged to the Roman Empire at the time. The Greek text translates as: “While you live, shine! Don’t grieve about anything! Life lasts only a short while, and time demands its end.”² Modern recording: this is how the song might have sounded.",
+              "lizenz": "Gesang: Marcus Harvey, Wikimedia Commons, CC BY-SA 2.5 (Ausschnitt)."
+            },
+            {
+              "typ": "merke",
+              "titel": "Done!",
+              "text": "You have travelled once through the history of Rome. The Romans themselves believed their empire was the whole world. But was Rome really the **centre of the world**? That is what you will find out now: at the same time there were other great empires."
+            }
+          ],
+          "quellen": [
+            "Vgl. Demandt, Spätantike.",
+            "Seikilos-Inschrift (Grabstele, Nationalmuseum Kopenhagen) [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "demandt2007"
+          ]
+        }
+      ]
+    },
+    "limes": {
+      "name": "On the Limes",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "On the Limes: a border between the Romans and … whom, actually?",
+      "einleitung": "**A border right across present-day Germany, more than 500 kilometres long.** On one side the Roman Empire. On the other side people whom the Romans called “Germani”. But who were they really? And who tells us about them?\n\nFollow the trail in five steps: first you look at the border (1) and at what was traded across it (2). Then you become source detectives: what does a Roman write about “the Germani” (3), and did they even exist (4)? Finally it is about war and peace (5).\n\nThe small numbers in the text (¹ ²) lead to the references below each vignette. The “Find out more” boxes are for everyone who wants to know more.",
+      "vignetten": [
+        {
+          "id": "limes-1",
+          "titel": "A border right across the land",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Around AD 100 the Romans began to strengthen their border in Germania. It ran from the Rhine near Koblenz to the Danube near Regensburg, right across the area of present-day Germany: about **550 kilometres**. Today we call this border the **Limes**.¹\n\nAlong the Limes stood almost **900 watchtowers** and about **60 forts**, that is, camps for soldiers, plus many small posts. In front of it the Romans built a wooden palisade, later in many places a rampart and a ditch, and in Raetia even a stone wall.¹"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_saalburg.jpg",
+              "alt": "Stone gate with two towers and a wooden bridge in front of it",
+              "titel": "The gate of the Saalburg",
+              "markierungen": [
+                {
+                  "x": 22,
+                  "y": 24,
+                  "kurz": "Tower",
+                  "text": "**Towers**: from up there the guards could see far into the land."
+                },
+                {
+                  "x": 52,
+                  "y": 36,
+                  "kurz": "Battlements",
+                  "text": "**Battlements** on the wall: soldiers could take cover behind them."
+                },
+                {
+                  "x": 41,
+                  "y": 62,
+                  "kurz": "Gate",
+                  "text": "The **gate**: this was the way in, but only under supervision."
+                },
+                {
+                  "x": 72,
+                  "y": 76,
+                  "kurz": "Bridge over the ditch",
+                  "text": "A **bridge** over the ditch."
+                }
+              ],
+              "unterschrift": "Roman fort Saalburg in the Taunus hills. About 500 soldiers lived here.²",
+              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0."
+            },
+            {
+              "typ": "details",
+              "titel": "Find out more: Is the gate real?",
+              "text": "Not quite. Only the foundations of the Saalburg were left. Emperor Wilhelm II had the fort rebuilt between 1897 and 1907, the way people imagined it at the time. The statue of the emperor in front of the gate is new too. The photo shows a **reconstruction**: an idea of what it might have looked like.²"
+            },
+            {
+              "typ": "einfach",
+              "frage": "What was the Limes mainly for?",
+              "antworten": [
+                {
+                  "text": "The Romans controlled who and what came across the border.",
+                  "richtig": true
+                },
+                {
+                  "text": "It was meant to stop large armies, like a castle wall.",
+                  "feedback": "A wooden palisade was far too weak for that. Only the soldiers in the forts helped against large attacks."
+                },
+                {
+                  "text": "Nobody was ever allowed to cross it.",
+                  "feedback": "Wrong! There were gates. Traders came across if they paid customs duty."
+                },
+                {
+                  "text": "It separated two countries that still exist today.",
+                  "feedback": "Germany did not exist then and would not for a long time."
+                }
+              ],
+              "tipp": "Look at the picture: what does a border need a gate for?",
+              "feedback": {
+                "richtig": "Exactly!",
+                "falsch": "Not yet."
+              },
+              "erklaerung": "The Limes was not a fortress wall. It was a **guarded border**: anyone who wanted to cross had to go through a gate, was checked and paid customs duty.¹"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "On the globe",
+              "aufgaben": [
+                "Set the timeline to AD 150 and switch on “Frontier walls”. Follow the Limes from the Rhine to the Danube.",
+                {
+                  "text": "Is your school’s town inside or outside the Roman Empire?",
+                  "hilfe": "Thuringia lay outside, far to the north of the border."
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Find out more: World Heritage",
+              "text": "The Upper Germanic-Raetian Limes has been a **UNESCO World Heritage Site** since 2005, together with Hadrian’s Wall in Britain. Today you often see only mounds in the forest, ditches and foundations.³"
+            },
+            {
+              "typ": "text",
+              "text": "*A border with gates? Then something must have gone back and forth. What? On to vignette 2.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schallmayer, Limes.",
+            "Vgl. Schallmayer, Limes; Saalburgmuseum.",
+            "Vgl. UNESCO, Frontiers of the Roman Empire."
+          ],
+          "source_ids": [
+            "schallmayer2011",
+            "unesco-roemergrenzen"
+          ]
+        },
+        {
+          "id": "limes-2",
+          "titel": "What went across the border?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "The Limes was not the end of the world. Traders with their goods came across the border. At the gate they paid **customs duty**.¹\n\nIn settlements beyond the border, archaeologists still find Roman things today: red tableware, glasses, bronze cauldrons and coins. In return the Romans bought what they hardly had themselves.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "A Roman reports on the Hermunduri (around AD 98)",
+              "autor": "Tacitus, a Roman senator. In Rome he wrote a book about the lands beyond the Rhine and the Danube. More about him in vignette 3.",
+              "text": "The Hermunduri are loyal to the Romans. That is why they are the only ones who trade not just on the bank [of the Danube] but deep inside the country, in the most splendid city of the province of Raetia [probably Augsburg]. They cross everywhere and without a guard.",
+              "nachweis": "Tacitus, Germania 41,1.³",
+              "woerter": [
+                {
+                  "wort": "Hermunduri",
+                  "erklaerung": "a group north of the Danube, roughly in present-day Franconia and Thuringia"
+                },
+                {
+                  "wort": "without a guard",
+                  "erklaerung": "Others were only allowed to come under supervision and only as far as certain markets."
+                }
+              ]
+            },
+            {
+              "typ": "sortieren",
+              "titel": "Traders at the gate",
+              "frage": "What did traders bring from the Roman Empire? What did the Romans buy from Germania, that is, from the area of present-day Germany? Sort.",
+              "kategorien": [
+                {
+                  "name": "from the Roman Empire",
+                  "elemente": [
+                    "Wine",
+                    "red tableware",
+                    "Glasses",
+                    "Coins",
+                    "Bronze jewellery"
+                  ]
+                },
+                {
+                  "name": "from Germania",
+                  "elemente": [
+                    "Amber",
+                    "Furs and leather",
+                    "Cattle",
+                    "Goose feathers",
+                    "blond hair for wigs"
+                  ]
+                }
+              ],
+              "tipp": "What grows in Italy, and what is more likely found in the forests and on the coasts in the north? Amber is found on the Baltic Sea.",
+              "feedback": {
+                "richtig": "Great, real border trade!",
+                "falsch": "Almost. Think: what were the Romans good at making?"
+              },
+              "erklaerung": "From the empire came things made by craftsmen in Roman workshops: tableware, glass, bronze and coins, plus wine. From the north came raw materials and animals. Roman poets even tell us that Roman women had wigs made from blond hair from Germania.⁴"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Think about it!",
+              "aufgaben": [
+                {
+                  "text": "Tacitus says the Hermunduri are “loyal”. Why are they of all people allowed into the empire without a guard?",
+                  "hilfe": "Someone loyal causes no trouble. What do both sides gain from trade?"
+                },
+                {
+                  "text": "“Wall or marketplace?” Make up your mind and give reasons using the picture and the source.",
+                  "stern": true
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Find out more: people as goods",
+              "text": "People were also sold across the border: prisoners from wars between the groups beyond the Limes came into the empire as enslaved people. Think of the lesson about slavery.²"
+            },
+            {
+              "typ": "text",
+              "text": "*Almost everything we can read about the people beyond the Limes was written down by Romans. Can we believe them? On to vignette 3.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schallmayer, Limes.",
+            "Vgl. Wolters, Die Römer in Germanien.",
+            "Tac. Germ. 41,1 [Übers. d. Verf.].",
+            "Ov. am. 1,14,45–46 (Haar aus Germanien); Plin. nat. 10,53–54 (Gänsefedern); vgl. Wolters, Die Römer in Germanien."
+          ],
+          "source_ids": [
+            "schallmayer2011",
+            "wolters-germanien",
+            "tacitus-germania",
+            "plinius"
+          ]
+        },
+        {
+          "id": "limes-3",
+          "titel": "A Roman writes about “the Germani”",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Almost everything we can **read** about the people in the area of present-day Germany in Roman times was written by **Romans**. The people there wrote (almost) nothing down themselves.¹\n\nThe best-known book is called **“Germania”**. The Roman Tacitus wrote it around AD 98. Read three short passages from it and check them like detectives: Who is writing? What does he really know? And what does he want?"
+            },
+            {
+              "typ": "quelle",
+              "titel": "What the people in Germania look like",
+              "einleitung": "The Romans called the land east of the Rhine and north of the Danube Germania, roughly the area of present-day Germany.",
+              "autor": "Tacitus (around AD 58–120), a senator in Rome. It is not known whether he himself was ever in Germania. He read older books and heard reports from soldiers and traders.²",
+              "text": "I myself believe that the peoples of Germania have never mixed with other peoples. That is why they all look the same, even though there are so many people: fierce blue eyes, reddish-blond hair, big bodies. But they are only strong for an attack.",
+              "nachweis": "Tacitus, Germania 4.³",
+              "woerter": [
+                {
+                  "wort": "mixed",
+                  "erklaerung": "here: had children with people from other peoples"
+                }
+              ]
+            },
+            {
+              "typ": "quelle",
+              "titel": "How the people in Germania live",
+              "text": "It is well known that the peoples of the Germani do not live in cities. … They live apart and scattered, wherever a spring, a field or a wood pleases them.",
+              "nachweis": "Tacitus, Germania 16.³"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Praise with an ulterior motive",
+              "text": "There, good customs count for more than good laws elsewhere.",
+              "nachweis": "Tacitus, Germania 19.³",
+              "woerter": [
+                {
+                  "wort": "customs",
+                  "erklaerung": "rules for behaving well that are not written down anywhere"
+                },
+                {
+                  "wort": "elsewhere",
+                  "erklaerung": "here Tacitus mainly means: in Rome"
+                }
+              ]
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Source detectives",
+              "aufgaben": [
+                {
+                  "text": "**Who** is writing, **when** and **where**?",
+                  "hilfe": "Read the box “Who is writing?”."
+                },
+                {
+                  "text": "Tacitus claims: they all look the same. Can that be true if there are “so many people”? What do you think?"
+                },
+                {
+                  "text": "By “elsewhere” Tacitus means Rome. What does he want to tell his Roman readers?",
+                  "hilfe": "He praises the foreigners in order to criticise the Romans: in Rome there are many laws, but do the Romans behave well?"
+                },
+                {
+                  "text": "Do you remember the Xiongnu? A historian of the Han wrote about them: “They have no cities with walls.” What do you notice?",
+                  "stern": true,
+                  "hilfe": "Both times a foreigner describes what the others lack. Who is writing about whom here?"
+                }
+              ]
+            },
+            {
+              "typ": "wahrfalsch",
+              "titel": "Can we believe Tacitus?",
+              "frage": "Check the statements about the “Germania”.",
+              "aussagen": [
+                {
+                  "text": "Tacitus certainly lived in Germania himself.",
+                  "richtig": false,
+                  "feedback": "We know nothing about that. He got his knowledge mainly from books and reports."
+                },
+                {
+                  "text": "Tacitus wrote for Romans, not for the people in Germania.",
+                  "richtig": true
+                },
+                {
+                  "text": "When Tacitus praises the foreigners, he sometimes wants to hold up a mirror to the Romans.",
+                  "richtig": true
+                },
+                {
+                  "text": "Because Tacitus was a famous Roman, everything he writes is true.",
+                  "richtig": false,
+                  "feedback": "Famous authors also write from their own point of view. Every source must be checked."
+                }
+              ],
+              "feedback": {
+                "richtig": "You are real source detectives!",
+                "falsch": "Read the box “Who is writing?” again."
+              },
+              "erklaerung": "The “Germania” is an important source. But it shows **a Roman’s view** of foreigners: an **outside view**. We hardly know how the people in Germania saw themselves."
+            },
+            {
+              "typ": "merke",
+              "titel": "Whose voice is missing?",
+              "text": "Almost only Romans report on the people beyond the Limes. The people themselves left us no books. Excavations tell us more: houses, graves, tools and jewellery."
+            },
+            {
+              "typ": "details",
+              "titel": "Find out more: Where did Tacitus get his knowledge?",
+              "text": "Tacitus mainly used older books, for example a work, now lost, by Pliny the Elder about the wars in Germania. In addition there were reports from officers and traders. Many researchers think the “Germania” also wanted to show the Romans what they themselves had lost, such as simplicity and loyalty.²"
+            },
+            {
+              "typ": "details",
+              "titel": "Find out more: A misused book",
+              "text": "The “Germania” was rediscovered in the 15th century. Later many people read it as if it described the “ancestors of the Germans”. Under National Socialism, the passage about the “unmixed people” in particular was used to divide people into “races” and to exclude them. This has nothing to do with what Tacitus wanted. That is exactly why it is important to check sources carefully.⁴"
+            },
+            {
+              "typ": "text",
+              "text": "*Tacitus always writes about “the Germani” as if they were one single people. Is that true? On to vignette 4.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Steuer, „Germanen“ aus Sicht der Archäologie.",
+            "Vgl. Pohl, Die Germanen.",
+            "Tac. Germ. 4; 16; 19 [Übers. d. Verf.].",
+            "Vgl. Krebs, Ein gefährliches Buch."
+          ],
+          "source_ids": [
+            "steuer2021",
+            "pohl2004",
+            "tacitus-germania",
+            "krebs2012"
+          ]
+        },
+        {
+          "id": "limes-4",
+          "titel": "Did “the Germani” even exist?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "In the area of present-day Germany there lived **many different groups** at that time: the Chatti in present-day Hesse, the Cherusci on the Weser, the Hermunduri roughly in present-day Thuringia and Franconia, the Frisians on the North Sea coast and many more. They spoke similar languages. But they had no common king, no common state and often no common goals either. Sometimes they even fought each other.¹\n\nThe name **“Germani”** is a **collective name given by the Romans**. It was made known above all by Julius Caesar: he called the people east of the Rhine by this name. We do not know whether the people there called themselves “Germani”. There is no evidence from them on this.¹ Even Tacitus knew that the name was new:"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Where does the name come from?",
+              "autor": "Tacitus again, in the same “Germania” (around AD 98).",
+              "text": "By the way, the name “Germania” is new and only came up recently. The first to cross the Rhine and drive out the Gauls are now called Tungri. Back then they were called Germani. In this way the name of a single tribe gradually became the name for all of them.",
+              "nachweis": "Tacitus, Germania 2,3.²",
+              "woerter": [
+                {
+                  "wort": "Gauls",
+                  "erklaerung": "the people in present-day France, conquered by the Romans at that time"
+                },
+                {
+                  "wort": "Tungri",
+                  "erklaerung": "a group on the Rhine, in present-day Belgium"
+                }
+              ]
+            },
+            {
+              "typ": "wahrfalsch",
+              "titel": "“The Germani” – is that right?",
+              "frage": "True or false?",
+              "aussagen": [
+                {
+                  "text": "The Germani were one people with a common king.",
+                  "richtig": false,
+                  "feedback": "There were many groups with their own leaders."
+                },
+                {
+                  "text": "The Romans gave many different groups one common name.",
+                  "richtig": true
+                },
+                {
+                  "text": "The groups beyond the Limes sometimes fought each other too.",
+                  "richtig": true
+                },
+                {
+                  "text": "Some men from beyond the border served as soldiers in the Roman army.",
+                  "richtig": true,
+                  "feedback": "Yes, they did! One example is Arminius, more about him in vignette 5."
+                },
+                {
+                  "text": "“The Germani” are the same as today’s Germans.",
+                  "richtig": false,
+                  "feedback": "Germany only came into being many hundreds of years later. At that time many different groups lived here, and people came and went."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exactly. “The Germani” as one people did not exist.",
+                "falsch": "Read the text again."
+              },
+              "erklaerung": "“Germani” is a name that Romans gave to many different groups. That is why experts today prefer to say: **the people in Germania** (in the area of present-day Germany) or **Germanic groups**, and where possible they name the group, for example the Chatti."
+            },
+            {
+              "typ": "merke",
+              "titel": "Remember",
+              "text": "The Romans called the people beyond the Rhine and the Danube, that is, in the area of present-day Germany, **“Germani”**. That was a **collective name from outside**. In reality there were many different groups. It is better to say: the people in the area of present-day Germany, or more precisely: the Chatti, the Cherusci, the Hermunduri. But be careful: they were not “the first Germans”. Germany only came into being many hundreds of years later."
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Apply it!",
+              "aufgaben": [
+                {
+                  "text": "Do you know collective names today that others use for a group, even though the group does not call itself that?",
+                  "hilfe": "Think of names for people from another country, another town or another school."
+                },
+                {
+                  "text": "The Han also gave their neighbours in the north a name: Xiongnu. Who gave the name in both cases?",
+                  "stern": true
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Find out more: Why the Rhine of all rivers?",
+              "text": "Caesar conquered Gaul up to the Rhine (58–51 BC). In his report he describes the people on the left of the Rhine as Gauls and those on the right as Germani, as if the river were a border between two peoples. But archaeological finds show that people on both sides often lived in similar ways. The border on the Rhine suited Caesar well, because it allowed him to explain why he did not need to conquer any further.¹\n\nTacitus also writes that the people later used the name for themselves too. We cannot check this: there are no texts on this from the people themselves.²"
+            },
+            {
+              "typ": "text",
+              "text": "*These groups sometimes joined forces, for example against Rome. On to vignette 5.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Pohl, Die Germanen; Steuer, „Germanen“ aus Sicht der Archäologie.",
+            "Tac. Germ. 2,3 [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "pohl2004",
+            "steuer2021",
+            "tacitus-germania"
+          ]
+        },
+        {
+          "id": "limes-5",
+          "titel": "War and peace",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Arminius** was the son of a leader of the **Cherusci**. As a young man he served in the Roman army, became a Roman citizen and even a knight.¹\n\nIn **AD 9** he led an alliance of several groups against the Romans. In a forest area, probably in present-day Lower Saxony, he lured the Roman general Varus into an ambush. Three Roman legions were wiped out. After this **Battle of the Teutoburg Forest** (Varus battle) the Romans gave up their plan to conquer the land as far as the Elbe.¹\n\nBut not everyone was on Arminius’ side: his own father-in-law Segestes had warned Varus. Later Arminius fought against Maroboduus, king of the Marcomanni. In the end he was killed by members of his own family.²"
+            },
+            {
+              "typ": "reihenfolge",
+              "titel": "Timeline at the Limes",
+              "frage": "Put the events in the right order.",
+              "oben": "earlier",
+              "unten": "later",
+              "elemente": [
+                {
+                  "text": "Caesar conquers Gaul up to the Rhine.",
+                  "zusatz": "58–51 BC"
+                },
+                {
+                  "text": "Arminius defeats Varus in the Varus battle.",
+                  "zusatz": "AD 9"
+                },
+                {
+                  "text": "The Romans strengthen the Limes.",
+                  "zusatz": "from about AD 100"
+                },
+                {
+                  "text": "The Romans give up the Limes and withdraw to the Rhine and the Danube.",
+                  "zusatz": "around AD 260"
+                },
+                {
+                  "text": "The Western Roman Empire ends.",
+                  "zusatz": "AD 476"
+                }
+              ],
+              "tipp": "The years, mixed up: **around AD 260 · AD 9 · AD 476 · 58–51 BC · from about AD 100** First BC, then AD. For AD: smaller number = earlier.",
+              "feedback": {
+                "richtig": "Correct!",
+                "falsch": "Look at the years."
+              },
+              "erklaerung": "After the Varus battle the Rhine and the Danube remained the border for a long time. Around AD 100 the Romans strengthened the Limes. Around 260 they gave it up: the empire was in a crisis, and groups such as the Alamanni attacked.³",
+              "zusatz_verdeckt": true
+            },
+            {
+              "typ": "details",
+              "titel": "Find out more: Where was the battle?",
+              "text": "Tacitus writes about the “Teutoburg Forest”. Exactly where the battle took place is **disputed**. Many researchers think of Kalkriese near Osnabrück: there archaeologists found thousands of Roman objects, including a horseman’s face mask. Others think other places are possible too.⁴"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Think about it!",
+              "aufgaben": [
+                {
+                  "text": "Arminius was first a Roman soldier and then an enemy of Rome. What does that show about the border between “Romans” and “Germani”?",
+                  "hilfe": "Was the border between people as clear as a line on the map?"
+                },
+                {
+                  "text": "In the 19th century Arminius was turned into the hero “Hermann” in Germany. His monument stands near Detmold. Why is that difficult if you think of vignette 4?",
+                  "stern": true,
+                  "hilfe": "Who did Arminius fight for: for “the Germans” or for himself and his allies?"
+                }
+              ]
+            },
+            {
+              "typ": "merke",
+              "titel": "Back to the big question",
+              "text": "For the Romans, Rome was the centre of the world, and behind the Limes lived “barbarians”. The people in Germania, in the area of present-day Germany, may have seen it quite differently. The only problem: they did not write it down for us."
+            }
+          ],
+          "quellen": [
+            "Vell. 2,118; Tac. ann. 1,55–60; vgl. Wolters, Die Römer in Germanien.",
+            "Tac. ann. 2,44–46; 2,88; vgl. Wolters, Die Römer in Germanien.",
+            "Vgl. Schallmayer, Limes.",
+            "Tac. ann. 1,60; vgl. Wolters, Die Schlacht im Teutoburger Wald."
+          ],
+          "source_ids": [
+            "wolters-germanien",
+            "wolters2008",
+            "schallmayer2011",
+            "tacitus-germania"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -638,7 +638,7 @@ code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
 .vg-nachweis,.vg-quellen li{font:13px/1.45 var(--ui);color:#6b5a3a}
 .vg-quellen ol{margin:0;padding-left:20px}
 .vg figure{margin:0 0 18px}
-.vg-bild img{display:block;max-width:100%;max-height:52vh;margin:0 auto;border-radius:8px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.vg-bild > img{display:block;max-width:100%;max-height:52vh;margin:0 auto;border-radius:8px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
 .vg-audio audio{width:100%}
 .vg-video video{display:block;width:100%;max-height:56vh;border-radius:8px;background:#000}
 .vg figcaption{margin-top:6px;font:14px/1.45 var(--ui);color:#4a3b1f}
@@ -665,11 +665,110 @@ code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
 .vg-zul{flex:1 1 200px;font-weight:600}
 .vg-zupf{color:#8d7b57}
 .vg-zurow select{font:15px var(--ui);padding:6px 8px;border:2px solid #a99363;border-radius:8px;background:#fff;color:#2b2110;max-width:100%}
-.vg-rf ol{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:6px}
-.vg-rf li{display:flex;align-items:center;gap:4px;padding:6px 8px 6px 10px;border:2px solid #d6c7a1;border-radius:10px;background:#fffdf6}
-.vg-rft{flex:1}
-.vg-rfb{flex:none;width:38px;height:34px;border:2px solid #a99363;border-radius:8px;background:#fff;font-size:17px;color:#3b2d14}
-.vg-rfb:disabled{opacity:.3;cursor:default}
+/* Reihenfolge: Karten ziehen (Maus, Finger). .vg-geist ist die mitlaufende Kopie, sie hängt direkt an <body>. */
+.vg-rf ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.vg-rfpol{font:700 12px var(--ui);text-transform:uppercase;letter-spacing:1px;color:#8d7b57;margin:6px 0}
+.vg-karte-rf{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:2px solid #d6c7a1;border-radius:12px;background:#fffdf6;
+  font-family:var(--serif);font-size:17px;line-height:1.35;color:#2b2110;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  box-shadow:0 2px 5px rgba(60,40,10,.12);transition:box-shadow .12s,border-color .12s}
+.vg-karte-rf:hover{border-color:#8d7b57}
+.vg-karte-rf:focus-visible{outline:3px solid #1f6d9c;outline-offset:2px}
+.vg-griff{flex:none;font-size:22px;line-height:1;color:#a99363}
+.vg-rfnr{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--vc,#6b5530);color:#fff;font:700 14px var(--ui)}
+.vg-rft{flex:1;min-width:0}
+.vg-rft small{display:block;font:13px var(--ui);color:#6b5a3a}
+.vg-karte-rf.vg-zieht{opacity:.35;border-style:dashed}
+.vg-gesperrt .vg-karte-rf{cursor:default}
+.vg-gesperrt .vg-griff{visibility:hidden}
+.vg-geist{position:fixed;left:0;top:0;z-index:100000;pointer-events:none;opacity:.95;box-shadow:0 12px 28px rgba(40,25,5,.35) !important;cursor:grabbing;
+  margin:0;transition:none !important}
+/* Bild mit Nummern im Bild und Beschriftung daneben (Linien als SVG darüber) */
+.vg-buehne{position:relative;display:grid;grid-template-columns:var(--l,0) minmax(0,max-content) var(--r,0);justify-content:center;align-items:start}
+.vg-buehne.mit-l{--l:clamp(110px,22%,180px)}
+.vg-buehne.mit-r{--r:clamp(110px,22%,180px)}
+.vg-bildw{position:relative;min-width:0;margin:0 18px}
+.vg-buehne:not(.mit-l):not(.mit-r) .vg-bildw{margin:0 auto}
+.vg-bildw img{display:block;max-width:100%;max-height:52vh;margin:0 auto;border-radius:8px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.vg-spalte{position:relative;align-self:stretch;min-height:100%}
+.vg-etik{position:absolute;left:0;right:0;display:flex;align-items:center;gap:6px;padding:4px 8px;border:2px solid #3b2d14;border-radius:9px;
+  background:#fffdf6;font:600 13.5px/1.25 var(--ui);color:#2b2110;box-shadow:0 2px 6px rgba(0,0,0,.18);z-index:1;cursor:pointer}
+.vg-spalte.l .vg-etik{flex-direction:row-reverse;text-align:right}
+.vg-etnr{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#b3261e;color:#fff;font:700 11.5px var(--ui)}
+.vg-ettxt{flex:1;min-width:0}
+.vg-etik.an{background:#fff0b8}
+.vg-etik.leer{border-style:dashed;border-color:#8d7b57;color:#8d7b57;min-height:32px;box-shadow:none}
+.zielt .vg-etik.leer{border-color:#1f6d9c;background:#eef6fc}
+.vg-etik.drueber{background:#d7ebf8 !important;border-color:#1f6d9c !important}
+.vg-linien{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:1}
+.vg-lin{stroke:#2b2110;stroke-width:2}
+.vg-lin-rand{stroke:rgba(255,253,246,.9);stroke-width:5}
+.vg-lin.leer{stroke:#8d7b57;stroke-dasharray:5 4}
+.vg-pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;padding:0;border-radius:50%;border:2px solid #fff;background:#b3261e;color:#fff;
+  font:700 13px var(--ui);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.5);z-index:2;cursor:pointer}
+.zielt .vg-pin{animation:vgPuls 1.2s ease-in-out infinite}
+.vg-pin.drueber{transform:translate(-50%,-50%) scale(1.3);background:#1f6d9c}
+@keyframes vgPuls{50%{box-shadow:0 0 0 7px rgba(179,38,30,.35)}}
+.ohne-etik .vg-spalte,.ohne-etik .vg-linien{display:none}
+.ohne-etik .vg-buehne{--l:0;--r:0}
+/* schmal (Smartphone): Beschriftung als Liste unter dem Bild; beim reinen Bild reicht die Legende */
+.vg-bild.schmal .vg-buehne{grid-template-columns:minmax(0,1fr)}
+.vg-bild.schmal .vg-bildw{margin:0 auto}
+.vg-bild.schmal .vg-linien{display:none}
+.vg-bild.schmal:not(.quiz) .vg-spalte{display:none}
+.vg-bild.schmal.quiz .vg-spalte{order:2;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.vg-bild.schmal.quiz .vg-spalte.l{order:1}
+.vg-bild.schmal .vg-etik{position:static !important;flex-direction:row !important;text-align:left}
+[dir=rtl] .vg-bild.schmal .vg-etik{text-align:right}
+.vg-zus{transition:opacity .2s}
+.vg-rf.verdeckt .vg-zus{display:none}
+.vg-sprhinweis{font:italic 13.5px var(--ui);background:#f3ead2;border-radius:8px;padding:6px 10px}
+.vg-etikbtn{display:block;margin:8px auto 0;padding:4px 10px;font-size:13px}
+.vg-legende{margin:8px 0 0;padding-left:0;list-style:none;counter-reset:vgl;font:14px/1.45 var(--ui);color:#3b2d14}
+.vg-legende li{counter-increment:vgl;display:flex;gap:8px;padding:4px 6px;border-radius:8px;cursor:pointer}
+.vg-legende li::before{content:counter(vgl);flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#b3261e;color:#fff;font:700 12px var(--ui)}
+.vg-legende li.an{background:#fff0b8}
+/* Bild beschriften (Quiz) */
+.vg-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:46px;padding:10px;border:2px dashed #c9b78c;border-radius:12px;background:rgba(255,250,235,.6)}
+.vg-chip{padding:8px 14px;border:2px solid #3b2d14;border-radius:999px;background:#fffdf6;font:600 15px var(--ui);color:#2b2110;cursor:grab;touch-action:none;
+  user-select:none;-webkit-user-select:none;box-shadow:0 2px 5px rgba(60,40,10,.18)}
+.vg-chip.gewaehlt{background:#1f6d9c;border-color:#1f6d9c;color:#fff}
+.vg-chip.vg-zieht{opacity:.35}
+.vg-chip[hidden]{display:none}
+.vg-gesperrt .vg-etik{cursor:default}
+.vg-koerbe{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.vg-korb{min-height:120px;border:2px solid #8d7b57;border-radius:12px;background:#fffdf6;padding:8px;cursor:pointer}
+.vg-korb:focus-visible{outline:3px solid #1f6d9c;outline-offset:2px}
+.vg-koerbe.ziel .vg-korb{border-style:dashed;border-color:#1f6d9c}
+.vg-korb.drueber{background:#e3f0fa}
+.vg-korbh{font:700 14px var(--ui);color:#3b2d14;text-align:center;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid #e5d7b2}
+.vg-korbi{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.vg-korbi .vg-chip{font-size:14px;padding:6px 11px}
+/* Arbeitsauftrag, Vertiefung, Worterklärungen */
+.vg-aufgabe{background:rgba(232,242,250,.9);border-left:6px solid #1f6d9c;border-radius:12px;padding:14px 18px}
+.vg-aufgabe .vg-h{color:#1f4e6d}
+.vg-aufgabe ol{margin:0;padding-left:24px}
+.vg-aufgabe li{margin-bottom:8px}
+.vg-aufgabe li.stern::marker{content:"★ ";color:#b8860b}
+.vg-hilfe{margin-top:4px;font:14px/1.45 var(--ui)}
+.vg-hilfe summary{cursor:pointer;color:#1f6d9c;font-weight:600}
+.vg-hilfe p{margin:4px 0 0}
+.vg-details{border:2px solid #c9b78c;border-radius:12px;background:rgba(250,246,236,.85);padding:0 16px}
+.vg-details summary{cursor:pointer;padding:10px 0;font:700 14px var(--ui);color:#5b4a28;list-style-position:inside}
+.vg-lupe{margin-right:6px}
+.vg-detinh{font-size:15.5px;padding-bottom:10px}
+.vg-autor{font:14px/1.45 var(--ui);background:#f3ead2;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.vg-woerter{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:8px 0 0;font:14px/1.4 var(--ui)}
+.vg-woerter dt{font-weight:700}
+.vg-woerter dd{margin:0}
+@media (max-width:560px){
+  .vg-pin{width:26px;height:26px;font-size:13px}
+  .vg-woerter{grid-template-columns:1fr}
+  .vg-woerter dd{margin-bottom:6px}
+  .vg-chip{padding:6px 11px;font-size:14px}
+  .vg-bank{gap:6px;padding:8px}
+  .vg-korb{min-height:100px;padding:6px}
+  .vg-korbh{font-size:13px}
+}
 .vg-zahl{display:flex;align-items:center;gap:8px}
 .vg-zahl .vg-gap{width:9em}
 .vg-einh{font-weight:600}
@@ -1180,3 +1279,14 @@ code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
 .cg-praes .kabeltag .kt-jahr,.cg-praes .kabeltag .kt-text,.cg-praes .netzfeder .kol-schild{font-size:15px}
 @media (max-width:760px){.kabeltag .wtag{max-width:160px}.kabeltag .kt-text{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){.kabelblitz{display:none}}
+.vg-qein{font:italic 14px/1.4 var(--ui);margin:4px 0 6px}
+/* Sprachauswahl (js/sprache.js): oben rechts; in Live-Sessions für Schüler:innen nur mit Recht „sprache: selbst“ */
+.sprach-ort{display:inline-flex;align-items:center}
+.cg-sprachwahl{font:600 13px var(--ui);color:inherit;background:rgba(16,26,39,.75);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:7px 8px;cursor:pointer}
+.cg-sprachwahl option{color:#111;background:#fff}
+html.cg-sprache-aus .sprach-ort{display:none}
+.cg-sprache{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.cg-sprache .cg-sprachwahl{background:transparent}
+/* Farsi: Schriftrolle von rechts nach links */
+#vigView[dir=rtl] .vg-anw,#vigView[dir=rtl] .vg-h{text-align:right}
+#vigView[dir=rtl] .vg-karte-rf{flex-direction:row-reverse}

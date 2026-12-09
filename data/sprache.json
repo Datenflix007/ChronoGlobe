@@ -1,0 +1,571 @@
+{
+ "_hinweis": "Übersetzungen der Oberfläche und der Schriftrollen-Bedienung (js/sprache.js). Deutsch steht im Code. Schlüssel: ui.* Oberfläche, vg.* Schriftrollen. Inhalte der Tafelbilder: tafelbilder/<id>/vignetten.<sprache>.json.",
+ "sprachen": [
+  "de",
+  "en",
+  "fr",
+  "fa"
+ ],
+ "texte": {
+  "ui.alleAn": {
+   "en": "All empires on",
+   "fr": "Tous les empires",
+   "fa": "همهٔ امپراتوری‌ها روشن"
+  },
+  "ui.alleAus": {
+   "en": "All empires off",
+   "fr": "Aucun empire",
+   "fa": "همهٔ امپراتوری‌ها خاموش"
+  },
+  "ui.ansicht": {
+   "en": "View",
+   "fr": "Affichage",
+   "fa": "نما"
+  },
+  "ui.ersteSchritte": {
+   "en": "Getting started",
+   "fr": "Premiers pas",
+   "fa": "شروع کار"
+  },
+  "ui.ersteSchritteT": {
+   "en": "How to use it, notes on data and licences",
+   "fr": "Utilisation, données et licences",
+   "fa": "راهنمای استفاده، داده‌ها و مجوزها"
+  },
+  "ui.globus": {
+   "en": "Globe",
+   "fr": "Globe",
+   "fa": "کرهٔ زمین"
+  },
+  "ui.grenzanlagen": {
+   "en": "Frontier walls (limes)",
+   "fr": "Frontières (limes)",
+   "fa": "استحکامات مرزی (لیمس)"
+  },
+  "ui.handel": {
+   "en": "Trade & exchange",
+   "fr": "Commerce et échanges",
+   "fa": "تجارت و مبادله"
+  },
+  "ui.karte": {
+   "en": "Map",
+   "fr": "Carte",
+   "fa": "نقشه"
+  },
+  "ui.kartenHinweis": {
+   "en": "Schematic map (draft), borders approximate",
+   "fr": "Carte schématique (ébauche), frontières approximatives",
+   "fa": "نقشهٔ طرح‌وار (پیش‌نویس)، مرزها تقریبی"
+  },
+  "ui.lehrerhinweise": {
+   "en": "Teacher notes",
+   "fr": "Notes pour l’enseignant",
+   "fa": "راهنمای معلم"
+  },
+  "ui.lehrerhinweiseT": {
+   "en": "Unit plan, aims, background, didactics and lesson plan",
+   "fr": "Séquence, objectifs, analyse, didactique et déroulement",
+   "fa": "برنامهٔ درسی، اهداف، تحلیل محتوا و روند درس"
+  },
+  "ui.limesOeffnen": {
+   "en": "Open the scroll “On the Limes”",
+   "fr": "Ouvrir le rouleau « Au limes »",
+   "fa": "باز کردن طومار «در کنار لیمس»"
+  },
+  "ui.menue": {
+   "en": "Menu",
+   "fr": "Menu",
+   "fa": "منو"
+  },
+  "ui.nachbarreiche": {
+   "en": "Neighbouring empires",
+   "fr": "Empires voisins",
+   "fa": "امپراتوری‌های همسایه"
+  },
+  "ui.orte": {
+   "en": "Places",
+   "fr": "Lieux",
+   "fa": "مکان‌ها"
+  },
+  "ui.querHalten": {
+   "en": "Tip: turn your device sideways to make the map bigger.",
+   "fr": "Astuce : tourne ton appareil pour agrandir la carte.",
+   "fa": "نکته: دستگاه را افقی بگیر تا نقشه بزرگ‌تر شود."
+  },
+  "ui.reiche": {
+   "en": "Empires",
+   "fr": "Empires",
+   "fa": "امپراتوری‌ها"
+  },
+  "ui.reicheKulturen": {
+   "en": "Empires and cultures",
+   "fr": "Empires et cultures",
+   "fa": "امپراتوری‌ها و فرهنگ‌ها"
+  },
+  "ui.rolleOeffnen": {
+   "en": "Open scroll",
+   "fr": "Ouvrir le rouleau",
+   "fa": "باز کردن طومار"
+  },
+  "ui.satellit": {
+   "en": "Satellite",
+   "fr": "Satellite",
+   "fa": "ماهواره‌ای"
+  },
+  "ui.schematisch": {
+   "en": "Schematic",
+   "fr": "Schématique",
+   "fa": "طرح‌وار"
+  },
+  "ui.schlachten": {
+   "en": "Battles",
+   "fr": "Batailles",
+   "fa": "نبردها"
+  },
+  "ui.suchen": {
+   "en": "Search …",
+   "fr": "Rechercher …",
+   "fa": "جستجو …"
+  },
+  "ui.vignetten": {
+   "en": "Vignettes",
+   "fr": "Vignettes",
+   "fa": "برگه‌ها"
+  },
+  "ui.zurueckGlobus": {
+   "en": "Back to the globe",
+   "fr": "Retour au globe",
+   "fa": "بازگشت به کرهٔ زمین"
+  },
+  "vg.arbeitsauftrag": {
+   "en": "Task",
+   "fr": "Consigne",
+   "fa": "تکلیف"
+  },
+  "vg.aufgabe": {
+   "en": "Task",
+   "fr": "Exercice",
+   "fa": "تمرین"
+  },
+  "vg.beschrAnw": {
+   "en": "Drag each card to the matching box next to the picture. Or: tap a card, then tap a box.",
+   "fr": "Fais glisser chaque étiquette dans la bonne case à côté de l’image. Ou : touche une étiquette, puis une case.",
+   "fa": "هر کارت را به خانهٔ درست کنار تصویر بکش. یا: اول کارت را لمس کن، بعد خانه را."
+  },
+  "vg.beschrAus": {
+   "en": "Hide labels",
+   "fr": "Masquer les légendes",
+   "fa": "پنهان کردن برچسب‌ها"
+  },
+  "vg.beschrEin": {
+   "en": "Show labels",
+   "fr": "Afficher les légendes",
+   "fa": "نمایش برچسب‌ها"
+  },
+  "vg.beschrLeer": {
+   "en": "First put a card in every box.",
+   "fr": "Place d’abord une étiquette dans chaque case.",
+   "fa": "اول در هر خانه یک کارت بگذار."
+  },
+  "vg.beschrStand": {
+   "en": "{n} of {m} cards are right (green). Tap the red ones to put them back.",
+   "fr": "{n} étiquettes sur {m} sont justes (en vert). Touche les rouges pour les reprendre.",
+   "fa": "{n} از {m} کارت درست است (سبز). کارت‌های قرمز را لمس کن تا برگردند."
+  },
+  "vg.bild": {
+   "en": "Picture",
+   "fr": "Image",
+   "fa": "تصویر"
+  },
+  "vg.bitteWaehlen": {
+   "en": "please choose …",
+   "fr": "choisis …",
+   "fa": "انتخاب کن …"
+  },
+  "vg.deineAntwort": {
+   "en": "Your answer",
+   "fr": "Ta réponse",
+   "fa": "پاسخ تو"
+  },
+  "vg.ersteAntwort": {
+   "en": "First choose an answer.",
+   "fr": "Choisis d’abord une réponse.",
+   "fa": "اول یک پاسخ انتخاب کن."
+  },
+  "vg.erzaehlung": {
+   "en": "Story",
+   "fr": "Récit",
+   "fa": "داستان"
+  },
+  "vg.fehltDatei": {
+   "en": "{art} is still missing",
+   "fr": "{art} manque encore",
+   "fa": "{art} هنوز موجود نیست"
+  },
+  "vg.fehltNoch": {
+   "en": "At least one correct answer is still missing.",
+   "fr": "Il manque encore au moins une bonne réponse.",
+   "fa": "هنوز دست‌کم یک پاسخ درست جا مانده است."
+  },
+  "vg.fiktion": {
+   "en": "This story is made up. But what it tells about the time is based on evidence.",
+   "fr": "Cette histoire est inventée. Mais ce qu’elle raconte sur l’époque est attesté.",
+   "fa": "این داستان ساختگی است. اما آنچه دربارهٔ آن دوران می‌گوید، مستند است."
+  },
+  "vg.hierAblegen": {
+   "en": "drop here",
+   "fr": "dépose ici",
+   "fa": "اینجا بگذار"
+  },
+  "vg.hilfe": {
+   "en": "Help",
+   "fr": "Aide",
+   "fa": "کمک"
+  },
+  "vg.inhaltFolgt": {
+   "en": "Coming soon",
+   "fr": "Bientôt",
+   "fa": "به‌زودی"
+  },
+  "vg.korb": {
+   "en": "Basket",
+   "fr": "Panier",
+   "fa": "سبد"
+  },
+  "vg.leiderNicht": {
+   "en": "Sorry, not right yet.",
+   "fr": "Ce n’est pas encore juste.",
+   "fa": "متأسفانه هنوز درست نیست."
+  },
+  "vg.loesungZeigen": {
+   "en": "Show solution",
+   "fr": "Voir la solution",
+   "fa": "نمایش پاسخ"
+  },
+  "vg.luecke": {
+   "en": "Gap",
+   "fr": "Trou",
+   "fa": "جای خالی"
+  },
+  "vg.lueckeLeer": {
+   "en": "First fill in all the gaps.",
+   "fr": "Remplis d’abord tous les trous.",
+   "fa": "اول همهٔ جاهای خالی را پر کن."
+  },
+  "vg.markiert": {
+   "en": "The correct answers are now marked.",
+   "fr": "Les bonnes réponses sont maintenant marquées.",
+   "fa": "پاسخ‌های درست اکنون علامت خورده‌اند."
+  },
+  "vg.markierung": {
+   "en": "Marker",
+   "fr": "Repère",
+   "fa": "نشانه"
+  },
+  "vg.mehrWissen": {
+   "en": "Find out more",
+   "fr": "Pour aller plus loin",
+   "fa": "بیشتر بدان"
+  },
+  "vg.mehrereRichtig": {
+   "en": "More than one answer can be right.",
+   "fr": "Plusieurs réponses peuvent être justes.",
+   "fa": "ممکن است چند پاسخ درست باشد."
+  },
+  "vg.merke": {
+   "en": "Remember",
+   "fr": "À retenir",
+   "fa": "به یاد بسپار"
+  },
+  "vg.naechste": {
+   "en": "Next",
+   "fr": "Suivante",
+   "fa": "بعدی"
+  },
+  "vg.nichtFertig": {
+   "en": "Not finished yet.",
+   "fr": "Pas encore fini.",
+   "fa": "هنوز تمام نشده."
+  },
+  "vg.nichtGanz": {
+   "en": "Not quite.",
+   "fr": "Pas tout à fait.",
+   "fa": "نه کاملاً."
+  },
+  "vg.nichtUebersetzt": {
+   "en": "This content is not available in your language yet. You are seeing the German version.",
+   "fr": "Ce contenu n’existe pas encore dans ta langue. Tu vois la version allemande.",
+   "fa": "این محتوا هنوز به زبان تو موجود نیست. نسخهٔ آلمانی را می‌بینی."
+  },
+  "vg.nochmal": {
+   "en": "Try again",
+   "fr": "Recommencer",
+   "fa": "دوباره"
+  },
+  "vg.nochmalVersuchen": {
+   "en": "Look at the marked places again and try once more.",
+   "fr": "Regarde encore les endroits marqués et réessaie.",
+   "fa": "جاهای علامت‌خورده را دوباره ببین و باز امتحان کن."
+  },
+  "vg.nummer": {
+   "en": "Number",
+   "fr": "Numéro",
+   "fa": "شماره"
+  },
+  "vg.passendZu": {
+   "en": "Match for",
+   "fr": "Ce qui va avec",
+   "fa": "مناسب برای"
+  },
+  "vg.pruefen": {
+   "en": "Check",
+   "fr": "Vérifier",
+   "fa": "بررسی"
+  },
+  "vg.q.beschriften": {
+   "en": "Label the picture",
+   "fr": "Légende l’image",
+   "fa": "برای تصویر برچسب بگذار"
+  },
+  "vg.q.einfach": {
+   "en": "Choose the right answer",
+   "fr": "Choisis la bonne réponse",
+   "fa": "پاسخ درست را انتخاب کن"
+  },
+  "vg.q.luecke": {
+   "en": "Fill in the gaps",
+   "fr": "Complète le texte",
+   "fa": "جاهای خالی را پر کن"
+  },
+  "vg.q.mehrfach": {
+   "en": "Tick all correct answers",
+   "fr": "Coche toutes les bonnes réponses",
+   "fa": "همهٔ پاسخ‌های درست را علامت بزن"
+  },
+  "vg.q.reihenfolge": {
+   "en": "Put in the right order",
+   "fr": "Remets dans le bon ordre",
+   "fa": "به ترتیب درست بچین"
+  },
+  "vg.q.sortieren": {
+   "en": "Sort the cards",
+   "fr": "Trie les étiquettes",
+   "fa": "کارت‌ها را دسته‌بندی کن"
+  },
+  "vg.q.wahrfalsch": {
+   "en": "True or false?",
+   "fr": "Vrai ou faux ?",
+   "fa": "درست یا نادرست؟"
+  },
+  "vg.q.zahl": {
+   "en": "Estimate",
+   "fr": "Estime",
+   "fa": "تخمین بزن"
+  },
+  "vg.q.zuordnen": {
+   "en": "Match up",
+   "fr": "Relie correctement",
+   "fa": "درست جفت کن"
+  },
+  "vg.quelle": {
+   "en": "Source",
+   "fr": "Source",
+   "fa": "منبع"
+  },
+  "vg.quellen": {
+   "en": "Sources",
+   "fr": "Sources",
+   "fa": "منابع"
+  },
+  "vg.rfAnw": {
+   "en": "Drag the cards to the right place with your finger or the mouse.",
+   "fr": "Fais glisser les cartes au bon endroit avec le doigt ou la souris.",
+   "fa": "کارت‌ها را با انگشت یا موس به جای درست بکش."
+  },
+  "vg.rfStand": {
+   "en": "{n} of {m} cards are already in the right place (green).",
+   "fr": "{n} cartes sur {m} sont déjà à la bonne place (en vert).",
+   "fa": "{n} از {m} کارت در جای درست است (سبز)."
+  },
+  "vg.rfTastatur": {
+   "en": "Keyboard: select a card with Tab, then move it with the arrow keys.",
+   "fr": "Clavier : sélectionne une carte avec Tab, puis déplace-la avec les flèches.",
+   "fa": "صفحه‌کلید: کارت را با Tab انتخاب کن و با کلیدهای جهت جابه‌جا کن."
+  },
+  "vg.richtig": {
+   "en": "Correct!",
+   "fr": "Bravo, c’est juste !",
+   "fa": "درست است!"
+  },
+  "vg.sGeschichte": {
+   "en": "Story",
+   "fr": "Récit",
+   "fa": "داستان"
+  },
+  "vg.sMusik": {
+   "en": "Music",
+   "fr": "Musique",
+   "fa": "موسیقی"
+  },
+  "vg.sQuiz": {
+   "en": "Quiz",
+   "fr": "Quiz",
+   "fa": "آزمونک"
+  },
+  "vg.sText": {
+   "en": "Text",
+   "fr": "Texte",
+   "fa": "متن"
+  },
+  "vg.soRichtig": {
+   "en": "This is the correct answer:",
+   "fr": "Voici la bonne réponse :",
+   "fa": "پاسخ درست این است:"
+  },
+  "vg.sortAnw": {
+   "en": "Drag each card into the right basket. Or: tap a card, then tap a basket.",
+   "fr": "Fais glisser chaque étiquette dans le bon panier. Ou : touche une étiquette, puis un panier.",
+   "fa": "هر کارت را در سبد درست بکش. یا: اول کارت را لمس کن، بعد سبد را."
+  },
+  "vg.sortLeer": {
+   "en": "First put all cards into a basket.",
+   "fr": "Place d’abord toutes les étiquettes dans un panier.",
+   "fa": "اول همهٔ کارت‌ها را در سبدها بگذار."
+  },
+  "vg.sortStand": {
+   "en": "{n} of {m} cards are right (green). Drag the red ones into the other basket.",
+   "fr": "{n} étiquettes sur {m} sont justes (en vert). Mets les rouges dans l’autre panier.",
+   "fa": "{n} از {m} کارت درست است (سبز). کارت‌های قرمز را به سبد دیگر ببر."
+  },
+  "vg.spaeterVig": {
+   "en": "Texts, pictures, music, short videos and quizzes will appear here later.",
+   "fr": "Des textes, images, musiques, vidéos courtes et quiz arriveront ici plus tard.",
+   "fa": "بعداً متن، تصویر، موسیقی، ویدیوی کوتاه و آزمونک اینجا می‌آید."
+  },
+  "vg.spaeterWdh": {
+   "en": "Revision tasks with feedback will appear here later.",
+   "fr": "Des exercices de révision avec correction arriveront ici plus tard.",
+   "fa": "بعداً تمرین‌های مرور با بازخورد اینجا می‌آید."
+  },
+  "vg.stimmt": {
+   "en": "true",
+   "fr": "vrai",
+   "fa": "درست"
+  },
+  "vg.stimmtNicht": {
+   "en": "false",
+   "fr": "faux",
+   "fa": "نادرست"
+  },
+  "vg.subVig": {
+   "en": "Choose a vignette.",
+   "fr": "Choisis une vignette.",
+   "fa": "یک برگه انتخاب کن."
+  },
+  "vg.subWdh": {
+   "en": "What do you remember? Solve the tasks. You get feedback straight away.",
+   "fr": "Que te rappelles-tu ? Fais les exercices. Tu as tout de suite une réponse.",
+   "fa": "چه چیزهایی یادت هست؟ تمرین‌ها را حل کن. فوراً بازخورد می‌گیری."
+  },
+  "vg.tipp": {
+   "en": "Hint",
+   "fr": "Indice",
+   "fa": "راهنمایی"
+  },
+  "vg.ton": {
+   "en": "Audio recording",
+   "fr": "Enregistrement audio",
+   "fa": "فایل صوتی"
+  },
+  "vg.uebersicht": {
+   "en": "← Overview",
+   "fr": "← Sommaire",
+   "fa": "→ فهرست"
+  },
+  "vg.verschiebbar": {
+   "en": "movable card",
+   "fr": "carte déplaçable",
+   "fa": "کارت جابه‌جاشدنی"
+  },
+  "vg.video": {
+   "en": "Video",
+   "fr": "Vidéo",
+   "fa": "ویدیو"
+  },
+  "vg.vignette": {
+   "en": "Vignette",
+   "fr": "Vignette",
+   "fa": "برگه"
+  },
+  "vg.vonN": {
+   "en": "{i} of {n}",
+   "fr": "{i} sur {n}",
+   "fa": "{i} از {n}"
+  },
+  "vg.vorbereitet": {
+   "en": "This section is being prepared.",
+   "fr": "Cette partie est en préparation.",
+   "fa": "این بخش در حال آماده‌سازی است."
+  },
+  "vg.vorherige": {
+   "en": "Previous",
+   "fr": "Précédente",
+   "fa": "قبلی"
+  },
+  "vg.weiterZu": {
+   "en": "On to",
+   "fr": "Passer à",
+   "fa": "برو به"
+  },
+  "vg.werSchreibt": {
+   "en": "Who is writing?",
+   "fr": "Qui écrit ?",
+   "fa": "نویسنده کیست؟"
+  },
+  "vg.wfLeer": {
+   "en": "Decide for every statement: true or false?",
+   "fr": "Pour chaque phrase, décide : vrai ou faux ?",
+   "fa": "برای هر جمله تصمیم بگیر: درست یا نادرست؟"
+  },
+  "vg.wichtigste": {
+   "en": "The key points",
+   "fr": "L’essentiel",
+   "fa": "نکته‌های اصلی"
+  },
+  "vg.wiederholung": {
+   "en": "Revision",
+   "fr": "Révision",
+   "fa": "مرور"
+  },
+  "vg.woerterkasten": {
+   "en": "Word box:",
+   "fr": "Mots à utiliser :",
+   "fa": "جعبهٔ واژه‌ها:"
+  },
+  "vg.zahlLeer": {
+   "en": "First enter a number.",
+   "fr": "Écris d’abord un nombre.",
+   "fa": "اول یک عدد بنویس."
+  },
+  "vg.zuGross": {
+   "en": "Your number is too big.",
+   "fr": "Ton nombre est trop grand.",
+   "fa": "عدد تو خیلی بزرگ است."
+  },
+  "vg.zuKlein": {
+   "en": "Your number is too small.",
+   "fr": "Ton nombre est trop petit.",
+   "fa": "عدد تو خیلی کوچک است."
+  },
+  "vg.zuLeer": {
+   "en": "First match something to every term.",
+   "fr": "Associe d’abord quelque chose à chaque mot.",
+   "fa": "اول برای هر واژه چیزی را جفت کن."
+  },
+  "vg.zuruecklegen": {
+   "en": "Tap to put the card back",
+   "fr": "Touche pour reprendre l’étiquette",
+   "fa": "لمس کن تا کارت برگردد"
+  }
+ }
+}

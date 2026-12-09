@@ -8,48 +8,41 @@
 <title>ChronoGlobe</title>
 <meta name="description" content="Interaktiver Globus mit Zeitleiste: Römisches Reich und Han-Reich im Vergleich (Entwurf).">
 <link rel="icon" href="img/icons/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/style.css?v=4ccdecaa43">
+<link rel="stylesheet" href="css/style.css?v=faa90ee2f1">
 <!-- Früh anfordern: Startdaten und Vorschau-Textur laden parallel zu den Bibliotheken (gleiche Adressen wie
      cgUrl in js/app.js; die ?v=-Angaben setzt tools/version_setzen.py). Die Skripte laufen mit defer in derselben
      Reihenfolge wie bisher, nach dem Aufbau der Seite. -->
-<link rel="preload" href="data/kern/reiche.json?v=dc93bd6d70" as="fetch" crossorigin>
+<link rel="preload" href="data/kern/reiche.json?v=984f637c0e" as="fetch" crossorigin>
 <link rel="preload" href="data/land_rom.json?v=994727ab58" as="fetch" crossorigin>
 <link rel="preload" href="data/land_han.json?v=2619c299e0" as="fetch" crossorigin>
-<link rel="preload" href="data/handel.json?v=4bbe4ce738" as="fetch" crossorigin>
-<link rel="preload" href="data/zhenghe.json?v=a9eea009ab" as="fetch" crossorigin>
-<link rel="preload" href="data/texte.json?v=fb56fc20c6" as="fetch" crossorigin>
-<link rel="preload" href="data/literatur.json?v=a8bfe6b128" as="fetch" crossorigin>
+<link rel="preload" href="data/handel.json?v=0037a5716a" as="fetch" crossorigin>
+<link rel="preload" href="data/zhenghe.json?v=d16102ad2a" as="fetch" crossorigin>
+<link rel="preload" href="data/texte.json?v=44e847151c" as="fetch" crossorigin>
+<link rel="preload" href="data/literatur.json?v=16dbad9e82" as="fetch" crossorigin>
 <link rel="preload" href="data/kern/fruehe_reiche.json?v=0ced46c105" as="fetch" crossorigin>
-<link rel="preload" href="data/netze/index.json?v=31689c1e36" as="fetch" crossorigin>
-<link rel="preload" href="data/vignetten.json?v=880936d42f" as="fetch" crossorigin>
-<<<<<<< HEAD
-<link rel="preload" href="data/ebenen/index.json?v=772763098b" as="fetch" crossorigin>
-<link rel="preload" href="data/kern/mittelalter_reiche.json?v=43addd0037" as="fetch" crossorigin>
-<link rel="preload" href="data/land.json?v=8af6f461cc" as="fetch" crossorigin>
-<link rel="preload" href="img/earth-blue-marble-2k.webp" as="image" type="image/webp" crossorigin>
-<script defer src="js/version.js?v=9000ef9c16"></script>
-=======
-<link rel="preload" href="data/ebenen/index.json?v=85264cedaf" as="fetch" crossorigin>
+<link rel="preload" href="data/netze/index.json?v=63f762c889" as="fetch" crossorigin>
+<link rel="preload" href="data/vignetten.json?v=3420ee5568" as="fetch" crossorigin>
+<link rel="preload" href="data/ebenen/index.json?v=a8b2cb5fa8" as="fetch" crossorigin>
 <link rel="preload" href="data/kern/mittelalter_reiche.json?v=a03273d0c2" as="fetch" crossorigin>
 <link rel="preload" href="data/land.json?v=8af6f461cc" as="fetch" crossorigin>
 <link rel="preload" href="img/earth-blue-marble-2k.webp" as="image" type="image/webp" crossorigin>
-<script defer src="js/version.js?v=e01220bbfa"></script>
->>>>>>> fa31dd2837dc3c31fc277d5a2bd6529e36ca2607
+<script defer src="js/version.js?v=f8f9cd7263"></script>
 <script defer src="js/offline.js?v=dcd0fc8076"></script>
 <script defer src="vendor/globe.gl.min.js?v=c245d2f7cd"></script>
 <script defer src="vendor/d3.min.js?v=7d28c4f53c"></script>
-<script defer src="js/texte.js?v=7915028169"></script>
-<script defer src="js/vignetten.js?v=b94f94e910"></script>
-<script defer src="js/strassenzeit.js?v=0284d1c2cb"></script>
-<script defer src="js/netze.js?v=a95a544876"></script>
-<script defer src="js/synctakt.js?v=3f7ae8c1e0"></script>
-<script defer src="js/session.js?v=c4703319ef"></script>
-<script defer src="js/praesentation.js?v=d7d644ee09"></script>
-<script defer src="js/tafelbild.js?v=3774f5815f"></script>
+<script defer src="js/texte.js?v=d3d2097e04"></script>
+<script defer src="js/sprache.js?v=b136ea9a40"></script>
+<script defer src="js/vignetten.js?v=2cfaec0c9b"></script>
+<script defer src="js/strassenzeit.js?v=48765db05f"></script>
+<script defer src="js/netze.js?v=7201f82c00"></script>
+<script defer src="js/synctakt.js?v=4d85700f0b"></script>
+<script defer src="js/session.js?v=0d938c848e"></script>
+<script defer src="js/praesentation.js?v=ccc6ea481b"></script>
+<script defer src="js/tafelbild.js?v=bb5e65b2ca"></script>
 <script defer src="js/themen.js?v=2b9969dcc6"></script>
-<script defer src="js/suche.js?v=3acd7c3454"></script>
+<script defer src="js/suche.js?v=6a8d482b44"></script>
 <script defer src="js/markdown.js?v=83d7c9416c"></script>
-<script defer src="js/app.js?v=7644e7b95b"></script>
+<script defer src="js/app.js?v=131ee24777"></script>
 </head>
 <body>
 <div id="globe" aria-label="Drehbarer Globus"></div>
@@ -67,7 +60,7 @@
     <span id="h1sub"></span>
 </h1>
   <div class="suche" id="suche" role="search" hidden>
-    <input id="sucheFeld" type="search" placeholder="Suchen …" autocomplete="off" spellcheck="false"
+    <input id="sucheFeld" type="search" placeholder="Suchen …" data-i18n-ph="ui.suchen" autocomplete="off" spellcheck="false"
       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sucheListe"
       aria-label="Suche nach Reichen, Orten, Ereignissen, Schlachten und Geographie (Tastenkürzel: Schrägstrich oder Strg+K)"
       title="Reiche, Orte, Ereignisse, Schlachten, Flüsse, Gebirge, Meere (antike und heutige Namen) · Kürzel: / oder Strg+K">
@@ -75,24 +68,25 @@
     <ul id="sucheListe" class="such-liste" role="listbox" aria-label="Suchtreffer" hidden></ul>
   </div>
   <div class="top-btns">
-    <button id="btnInfo" class="ghost" title="Bedienung, Hinweise zu Daten und Lizenzen">Erste Schritte</button>
-    <button id="btnLehrer" class="ghost" title="Unterrichtsreihe, Ziele, Sachanalyse, Didaktik und Verlaufsplan">Lehrerhinweise</button>
+    <span id="sprachOrt" class="sprach-ort"></span>
+    <button id="btnInfo" class="ghost" title="Bedienung, Hinweise zu Daten und Lizenzen" data-i18n="ui.ersteSchritte" data-i18n-title="ui.ersteSchritteT">Erste Schritte</button>
+    <button id="btnLehrer" class="ghost" title="Unterrichtsreihe, Ziele, Sachanalyse, Didaktik und Verlaufsplan" data-i18n="ui.lehrerhinweise" data-i18n-title="ui.lehrerhinweiseT">Lehrerhinweise</button>
   </div>
 </header>
 
 <aside class="panel" id="panel">
   <div class="panel-head">
-    <span>Menü</span>
+    <span data-i18n="ui.menue">Menü</span>
     <button id="panelToggle" class="ptoggle" aria-expanded="true" aria-controls="panelBody" title="Menü einklappen">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
   <div class="panel-body" id="panelBody">
   <section class="ps-ansicht">
-    <h2>Ansicht</h2>
+    <h2 data-i18n="ui.ansicht">Ansicht</h2>
     <div class="seg">
-      <button id="modeSat" class="on" aria-pressed="true">Satellit</button>
-      <button id="modeSchem" aria-pressed="false">Schematisch</button>
+      <button id="modeSat" class="on" aria-pressed="true" data-i18n="ui.satellit">Satellit</button>
+      <button id="modeSchem" aria-pressed="false" data-i18n="ui.schematisch">Schematisch</button>
     </div>
     <div class="row fokus-row">
       <span id="fokusBtns" class="fokus-btns"></span>
@@ -104,10 +98,10 @@
     <p class="hint alles-hint" id="allesHint" hidden>Sichtbar ist jeweils, was zum eingestellten Jahr passt.</p>
   </section>
   <section class="ps-reiche">
-    <h2>Reiche</h2>
+    <h2 data-i18n="ui.reiche">Reiche</h2>
     <div class="row allrow">
-      <button id="allOn" class="small" title="Alle Reiche aller Zeiten einblenden">Alle Reiche an</button>
-      <button id="allOff" class="small" title="Alle Reiche aller Zeiten ausblenden">Alle Reiche aus</button>
+      <button id="allOn" class="small" title="Alle Reiche aller Zeiten einblenden" data-i18n="ui.alleAn">Alle Reiche an</button>
+      <button id="allOff" class="small" title="Alle Reiche aller Zeiten ausblenden" data-i18n="ui.alleAus">Alle Reiche aus</button>
     </div>
     <div class="reich-paar">
       <button id="tglRom" class="chip rom on" aria-pressed="true"><i></i>Römisches Reich</button>
@@ -139,12 +133,12 @@
     </details>
   </section>
   <section class="ps-ebenen">
-    <h2>Globus</h2>
+    <h2 data-i18n="ui.globus">Globus</h2>
     <div class="ebenen-grid">
-      <button id="tglOrte" class="chip plain hs" aria-pressed="false"><span>Orte</span></button>
-      <button id="tglSchl" class="chip plain hs on" aria-pressed="true"><span>Schlachten</span></button>
+      <button id="tglOrte" class="chip plain hs" aria-pressed="false"><span data-i18n="ui.orte">Orte</span></button>
+      <button id="tglSchl" class="chip plain hs on" aria-pressed="true"><span data-i18n="ui.schlachten">Schlachten</span></button>
       <button id="tglVw" class="chip plain hs" aria-pressed="false" title="Züge von Hunnen, West- und Ostgoten, Vandalen, Sueben, Burgundern, Alamannen, Angeln und Sachsen (255–456 n. Chr., schematisch)"><span>Völker&shy;wanderung</span></button>
-      <button id="tglLimes" class="chip plain hs limes" aria-pressed="false" title="Römische Grenzanlagen: Hadrianswall, Antoninuswall, Obergermanisch-Raetischer Limes, Rhein- und Donaugrenze, Limes Arabicus, Fossatum Africae (Verläufe schematisch)"><span>Grenzanlagen (Limes)</span></button>
+      <button id="tglLimes" class="chip plain hs limes" aria-pressed="false" title="Römische Grenzanlagen: Hadrianswall, Antoninuswall, Obergermanisch-Raetischer Limes, Rhein- und Donaugrenze, Limes Arabicus, Fossatum Africae (Verläufe schematisch)"><span data-i18n="ui.grenzanlagen">Grenzanlagen (Limes)</span></button>
       <div class="limes-leg" id="limesLeg" aria-label="Legende Grenzanlagen">
         <span><i style="--c:#f4e3b5"></i>Steinmauer</span><span><i style="--c:#a8e07a"></i>Rasenwall</span><span><i style="--c:#ffb35c"></i>Palisade</span>
         <span><i style="--c:#7fd8ff" class="punkt"></i>Flussgrenze</span><span><i style="--c:#ffd27a"></i>Grenzstraße</span><span><i style="--c:#ff8f6b"></i>Graben</span>
@@ -165,7 +159,7 @@
     </div>
   </section>
   <section id="handelSec" class="ps-ebenen">
-    <h2>Handel &amp; Austausch</h2>
+    <h2 data-i18n="ui.handel">Handel &amp; Austausch</h2>
     <button id="tglHandel" class="chip plain" aria-pressed="false">Handelsverbindungen anzeigen</button>
     <div class="hsub off" id="handelSub">
       <div class="hsub-grid">
@@ -317,21 +311,21 @@
           <div class="cartouche" id="cartouche"></div>
           <div class="stagebar" id="stagebar"></div>
           <div class="legend" id="legend"></div>
-          <div class="credit">Schematische Darstellung (Entwurf), Grenzen ungefähr</div>
+          <div class="credit" data-i18n="ui.kartenHinweis">Schematische Darstellung (Entwurf), Grenzen ungefähr</div>
         </div>
         <div class="roll-view vg" id="vigView" data-view="vig"></div>
         <div class="roll-bar">
           <div class="roll-tabs" role="tablist" aria-label="Inhalt der Schriftrolle">
             <button id="tabVig" role="tab" aria-selected="true" aria-controls="vigView">Vignetten</button>
-            <button id="tabKarte" role="tab" aria-selected="false" aria-controls="mapView">Karte</button>
+            <button id="tabKarte" role="tab" aria-selected="false" aria-controls="mapView" data-i18n="ui.karte">Karte</button>
           </div>
-          <button class="close" id="mapClose" title="Zurück zum Globus (Esc)">⟲ <span>Zurück zum Globus</span></button>
+          <button class="close" id="mapClose" title="Zurück zum Globus (Esc)">⟲ <span data-i18n="ui.zurueckGlobus">Zurück zum Globus</span></button>
         </div>
       </div>
     </div>
     <div class="roller right"></div>
   </div>
-  <p class="rotate-hint">Tipp: Gerät quer halten, dann wird die Karte größer.</p>
+  <p class="rotate-hint" data-i18n="ui.querHalten">Tipp: Gerät quer halten, dann wird die Karte größer.</p>
 </div>
 
 <!-- Handel: Infokarte -->

@@ -160,9 +160,12 @@ teacher_update_rechte(
 ```
 
 Die ersten vier Parameter bilden den stabilen Kernvertrag. `p_rechte` ist
-dabei immer ein vollständiges Objekt mit genau diesen vier Schlüsseln:
-`zeit`, `globus`, `reiche` und `routen`. Teilobjekte oder zusätzliche
-Schlüssel lehnt `cg_rechte_ok` ab. Das Lehrer-Token wird ausschließlich zur
+dabei immer ein vollständiges Objekt mit diesen vier Schlüsseln:
+`zeit`, `globus`, `reiche` und `routen`, dazu optional `sprache`
+(Schüler:innen dürfen die Sprache selbst wählen). Teilobjekte oder andere
+Schlüssel lehnt `cg_rechte_ok` ab. Eine ältere Datenbank ohne `sprache`
+lehnt den fünften Schlüssel ab; `js/session.js` speichert die Rechte dann
+ohne ihn, bis `sql/schema.sql` erneut gelaufen ist. Das Lehrer-Token wird ausschließlich zur
 Autorisierung verwendet; es ist nicht Bestandteil einer Kanalnachricht.
 
 | Bedienung im Lehrermenü | Anfrage an `teacher_update_rechte` | Gespeicherte Daten | Wirkung bei Schüler:innen |

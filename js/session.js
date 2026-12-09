@@ -9,6 +9,8 @@
 
    Schülerrechte (je „lehrer“ = nur Lehreransicht oder „selbst“ = selbst bedienen):
      zeit (Zeitriegel) · globus (drehen/zoomen) · reiche (Schriftrolle) · routen (Routen, Orte, Gesandtschaften, Texte)
+     sprache (Sprache selbst wählen). Die Sprache der Lehrkraft (Zustand „sprache“) gilt für alle; mit „selbst“ dürfen
+     Schüler:innen auf dem eigenen Gerät eine andere wählen. Wechselt die Lehrkraft die Sprache, gilt wieder ihre.
    Schüleransicht (schueler_ui, „Schüleransicht anpassen“): welche Bedienelemente die Schüler:innen sehen
      reiche (Reiche-Liste) · ebenen (Ebenen-Schalter) · suche · spuren (Spuren der Zeitleiste) · infokarten (Infoband).
      Freigeschaltete Filter wirken nur auf dem eigenen Gerät; stellt die Lehrkraft denselben Filter um, gilt ihr Wert.
@@ -18,14 +20,15 @@
   var LS_KEY = 'chronoglobe.sessions';
   var LOKAL = /[?&]sync=lokal\b/.test(location.search);
   var S = window.CGSession = { lokal: LOKAL, status: 'aus', anzahl: 0 };
-  var RECHTE_STANDARD = { zeit: 'lehrer', globus: 'lehrer', reiche: 'lehrer', routen: 'lehrer' };
+  var RECHTE_STANDARD = { zeit: 'lehrer', globus: 'lehrer', reiche: 'lehrer', routen: 'lehrer', sprache: 'lehrer' };
   // Standard = heutiges Verhalten: kein Menü, keine Suche; Spuren der Zeitleiste und Infokarten sichtbar
   var UI_STANDARD = { reiche: false, ebenen: false, suche: false, spuren: true, infokarten: true };
   var UI_TXT = { reiche: 'Reiche-Liste', ebenen: 'Ebenen-Schalter (Handel, Gesandtschaften, Straßen …)', suche: 'Suche',
     spuren: 'Spuren der Zeitleiste', infokarten: 'Infokarten (Infoband)' };
   function uiNorm(u) { var o = {}; Object.keys(UI_STANDARD).forEach(function (k) { o[k] = u && typeof u[k] === 'boolean' ? u[k] : UI_STANDARD[k]; }); return o; }
   S.UI_STANDARD = UI_STANDARD;
-  var RECHTE_TXT = { zeit: 'Zeitriegel', globus: 'Globus drehen/zoomen', reiche: 'Reiche anklicken (Schriftrolle)', routen: 'Routen, Orte, Gesandtschaften, Schülertexte' };
+  var RECHTE_TXT = { zeit: 'Zeitriegel', globus: 'Globus drehen/zoomen', reiche: 'Reiche anklicken (Schriftrolle)', routen: 'Routen, Orte, Gesandtschaften, Schülertexte', sprache: 'Sprache' };
+  var RECHTE_WERTE = { sprache: [['lehrer', 'wie Lehrkraft'], ['selbst', 'selbst wählen']] };
 
   /* ---------- Hilfen ---------- */
   var skripte = {};
@@ -91,7 +94,14 @@
            optionalen Parameter ebenfalls. */
         var p = { p_code: code, p_token: tok, p_rechte: r, p_fenster_mitsenden: mit };
         if (ui !== undefined) p.p_schueler_ui = ui;
-        return rpc('teacher_update_rechte', p);
+        // Das Recht „sprache“ kennt erst die neue sql/schema.sql. Ältere Datenbanken lehnen den fünften Schlüssel ab:
+        // dann ohne ihn speichern (Schüler:innen folgen der Sprache der Lehrkraft) und auf die Migration hinweisen.
+        return rpc('teacher_update_rechte', p).catch(function (e) {
+          if (!('sprache' in r) || !/Rechte/.test(String(e && e.message || e))) throw e;
+          console.warn('Datenbank kennt das Recht „sprache“ noch nicht: sql/schema.sql erneut ausführen (docs/SETUP.md).');
+          var kern = Object.assign({}, r); delete kern.sprache;
+          return rpc('teacher_update_rechte', Object.assign({}, p, { p_rechte: kern }));
+        });
       },
       offenSetzen: function (code, tok, offen) { return rpc('set_session_open', { p_code: code, p_token: tok, p_is_open: offen }); },
       beenden: function (code, tok) { return rpc('delete_session', { p_code: code, p_token: tok }); },
@@ -409,12 +419,18 @@
     sec.appendChild(fr);
     sec.appendChild(knopf('Alle zurück zu meiner Ansicht', function () { S.senden('zurueck'); }, 'voll'));
 
+    // Sprache für alle: gilt sofort auf allen Geräten (auch bei „selbst wählen“ setzt ein Wechsel alle zurück)
+    if (window.CGSprache) {
+      sec.appendChild(el('h3', 'cg-h3', 'Sprache für alle'));
+      var sz = el('div', 'cg-sprache'); sz.appendChild(CGSprache.waehler('cg-sprachwahl-lehrer'));
+      sz.appendChild(el('span', 'hint', 'Wechsel gilt sofort für alle Geräte.')); sec.appendChild(sz);
+    }
     sec.appendChild(el('h3', 'cg-h3', 'Schülerrechte'));
     var tab = el('div', 'cg-rechte');
     Object.keys(RECHTE_TXT).forEach(function (k) {
       var z = el('div', 'cg-recht'); z.appendChild(el('span', 'cg-rname', RECHTE_TXT[k]));
       var seg = el('div', 'seg cg-seg');
-      [['lehrer', 'Lehreransicht'], ['selbst', 'selbst bedienen']].forEach(function (w) {
+      (RECHTE_WERTE[k] || [['lehrer', 'Lehreransicht'], ['selbst', 'selbst bedienen']]).forEach(function (w) {
         var b = el('button', L.rechte[k] === w[0] ? 'on' : '', w[1]); b.type = 'button'; b.dataset.recht = k; b.dataset.wert = w[0];
         b.setAttribute('aria-pressed', L.rechte[k] === w[0]);
         b.addEventListener('click', function () {
@@ -463,7 +479,7 @@
   function schuelerStarten() {
     var CGL = window.ChronoGlobe, o = SITZ.oeff, g = CGL.globe;
     var R = Object.assign({}, RECHTE_STANDARD, o.rechte || {}), mitsenden = o.fenster_mitsenden !== false, UI = uiNorm(o.schueler_ui);
-    var T = null, abw = { zeit: false, globus: false, fenster: false, filter: false }, wendet = 0;
+    var T = null, abw = { zeit: false, globus: false, fenster: false, filter: false }, wendet = 0, eigeneSprache = false;
     // Filter, die Schüler:innen mit freigeschalteter Schüleransicht selbst stellen dürfen (Schlüssel aus getState)
     var FILTER = { reiche: 'reiche', globus: 'ebenen', handel: 'ebenen', strassen: 'ebenen', zh: 'ebenen', weltbild: 'ebenen' };
     function eigenerFilter(k) { return !!UI[FILTER[k]]; }
@@ -488,6 +504,8 @@
       h.classList.toggle('cg-globus-aus', R.globus !== 'selbst');
       h.classList.toggle('cg-ui-reiche', UI.reiche); h.classList.toggle('cg-ui-ebenen', UI.ebenen); h.classList.toggle('cg-ui-suche', UI.suche);
       h.classList.toggle('cg-ui-ohne-spuren', !UI.spuren); h.classList.toggle('cg-ui-ohne-infokarten', !UI.infokarten);
+      h.classList.toggle('cg-sprache-aus', R.sprache !== 'selbst');
+      if (R.sprache !== 'selbst') eigeneSprache = false;
       if (!UI.reiche && !UI.ebenen) abw.filter = false;
       ['zeit', 'globus'].forEach(function (k) { if (R[k] !== 'selbst') abw[k] = false; });
       if (R.reiche !== 'selbst' && R.routen !== 'selbst') abw.fenster = false;
@@ -509,6 +527,11 @@
         t[k] = teil;
       });
       if (alles || R.zeit !== 'selbst' || !abw.zeit) t.jahr = st.jahr;
+      // Sprache: folgt der Lehrkraft, außer eigene Wahl ist erlaubt und die Lehrkraft hat ihre Sprache nicht gewechselt
+      if (st.sprache) {
+        var spNeu = !alt || alt.sprache !== st.sprache;
+        if (R.sprache !== 'selbst' || !eigeneSprache || spNeu) { t.sprache = st.sprache; if (spNeu && alt) eigeneSprache = false; }
+      }
       if (alles || R.globus !== 'selbst' || !abw.globus) {
         // gleicher Bildausschnitt auf anderem Format: Abstand im Verhältnis der Standardabstände umrechnen
         var k = st.kamera || {}, f = k.ref ? CGL.homeAlt() / k.ref : 1;
@@ -554,6 +577,12 @@
       if ((R.reiche === 'selbst' || R.routen === 'selbst') && T.fenster && !gleich(st.fenster, Object.assign({}, T.fenster, { modal: T.fenster.modal === 'lehrer' ? null : T.fenster.modal }))) abw.fenster = true;
       abw.filter = filterAbweichung();
       hinweis();
+    });
+    // eigene Sprachwahl (nur mit Recht „sprache: selbst“, sonst ist die Auswahl ausgeblendet)
+    if (window.CGSprache) CGSprache.abonnieren(function (sp, quelle) {
+      if (quelle !== 'nutzer' || wendet) return;
+      if (R.sprache === 'selbst') eigeneSprache = !T || sp !== T.sprache;
+      else if (T && T.sprache) CGSprache.setzen(T.sprache, 'lehrer');
     });
     // Suche auf dem Schülergerät (wenn freigeschaltet) bewegt die eigene Kamera: wie selbst gedreht
     document.addEventListener('chronoglobe:eigeneKamera', function () { if (R.globus === 'selbst') { abw.globus = true; hinweis(); } });

@@ -28,7 +28,9 @@ VERWEIS = re.compile(r'((?:src|href)=")((?:js|css|vendor)/[^"?#]+|(?<=rel="prelo
 
 
 def kurz(pfad):
-    with open(pfad, 'rb') as f: return hashlib.sha1(f.read()).hexdigest()[:10]
+    # Zeilenenden vereinheitlichen: Unter Windows (core.autocrlf) liegen Dateien mit CRLF vor, im Repository und
+    # in der CI mit LF. Ohne Angleichung ergäbe derselbe Inhalt verschiedene Hashes.
+    with open(pfad, 'rb') as f: return hashlib.sha1(f.read().replace(b'\r\n', b'\n')).hexdigest()[:10]
 
 
 def manifest():

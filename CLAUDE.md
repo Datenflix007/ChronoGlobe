@@ -30,6 +30,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
      - `python tests/test_netze_browser.py`
      - `node tests/suche.test.js` und `python tests/test_suche_browser.py` (Suche)
      - `python tests/test_praesentation.py` (Präsentationsfenster)
+     - `python tests/test_sprache_browser.py` (Sprachen, `data/sprache.json`, Schülerrecht „Sprache“, übersetzte Schriftrollen)
      - `python tests/test_kabel_browser.py` (Unterseekabel, Tafelbild „Kommunikations-Entwicklung“; Daten: `docs/KABEL.md`)
      - `python tests/test_orbit_browser.py` (Satelliten und Rechenzentren, `build_satelliten.py`, `build_rechenzentren.py`; `docs/HANDELSNETZE.md`)
      - `python tests/test_csp.py` (bei neuen Skripten, Seiten oder externen Verbindungen)
