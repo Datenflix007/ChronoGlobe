@@ -2,47 +2,47 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="js/csp.js?v=a5b6125fe8"></script>
+<script src="js/csp.js?v=192c99afda"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101a27">
 <title>ChronoGlobe</title>
 <meta name="description" content="Interaktiver Globus mit Zeitleiste: Römisches Reich und Han-Reich im Vergleich (Entwurf).">
 <link rel="icon" href="img/icons/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/style.css?v=cf4adae359">
+<link rel="stylesheet" href="css/style.css?v=faa90ee2f1">
 <!-- Früh anfordern: Startdaten und Vorschau-Textur laden parallel zu den Bibliotheken (gleiche Adressen wie
      cgUrl in js/app.js; die ?v=-Angaben setzt tools/version_setzen.py). Die Skripte laufen mit defer in derselben
      Reihenfolge wie bisher, nach dem Aufbau der Seite. -->
-<link rel="preload" href="data/kern/reiche.json?v=dc93bd6d70" as="fetch" crossorigin>
+<link rel="preload" href="data/kern/reiche.json?v=984f637c0e" as="fetch" crossorigin>
 <link rel="preload" href="data/land_rom.json?v=994727ab58" as="fetch" crossorigin>
 <link rel="preload" href="data/land_han.json?v=2619c299e0" as="fetch" crossorigin>
-<link rel="preload" href="data/handel.json?v=4bbe4ce738" as="fetch" crossorigin>
-<link rel="preload" href="data/zhenghe.json?v=a9eea009ab" as="fetch" crossorigin>
-<link rel="preload" href="data/texte.json?v=fb56fc20c6" as="fetch" crossorigin>
-<link rel="preload" href="data/literatur.json?v=a8bfe6b128" as="fetch" crossorigin>
-<link rel="preload" href="data/kern/fruehe_reiche.json?v=8d2b6425b6" as="fetch" crossorigin>
-<link rel="preload" href="data/netze/index.json?v=31689c1e36" as="fetch" crossorigin>
-<link rel="preload" href="data/vignetten.json?v=880936d42f" as="fetch" crossorigin>
-<link rel="preload" href="data/ebenen/index.json?v=85264cedaf" as="fetch" crossorigin>
-<link rel="preload" href="data/kern/mittelalter_reiche.json?v=06cae98433" as="fetch" crossorigin>
+<link rel="preload" href="data/handel.json?v=0037a5716a" as="fetch" crossorigin>
+<link rel="preload" href="data/zhenghe.json?v=d16102ad2a" as="fetch" crossorigin>
+<link rel="preload" href="data/texte.json?v=44e847151c" as="fetch" crossorigin>
+<link rel="preload" href="data/literatur.json?v=16dbad9e82" as="fetch" crossorigin>
+<link rel="preload" href="data/kern/fruehe_reiche.json?v=0ced46c105" as="fetch" crossorigin>
+<link rel="preload" href="data/netze/index.json?v=63f762c889" as="fetch" crossorigin>
+<link rel="preload" href="data/vignetten.json?v=3420ee5568" as="fetch" crossorigin>
+<link rel="preload" href="data/ebenen/index.json?v=a8b2cb5fa8" as="fetch" crossorigin>
+<link rel="preload" href="data/kern/mittelalter_reiche.json?v=a03273d0c2" as="fetch" crossorigin>
 <link rel="preload" href="data/land.json?v=8af6f461cc" as="fetch" crossorigin>
 <link rel="preload" href="img/earth-blue-marble-2k.webp" as="image" type="image/webp" crossorigin>
-<script defer src="js/version.js?v=c9fa49d32e"></script>
-<script defer src="js/offline.js?v=306b369157"></script>
-<script defer src="vendor/globe.gl.min.js?v=991b2cd79f"></script>
-<script defer src="vendor/d3.min.js?v=5e7c77d41a"></script>
-<script defer src="js/texte.js?v=7915028169"></script>
+<script defer src="js/version.js?v=f8f9cd7263"></script>
+<script defer src="js/offline.js?v=dcd0fc8076"></script>
+<script defer src="vendor/globe.gl.min.js?v=c245d2f7cd"></script>
+<script defer src="vendor/d3.min.js?v=7d28c4f53c"></script>
+<script defer src="js/texte.js?v=d3d2097e04"></script>
 <script defer src="js/sprache.js?v=b136ea9a40"></script>
-<script defer src="js/vignetten.js?v=c7f0f840cb"></script>
-<script defer src="js/strassenzeit.js?v=0284d1c2cb"></script>
-<script defer src="js/netze.js?v=a95a544876"></script>
-<script defer src="js/synctakt.js?v=3f7ae8c1e0"></script>
-<script defer src="js/session.js?v=81462fe585"></script>
-<script defer src="js/praesentation.js?v=d7d644ee09"></script>
-<script defer src="js/tafelbild.js?v=3774f5815f"></script>
-<script defer src="js/themen.js?v=0c3e7cd660"></script>
-<script defer src="js/suche.js?v=3acd7c3454"></script>
-<script defer src="js/markdown.js?v=3f99928533"></script>
-<script defer src="js/app.js?v=b406d26bd8"></script>
+<script defer src="js/vignetten.js?v=2cfaec0c9b"></script>
+<script defer src="js/strassenzeit.js?v=48765db05f"></script>
+<script defer src="js/netze.js?v=7201f82c00"></script>
+<script defer src="js/synctakt.js?v=4d85700f0b"></script>
+<script defer src="js/session.js?v=0d938c848e"></script>
+<script defer src="js/praesentation.js?v=ccc6ea481b"></script>
+<script defer src="js/tafelbild.js?v=bb5e65b2ca"></script>
+<script defer src="js/themen.js?v=2b9969dcc6"></script>
+<script defer src="js/suche.js?v=6a8d482b44"></script>
+<script defer src="js/markdown.js?v=83d7c9416c"></script>
+<script defer src="js/app.js?v=131ee24777"></script>
 </head>
 <body>
 <div id="globe" aria-label="Drehbarer Globus"></div>
