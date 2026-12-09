@@ -391,7 +391,13 @@
   }
   /* Schriftrolle nur für Reiche, die die Schülerinnen und Schüler untersuchen sollen.
      Kontext-Reiche (europäische Nachfolgestaaten) nie; sonst abschaltbar mit "schriftrolle": false in data/vignetten.json. */
+  /* Schriftrollen, die zu keinem Reich gehören (z. B. „Am Limes“, geöffnet aus der Infokarte einer Grenzanlage).
+     Sie gibt es nur, wenn die Vignetten-Datei einen Eintrag dafür hat. karte: Reich, dessen Karte der Reiter „Karte“ zeigt;
+     abschnitte: Grenzabschnitte (data/limes.json), deren Infokarte den Knopf zur Rolle zeigt. */
+  var ROLLEN_EXTRA = { limes: { name: 'Am Limes', farbe: '#8a5a2b', karte: 'rom', abschnitte: ['orl', 'rhein', 'donau'] } };   // nur Grenzen zu Germanien
+  function rolleMeta(r) { return ROLLEN_EXTRA[r] || M(r); }
   function hatRolle(r) {
+    if (ROLLEN_EXTRA[r]) { var x = VIG && VIG.reiche && VIG.reiche[r]; return !!(x && x.schriftrolle !== false && x.vignetten && x.vignetten.length); }
     var m = DATA.meta[r]; if (!m || m.ohneRolle) return false;
     var c = VIG && VIG.reiche && VIG.reiche[r];
     if (m.kontext) return !!(c && c.schriftrolle === true);
@@ -983,7 +989,7 @@
     if (!vig && mapOpen) drawMap(mapReich, false);
   }
   function renderVignetten(r) {
-    var m = M(r);
+    var m = rolleMeta(r);
     $('#tabVig').textContent = Vignetten.modus(VIG, r) === 'wiederholung' ? 'Wiederholung' : 'Vignetten';
     Vignetten.render($('#vigView'), VIG, { reich: r, name: m.name, farbe: m.farbe });
   }
@@ -992,13 +998,13 @@
     if (closeTimer) finishClose();
     if (mapOpen) return;
     if (!hatRolle(r)) return;
-    mapOpen = true; mapReich = r; mapPrev = null;
+    mapOpen = true; mapReich = ROLLEN_EXTRA[r] ? ROLLEN_EXTRA[r].karte : r; mapPrev = null;
     FENSTER.rolle = { reich: r, reiter: view || 'vig', vignette: 'liste' };
     globe.controls().autoRotate = false;
     var ov = $('#mapOverlay'); ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false');
     Vignetten.zuruecksetzen(r); renderVignetten(r); $('#vigView').scrollTop = 0;
     setRollView(view || 'vig');
-    drawMap(r, false);
+    drawMap(mapReich, false);
     var sc = $('#scroll'); sc.classList.remove('open');
     void sc.offsetWidth;
     requestAnimationFrame(function () { requestAnimationFrame(function () { sc.classList.add('open'); }); });
@@ -2276,6 +2282,7 @@
       row(b, 'Bedeutung', a.text);
       row(b, 'Hinweis', 'Verlauf schematisch über bekannte Kastellorte gelegt; Jahreszahlen gerundet. Eine Grenze war keine dichte Abschottung, sondern kontrollierte Übergänge für Händler, Reisende und Herden.').classList.add('twarn');
       if (k) { var x = el('button', 'small tmore', 'Ganzer Abschnitt: ' + a.name); x.type = 'button'; x.addEventListener('click', function () { openLimes(a); }); b.appendChild(x); }
+      if (ROLLEN_EXTRA.limes.abschnitte.indexOf(a.id) >= 0 && hatRolle('limes')) { var sr = el('button', 'small tmore', '📜 Schriftrolle „Am Limes“ öffnen'); sr.type = 'button'; sr.addEventListener('click', function () { closeInfo(); openMap('limes'); }); b.appendChild(sr); }
     });
   }
 

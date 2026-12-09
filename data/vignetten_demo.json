@@ -161,6 +161,108 @@
               "erklaerung": "Vignetten (bzw. Wiederholung) und Karte."
             }
           ]
+        },
+        {
+          "id": "demo-4",
+          "titel": "Beispiel: Bild mit Nummern, Beschriften, Sortieren, Aufgabe, Mehr wissen",
+          "bloecke": [
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_saalburg.jpg",
+              "alt": "Steinernes Tor mit zwei Türmen",
+              "titel": "Bild mit Markierungen",
+              "markierungen": [
+                {
+                  "x": 22,
+                  "y": 24,
+                  "kurz": "Turm",
+                  "text": "Kurzbeschriftung steht am Bild, dieser Text in der Legende."
+                },
+                {
+                  "x": 41,
+                  "y": 62,
+                  "kurz": "Tor",
+                  "text": "Nummern im Bild antippen hebt die Zeile hervor."
+                }
+              ],
+              "unterschrift": "Beispiel für markierungen.",
+              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0."
+            },
+            {
+              "typ": "beschriften",
+              "frage": "Ziehe die Kärtchen an die Nummern.",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_saalburg.jpg",
+              "alt": "Steinernes Tor mit zwei Türmen",
+              "ziele": [
+                {
+                  "x": 22,
+                  "y": 24,
+                  "text": "Turm"
+                },
+                {
+                  "x": 41,
+                  "y": 62,
+                  "text": "Tor"
+                }
+              ],
+              "extra": [
+                "Tempel"
+              ],
+              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0."
+            },
+            {
+              "typ": "sortieren",
+              "frage": "Sortiere.",
+              "kategorien": [
+                {
+                  "name": "Tiere",
+                  "elemente": [
+                    "Rind",
+                    "Gans"
+                  ]
+                },
+                {
+                  "name": "Dinge",
+                  "elemente": [
+                    "Glas",
+                    "Münze"
+                  ]
+                }
+              ]
+            },
+            {
+              "typ": "aufgabe",
+              "aufgaben": [
+                "Eine einfache Aufgabe.",
+                {
+                  "text": "Eine Aufgabe mit Hilfe.",
+                  "hilfe": "So sieht die Hilfe aus."
+                },
+                {
+                  "text": "Eine Zusatzaufgabe.",
+                  "stern": true
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Beispiel",
+              "text": "Vertiefung für Interessierte: Forschungsstand, Unsicheres, Umstrittenes."
+            },
+            {
+              "typ": "quelle",
+              "titel": "Quelle mit Autor und Worterklärungen",
+              "autor": "Wer den Text geschrieben hat, wann und für wen.",
+              "text": "Ein kurzer Quellentext mit einem schwierigen Wort.",
+              "nachweis": "Beleg.",
+              "woerter": [
+                {
+                  "wort": "schwierig",
+                  "erklaerung": "hier erklärt"
+                }
+              ]
+            }
+          ]
         }
       ]
     },

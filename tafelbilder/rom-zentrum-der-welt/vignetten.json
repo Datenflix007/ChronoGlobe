@@ -7,7 +7,7 @@
       "schriftrolle": true,
       "modus": "wiederholung",
       "titel": "",
-      "einleitung": "**Blitzrunde!** Fünf Aufgaben, eine zu jedem Thema unserer Reihe. Löst sie zu zweit. Ihr habt drei Minuten. Wie viele schafft ihr?\n\nTipp: Erst auf das Bild oder die Quelle schauen, dann antworten.",
+      "einleitung": "**Blitzrunde!** Fünf Aufgaben, eine zu jedem Thema unserer Reihe. Löst sie zu zweit. Ihr habt drei Minuten. Wie viele schafft ihr?\n\nTipp: Schaut zuerst genau auf das Bild oder die Quelle. Die roten Nummern im Bild könnt ihr antippen.",
       "vignetten": [
         {
           "id": "rom-1",
@@ -17,29 +17,63 @@
               "typ": "bild",
               "src": "tafelbilder/rom-zentrum-der-welt/media/rom_woelfin.jpg",
               "alt": "Bronzefigur einer Wölfin, unter der zwei kleine Jungen sitzen",
-              "titel": "Wie alles anfing, sagen die Römer",
-              "unterschrift": "Die Wölfin säugt die Zwillinge Romulus und Remus. So erzählten die Römer die Gründung ihrer Stadt: eine **Sage**. Bronzefigur in den Kapitolinischen Museen, Rom.",
+              "titel": "Wie alles anfing, erzählen die Römer",
+              "markierungen": [
+                {
+                  "x": 13,
+                  "y": 26,
+                  "kurz": "Wölfin",
+                  "text": "Eine **Wölfin** findet die ausgesetzten Zwillinge und säugt sie."
+                },
+                {
+                  "x": 58,
+                  "y": 62,
+                  "kurz": "Romulus und Remus",
+                  "text": "Die Zwillinge **Romulus und Remus**. Romulus soll später die Stadt Rom gegründet haben."
+                }
+              ],
+              "unterschrift": "So erzählten die Römer die Gründung ihrer Stadt: eine **Sage**. Bronzefigur in den Kapitolinischen Museen, Rom.",
               "lizenz": "Foto: Wilfredo Rodríguez, Wikimedia Commons, CC0."
             },
             {
               "typ": "reihenfolge",
-              "frage": "Vom Dorf am Tiber zum Weltreich: Bringt die Schritte in die richtige Reihenfolge!",
+              "frage": "Vom Dorf am Tiber zum Weltreich: Was geschah zuerst, was danach? Zieht die Karten in die richtige Reihenfolge.",
+              "oben": "früher",
+              "unten": "später",
               "elemente": [
-                "Rom wird die stärkste Macht in Italien (bis 272 v. Chr.).",
-                "Rom führt Kriege gegen Karthago und gewinnt (264–146 v. Chr.).",
-                "Augustus wird der erste Kaiser (27 v. Chr.).",
-                "Unter Kaiser Trajan ist das Reich am größten (117 n. Chr.)."
+                {
+                  "text": "Romulus gründet Rom. So erzählt es die Sage.",
+                  "zusatz": "753 v. Chr."
+                },
+                {
+                  "text": "Hannibal zieht mit Elefanten über die Alpen. Am Ende siegt aber Rom über Karthago.",
+                  "zusatz": "218–146 v. Chr."
+                },
+                {
+                  "text": "Augustus wird der erste Kaiser.",
+                  "zusatz": "27 v. Chr."
+                },
+                {
+                  "text": "Das Reich ist so groß wie nie: vom Atlantik bis zum Euphrat.",
+                  "zusatz": "117 n. Chr."
+                }
               ],
-              "tipp": "Bei „v. Chr.“ gilt: Je größer die Zahl, desto früher war es.",
+              "tipp": "Bei „v. Chr.“ gilt: Je größer die Zahl, desto früher war es. Alles mit „n. Chr.“ kommt danach.",
               "feedback": {
                 "richtig": "Genau so ist Rom gewachsen!",
-                "falsch": "Achte auf v. Chr. und n. Chr."
+                "falsch": "Achtet auf v. Chr. und n. Chr."
               },
-              "erklaerung": "Rom wuchs vom Stadtstaat zur Vormacht in Italien. Nach den Kriegen gegen Karthago beherrschte es den Mittelmeerraum. 117 n. Chr. war das Reich am größten.¹"
+              "erklaerung": "Aus der kleinen Stadt wurde zuerst die stärkste Macht in Italien. Nach den Kriegen gegen Karthago beherrschte Rom das Mittelmeer. Unter Kaiser Trajan war das Reich 117 n. Chr. am größten.¹"
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Wie alt ist die Wölfin?",
+              "text": "Lange hielt man die Wölfin für ein Kunstwerk der Etrusker aus der Zeit um 500 v. Chr. Untersuchungen haben das in Frage gestellt: Sie könnte auch erst im Mittelalter gegossen worden sein. Das ist **umstritten**.²\n\nSicher ist: Die beiden Jungen wurden erst um 1500 n. Chr. dazugesetzt. Das Bild zeigt also, wie man sich die Sage viel später vorstellte."
             }
           ],
           "quellen": [
-            "Vgl. Christ, Kaiserzeit."
+            "Vgl. Christ, Kaiserzeit.",
+            "Vgl. Kapitolinische Museen, Lupa Capitolina (Objektbeschreibung); zur Datierung umstritten."
           ],
           "source_ids": [
             "christ2009"
@@ -54,8 +88,22 @@
               "src": "tafelbilder/rom-zentrum-der-welt/media/rom_halsband.jpg",
               "alt": "Ring aus Metall mit einem viereckigen Anhänger, auf dem lateinische Buchstaben stehen",
               "titel": "Ein Halsband aus Bronze",
-              "unterschrift": "Auf dem Anhänger steht auf Latein: „Ich bin geflohen. Halte mich fest! Wenn du mich zu meinem Herrn Zoninus zurückbringst, bekommst du eine Goldmünze.“¹ So ein Halsband musste ein versklavter Mensch tragen. Es stammt aus der späten Römerzeit (4./5. Jahrhundert n. Chr.). Museo Nazionale Romano, Rom.",
-              "lizenz": "Foto: Mark Landon, Wikimedia Commons, CC BY 4.0."
+              "unterschrift": "So ein Halsband musste ein versklavter Mensch tragen. Es stammt aus der späten Römerzeit (4./5. Jahrhundert n. Chr.). Museo Nazionale Romano, Rom.",
+              "lizenz": "Foto: Mark Landon, Wikimedia Commons, CC BY 4.0.",
+              "markierungen": [
+                {
+                  "x": 50,
+                  "y": 10,
+                  "kurz": "Ring um den Hals",
+                  "text": "Ein **Ring aus Metall**. Er wurde um den Hals gelegt und ließ sich nicht einfach abnehmen."
+                },
+                {
+                  "x": 50,
+                  "y": 80,
+                  "kurz": "Anhänger mit Schrift",
+                  "text": "Ein **Anhänger** mit lateinischer Inschrift. Übersetzt: „Ich bin geflohen. Halte mich fest! Wenn du mich zu meinem Herrn Zoninus zurückbringst, bekommst du eine Goldmünze.“¹"
+                }
+              ]
             },
             {
               "typ": "wahrfalsch",
@@ -86,6 +134,11 @@
                 "falsch": "Denk an die Stufen der römischen Gesellschaft."
               },
               "erklaerung": "Oben standen Senatoren und Ritter, dann die römischen Bürger. Ganz unten standen die Versklavten. Sie gehörten ihren Herren wie eine Sache. Wer floh, wurde gesucht und bestraft.²"
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Die Inschrift auf Latein",
+              "text": "*Fugi. Tene me. Cum revocaveris me domino meo Zonino, accipis solidum.*\n\nEin *solidus* war eine Goldmünze der späten Kaiserzeit. Das Halsband zeigt: Auch als das Reich schon christlich war, gab es noch Sklaverei.²"
             }
           ],
           "quellen": [
@@ -105,18 +158,66 @@
               "src": "tafelbilder/rom-zentrum-der-welt/media/rom_saalburg.jpg",
               "alt": "Steinernes Tor mit zwei Türmen und einer Holzbrücke davor",
               "titel": "Ein Tor im Limes",
-              "unterschrift": "Das Haupttor des Römerkastells Saalburg im Taunus. Das Kastell lag am Limes. So sieht das wieder aufgebaute Tor heute aus.",
-              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0."
+              "unterschrift": "Das Haupttor des Römerkastells Saalburg im Taunus. Das Kastell lag am Limes.",
+              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0.",
+              "markierungen": [
+                {
+                  "x": 22,
+                  "y": 24,
+                  "kurz": "Turm",
+                  "text": "Zwei **Türme**: Von oben sahen die Wachen weit ins Land."
+                },
+                {
+                  "x": 52,
+                  "y": 36,
+                  "kurz": "Zinnen",
+                  "text": "**Zinnen** auf der Mauer: dahinter konnten sich Soldaten schützen."
+                },
+                {
+                  "x": 41,
+                  "y": 62,
+                  "kurz": "Tor",
+                  "text": "Das **Tor**: Hier kamen Händler und Reisende ins Kastell, aber nur unter Aufsicht."
+                },
+                {
+                  "x": 54,
+                  "y": 54,
+                  "kurz": "Kaiserstatue",
+                  "text": "Eine **Statue** von Kaiser Antoninus Pius. Sie wurde erst um 1900 aufgestellt."
+                },
+                {
+                  "x": 72,
+                  "y": 76,
+                  "kurz": "Brücke über den Graben",
+                  "text": "Eine **Brücke** über den Graben vor der Mauer."
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Ist das Tor echt?",
+              "text": "Nicht ganz. Von der Saalburg waren nur noch Grundmauern übrig. Kaiser Wilhelm II. ließ das Kastell um 1900 wieder aufbauen, so wie man es sich damals vorstellte. Das Foto zeigt also eine **Rekonstruktion**.²"
             },
             {
               "typ": "quelle",
               "titel": "Ein Römer berichtet über die Hermunduren (um 98 n. Chr.)",
-              "text": "Die Hermunduren sind den Römern treu. Deshalb handeln sie als einzige Germanen nicht nur am Ufer [der Donau], sondern tief im Land, in der prächtigsten Stadt der Provinz Raetien [wohl Augsburg]. Sie kommen überall und ohne Wache herüber.",
-              "nachweis": "Tacitus, Germania 41,1.¹"
+              "autor": "Tacitus, ein römischer Senator. Er schrieb in Rom ein Buch über die Länder jenseits von Rhein und Donau.",
+              "text": "Die Hermunduren sind den Römern treu. Deshalb handeln sie als Einzige nicht nur am Ufer [der Donau], sondern tief im Land, in der prächtigsten Stadt der Provinz Raetien [wohl Augsburg]. Sie kommen überall und ohne Wache herüber.",
+              "nachweis": "Tacitus, Germania 41,1.¹",
+              "woerter": [
+                {
+                  "wort": "Hermunduren",
+                  "erklaerung": "eine Gruppe, die nördlich der Donau lebte, ungefähr im heutigen Franken und Thüringen"
+                },
+                {
+                  "wort": "Provinz Raetien",
+                  "erklaerung": "römisches Gebiet im heutigen Süddeutschland und in der Schweiz"
+                }
+              ]
             },
             {
               "typ": "mehrfach",
-              "frage": "Mauer oder Marktplatz? Wie war das Verhältnis zwischen Römern und Germanen? Wähle alle richtigen Antworten.",
+              "frage": "Mauer oder Marktplatz? Wie lebten die Römer und ihre Nachbarn jenseits des Limes miteinander? Wähle alle richtigen Antworten.",
               "antworten": [
                 {
                   "text": "Sie führten Krieg gegeneinander.",
@@ -127,26 +228,35 @@
                   "richtig": true
                 },
                 {
-                  "text": "Sie übernahmen Dinge und Ideen voneinander (Kulturaustausch).",
+                  "text": "Sie übernahmen Dinge und Ideen voneinander.",
                   "richtig": true
                 },
                 {
-                  "text": "Sie hatten gar keinen Kontakt, der Limes trennte sie vollständig.",
-                  "feedback": "Der Limes war eine Grenze. Über diese Grenze wurde aber auch gehandelt."
+                  "text": "Sie hatten gar keinen Kontakt. Der Limes trennte sie vollständig.",
+                  "feedback": "Schau auf das Tor und lies die Quelle: Über die Grenze wurde gehandelt."
                 }
               ],
-              "tipp": "Es sind mehrere Antworten richtig.",
+              "tipp": "Es sind mehrere Antworten richtig. Schau auf das Tor: Wozu braucht eine Grenze ein Tor?",
               "feedback": {
-                "richtig": "Richtig: Krieg, Handel und Kulturaustausch gab es nebeneinander.",
+                "richtig": "Richtig: Krieg, Handel und Austausch gab es nebeneinander.",
                 "falsch": "Denk an die Stunde zum Limes."
               },
-              "erklaerung": "Römer und Germanen kämpften gegeneinander. Sie handelten aber auch und lernten voneinander. Der Limes war eine Grenze, aber kein Ende aller Kontakte."
+              "erklaerung": "Die Römer kämpften gegen ihre Nachbarn. Sie handelten aber auch und lernten voneinander. Der Limes war eine Grenze, aber kein Ende aller Kontakte."
+            },
+            {
+              "typ": "merke",
+              "titel": "Mehr zum Limes",
+              "text": "Schaltet auf dem Globus „Grenzanlagen“ ein und klickt auf den Limes. Dort wartet eine eigene Schriftrolle: **„Am Limes“**."
             }
           ],
           "quellen": [
-            "Tac. Germ. 41,1 [Übers. d. Verf.]."
+            "Tac. Germ. 41,1 [Übers. d. Verf.].",
+            "Vgl. Schallmayer, Limes."
           ],
-          "source_ids": []
+          "source_ids": [
+            "tacitus-germania",
+            "schallmayer2011"
+          ]
         },
         {
           "id": "rom-4",
@@ -156,7 +266,14 @@
               "typ": "quelle",
               "titel": "Eine schlimme Nachricht erreicht Hieronymus in Bethlehem (Brief von 412 n. Chr.)",
               "text": "Mir bleibt die Stimme im Hals stecken, und Schluchzen unterbricht meine Worte: Die Stadt wird erobert, die die ganze Welt erobert hat.",
-              "nachweis": "Hieronymus, Brief 127,12.¹"
+              "nachweis": "Hieronymus, Brief 127,12.¹",
+              "autor": "Hieronymus, ein christlicher Gelehrter. Er lebte damals in Bethlehem, weit weg von Rom, und hörte von der Eroberung durch einen Brief.",
+              "woerter": [
+                {
+                  "wort": "Schluchzen",
+                  "erklaerung": "lautes, stoßweises Weinen"
+                }
+              ]
             },
             {
               "typ": "einfach",
@@ -185,6 +302,16 @@
                 "falsch": "Noch nicht."
               },
               "erklaerung": "Innere Krisen und die Völkerwanderung schwächten das Reich. 395 wurde es geteilt. 410 plünderten die Westgoten die Stadt Rom. 476 n. Chr. endete das weströmische Kaisertum. Ostrom bestand weiter.²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                {
+                  "text": "Hieronymus war nicht dabei. Trotzdem ist er tief erschüttert. Warum war die Nachricht für ihn so schlimm?",
+                  "hilfe": "Lies den letzten Teil des Satzes noch einmal: Was hatte Rom vorher selbst getan?"
+                }
+              ]
             }
           ],
           "quellen": [
@@ -200,27 +327,39 @@
           "titel": "Aufgabe 5 · Vom Verbot zur Staatsreligion",
           "bloecke": [
             {
-              "typ": "zuordnen",
-              "frage": "Vom Verbot zur Staatsreligion: Was geschah in welchem Jahr? Ordne zu.",
-              "paare": [
+              "typ": "reihenfolge",
+              "frage": "Vom Verbot zur Staatsreligion: Bringt die Karten in die richtige Reihenfolge.",
+              "oben": "früher",
+              "unten": "später",
+              "elemente": [
                 {
-                  "links": "313 n. Chr.",
-                  "rechts": "Christen dürfen ihren Glauben offen leben (Mailänder Vereinbarung)."
+                  "text": "Christen werden verfolgt, weil sie nicht für den Kaiser opfern.",
+                  "zusatz": "vor 313 n. Chr."
                 },
                 {
-                  "links": "380 n. Chr.",
-                  "rechts": "Das Christentum wird Staatsreligion (Edikt Cunctos populos)."
+                  "text": "Christen dürfen ihren Glauben offen leben.",
+                  "zusatz": "313 n. Chr."
                 },
                 {
-                  "links": "395 n. Chr.",
-                  "rechts": "Das Reich wird in Westrom und Ostrom geteilt."
+                  "text": "Das Christentum wird Staatsreligion.",
+                  "zusatz": "380 n. Chr."
+                },
+                {
+                  "text": "Das Reich wird in Westrom und Ostrom geteilt.",
+                  "zusatz": "395 n. Chr."
                 }
               ],
+              "tipp": "Erst verboten, dann erlaubt, dann Religion des ganzen Staates.",
               "feedback": {
-                "richtig": "Alles richtig zugeordnet!",
-                "falsch": "Schau dir die Jahreszahlen noch einmal an."
+                "richtig": "Alles in der richtigen Reihenfolge!",
+                "falsch": "Schaut euch die Jahreszahlen noch einmal an."
               },
               "erklaerung": "Im 4. Jahrhundert wurde das Christentum erst erlaubt und dann zur Religion des Staates. Das Christentum und viele römische Spuren sind bis heute eine Grundlage der europäischen Kultur.¹"
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Wie heißen die Beschlüsse?",
+              "text": "313 einigten sich die Kaiser Konstantin und Licinius in Mailand darauf, alle Religionen zu dulden (**Mailänder Vereinbarung**). 380 erließ Kaiser Theodosius das Gesetz *Cunctos populos*: Alle Menschen im Reich sollten den christlichen Glauben annehmen.¹"
             },
             {
               "typ": "audio",
@@ -236,6 +375,509 @@
           ],
           "source_ids": [
             "demandt2007"
+          ]
+        }
+      ]
+    },
+    "limes": {
+      "name": "Am Limes",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "Am Limes: Grenze zwischen Römern und … wem eigentlich?",
+      "einleitung": "**Eine Grenze quer durch Deutschland, über 500 Kilometer lang.** Auf der einen Seite das Römische Reich. Auf der anderen Seite Menschen, die die Römer „Germanen“ nannten. Aber wer waren die eigentlich?\n\nVignette 1 und 2 zeigen euch die Grenze und den Handel. In Vignette 3 und 4 werdet ihr zu Quellen-Detektiven: Was schreibt ein Römer über „die Germanen“, und kann man ihm glauben? Vignette 5 erzählt von Krieg und Frieden.\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette. Die Kästen „Mehr wissen“ sind für alle, die es genauer wissen wollen.",
+      "vignetten": [
+        {
+          "id": "limes-1",
+          "titel": "Eine Grenze quer durchs Land",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Um 100 n. Chr. begannen die Römer, ihre Grenze in Germanien auszubauen. Sie verlief vom Rhein bei Koblenz bis an die Donau bei Regensburg: etwa **550 Kilometer**. Diese Grenze nennen wir heute **Limes**.¹\n\nAm Limes standen fast **900 Wachtürme** und etwa **60 Kastelle**, also Lager für Soldaten, dazu viele kleine Posten. Davor zogen die Römer eine Palisade aus Holz, später an vielen Stellen einen Wall und einen Graben, in Raetien sogar eine Mauer aus Stein.¹"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_saalburg.jpg",
+              "alt": "Steinernes Tor mit zwei Türmen und einer Holzbrücke davor",
+              "titel": "Das Tor der Saalburg",
+              "markierungen": [
+                {
+                  "x": 22,
+                  "y": 24,
+                  "kurz": "Turm",
+                  "text": "**Türme**: Von oben sahen die Wachen weit ins Land."
+                },
+                {
+                  "x": 52,
+                  "y": 36,
+                  "kurz": "Zinnen",
+                  "text": "**Zinnen** auf der Mauer: Dahinter konnten sich Soldaten schützen."
+                },
+                {
+                  "x": 41,
+                  "y": 62,
+                  "kurz": "Tor",
+                  "text": "Das **Tor**: Hier ging es hinein, aber nur unter Aufsicht."
+                },
+                {
+                  "x": 72,
+                  "y": 76,
+                  "kurz": "Brücke über den Graben",
+                  "text": "Eine **Brücke** über den Graben."
+                }
+              ],
+              "unterschrift": "Römerkastell Saalburg im Taunus. Hier lebten etwa 500 Soldaten.²",
+              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0."
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Ist das Tor echt?",
+              "text": "Nicht ganz. Von der Saalburg waren nur noch Grundmauern übrig. Kaiser Wilhelm II. ließ das Kastell zwischen 1897 und 1907 wieder aufbauen, so wie man es sich damals vorstellte. Auch die Kaiserstatue vor dem Tor ist neu. Das Foto zeigt eine **Rekonstruktion**: eine Vorstellung davon, wie es gewesen sein könnte.²"
+            },
+            {
+              "typ": "einfach",
+              "frage": "Wozu diente der Limes vor allem?",
+              "antworten": [
+                {
+                  "text": "Die Römer kontrollierten, wer und was über die Grenze kam.",
+                  "richtig": true
+                },
+                {
+                  "text": "Er sollte große Heere aufhalten, wie eine Burgmauer.",
+                  "feedback": "Dafür war eine Palisade aus Holz viel zu schwach. Gegen große Angriffe halfen nur die Soldaten in den Kastellen."
+                },
+                {
+                  "text": "Niemand durfte ihn jemals überqueren.",
+                  "feedback": "Doch! Es gab Tore. Händler kamen herüber, wenn sie Zoll zahlten."
+                },
+                {
+                  "text": "Er trennte zwei Länder, die es heute noch gibt.",
+                  "feedback": "Deutschland gab es damals noch lange nicht."
+                }
+              ],
+              "tipp": "Schau auf das Bild: Wozu braucht eine Grenze ein Tor?",
+              "feedback": {
+                "richtig": "Genau!",
+                "falsch": "Noch nicht."
+              },
+              "erklaerung": "Der Limes war keine Festungsmauer. Er war eine **überwachte Grenze**: Wer herüberwollte, musste durch ein Tor, wurde kontrolliert und zahlte Zoll.¹"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Auf dem Globus",
+              "aufgaben": [
+                "Stellt die Zeitleiste auf 150 n. Chr. und schaltet „Grenzanlagen“ ein. Folgt dem Limes von Rhein bis Donau.",
+                {
+                  "text": "Liegt euer Schulort innerhalb oder außerhalb des Römischen Reiches?",
+                  "hilfe": "Thüringen lag außerhalb, weit nördlich der Grenze."
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Welterbe",
+              "text": "Der Obergermanisch-Raetische Limes ist seit 2005 **UNESCO-Welterbe**, zusammen mit dem Hadrianswall in Britannien. Heute sieht man oft nur noch Hügel im Wald, Gräben und Grundmauern.³"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schallmayer, Limes.",
+            "Vgl. Schallmayer, Limes; Saalburgmuseum.",
+            "Vgl. UNESCO, Frontiers of the Roman Empire."
+          ],
+          "source_ids": [
+            "schallmayer2011",
+            "unesco-roemergrenzen"
+          ]
+        },
+        {
+          "id": "limes-2",
+          "titel": "Was ging über die Grenze?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Der Limes war kein Ende der Welt. Über die Grenze kamen Händler mit ihren Waren. Am Tor zahlten sie **Zoll**.¹\n\nIn Siedlungen jenseits der Grenze finden Archäologen bis heute römische Dinge: rotes Tafelgeschirr, Gläser, Kessel aus Bronze und Münzen. Umgekehrt kauften die Römer, was es bei ihnen kaum gab.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Ein Römer berichtet über die Hermunduren (um 98 n. Chr.)",
+              "autor": "Tacitus, ein römischer Senator. Er schrieb in Rom ein Buch über die Länder jenseits von Rhein und Donau. Mehr über ihn in Vignette 3.",
+              "text": "Die Hermunduren sind den Römern treu. Deshalb handeln sie als Einzige nicht nur am Ufer [der Donau], sondern tief im Land, in der prächtigsten Stadt der Provinz Raetien [wohl Augsburg]. Sie kommen überall und ohne Wache herüber.",
+              "nachweis": "Tacitus, Germania 41,1.³",
+              "woerter": [
+                {
+                  "wort": "Hermunduren",
+                  "erklaerung": "eine Gruppe nördlich der Donau, ungefähr im heutigen Franken und Thüringen"
+                },
+                {
+                  "wort": "ohne Wache",
+                  "erklaerung": "Andere durften nur unter Aufsicht und nur bis zu bestimmten Märkten kommen."
+                }
+              ]
+            },
+            {
+              "typ": "sortieren",
+              "titel": "Händler am Tor",
+              "frage": "Was brachten Händler aus dem Römischen Reich mit? Was kauften die Römer aus Germanien? Sortiere.",
+              "kategorien": [
+                {
+                  "name": "aus dem Römischen Reich",
+                  "elemente": [
+                    "Wein",
+                    "rotes Tafelgeschirr",
+                    "Gläser",
+                    "Münzen",
+                    "Schmuck aus Bronze"
+                  ]
+                },
+                {
+                  "name": "aus Germanien",
+                  "elemente": [
+                    "Bernstein",
+                    "Felle und Leder",
+                    "Rinder",
+                    "Gänsefedern",
+                    "blonde Haare für Perücken"
+                  ]
+                }
+              ],
+              "tipp": "Was wächst in Italien, und was gibt es eher in den Wäldern und an den Küsten im Norden? Bernstein findet man an der Ostsee.",
+              "feedback": {
+                "richtig": "Prima, ein richtiger Grenzhandel!",
+                "falsch": "Fast. Überlege: Was konnten die Römer gut herstellen?"
+              },
+              "erklaerung": "Aus dem Reich kamen Dinge, die Handwerker in römischen Werkstätten herstellten: Geschirr, Glas, Bronze und Münzen, dazu Wein. Aus dem Norden kamen Rohstoffe und Tiere. Römische Dichter erzählen sogar, dass sich Römerinnen Perücken aus blondem Haar aus Germanien machen ließen.⁴"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                {
+                  "text": "Tacitus sagt: Die Hermunduren sind „treu“. Warum dürfen gerade sie ohne Wache ins Reich?",
+                  "hilfe": "Wer treu ist, macht keine Probleme. Was haben beide Seiten vom Handel?"
+                },
+                {
+                  "text": "„Mauer oder Marktplatz?“ Entscheide dich und begründe mit Bild und Quelle.",
+                  "stern": true
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Menschen als Ware",
+              "text": "Über die Grenze wurden auch Menschen verkauft: Gefangene aus Kriegen zwischen den Gruppen jenseits des Limes kamen als Versklavte ins Reich. Denkt an die Stunde zur Sklaverei.²"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schallmayer, Limes.",
+            "Vgl. Wolters, Die Römer in Germanien.",
+            "Tac. Germ. 41,1 [Übers. d. Verf.].",
+            "Ov. am. 1,14,45–46 (Haar aus Germanien); Plin. nat. 10,53–54 (Gänsefedern); vgl. Wolters, Die Römer in Germanien."
+          ],
+          "source_ids": [
+            "schallmayer2011",
+            "wolters-germanien",
+            "tacitus-germania",
+            "plinius"
+          ]
+        },
+        {
+          "id": "limes-3",
+          "titel": "Ein Römer schreibt über „die Germanen“",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Fast alles, was wir über die Menschen jenseits des Limes **lesen** können, haben **Römer** aufgeschrieben. Die Menschen dort selbst schrieben (fast) nichts auf.¹\n\nDas bekannteste Buch heißt **„Germania“**. Der Römer Tacitus schrieb es um 98 n. Chr. Lies drei kurze Stellen daraus. Prüfe sie wie ein Detektiv: Wer schreibt? Was weiß er wirklich? Und was will er?"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Wie die Menschen in Germanien aussehen",
+              "autor": "Tacitus (um 58–120 n. Chr.), Senator in Rom. Dass er selbst in Germanien war, ist nicht bekannt. Er las ältere Bücher und hörte Berichte von Soldaten und Händlern.²",
+              "text": "Ich selbst glaube: Die Völker Germaniens haben sich nie mit anderen Völkern vermischt. Deshalb sehen alle gleich aus, obwohl es so viele Menschen sind: wilde blaue Augen, rotblondes Haar, große Körper. Sie sind aber nur für einen Angriff stark.",
+              "nachweis": "Tacitus, Germania 4.³",
+              "woerter": [
+                {
+                  "wort": "vermischt",
+                  "erklaerung": "hier: Kinder mit Menschen aus anderen Völkern bekommen"
+                }
+              ]
+            },
+            {
+              "typ": "quelle",
+              "titel": "Wie die Menschen in Germanien wohnen",
+              "text": "Es ist allgemein bekannt, dass die Völker der Germanen keine Städte bewohnen. … Sie wohnen einzeln und verstreut, je nachdem, wo ihnen eine Quelle, ein Feld oder ein Wald gefällt.",
+              "nachweis": "Tacitus, Germania 16.³"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Ein Lob mit Hintergedanken",
+              "text": "Dort gelten gute Sitten mehr als anderswo gute Gesetze.",
+              "nachweis": "Tacitus, Germania 19.³",
+              "woerter": [
+                {
+                  "wort": "Sitten",
+                  "erklaerung": "Regeln, wie man sich gut benimmt, die aber nirgends aufgeschrieben sind"
+                },
+                {
+                  "wort": "anderswo",
+                  "erklaerung": "Tacitus meint hier vor allem: in Rom"
+                }
+              ]
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Quellen-Detektive",
+              "aufgaben": [
+                {
+                  "text": "**Wer** schreibt, **wann** und **wo**?",
+                  "hilfe": "Lies den Kasten „Wer schreibt hier?“."
+                },
+                {
+                  "text": "Tacitus behauptet: Alle sehen gleich aus. Kann das stimmen, wenn es „so viele Menschen“ sind? Was meinst du?"
+                },
+                {
+                  "text": "Mit „anderswo“ meint Tacitus Rom. Was will er seinen römischen Lesern damit sagen?",
+                  "hilfe": "Er lobt die Fremden, um die Römer zu tadeln: In Rom gibt es viele Gesetze, aber benehmen sich die Römer gut?"
+                },
+                {
+                  "text": "Erinnert ihr euch an die Xiongnu? Ein Geschichtsschreiber der Han schrieb über sie: „Sie haben keine Städte mit Mauern.“ Was fällt euch auf?",
+                  "stern": true,
+                  "hilfe": "Beide Male beschreibt ein Fremder, was den anderen fehlt. Wer schreibt hier über wen?"
+                }
+              ]
+            },
+            {
+              "typ": "wahrfalsch",
+              "titel": "Kann man Tacitus glauben?",
+              "frage": "Prüfe die Aussagen über die „Germania“.",
+              "aussagen": [
+                {
+                  "text": "Tacitus hat ganz sicher selbst in Germanien gelebt.",
+                  "richtig": false,
+                  "feedback": "Davon wissen wir nichts. Er hatte sein Wissen vor allem aus Büchern und Berichten."
+                },
+                {
+                  "text": "Tacitus schrieb für Römer, nicht für die Menschen in Germanien.",
+                  "richtig": true
+                },
+                {
+                  "text": "Wenn Tacitus die Fremden lobt, will er manchmal den Römern einen Spiegel vorhalten.",
+                  "richtig": true
+                },
+                {
+                  "text": "Weil Tacitus ein berühmter Römer war, stimmt alles, was er schreibt.",
+                  "richtig": false,
+                  "feedback": "Auch berühmte Autoren schreiben aus ihrer Sicht. Man muss jede Quelle prüfen."
+                }
+              ],
+              "feedback": {
+                "richtig": "Ihr seid echte Quellen-Detektive!",
+                "falsch": "Lies den Kasten „Wer schreibt hier?“ noch einmal."
+              },
+              "erklaerung": "Die „Germania“ ist eine wichtige Quelle. Sie zeigt aber den **Blick eines Römers** auf Fremde: ein **Fremdbild**. Wie die Menschen in Germanien sich selbst sahen, wissen wir kaum."
+            },
+            {
+              "typ": "merke",
+              "titel": "Wessen Stimme fehlt?",
+              "text": "Über die Menschen jenseits des Limes berichten fast nur Römer. Die Menschen selbst haben uns keine Bücher hinterlassen. Mehr erzählen Ausgrabungen: Häuser, Gräber, Werkzeuge und Schmuck."
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Woher hatte Tacitus sein Wissen?",
+              "text": "Tacitus nutzte vor allem ältere Bücher, zum Beispiel ein heute verlorenes Werk des älteren Plinius über die Kriege in Germanien. Dazu kamen Berichte von Offizieren und Händlern. Viele Forscher meinen: Die „Germania“ wollte den Römern auch zeigen, was sie selbst verloren hatten, zum Beispiel Einfachheit und Treue.²"
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Ein missbrauchtes Buch",
+              "text": "Die „Germania“ wurde im 15. Jahrhundert wiederentdeckt. Später lasen viele sie so, als beschreibe sie die „Vorfahren der Deutschen“. Im Nationalsozialismus wurde vor allem die Stelle über das „unvermischte Volk“ benutzt, um Menschen nach „Rassen“ einzuteilen und auszugrenzen. Das hat mit dem, was Tacitus wollte, nichts zu tun. Gerade deshalb ist es wichtig, Quellen genau zu prüfen.⁴"
+            }
+          ],
+          "quellen": [
+            "Vgl. Steuer, „Germanen“ aus Sicht der Archäologie.",
+            "Vgl. Pohl, Die Germanen.",
+            "Tac. Germ. 4; 16; 19 [Übers. d. Verf.].",
+            "Vgl. Krebs, Ein gefährliches Buch."
+          ],
+          "source_ids": [
+            "steuer2021",
+            "pohl2004",
+            "tacitus-germania",
+            "krebs2012"
+          ]
+        },
+        {
+          "id": "limes-4",
+          "titel": "Gab es „die Germanen“ überhaupt?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Jenseits von Rhein und Donau lebten **viele verschiedene Gruppen**: Chatten, Cherusker, Hermunduren, Markomannen, Friesen und viele mehr. Sie sprachen ähnliche Sprachen. Aber sie hatten keinen gemeinsamen König, keinen gemeinsamen Staat und oft auch keine gemeinsamen Ziele. Manchmal kämpften sie sogar gegeneinander.¹\n\nDer Name **„Germanen“** ist ein **Sammelname der Römer**. Bekannt gemacht hat ihn vor allem Julius Caesar: Er nannte die Menschen östlich des Rheins so. Ob sich die Menschen dort selbst „Germanen“ nannten, wissen wir nicht. Eigene Zeugnisse dafür fehlen.¹ Sogar Tacitus wusste, dass der Name neu war:"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Woher kommt der Name?",
+              "autor": "Wieder Tacitus, in derselben „Germania“ (um 98 n. Chr.).",
+              "text": "Der Name „Germanien“ ist übrigens neu und erst vor Kurzem aufgekommen. Die Ersten, die über den Rhein gingen und die Gallier vertrieben, heißen heute Tungrer. Damals nannte man sie Germanen. So wurde der Name eines einzelnen Stammes nach und nach zum Namen für alle.",
+              "nachweis": "Tacitus, Germania 2,3.²",
+              "woerter": [
+                {
+                  "wort": "Gallier",
+                  "erklaerung": "die Menschen im heutigen Frankreich, damals von den Römern erobert"
+                },
+                {
+                  "wort": "Tungrer",
+                  "erklaerung": "eine Gruppe am Rhein, im heutigen Belgien"
+                }
+              ]
+            },
+            {
+              "typ": "wahrfalsch",
+              "titel": "„Die Germanen“ – stimmt das?",
+              "frage": "Stimmt das oder stimmt das nicht?",
+              "aussagen": [
+                {
+                  "text": "Die Germanen waren ein Volk mit einem gemeinsamen König.",
+                  "richtig": false,
+                  "feedback": "Es gab viele Gruppen mit eigenen Anführern."
+                },
+                {
+                  "text": "Die Römer gaben vielen verschiedenen Gruppen einen gemeinsamen Namen.",
+                  "richtig": true
+                },
+                {
+                  "text": "Die Gruppen jenseits des Limes kämpften manchmal auch gegeneinander.",
+                  "richtig": true
+                },
+                {
+                  "text": "Manche Männer von jenseits der Grenze dienten als Soldaten im römischen Heer.",
+                  "richtig": true,
+                  "feedback": "Doch! Ein Beispiel ist Arminius, mehr dazu in Vignette 5."
+                },
+                {
+                  "text": "Die „Germanen“ sind dasselbe wie die heutigen Deutschen.",
+                  "richtig": false,
+                  "feedback": "Deutschland entstand erst viele hundert Jahre später. Damals lebten hier viele verschiedene Gruppen, und Menschen kamen und gingen."
+                }
+              ],
+              "feedback": {
+                "richtig": "Genau. „Die Germanen“ als ein Volk gab es nicht.",
+                "falsch": "Lies den Text noch einmal."
+              },
+              "erklaerung": "„Germanen“ ist ein Name, den Römer vielen verschiedenen Gruppen gaben. Deshalb sagen Fachleute heute lieber: **die Menschen in Germanien** oder **germanische Gruppen** und nennen, wenn möglich, den Namen der Gruppe, zum Beispiel die Chatten."
+            },
+            {
+              "typ": "merke",
+              "titel": "Merke",
+              "text": "Die Römer nannten die Menschen jenseits von Rhein und Donau **„Germanen“**. Das war ein **Sammelname von außen**. In Wirklichkeit gab es viele verschiedene Gruppen. Besser sagen wir: die Menschen in Germanien oder zum Beispiel: die Chatten, die Cherusker, die Hermunduren."
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Übertragt!",
+              "aufgaben": [
+                {
+                  "text": "Kennt ihr heute Sammelnamen, die andere für eine Gruppe benutzen, obwohl die Gruppe sich selbst nicht so nennt?",
+                  "hilfe": "Denkt an Namen für Menschen aus einem anderen Land, einer anderen Stadt oder einer anderen Schule."
+                },
+                {
+                  "text": "Auch die Han gaben ihren Nachbarn im Norden einen Namen: Xiongnu. Wer hat in beiden Fällen den Namen vergeben?",
+                  "stern": true
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Warum gerade der Rhein?",
+              "text": "Caesar eroberte Gallien bis zum Rhein (58–51 v. Chr.). In seinem Bericht beschreibt er die Menschen links des Rheins als Gallier und rechts davon als Germanen, als wäre der Fluss eine Grenze zwischen zwei Völkern. Archäologische Funde zeigen aber: Auf beiden Seiten lebten die Menschen oft ähnlich. Die Grenze am Rhein passte Caesar gut, denn so konnte er erklären, warum er nicht weiter erobern musste.¹\n\nTacitus schreibt übrigens weiter, die Menschen hätten den Namen später auch für sich selbst benutzt. Prüfen können wir das nicht: Von ihnen selbst gibt es dazu keine Texte.²"
+            }
+          ],
+          "quellen": [
+            "Vgl. Pohl, Die Germanen; Steuer, „Germanen“ aus Sicht der Archäologie.",
+            "Tac. Germ. 2,3 [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "pohl2004",
+            "steuer2021",
+            "tacitus-germania"
+          ]
+        },
+        {
+          "id": "limes-5",
+          "titel": "Krieg und Frieden",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Arminius** war der Sohn eines Anführers der **Cherusker**. Als junger Mann diente er im römischen Heer, wurde römischer Bürger und sogar Ritter.¹\n\nIm Jahr **9 n. Chr.** führte er ein Bündnis mehrerer Gruppen gegen die Römer. In einem Waldgebiet lockte er den römischen Feldherrn Varus in einen Hinterhalt. Drei römische Legionen wurden vernichtet. Nach dieser **Varusschlacht** gaben die Römer den Plan auf, das Land bis zur Elbe zu erobern.¹\n\nAber nicht alle waren auf der Seite des Arminius: Sein eigener Schwiegervater Segestes hatte Varus gewarnt. Später kämpfte Arminius gegen Marbod, den König der Markomannen. Am Ende töteten ihn Leute aus seiner eigenen Verwandtschaft.²"
+            },
+            {
+              "typ": "reihenfolge",
+              "titel": "Zeitleiste am Limes",
+              "frage": "Bringt die Ereignisse in die richtige Reihenfolge.",
+              "oben": "früher",
+              "unten": "später",
+              "elemente": [
+                {
+                  "text": "Caesar erobert Gallien bis zum Rhein.",
+                  "zusatz": "58–51 v. Chr."
+                },
+                {
+                  "text": "Arminius besiegt Varus in der Varusschlacht.",
+                  "zusatz": "9 n. Chr."
+                },
+                {
+                  "text": "Die Römer bauen den Limes aus.",
+                  "zusatz": "ab etwa 100 n. Chr."
+                },
+                {
+                  "text": "Die Römer geben den Limes auf und ziehen sich an Rhein und Donau zurück.",
+                  "zusatz": "um 260 n. Chr."
+                },
+                {
+                  "text": "Das Weströmische Reich endet.",
+                  "zusatz": "476 n. Chr."
+                }
+              ],
+              "tipp": "Erst v. Chr., dann n. Chr. Bei n. Chr. gilt: kleinere Zahl = früher.",
+              "feedback": {
+                "richtig": "Richtig!",
+                "falsch": "Schaut auf die Jahreszahlen."
+              },
+              "erklaerung": "Nach der Varusschlacht blieben Rhein und Donau lange die Grenze. Um 100 n. Chr. bauten die Römer den Limes aus. Um 260 gaben sie ihn auf: Das Reich steckte in einer Krise, und Gruppen wie die Alamannen griffen an.³"
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Wo war die Schlacht?",
+              "text": "Tacitus schreibt vom „Teutoburger Wald“. Wo genau die Schlacht war, ist **umstritten**. Viele Forscher denken an Kalkriese bei Osnabrück: Dort fanden Archäologen Tausende römische Fundstücke, darunter eine Gesichtsmaske eines Reiters. Andere halten auch andere Orte für möglich.⁴"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                {
+                  "text": "Arminius war erst römischer Soldat und dann Gegner Roms. Was zeigt das über die Grenze zwischen „Römern“ und „Germanen“?",
+                  "hilfe": "War die Grenze zwischen den Menschen so klar wie eine Linie auf der Karte?"
+                },
+                {
+                  "text": "Im 19. Jahrhundert wurde Arminius in Deutschland zum Helden „Hermann“ gemacht. Sein Denkmal steht bei Detmold. Warum ist das schwierig, wenn man an Vignette 4 denkt?",
+                  "stern": true,
+                  "hilfe": "Für wen hat Arminius gekämpft: für „die Deutschen“ oder für sich und seine Verbündeten?"
+                }
+              ]
+            },
+            {
+              "typ": "merke",
+              "titel": "Zurück zur großen Frage",
+              "text": "Für die Römer war Rom die Mitte der Welt, und hinter dem Limes lebten „Barbaren“. Die Menschen in Germanien sahen das vielleicht ganz anders. Nur: Sie haben es uns nicht aufgeschrieben."
+            }
+          ],
+          "quellen": [
+            "Vell. 2,118; Tac. ann. 1,55–60; vgl. Wolters, Die Römer in Germanien.",
+            "Tac. ann. 2,44–46; 2,88; vgl. Wolters, Die Römer in Germanien.",
+            "Vgl. Schallmayer, Limes.",
+            "Tac. ann. 1,60; vgl. Wolters, Die Schlacht im Teutoburger Wald."
+          ],
+          "source_ids": [
+            "wolters-germanien",
+            "wolters2008",
+            "schallmayer2011",
+            "tacitus-germania"
           ]
         }
       ]
@@ -264,7 +906,45 @@
               "alt": "Galoppierendes Pferd aus grüner Bronze",
               "titel": "Ein Pferd, das fliegt",
               "unterschrift": "Bronzepferd aus der Östlichen Han-Zeit (25–220 n. Chr.), gefunden bei Wuwei in der Provinz Gansu. Gansu lag am Weg nach Westen. Provinzmuseum Gansu, Lanzhou.",
-              "lizenz": "Foto: Gary Todd, Wikimedia Commons, CC0."
+              "lizenz": "Foto: Gary Todd, Wikimedia Commons, CC0.",
+              "markierungen": [
+                {
+                  "x": 40,
+                  "y": 22,
+                  "kurz": "Maul offen",
+                  "text": "Kopf hoch, **Maul offen**: Das Pferd wiehert im Galopp."
+                },
+                {
+                  "x": 80,
+                  "y": 40,
+                  "kurz": "Schweif hoch",
+                  "text": "Der **Schweif** fliegt nach oben."
+                },
+                {
+                  "x": 22,
+                  "y": 74,
+                  "kurz": "drei Hufe in der Luft",
+                  "text": "**Drei Hufe** sind in der Luft."
+                },
+                {
+                  "x": 52,
+                  "y": 92,
+                  "kurz": "Vogel",
+                  "text": "Nur ein Huf berührt etwas: einen **Vogel** im Flug. Das Pferd ist so schnell, dass es fast fliegt."
+                }
+              ]
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Schau genau hin!",
+              "aufgaben": [
+                "Woran erkennst du, dass das Pferd sehr schnell ist? Nenne zwei Merkmale.",
+                {
+                  "text": "Für Kaiser Wu waren schnelle Pferde aus dem Westen sehr wertvoll. Wozu brauchte er sie wohl?",
+                  "stern": true,
+                  "hilfe": "Denk an die Reiter der Xiongnu im Norden (Vignette 3)."
+                }
+              ]
             }
           ],
           "quellen": [
@@ -336,9 +1016,11 @@
               "nachweis": "Hou Hanshu 88 (Bericht über die Westgebiete, Abschnitt Anxi)²"
             },
             {
-              "typ": "merke",
-              "titel": "Nachgedacht",
-              "text": "Die Seeleute kamen aus dem Partherreich. Die Parther verdienten am Seidenhandel.³ Warum könnten sie Gan Ying Angst gemacht haben?"
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Die Seeleute kamen aus dem Partherreich. Die Parther verdienten am Seidenhandel.³ Warum könnten sie Gan Ying Angst gemacht haben?"
+              ]
             },
             {
               "typ": "einfach",
@@ -441,9 +1123,12 @@
               "nachweis": "Hou Hanshu 88 (Abschnitt Daqin)²"
             },
             {
-              "typ": "merke",
-              "titel": "Nachgefragt",
-              "text": "Mit wem vergleicht der Schreiber die Römer? Was verrät das über seinen Blick auf die Welt?"
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Mit wem vergleicht der Schreiber die Römer?",
+                "Was verrät das über seinen Blick auf die Welt?"
+              ]
             },
             {
               "typ": "audio",
@@ -598,8 +1283,8 @@
               "lizenz": "Foto: Jean Chardin, Wikimedia Commons, CC BY-SA 3.0."
             },
             {
-              "typ": "merke",
-              "titel": "Unsicher",
+              "typ": "details",
+              "titel": "Mehr wissen: Warum ist das unsicher?",
               "text": "Wann genau die Parther Parthien übernahmen, wissen wir nicht sicher: um 247 oder um 238 v. Chr.¹"
             }
           ],
@@ -624,9 +1309,46 @@
               "typ": "bild",
               "src": "tafelbilder/rom-zentrum-der-welt/media/parth_muenze.jpg",
               "alt": "Zwei Seiten einer Silbermünze: ein bärtiger König mit Mütze und ein sitzender Bogenschütze mit griechischer Schrift",
-              "titel": "Was steht auf der Münze?",
-              "unterschrift": "Silbermünze von König Mithridates II. (um 120–91 v. Chr.). Vorne der König mit hoher Mütze, hinten ein Bogenschütze. Die Schrift ist Griechisch: Oben steht ΒΑΣΙΛΕΩΣ („des Königs“), rechts ΒΑΣΙΛΕΩΝ („der Könige“). Zusammen heißt das: „des Königs der Könige“.",
-              "lizenz": "Foto: Classical Numismatic Group, Wikimedia Commons, CC BY-SA 3.0."
+              "titel": "Was ist auf der Münze zu sehen?",
+              "unterschrift": "Silbermünze von König Mithridates II. (um 120–91 v. Chr.). Die Parther schrieben auf ihre Münzen Griechisch.",
+              "lizenz": "Foto: Classical Numismatic Group, Wikimedia Commons, CC BY-SA 3.0.",
+              "markierungen": [
+                {
+                  "x": 22,
+                  "y": 46,
+                  "kurz": "Vorderseite: König",
+                  "text": "**Vorderseite:** König Mithridates II. mit langem Bart."
+                },
+                {
+                  "x": 27,
+                  "y": 20,
+                  "kurz": "hohe Mütze",
+                  "text": "Eine **hohe Mütze** mit Perlen und einem Stern: Zeichen des Königs."
+                },
+                {
+                  "x": 72,
+                  "y": 50,
+                  "kurz": "Rückseite: Bogenschütze",
+                  "text": "**Rückseite:** Ein Bogenschütze sitzt und hält einen Bogen. Er steht wohl für Arsakes, den Gründer der Königsfamilie."
+                },
+                {
+                  "x": 74,
+                  "y": 13,
+                  "kurz": "„des Königs“",
+                  "text": "Griechische Schrift oben: ΒΑΣΙΛΕΩΣ, „des Königs“."
+                },
+                {
+                  "x": 90,
+                  "y": 58,
+                  "kurz": "„der Könige“",
+                  "text": "Griechische Schrift rechts: ΒΑΣΙΛΕΩΝ, „der Könige“. Zusammen: „(Münze) **des Königs der Könige**“."
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Warum Griechisch?",
+              "text": "In vielen Städten des Partherreichs lebten Griechen, seit Alexander der Große das Gebiet erobert hatte. Griechisch verstanden Händler im ganzen Osten. Wer auf Münzen schreibt, will, dass viele es lesen können."
             },
             {
               "typ": "einfach",
@@ -678,9 +1400,11 @@
               "nachweis": "Augustus, Res gestae 29,2.³"
             },
             {
-              "typ": "merke",
-              "titel": "Nachgefragt",
-              "text": "Augustus bekam die Feldzeichen durch Verhandlungen zurück, nicht durch einen Krieg. Wie hätte ein Partherkönig dieselbe Geschichte erzählt?"
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Augustus bekam die Feldzeichen durch Verhandlungen zurück, nicht durch einen Krieg. Wie hätte ein Partherkönig dieselbe Geschichte erzählt?"
+              ]
             },
             {
               "typ": "einfach",
@@ -808,8 +1532,8 @@
               "text": "Ardaschir I. stammte aus der Persis, dem Kernland des alten Perserreiches. 224 n. Chr. besiegte er die Parther und gründete das Sasanidenreich.¹\n\nSein Sohn Schapur I. vergrößerte das Reich: nach Osten bis nach Baktrien, wo er Gebiete der Kuschan übernahm, und nach Westen auf Kosten Roms.¹ Das Reich umfasste Mesopotamien und das iranische Hochland. Die Hauptstadt war Ktesiphon am Tigris."
             },
             {
-              "typ": "merke",
-              "titel": "Unsicher",
+              "typ": "details",
+              "titel": "Mehr wissen: Warum ist das unsicher?",
               "text": "Ardaschir regierte von 224 bis 240 oder 242, Schapur I. bis 270 oder 272. Die genauen Jahre sind nicht sicher. Deshalb stehen in Büchern oft zwei Zahlen (z. B. 240/42).¹"
             }
           ],
@@ -832,7 +1556,18 @@
               "typ": "quelle",
               "titel": "Schapur I. stellt sich vor (Inschrift, um 262 n. Chr.)",
               "text": "Ich, der Mazda verehrende Herr Schapur, König der Könige von Iran und Nicht-Iran, dessen Abstammung von den Göttern ist …",
-              "nachweis": "Inschrift Schapurs I. an der „Kaaba des Zarathustra“, § 1.²"
+              "nachweis": "Inschrift Schapurs I. an der „Kaaba des Zarathustra“, § 1.²",
+              "autor": "König Schapur I. selbst. Er ließ diesen Text in Stein meißeln, in drei Sprachen.",
+              "woerter": [
+                {
+                  "wort": "Mazda",
+                  "erklaerung": "Ahura Mazda, der höchste Gott der Zoroastrier"
+                },
+                {
+                  "wort": "Nicht-Iran",
+                  "erklaerung": "die Länder außerhalb von Iran, die der König auch beherrschen wollte"
+                }
+              ]
             },
             {
               "typ": "einfach",
@@ -884,8 +1619,50 @@
               "src": "tafelbilder/rom-zentrum-der-welt/media/sasan_relief.jpg",
               "alt": "Großes Felsrelief: ein König zu Pferd, vor ihm ein kniender und ein stehender Mann in römischer Kleidung",
               "titel": "Triumph in Stein",
-              "unterschrift": "Felsrelief in Naqsch-e Rostam (Iran): Schapur I. sitzt auf dem Pferd, vor ihm römische Kaiser, einer kniet. Welcher Kaiser welcher ist, deuten Forscher unterschiedlich.³",
-              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0."
+              "unterschrift": "Felsrelief in Naqsch-e Rostam (Iran). Hier hat sich der Sieger selbst darstellen lassen.",
+              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0.",
+              "markierungen": [
+                {
+                  "x": 57,
+                  "y": 30,
+                  "kurz": "Schapur I.",
+                  "text": "**Schapur I.**, der König der Könige, auf seinem Pferd. Er ist größer als alle anderen."
+                },
+                {
+                  "x": 57,
+                  "y": 17,
+                  "kurz": "Krone mit Kugel",
+                  "text": "Eine **Krone mit einer großen Kugel**: So erkennt man den König."
+                },
+                {
+                  "x": 25,
+                  "y": 62,
+                  "kurz": "kniender Römer",
+                  "text": "Ein **römischer Kaiser kniet** vor dem König und bittet um Gnade."
+                },
+                {
+                  "x": 33,
+                  "y": 38,
+                  "kurz": "Römer am Handgelenk",
+                  "text": "Ein zweiter **Römer**: Schapur hält ihn am Handgelenk fest, also ist er gefangen."
+                }
+              ]
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Schau genau hin!",
+              "aufgaben": [
+                "Wie zeigt das Relief, wer gewonnen hat? Achte auf Größe, Haltung und Pferd.",
+                {
+                  "text": "Ein römischer Künstler hätte das Ereignis bestimmt anders dargestellt. Wie?",
+                  "stern": true
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Welcher Kaiser ist welcher?",
+              "text": "Forscher deuten das Bild unterschiedlich. Oft wird der Gefangene am Handgelenk als Valerian gedeutet (260 gefangen), der Kniende als Philippus Arabs, der für den Frieden zahlen musste. Manche sehen in einer Figur auch Gordian III.³"
             },
             {
               "typ": "quelle",
@@ -990,11 +1767,47 @@
               "text": "**Glaube:** Die Sasaniden förderten den **Zoroastrismus**, eine alte persische Religion mit **Feuertempeln**. Im Reich lebten auch Christen, Juden, Manichäer und Buddhisten. Sie wurden aber zeitweise verfolgt.¹\n\n**Mitte der Welt?** Ein Brief eines Großkönigs spricht von „zwei Augen“ der Welt: Rom und Persien (siehe Vignette 3).² Hier beschreibt eine Quelle selbst eine Welt mit zwei Zentren.\n\nHofkultur und Verwaltung der Sasaniden nahmen sich später die arabischen Kalifen zum Vorbild. Die Erinnerung an die persischen Könige lebt im *Schahname* („Buch der Könige“, um 1000) bis heute fort.¹"
             },
             {
-              "typ": "bild",
+              "typ": "beschriften",
+              "titel": "Beschrifte die Goldmünze",
+              "frage": "Eine Goldmünze Schapurs I.: Vorne der König, hinten ein heiliges Feuer. Ziehe die Kärtchen an die richtigen Nummern.",
               "src": "tafelbilder/rom-zentrum-der-welt/media/sasan_muenze.jpg",
               "alt": "Zwei Seiten einer Goldmünze: ein König mit hoher Krone und ein Altar mit Flammen zwischen zwei Figuren",
-              "titel": "Ein Feueraltar aus Gold",
-              "unterschrift": "Goldmünze Schapurs I. Vorne der König mit einer Krone, die wie eine Stadtmauer aussieht. Hinten ein Feueraltar mit zwei Wächtern. Das Feuer war im Zoroastrismus heilig.",
+              "ziele": [
+                {
+                  "x": 31,
+                  "y": 52,
+                  "text": "König Schapur I."
+                },
+                {
+                  "x": 22,
+                  "y": 24,
+                  "text": "Krone wie eine Stadtmauer"
+                },
+                {
+                  "x": 74,
+                  "y": 20,
+                  "text": "heiliges Feuer"
+                },
+                {
+                  "x": 74,
+                  "y": 58,
+                  "text": "Feueraltar"
+                },
+                {
+                  "x": 86,
+                  "y": 48,
+                  "text": "Wächter"
+                }
+              ],
+              "extra": [
+                "Bogenschütze"
+              ],
+              "tipp": "Das Feuer brennt oben auf dem Altar. Die Wächter stehen links und rechts daneben.",
+              "feedback": {
+                "richtig": "Alles richtig beschriftet!",
+                "falsch": "Schau noch einmal genau auf die rot markierten Nummern."
+              },
+              "erklaerung": "Vorne der König mit einer Krone, die wie eine Stadtmauer aussieht. Hinten ein Feueraltar mit zwei Wächtern. Das Feuer war im Zoroastrismus heilig.",
               "lizenz": "Foto: Classical Numismatic Group, Wikimedia Commons, CC BY-SA 2.5."
             },
             {
@@ -1064,9 +1877,9 @@
               "text": "Die Kuschan stammen von den **Yuezhi** ab, einem Verband von Reitern aus dem heutigen Westchina. Die Xiongnu vertrieben sie. Um 130 v. Chr. ließen sie sich in Baktrien nieder, im heutigen Afghanistan.¹\n\nIm 1. Jahrhundert n. Chr. einte Kujula Kadphises die Gruppen. Seine Nachfolger herrschten von Afghanistan und Pakistan bis nach Nordindien.¹ Der bekannteste Herrscher ist Kanischka I."
             },
             {
-              "typ": "merke",
-              "titel": "Unsicher",
-              "text": "Wann Kanischka zu regieren begann, war lange umstritten. Viele Forscher folgen heute dem Vorschlag von Harry Falk: um 127 n. Chr.²"
+              "typ": "details",
+              "titel": "Mehr wissen: Warum ist das unsicher?",
+              "text": "Wann Kanischka zu regieren begann, war lange umstritten. Viele Forscher folgen heute dem Vorschlag des Indologen Harry Falk: um 127 n. Chr.²"
             }
           ],
           "quellen": [
@@ -1191,8 +2004,8 @@
               "text": "Im 3. Jahrhundert eroberten die Sasaniden Baktrien. Dort setzten sie eigene Herrscher ein, die „Kuschanschahs“. Die indischen Teile des Reiches zerfielen in kleine Reiche. Im 4. Jahrhundert wurden einige davon Teil des Gupta-Reiches.¹"
             },
             {
-              "typ": "merke",
-              "titel": "Unsicher",
+              "typ": "details",
+              "titel": "Mehr wissen: Warum ist das unsicher?",
               "text": "Das Kuschanreich endete nicht an einem Tag, sondern zerfiel nach und nach: als großes Reich um 240 n. Chr., in Resten bis ins 4. Jahrhundert.¹"
             },
             {
@@ -1243,8 +2056,34 @@
               "src": "tafelbilder/rom-zentrum-der-welt/media/kusch_buddha.jpg",
               "alt": "Zeichnung von zwei Münzseiten: ein stehender König und eine stehende Figur mit Heiligenschein",
               "titel": "Buddha auf einer Münze",
-              "unterschrift": "Münze Kanischkas (Zeichnung von 1914). Vorne der König. Hinten Buddha mit der Aufschrift ΒΟΔΔΟ („Boddo“, also Buddha) in griechischen Buchstaben.",
-              "lizenz": "Zeichnung aus: R. B. Whitehead, Indo-Greek Coins (1914), Wikimedia Commons, gemeinfrei."
+              "unterschrift": "Münze Kanischkas (Zeichnung von 1914). Ein König mit griechischer Schrift und Buddha auf derselben Münze.",
+              "lizenz": "Zeichnung aus: R. B. Whitehead, Indo-Greek Coins (1914), Wikimedia Commons, gemeinfrei.",
+              "markierungen": [
+                {
+                  "x": 25,
+                  "y": 45,
+                  "kurz": "König Kanischka",
+                  "text": "**Vorderseite:** König Kanischka steht in langem Mantel und opfert an einem kleinen Altar."
+                },
+                {
+                  "x": 68,
+                  "y": 45,
+                  "kurz": "Buddha",
+                  "text": "**Rückseite:** Buddha steht in einem Mönchsgewand."
+                },
+                {
+                  "x": 67,
+                  "y": 12,
+                  "kurz": "Heiligenschein",
+                  "text": "Ein **Heiligenschein** um den Kopf und ein Lichtkranz um den Körper."
+                },
+                {
+                  "x": 59,
+                  "y": 52,
+                  "kurz": "ΒΟΔΔΟ",
+                  "text": "Die Schrift **ΒΟΔΔΟ** („Boddo“) in griechischen Buchstaben heißt „Buddha“."
+                }
+              ]
             },
             {
               "typ": "merke",
@@ -1298,12 +2137,21 @@
               "typ": "quelle",
               "titel": "Ein Pilger aus China berichtet (um 400 n. Chr.)",
               "text": "Die Menschen sind zahlreich und glücklich. Sie müssen ihre Haushalte nicht in Listen eintragen lassen. Nur wer das Land des Königs bebaut, gibt einen Teil der Ernte ab. … Der König regiert ohne Hinrichtungen; Verbrecher zahlen nur eine Geldstrafe. … Die Chandalas gelten als „böse Menschen“ und wohnen getrennt von den anderen. Wenn sie durch ein Stadttor oder auf einen Markt gehen, schlagen sie auf ein Stück Holz. So erkennen die Leute sie und gehen ihnen aus dem Weg.",
-              "nachweis": "Faxian, Bericht über die buddhistischen Reiche, Kap. 16.²"
+              "nachweis": "Faxian, Bericht über die buddhistischen Reiche, Kap. 16.²",
+              "autor": "Faxian, ein buddhistischer Mönch aus China. Er reiste als Gast durch Indien, um heilige Schriften zu sammeln.",
+              "woerter": [
+                {
+                  "wort": "Chandalas",
+                  "erklaerung": "eine Gruppe, die ganz unten in der Gesellschaft stand und ausgegrenzt wurde"
+                }
+              ]
             },
             {
-              "typ": "merke",
-              "titel": "Nachgefragt",
-              "text": "Faxian war ein buddhistischer Mönch und ein Gast. Wem ging es in seinem Bericht gut, wem nicht?"
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Faxian war ein buddhistischer Mönch und ein Gast. Wem ging es in seinem Bericht gut, wem nicht?"
+              ]
             },
             {
               "typ": "einfach",
@@ -1398,8 +2246,8 @@
               "text": "Ab der Mitte des 5. Jahrhunderts drangen Reiterkrieger aus dem Nordwesten vor, die man in Indien „Huna“ nannte. Skandagupta konnte sie um 455 noch abwehren. Anfang des 6. Jahrhunderts eroberten ihre Anführer aber Teile Nordindiens. Gleichzeitig machten sich viele Fürsten selbstständig. Um 550 endete die Herrschaft der Gupta.¹"
             },
             {
-              "typ": "merke",
-              "titel": "Umstritten",
+              "typ": "details",
+              "titel": "Mehr wissen: Was ist umstritten?",
               "text": "Das erinnert an Rom und die Völkerwanderung. Aber Vorsicht: Ob die Huna in Indien und die Hunnen in Europa zusammengehören, ist in der Forschung umstritten.²"
             },
             {
@@ -1448,11 +2296,42 @@
               "text": "**Glaube:** Die Gupta-Könige verehrten vor allem die Götter **Vishnu** und **Shiva**. Buddhismus und Jainismus gab es weiter.¹\n\nDer Mathematiker Aryabhata arbeitete 499 mit dem **Stellenwertsystem**: Der Wert einer Ziffer hängt davon ab, an welcher Stelle sie steht. Über arabische Gelehrte kam es nach Europa. Daraus wurden „unsere“ Ziffern.¹\n\n**Mitte der Welt?** Die Könige ließen sich als Herrscher über viele Könige feiern (siehe Vignette 1). Den Namen „goldenes Zeitalter“ gaben der Gupta-Zeit aber erst Geschichtsschreiber im 19. und 20. Jahrhundert. Er ist eine spätere Deutung.²"
             },
             {
-              "typ": "bild",
+              "typ": "beschriften",
+              "titel": "Beschrifte die Goldmünze",
+              "frage": "Eine Goldmünze (*dinara*) von König Samudragupta. Ziehe die Kärtchen an die richtigen Nummern.",
               "src": "tafelbilder/rom-zentrum-der-welt/media/gupta_vina.jpg",
               "alt": "Zwei Seiten einer Goldmünze: ein sitzender König mit einem Saiteninstrument auf den Knien und eine sitzende Göttin",
-              "titel": "Ein König macht Musik",
-              "unterschrift": "Goldmünze (*dinara*) von Samudragupta. Vorne sitzt der König und spielt ein Saiteninstrument, eine **Vina**. Hinten die Göttin Lakshmi.",
+              "ziele": [
+                {
+                  "x": 23,
+                  "y": 22,
+                  "text": "König Samudragupta"
+                },
+                {
+                  "x": 30,
+                  "y": 50,
+                  "text": "Saiteninstrument (Vina)"
+                },
+                {
+                  "x": 72,
+                  "y": 35,
+                  "text": "Göttin Lakshmi"
+                },
+                {
+                  "x": 76,
+                  "y": 70,
+                  "text": "Sitz der Göttin"
+                }
+              ],
+              "extra": [
+                "Bogenschütze"
+              ],
+              "tipp": "Der König sitzt links und hat etwas auf den Knien. Die Göttin sitzt rechts auf einem Hocker.",
+              "feedback": {
+                "richtig": "Alles richtig beschriftet!",
+                "falsch": "Schau noch einmal genau hin."
+              },
+              "erklaerung": "Vorne sitzt der König und spielt eine **Vina**. Hinten sitzt die Göttin Lakshmi auf einem Hocker. Ein König, der Musik macht: So wollte Samudragupta gesehen werden.",
               "lizenz": "Foto: Classical Numismatic Group, Wikimedia Commons, CC BY-SA 3.0."
             },
             {
@@ -1536,9 +2415,16 @@
               "nachweis": "Sima Qian, Shiji 110.²"
             },
             {
-              "typ": "merke",
-              "titel": "Nachgefragt",
-              "text": "Zwei Stimmen über denselben Brauch. Wer hat recht? Und: Beide Stimmen stehen im selben Buch der Han. Wer hat sie aufgeschrieben?"
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Wer hat recht? Begründe mit der Quelle.",
+                {
+                  "text": "Beide Stimmen stehen im selben Buch der Han. Wer hat sie aufgeschrieben?",
+                  "hilfe": "Schau auf den Nachweis unter den Quellen: Wer ist Sima Qian?"
+                }
+              ],
+              "text": "Zwei Stimmen über denselben Brauch."
             },
             {
               "typ": "einfach",
@@ -1687,9 +2573,12 @@
               "nachweis": "Sima Qian, Shiji 110.²"
             },
             {
-              "typ": "merke",
-              "titel": "Nachgefragt",
-              "text": "Warum war die Länge der Holztafel wichtig? Wie viele „Mitten der Welt“ gibt es in diesen Briefen?"
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Warum war die Länge der Holztafel wichtig?",
+                "Wie viele „Mitten der Welt“ gibt es in diesen Briefen?"
+              ]
             },
             {
               "typ": "audio",
@@ -1699,8 +2588,8 @@
               "lizenz": "Gesang: Giovanni Bortoluzzi, Wikimedia Commons, CC BY-SA 4.0."
             },
             {
-              "typ": "merke",
-              "titel": "Umstritten",
+              "typ": "details",
+              "titel": "Mehr wissen: Was ist umstritten?",
               "text": "Stammen die Hunnen, die im 4. Jahrhundert in Europa auftauchten, von den Xiongnu ab? Manche Forscher meinen ja, andere bezweifeln es.³ ChronoGlobe zeigt beide deshalb getrennt."
             },
             {

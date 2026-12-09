@@ -47,27 +47,139 @@
     add(box, el('div', 'vg-fehlt', art + ' fehlt noch' + (src ? ': ' + src : '') + '.'));
   }
 
+  /* ---------- Ziehen und Ablegen (Maus, Finger, Stift) ----------
+     Pointer Events statt HTML5-Drag-and-Drop: das funktioniert auch auf Tablets und Smartphones.
+     opt: { start(), bewegen(x, y), ablegen(x, y), geist: true|false }. Ein Tippen ohne Bewegung ruft opt.tippen(). */
+  function ziehbar(node, opt) {
+    node.addEventListener('pointerdown', function (ev) {
+      if (ev.button > 0 || node.closest('.vg-gesperrt') || (ev.target.closest && ev.target.closest('button') && ev.target.closest('button') !== node)) return;
+      var x0 = ev.clientX, y0 = ev.clientY, aktiv = false, geist = null, dx = 0, dy = 0, scroller = scrollEltern(node), timer = null, lx = x0, ly = y0;
+      function los() {
+        aktiv = true; node.classList.add('vg-zieht');
+        if (opt.geist !== false) {
+          var r = node.getBoundingClientRect(); dx = x0 - r.left; dy = y0 - r.top;
+          geist = node.cloneNode(true); geist.classList.add('vg-geist'); geist.style.width = r.width + 'px';
+          document.body.appendChild(geist);
+        }
+        if (opt.start) opt.start();
+      }
+      function setzen(x, y) { if (geist) geist.style.transform = 'translate(' + (x - dx) + 'px,' + (y - dy) + 'px)'; }
+      function rollen() {   // am Rand der Schriftrolle automatisch weiterscrollen
+        if (!aktiv || !scroller) return;
+        var r = scroller.getBoundingClientRect(), d = ly < r.top + 50 ? -12 : ly > r.bottom - 50 ? 12 : 0;
+        if (d) { scroller.scrollTop += d; if (opt.bewegen) opt.bewegen(lx, ly); }
+        timer = requestAnimationFrame(rollen);
+      }
+      function move(e) {
+        lx = e.clientX; ly = e.clientY;
+        if (!aktiv) { if (Math.abs(lx - x0) + Math.abs(ly - y0) < 6) return; los(); rollen(); }
+        e.preventDefault(); setzen(lx, ly); if (opt.bewegen) opt.bewegen(lx, ly);
+      }
+      function ende(e) {
+        window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', ende); window.removeEventListener('pointercancel', ende);
+        if (timer) cancelAnimationFrame(timer);
+        if (geist) geist.remove();
+        node.classList.remove('vg-zieht');
+        if (aktiv) { if (opt.ablegen && e.type !== 'pointercancel') opt.ablegen(e.clientX, e.clientY); }
+        else if (opt.tippen && e.type === 'pointerup') opt.tippen();
+      }
+      window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', ende); window.addEventListener('pointercancel', ende);
+    });
+  }
+  function scrollEltern(n) {
+    for (var p = n.parentElement; p; p = p.parentElement) { var o = getComputedStyle(p).overflowY; if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight) return p; }
+    return null;
+  }
+  function unter(x, y, sel) {   // Element unter dem Finger (der Geist hat pointer-events: none)
+    var e = document.elementFromPoint(x, y); return e && e.closest ? e.closest(sel) : null;
+  }
+
+  /* Bild mit Markierungen: [{x, y, kurz, text}] in Prozent der Bildbreite/-höhe. kurz steht direkt am Bild,
+     text erscheint in der nummerierten Legende darunter. Tippen auf eine Nummer hebt die Zeile hervor. */
+  function bildRahmen(b) {
+    var fig = el('figure', 'vg-bild');
+    if (!b.src) { fehlt(fig, 'Bild'); return { fig: fig }; }
+    var w = add(fig, el('div', 'vg-bildw')), img = add(w, el('img')); img.loading = 'lazy'; img.alt = b.alt || ''; img.src = b.src;
+    img.addEventListener('error', function () { fehlt(fig, 'Bild', b.src); });
+    return { fig: fig, wrap: w, img: img };
+  }
+  function pinSetzen(w, m, nr) {
+    var p = add(w, el('button', 'vg-pin', String(nr))); p.type = 'button';
+    p.style.left = m.x + '%'; p.style.top = m.y + '%';
+    return p;
+  }
+  function etikettSetzen(w, m, text, cls) {
+    var t = add(w, el('span', 'vg-etik' + (cls ? ' ' + cls : ''), text));
+    t.style.top = m.y + '%';
+    if (m.x > 58) { t.style.right = (100 - m.x) + '%'; t.classList.add('links'); } else t.style.left = m.x + '%';
+    return t;
+  }
+  function markiertesBild(b) {
+    var r = bildRahmen(b); if (!r.wrap) return r.fig;
+    var ms = b.markierungen || [], leg = el('ol', 'vg-legende'), tags = [], zeilen = [];
+    ms.forEach(function (m, i) {
+      var p = pinSetzen(r.wrap, m, i + 1); p.setAttribute('aria-label', 'Markierung ' + (i + 1) + ': ' + (m.kurz || m.text));
+      if (m.kurz) tags.push(etikettSetzen(r.wrap, m, m.kurz));
+      var li = add(leg, el('li')); inline(add(li, el('span')), m.text || m.kurz); zeilen.push(li);
+      p.addEventListener('click', function () {
+        zeilen.forEach(function (z) { z.classList.toggle('an', z === li && !li.classList.contains('an')); });
+        if (li.classList.contains('an')) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+      li.addEventListener('click', function () { p.click(); });
+    });
+    if (tags.length) {
+      var t = add(r.fig, el('button', 'vg-btn vg-etikbtn', 'Beschriftung ausblenden')); t.type = 'button';
+      t.addEventListener('click', function () { var aus = r.wrap.classList.toggle('ohne-etik'); t.textContent = aus ? 'Beschriftung einblenden' : 'Beschriftung ausblenden'; });
+    }
+    if (ms.length) add(r.fig, leg);
+    lizenz(r.fig, b); return r.fig;
+  }
+
   /* ---------- Inhaltsblöcke ---------- */
   var BLOCK = {
     text: function (b) { return absaetze(el('div', 'vg-text'), b.text); },
     merke: function (b) {
       var d = el('div', 'vg-merke'); add(d, el('div', 'vg-h', b.titel || 'Merke')); return absaetze(d, b.text);
     },
+    /* Aufklappbare Vertiefung: Forschungsstand, Unsicheres, Umstrittenes, Fachbegriffe */
+    details: function (b) {
+      var d = el('details', 'vg-details'), s = add(d, el('summary'));
+      add(s, el('span', 'vg-lupe', '🔍')); add(s, document.createTextNode(b.titel || 'Mehr wissen'));
+      absaetze(add(d, el('div', 'vg-detinh')), b.text); return d;
+    },
+    /* Arbeitsauftrag: aufgaben [ "Text" | {text, hilfe, stern} ]; hilfe ist aufklappbar, stern = Zusatzaufgabe */
+    aufgabe: function (b) {
+      var d = el('div', 'vg-aufgabe'); add(d, el('div', 'vg-h', b.titel || 'Arbeitsauftrag'));
+      if (b.text) absaetze(d, b.text);
+      var ol = add(d, el('ol'));
+      (b.aufgaben || []).forEach(function (a) {
+        if (typeof a === 'string') a = { text: a };
+        var li = add(ol, el('li' , a.stern ? 'stern' : null));
+        inline(add(li, el('span')), a.text);
+        if (a.hilfe) { var h = add(li, el('details', 'vg-hilfe')); add(h, el('summary', null, 'Hilfe')); absaetze(h, a.hilfe); }
+      });
+      return d;
+    },
     erzaehlung: function (b) {   // GRUNDREGELN 9: Erfundenes kennzeichnen
       var d = el('div', 'vg-erz'); add(d, el('div', 'vg-h', b.titel || 'Erzählung'));
       add(d, el('p', 'vg-fiktion', b.hinweis || 'Diese Geschichte ist erfunden. Was darin über die Zeit erzählt wird, ist aber belegt.'));
       return absaetze(d, b.text);
     },
+    /* Quelle: autor (Kasten „Wer schreibt hier?“) und woerter [{wort, erklaerung}] (Worterklärungen) sind optional */
     quelle: function (b) {
       var d = el('div', 'vg-quelle'); add(d, el('div', 'vg-h', 'Quelle' + (b.titel ? ': ' + b.titel : '')));
-      add(d, el('blockquote', null, b.text)); if (b.nachweis) add(d, el('p', 'vg-nachweis', b.nachweis)); return d;
+      if (b.autor) { var a = add(d, el('div', 'vg-autor')); add(a, el('b', null, 'Wer schreibt hier? ')); inline(a, b.autor); }
+      var bq = add(d, el('blockquote')); absaetze(bq, b.text);
+      if (b.nachweis) add(d, el('p', 'vg-nachweis', b.nachweis));
+      if (b.woerter && b.woerter.length) {
+        var dl = add(d, el('dl', 'vg-woerter'));
+        b.woerter.forEach(function (w) { add(dl, el('dt', null, w.wort)); inline(add(dl, el('dd')), w.erklaerung); });
+      }
+      return d;
     },
     bild: function (b) {
-      var fig = el('figure', 'vg-bild');
-      if (!b.src) { fehlt(fig, 'Bild'); return fig; }
-      var img = add(fig, el('img')); img.loading = 'lazy'; img.alt = b.alt || ''; img.src = b.src;
-      img.addEventListener('error', function () { fehlt(fig, 'Bild', b.src); });
-      lizenz(fig, b); return fig;
+      if (b.markierungen && b.markierungen.length) return markiertesBild(b);
+      var r = bildRahmen(b); if (r.wrap) lizenz(r.fig, b); return r.fig;
     },
     audio: function (b) {
       var fig = el('figure', 'vg-audio');
@@ -211,35 +323,175 @@
         inputs: rows.map(function (r) { return r.s; })
       };
     },
-    /* Reihenfolge: elemente in richtiger Reihenfolge eintragen, angezeigt wird gemischt */
+    /* Reihenfolge: elemente in richtiger Reihenfolge (Text oder {text, zusatz}), angezeigt wird gemischt.
+       Karten mit Finger oder Maus ziehen; Tastatur: Karte anwählen, dann Pfeil hoch/runter.
+       oben/unten (optional): Beschriftung über und unter der Liste, z. B. „früher“ / „später“. */
     reihenfolge: function (b) {
-      var body = el('div', 'vg-rf'), ol = add(body, el('ol')), richtig = b.elemente.slice(), cur = mischen(richtig), btns = [];
-      if (cur.join('\u0001') === richtig.join('\u0001') && cur.length > 1) cur.push(cur.shift());
+      var body = el('div', 'vg-rf'), anw = add(body, el('p', 'vg-anw', 'Ziehe die Karten mit dem Finger oder der Maus an die richtige Stelle.'));
+      anw.title = 'Tastatur: Karte mit Tab anwählen, dann mit den Pfeiltasten verschieben.';
+      var richtig = b.elemente.map(function (e) { return typeof e === 'string' ? { text: e } : e; });
+      if (b.oben) add(body, el('div', 'vg-rfpol', '▲ ' + b.oben));
+      var ol = add(body, el('ol'));
+      if (b.unten) add(body, el('div', 'vg-rfpol', '▼ ' + b.unten));
+      var cur, lis = [];
+      function gemischt() { var c = mischen(richtig); if (c.length > 1 && c.every(function (x, i) { return x === richtig[i]; })) c.push(c.shift()); return c; }
+      function nummern() { lis.forEach(function (li, i) { li.querySelector('.vg-rfnr').textContent = String(i + 1); }); }
+      function ausDom() { lis = Array.prototype.slice.call(ol.children); cur = lis.map(function (li) { return li.__e; }); nummern(); }
       function zeichnen() {
-        ol.innerHTML = ''; btns = [];
-        cur.forEach(function (t, i) {
-          var li = add(ol, el('li')); add(li, inline(el('span', 'vg-rft'), t));
-          [['↑', -1, 'nach oben'], ['↓', 1, 'nach unten']].forEach(function (d) {
-            var bt = add(li, el('button', 'vg-rfb', d[0])); bt.type = 'button'; bt.title = '„' + t + '“ ' + d[2];
-            bt.disabled = (i + d[1] < 0 || i + d[1] >= cur.length); btns.push(bt);
-            bt.addEventListener('click', function () {
-              var j = i + d[1], x = cur[i]; cur[i] = cur[j]; cur[j] = x; zeichnen();
-              var nb = ol.children[j] && ol.children[j].querySelectorAll('button')[d[1] < 0 ? 0 : 1]; if (nb && !nb.disabled) nb.focus();
-            });
+        ol.innerHTML = ''; lis = [];
+        cur.forEach(function (e) {
+          var li = add(ol, el('li', 'vg-karte-rf')); li.__e = e; li.tabIndex = 0;
+          li.setAttribute('aria-roledescription', 'verschiebbare Karte');
+          add(li, el('span', 'vg-griff', '⠿')); add(li, el('span', 'vg-rfnr'));
+          var t = add(li, el('span', 'vg-rft')); inline(t, e.text);
+          if (e.zusatz) inline(add(t, el('small')), e.zusatz);
+          ziehbar(li, {
+            bewegen: function (x, y) {
+              var ziel = null;
+              for (var k = 0; k < ol.children.length; k++) {
+                var c = ol.children[k]; if (c === li) continue;
+                var r = c.getBoundingClientRect(); if (y < r.top + r.height / 2) { ziel = c; break; }
+              }
+              if (ziel !== li.nextSibling) { ol.insertBefore(li, ziel); }
+            },
+            ablegen: function () { ausDom(); }
           });
+          li.addEventListener('keydown', function (ev) {
+            if (li.closest('.vg-gesperrt')) return;
+            var d = ev.key === 'ArrowUp' ? -1 : ev.key === 'ArrowDown' ? 1 : 0; if (!d) return;
+            ev.preventDefault(); ev.stopPropagation();
+            if (d < 0 && li.previousSibling) ol.insertBefore(li, li.previousSibling);
+            else if (d > 0 && li.nextSibling) ol.insertBefore(li, li.nextSibling.nextSibling);
+            ausDom(); li.focus();
+          });
+          lis.push(li);
         });
+        nummern();
       }
-      zeichnen();
+      cur = gemischt(); zeichnen();
       return {
         body: body,
         pruefen: function () {
           var ok = true;
-          Array.prototype.forEach.call(ol.children, function (li, i) { var g = cur[i] === richtig[i]; markieren(li, g ? 'ok' : 'bad'); if (!g) ok = false; });
-          return { ok: ok };
+          lis.forEach(function (li, i) { var g = cur[i] === richtig[i]; markieren(li, g ? 'ok' : 'bad'); if (!g) ok = false; });
+          var n = lis.filter(function (li, i) { return cur[i] === richtig[i]; }).length;
+          return { ok: ok, zusatz: ok ? '' : n + ' von ' + lis.length + ' Karten liegen schon richtig (grün).' };
         },
-        loesen: function () { cur = richtig.slice(); zeichnen(); Array.prototype.forEach.call(ol.children, function (li) { markieren(li, 'ok'); }); },
-        reset: function () { cur = mischen(richtig); zeichnen(); },
-        inputs: function () { return btns; }
+        loesen: function () { cur = richtig.slice(); zeichnen(); lis.forEach(function (li) { markieren(li, 'ok'); }); },
+        reset: function () { cur = gemischt(); zeichnen(); },
+        sperren: function (v) { body.classList.toggle('vg-gesperrt', v); lis.forEach(function (li) { li.tabIndex = v ? -1 : 0; }); },
+        inputs: []
+      };
+    },
+    /* Sortieren: kategorien [{name, elemente: [ … ]}]. Kärtchen in den passenden Korb ziehen
+       oder erst Kärtchen, dann Korb antippen. Ein Kärtchen im Korb antippen: zurück in den Stapel. */
+    sortieren: function (b) {
+      var body = el('div', 'vg-sort'), gewaehlt = null;
+      add(body, el('p', 'vg-anw', 'Ziehe jedes Kärtchen in den passenden Korb. Oder: Kärtchen antippen, dann Korb antippen.'));
+      var bank = add(body, el('div', 'vg-bank')), korbZeile = add(body, el('div', 'vg-koerbe'));
+      var koerbe = b.kategorien.map(function (k) {
+        var d = add(korbZeile, el('div', 'vg-korb')); add(d, inline(el('div', 'vg-korbh'), k.name));
+        var inh = add(d, el('div', 'vg-korbi')); d.__k = k; d.tabIndex = 0; d.setAttribute('role', 'button'); d.setAttribute('aria-label', 'Korb: ' + k.name);
+        d.addEventListener('keydown', function (ev) { if ((ev.key === 'Enter' || ev.key === ' ') && gewaehlt && ev.target === d) { ev.preventDefault(); var c = gewaehlt; legen(c, d); waehlen(null); c.focus(); } });
+        d.addEventListener('click', function (ev) { if (gewaehlt && !ev.target.closest('.vg-chip')) { legen(gewaehlt, d); waehlen(null); } });
+        return { d: d, inh: inh, k: k };
+      });
+      bank.addEventListener('click', function (ev) { if (gewaehlt && !ev.target.closest('.vg-chip')) { zurueck(gewaehlt); waehlen(null); } });
+      var alle = [];
+      b.kategorien.forEach(function (k) { k.elemente.forEach(function (t) { alle.push({ t: t, k: k }); }); });
+      var karten = mischen(alle).map(function (x) {
+        var c = add(bank, el('button', 'vg-chip')); c.type = 'button'; inline(c, x.t); c.__x = x;
+        ziehbar(c, {
+          start: function () { waehlen(null); korbZeile.classList.add('ziel'); },
+          bewegen: function (px, py) { var z = unter(px, py, '.vg-korb'); koerbe.forEach(function (o) { o.d.classList.toggle('drueber', o.d === z); }); },
+          ablegen: function (px, py) {
+            korbZeile.classList.remove('ziel'); koerbe.forEach(function (o) { o.d.classList.remove('drueber'); });
+            var z = unter(px, py, '.vg-korb'); if (z) legen(c, z); else if (unter(px, py, '.vg-bank')) zurueck(c);
+          },
+          tippen: function () { waehlen(gewaehlt === c ? null : c); }
+        });
+        c.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); waehlen(gewaehlt === c ? null : c); } });
+        return c;
+      });
+      function waehlen(c) { gewaehlt = c; karten.forEach(function (x) { x.classList.toggle('gewaehlt', x === c); }); korbZeile.classList.toggle('ziel', !!c); }
+      function legen(c, korb) { if (body.classList.contains('vg-gesperrt')) return; korb.querySelector('.vg-korbi').appendChild(c); markieren(c); }
+      function zurueck(c) { if (body.classList.contains('vg-gesperrt')) return; bank.appendChild(c); markieren(c); }
+      return {
+        body: body,
+        pruefen: function () {
+          if (bank.querySelector('.vg-chip')) return { leer: true, text: 'Lege zuerst alle Kärtchen in einen Korb.' };
+          var ok = true, n = 0;
+          karten.forEach(function (c) { var g = c.parentNode.parentNode.__k === c.__x.k; markieren(c, g ? 'ok' : 'bad'); if (g) n++; else ok = false; });
+          return { ok: ok, zusatz: ok ? '' : n + ' von ' + karten.length + ' Kärtchen liegen richtig (grün). Ziehe die roten in den anderen Korb.' };
+        },
+        loesen: function () { karten.forEach(function (c) { koerbe.forEach(function (o) { if (o.k === c.__x.k) o.inh.appendChild(c); }); markieren(c, 'ok'); }); },
+        reset: function () { body.classList.remove('vg-gesperrt'); mischen(karten).forEach(function (c) { bank.appendChild(c); markieren(c); }); waehlen(null); },
+        sperren: function (v) { body.classList.toggle('vg-gesperrt', v); },
+        inputs: function () { return karten; }
+      };
+    },
+    /* Bild beschriften: src, alt, lizenz, ziele [{x, y, text}] (x/y in Prozent), extra [Ablenker].
+       Kärtchen auf die Nummern im Bild ziehen oder erst Kärtchen, dann Nummer antippen. */
+    beschriften: function (b) {
+      var body = el('div', 'vg-beschr'), r = bildRahmen(b);
+      add(body, el('p', 'vg-anw', 'Ziehe jedes Kärtchen auf die passende Nummer im Bild. Oder: Kärtchen antippen, dann Nummer antippen.'));
+      add(body, r.fig);
+      if (!r.wrap) return { body: body, pruefen: function () { return { leer: true }; }, loesen: function () {}, reset: function () {}, inputs: [] };
+      var bank = add(body, el('div', 'vg-bank')), gewaehlt = null;
+      var ziele = b.ziele.map(function (z, i) {
+        var p = pinSetzen(r.wrap, z, i + 1); p.setAttribute('aria-label', 'Nummer ' + (i + 1) + ': hier ablegen');
+        var o = { z: z, pin: p, karte: null, etik: null };
+        p.__ziel = o;
+        p.addEventListener('click', function () { if (gewaehlt) { legen(gewaehlt, o); waehlen(null); } else if (o.karte) zurueck(o.karte); });
+        return o;
+      });
+      var alle = b.ziele.map(function (z) { return z.text; }).concat(b.extra || []);
+      var karten = mischen(alle).map(function (t) {
+        var k = add(bank, el('button', 'vg-chip', t)); k.type = 'button'; k.__t = t; k.__ziel = null;
+        ziehbar(k, {
+          start: function () { waehlen(null); ziele.forEach(function (o) { o.pin.classList.add('ziel'); }); },
+          bewegen: function (x, y) { ziele.forEach(function (o) { o.pin.classList.toggle('drueber', unter(x, y, '.vg-pin') === o.pin); }); },
+          ablegen: function (x, y) {
+            ziele.forEach(function (o) { o.pin.classList.remove('ziel', 'drueber'); });
+            var p = unter(x, y, '.vg-pin'); if (p && p.__ziel) legen(k, p.__ziel);
+            else if (unter(x, y, '.vg-bank')) zurueck(k);
+          },
+          tippen: function () { if (k.__ziel) zurueck(k); else waehlen(gewaehlt === k ? null : k); }
+        });
+        k.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (k.__ziel) zurueck(k); else waehlen(gewaehlt === k ? null : k); } });
+        return k;
+      });
+      function waehlen(k) {
+        gewaehlt = k; karten.forEach(function (x) { x.classList.toggle('gewaehlt', x === k); });
+        ziele.forEach(function (o) { o.pin.classList.toggle('ziel', !!k); });
+      }
+      function legen(k, o) {
+        if (body.classList.contains('vg-gesperrt')) return;
+        if (k.__ziel) frei(k.__ziel);
+        if (o.karte) zurueck(o.karte);
+        o.karte = k; k.__ziel = o; k.hidden = true;
+        o.etik = etikettSetzen(r.wrap, o.z, k.__t, 'gelegt');
+        o.etik.title = 'Antippen, um das Kärtchen zurückzulegen';
+        o.etik.addEventListener('click', function () { zurueck(k); });
+        markieren(o.pin);
+      }
+      function frei(o) { if (o.etik) o.etik.remove(); o.etik = null; o.karte = null; markieren(o.pin); }
+      function zurueck(k) { if (body.classList.contains('vg-gesperrt')) return; if (k.__ziel) frei(k.__ziel); k.__ziel = null; k.hidden = false; }
+      return {
+        body: body,
+        pruefen: function () {
+          if (ziele.some(function (o) { return !o.karte; })) return { leer: true, text: 'Lege zuerst auf jede Nummer ein Kärtchen.' };
+          var ok = true, n = 0;
+          ziele.forEach(function (o) { var g = o.karte.__t === o.z.text; markieren(o.pin, g ? 'ok' : 'bad'); markieren(o.etik, g ? 'ok' : 'bad'); if (g) n++; else ok = false; });
+          return { ok: ok, zusatz: ok ? '' : n + ' von ' + ziele.length + ' Kärtchen sind richtig (grün). Tippe die roten an, um sie zurückzulegen.' };
+        },
+        loesen: function () {
+          ziele.forEach(function (o) { if (o.karte) { o.karte.hidden = false; o.karte.__ziel = null; frei(o); } });
+          ziele.forEach(function (o) { var k = karten.filter(function (x) { return x.__t === o.z.text && !x.__ziel; })[0]; legen(k, o); markieren(o.pin, 'ok'); markieren(o.etik, 'ok'); });
+        },
+        reset: function () { body.classList.remove('vg-gesperrt'); ziele.forEach(function (o) { if (o.karte) zurueck(o.karte); markieren(o.pin); }); waehlen(null); },
+        sperren: function (v) { body.classList.toggle('vg-gesperrt', v); },
+        inputs: function () { return karten; }
       };
     },
     /* Zahl / Jahr schätzen: antwort (Zahl), toleranz (± erlaubt), einheit (z. B. "n. Chr.") */
@@ -262,7 +514,7 @@
       };
     }
   };
-  var QUIZ_NAME = { einfach: 'Wähle die richtige Antwort', mehrfach: 'Kreuze alle richtigen Antworten an', wahrfalsch: 'Stimmt das?', luecke: 'Fülle die Lücken', zuordnen: 'Ordne richtig zu', reihenfolge: 'Bringe in die richtige Reihenfolge', zahl: 'Schätze' };
+  var QUIZ_NAME = { einfach: 'Wähle die richtige Antwort', mehrfach: 'Kreuze alle richtigen Antworten an', wahrfalsch: 'Stimmt das?', luecke: 'Fülle die Lücken', zuordnen: 'Ordne richtig zu', reihenfolge: 'Bringe in die richtige Reihenfolge', zahl: 'Schätze', beschriften: 'Beschrifte das Bild', sortieren: 'Sortiere die Kärtchen' };
 
   function quizBlock(b, melden) {
     var box = el('div', 'vg-quiz'), q;
@@ -278,7 +530,7 @@
     var fb = add(box, el('div', 'vg-fb')); fb.setAttribute('role', 'status'); fb.setAttribute('aria-live', 'polite');
     var versuche = 0;
     function inputs() { return typeof q.inputs === 'function' ? q.inputs() : (q.inputs || []); }
-    function sperren(v) { inputs().forEach(function (i) { i.disabled = v; }); }
+    function sperren(v) { inputs().forEach(function (i) { i.disabled = v; }); if (q.sperren) q.sperren(v); }
     function zeigen(cls, kopf, texte) {
       fb.className = 'vg-fb ' + cls; fb.innerHTML = '';
       add(fb, el('b', null, kopf));
@@ -353,7 +605,7 @@
       else {
         var s = stand(ctx.reich, i, v), arten = {};
         v.bloecke.forEach(function (x) { arten[istQuiz(x) ? 'quiz' : x.typ] = 1; });
-        var sym = { text: 'Text', erzaehlung: 'Geschichte', bild: 'Bild', audio: 'Musik', video: 'Video', quiz: 'Quiz', quelle: 'Quelle' };
+        var sym = { text: 'Text', erzaehlung: 'Geschichte', bild: 'Bild', audio: 'Musik', video: 'Video', quiz: 'Quiz', quelle: 'Quelle', aufgabe: 'Aufgabe' };
         add(t, el('small', null, Object.keys(arten).map(function (a) { return sym[a]; }).filter(Boolean).join(' · ')));
         if (s.gesamt) add(b, el('span', 'vg-stand' + (s.richtig === s.gesamt ? ' fertig' : ''), (s.richtig === s.gesamt ? '✓ ' : '') + s.richtig + '/' + s.gesamt));
       }
