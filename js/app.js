@@ -558,7 +558,7 @@
         epocheAnzeigen(d, r);
         if (m.kontext) d.classList.add('kx');
         if (hatRolle(r)) {
-          var mb = document.createElement('button'); mb.type = 'button'; mb.textContent = 'Schriftrolle öffnen';
+          var mb = document.createElement('button'); mb.type = 'button'; mb.textContent = tx('ui.rolleOeffnen', 'Schriftrolle öffnen');
           mb.addEventListener('click', function () { openMap(r); }); d.appendChild(mb);
         }
         box.appendChild(d); return;
@@ -666,7 +666,7 @@
     HAUPT_MARKIERT = Array.isArray(h) && h.length > 0;
     ['rom', 'han'].forEach(function (r) { if (DATA.meta[r]) DATA.meta[r].haupt = HAUPT_MARKIERT && h.indexOf(r) >= 0; });
     var paar = $('.reich-paar'); if (paar) paar.hidden = !HAUPT_MARKIERT;
-    if ($('#nbTitel')) $('#nbTitel').textContent = HAUPT_MARKIERT ? 'Nachbarreiche' : 'Reiche und Kulturen';
+    if ($('#nbTitel')) $('#nbTitel').textContent = HAUPT_MARKIERT ? tx('ui.nachbarreiche', 'Nachbarreiche') : tx('ui.reicheKulturen', 'Reiche und Kulturen');
     document.body.classList.toggle('ohne-hauptreiche', !HAUPT_MARKIERT);
   }
   function reichKnopf(r) { return M(r).haupt ? $(r === 'rom' ? '#tglRom' : '#tglHan') : $('.chip.nb[data-r="' + r + '"]'); }
@@ -988,10 +988,33 @@
     $('#scroll').classList.toggle('vigmode', vig);
     if (!vig && mapOpen) drawMap(mapReich, false);
   }
+  /* Schriftrollen in anderer Sprache: vignetten.<sprache>.json des Tafelbilds (tafelbild.json → daten.vignetten.sprachen).
+     Übersetzt ist je Reich die ganze Rolle; fehlt sie, bleibt die deutsche Fassung mit Hinweis. */
+  var VIG_UEB = {};
+  function vigUebersetzung(sp) {
+    if (sp === 'de') return Promise.resolve(null);
+    if (sp in VIG_UEB) return Promise.resolve(VIG_UEB[sp]);
+    var tb = window.CG && CG.tafelbild, d = tb && tb.daten && tb.daten.vignetten, datei = d && d.sprachen && d.sprachen[sp];
+    if (!datei || /[?&]vignetten=demo/.test(location.search)) { VIG_UEB[sp] = null; return Promise.resolve(null); }
+    return load(tb.ordner + datei).then(function (x) { VIG_UEB[sp] = x; return x; }, function (e) { console.warn(e); VIG_UEB[sp] = null; return null; });
+  }
   function renderVignetten(r) {
-    var m = rolleMeta(r);
-    $('#tabVig').textContent = Vignetten.modus(VIG, r) === 'wiederholung' ? 'Wiederholung' : 'Vignetten';
-    Vignetten.render($('#vigView'), VIG, { reich: r, name: m.name, farbe: m.farbe });
+    var m = rolleMeta(r), sp = window.CGSprache ? CGSprache.aktuell() : 'de', ueb = VIG_UEB[sp], daten = VIG, ctx = { reich: r, name: m.name, farbe: m.farbe };
+    if (sp !== 'de') {
+      if (ueb && ueb.reiche && ueb.reiche[r]) { daten = { reiche: Object.assign({}, VIG.reiche) }; daten.reiche[r] = ueb.reiche[r]; if (ueb.reiche[r].name) ctx.name = ueb.reiche[r].name; }
+      else if (VIG && VIG.reiche && VIG.reiche[r]) ctx.inhaltSprache = 'de';
+    }
+    $('#tabVig').textContent = Vignetten.modus(daten, r) === 'wiederholung' ? tx('vg.wiederholung', 'Wiederholung') : tx('ui.vignetten', 'Vignetten');
+    Vignetten.render($('#vigView'), daten, ctx);
+  }
+  function tx(k, de) { return window.CGSprache ? CGSprache.t(k, de) : de; }
+  /* Sprachwechsel: Beschriftungen und offene Schriftrolle neu zeichnen. Eigene Wahl geht als Zustand an die Session. */
+  function spracheGewechselt(sp, quelle) {
+    if ($('#nbTitel')) $('#nbTitel').textContent = HAUPT_MARKIERT ? tx('ui.nachbarreiche', 'Nachbarreiche') : tx('ui.reicheKulturen', 'Reiche und Kulturen');
+    vigUebersetzung(sp).then(function () {
+      if (mapOpen && FENSTER.rolle && CGSprache.aktuell() === sp) { var y = $('#vigView').scrollTop; renderVignetten(FENSTER.rolle.reich); $('#vigView').scrollTop = y; }
+    });
+    if (quelle === 'nutzer') zustandGemeldet('lokal');
   }
   function openMap(r, view) {
     if (!darfLokal('reiche')) return;
@@ -2282,7 +2305,7 @@
       row(b, 'Bedeutung', a.text);
       row(b, 'Hinweis', 'Verlauf schematisch über bekannte Kastellorte gelegt; Jahreszahlen gerundet. Eine Grenze war keine dichte Abschottung, sondern kontrollierte Übergänge für Händler, Reisende und Herden.').classList.add('twarn');
       if (k) { var x = el('button', 'small tmore', 'Ganzer Abschnitt: ' + a.name); x.type = 'button'; x.addEventListener('click', function () { openLimes(a); }); b.appendChild(x); }
-      if (ROLLEN_EXTRA.limes.abschnitte.indexOf(a.id) >= 0 && hatRolle('limes')) { var sr = el('button', 'small tmore', '📜 Schriftrolle „Am Limes“ öffnen'); sr.type = 'button'; sr.addEventListener('click', function () { closeInfo(); openMap('limes'); }); b.appendChild(sr); }
+      if (ROLLEN_EXTRA.limes.abschnitte.indexOf(a.id) >= 0 && hatRolle('limes')) { var sr = el('button', 'small tmore', '📜 ' + tx('ui.limesOeffnen', 'Schriftrolle „Am Limes“ öffnen')); sr.type = 'button'; sr.addEventListener('click', function () { closeInfo(); openMap('limes'); }); b.appendChild(sr); }
     });
   }
 
@@ -4779,6 +4802,7 @@
       themen: themenZustand(),
       kolonien: Object.assign({}, KOL.an),
       niveau: TX_NIV,
+      sprache: window.CGSprache ? CGSprache.aktuell() : 'de',
       fenster: kopie(FENSTER),
       weltbild: { id: WB.id, projektion: WB.proj, deckkraft: WB.deck },
       zeichnung: stiftZustand()
@@ -4906,6 +4930,7 @@
           globe.pointOfView({ lat: t.kamera.lat, lng: t.kamera.lng, altitude: t.kamera.alt || homeAlt() }, flugDauer(opt.dauer != null ? opt.dauer : 0));
         }
       }
+      if (t.sprache && window.CGSprache) CGSprache.setzen(t.sprache, opt.quelle || 'lokal');
       if ('fenster' in t) fensterAnwenden(t.fenster || {});
       if ('zeichnung' in t) stiftAnwenden(t.zeichnung || []);
       if (t.weltbild) {
@@ -5353,11 +5378,16 @@
     daten('mittelalter_reiche', 'data/kern/mittelalter_reiche.json').catch(function (e) { console.warn(e); return null; }),
     daten('kolonialreiche', 'data/kern/kolonialreiche.json').catch(function (e) { console.warn(e); return null; }),
     daten('neuzeit_reiche', 'data/kern/neuzeit_reiche.json').catch(function (e) { console.warn(e); return null; }),
-    daten('buende', 'data/buende.json').catch(function (e) { console.warn(e); return null; })]); }).then(function (res) {
+    daten('buende', 'data/buende.json').catch(function (e) { console.warn(e); return null; }),
+    window.CGSprache ? CGSprache.laden().then(function () { return vigUebersetzung(CGSprache.aktuell()); }) : null]); }).then(function (res) {
     DATA = res[0]; LAND_FLAT.rom = res[2]; LAND_FLAT.han = res[3]; HANDEL = res[4]; ZHD = res[5];
     TEXTE = res[6]; res[7].titel.forEach(function (t) { LIT[t.id] = t; }); VIG = res[14];
     reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheErgaenzen(res[17]); reicheErgaenzen(res[18]); gliederLaden(res[19]); reicheFiltern(window.CG && CG.tafelbild); hauptreicheSetzen(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
     initTrade(); initZh(); buildZhChips(); initNetze(res[13]); initThemen(res[15]); wbIndexLaden();
+    if (window.CGSprache) {
+      CGSprache.abonnieren(spracheGewechselt);
+      var so = $('#sprachOrt'); if (so) so.appendChild(CGSprache.waehler());
+    }
     Vignetten.beiWechsel(function (r, wo) { if (FENSTER.rolle && FENSTER.rolle.reich === r && FENSTER.rolle.vignette !== wo) { FENSTER.rolle.vignette = wo; zustandGemeldet(); } });
     document.querySelectorAll('.camel-ico').forEach(function (x) { x.innerHTML = CAMEL; });
     DATA.reihen.forEach(function (r) { state.on[r] = !!M(r).haupt; EVENTS[r] = []; });

@@ -7,46 +7,64 @@
       "schriftrolle": true,
       "modus": "wiederholung",
       "titel": "",
-      "einleitung": "**Blitzrunde!** Fünf Aufgaben, eine zu jedem Thema unserer Reihe. Löst sie zu zweit. Ihr habt drei Minuten. Wie viele schafft ihr?\n\nTipp: Schaut zuerst genau auf das Bild oder die Quelle. Die roten Nummern im Bild könnt ihr antippen.",
+      "einleitung": "**Blitzrunde: Rom in fünf Stationen.** In den letzten Stunden seid ihr durch die Geschichte Roms gereist, von der Gründung bis zum Ende des Westreichs. Jetzt geht ihr die Strecke noch einmal im Schnelldurchlauf: Jede Station steht für eine Stunde unserer Reihe.\n\nLöst die Aufgaben zu zweit. Wie viele Stationen schafft ihr in drei Minuten?\n\nTipp: Schaut zuerst genau auf das Bild oder die Quelle. Die roten Nummern im Bild könnt ihr antippen.",
       "vignetten": [
         {
           "id": "rom-1",
-          "titel": "Aufgabe 1 · Vom Dorf zum Weltreich",
+          "titel": "Station 1 · Wie alles anfing",
           "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Station 1: Wie alles anfing.** Erinnert ihr euch an unsere erste Stunde? Die Römer erzählten sich eine Geschichte über den Anfang ihrer Stadt: die **Sage von Romulus und Remus**.\n\nEine Sage ist eine sehr alte Erzählung. Sie hat manchmal einen wahren Kern, vieles darin ist aber ausgedacht. Ob es Romulus und Remus wirklich gab, weiß niemand."
+            },
             {
               "typ": "bild",
               "src": "tafelbilder/rom-zentrum-der-welt/media/rom_woelfin.jpg",
               "alt": "Bronzefigur einer Wölfin, unter der zwei kleine Jungen sitzen",
-              "titel": "Wie alles anfing, erzählen die Römer",
+              "titel": "Die Wölfin mit den Zwillingen",
               "markierungen": [
                 {
                   "x": 13,
                   "y": 26,
                   "kurz": "Wölfin",
-                  "text": "Eine **Wölfin** findet die ausgesetzten Zwillinge und säugt sie."
+                  "text": "Die **Wölfin**: Sie fand die Zwillinge am Ufer des Tiber und säugte sie."
                 },
                 {
                   "x": 58,
                   "y": 62,
                   "kurz": "Romulus und Remus",
-                  "text": "Die Zwillinge **Romulus und Remus**. Romulus soll später die Stadt Rom gegründet haben."
+                  "text": "Die Zwillinge **Romulus und Remus**. Sie sollten als Babys im Fluss sterben. Romulus soll später die Stadt Rom gegründet haben."
                 }
               ],
-              "unterschrift": "So erzählten die Römer die Gründung ihrer Stadt: eine **Sage**. Bronzefigur in den Kapitolinischen Museen, Rom.",
+              "unterschrift": "Bronzefigur in den Kapitolinischen Museen, Rom.",
               "lizenz": "Foto: Wilfredo Rodríguez, Wikimedia Commons, CC0."
             },
             {
+              "typ": "aufgabe",
+              "titel": "Schau genau hin!",
+              "aufgaben": [
+                {
+                  "text": "Die Römer erzählten, ihr Gründer sei von einer Wölfin großgezogen worden. Warum gerade von einer Wölfin? Was wollten sie damit über sich sagen?",
+                  "hilfe": "Eine Wölfin ist stark, wild und beschützt ihre Jungen. Wie sahen sich die Römer wohl gern?"
+                }
+              ]
+            },
+            {
+              "typ": "text",
+              "text": "Sicher ist: Aus einer kleinen Siedlung am Tiber wurde in vielen Jahrhunderten ein Weltreich. Wie ging das Schritt für Schritt?"
+            },
+            {
               "typ": "reihenfolge",
-              "frage": "Vom Dorf am Tiber zum Weltreich: Was geschah zuerst, was danach? Zieht die Karten in die richtige Reihenfolge.",
+              "frage": "Bringt die Schritte vom Dorf zum Weltreich in die richtige Reihenfolge.",
               "oben": "früher",
               "unten": "später",
               "elemente": [
                 {
-                  "text": "Romulus gründet Rom. So erzählt es die Sage.",
+                  "text": "Romulus gründet die Stadt Rom. So erzählt es die Sage.",
                   "zusatz": "753 v. Chr."
                 },
                 {
-                  "text": "Hannibal zieht mit Elefanten über die Alpen. Am Ende siegt aber Rom über Karthago.",
+                  "text": "Rom kämpft gegen Karthago. Hannibal zieht mit Elefanten über die Alpen, doch am Ende siegt Rom.",
                   "zusatz": "218–146 v. Chr."
                 },
                 {
@@ -58,17 +76,22 @@
                   "zusatz": "117 n. Chr."
                 }
               ],
-              "tipp": "Bei „v. Chr.“ gilt: Je größer die Zahl, desto früher war es. Alles mit „n. Chr.“ kommt danach.",
+              "tipp": "Hier sind die Jahreszahlen, aber durcheinander: **27 v. Chr. · 117 n. Chr. · 753 v. Chr. · 218 v. Chr.** Ordnet zuerst die Zahlen. Bei „v. Chr.“ gilt: Je größer die Zahl, desto früher war es.",
               "feedback": {
                 "richtig": "Genau so ist Rom gewachsen!",
                 "falsch": "Achtet auf v. Chr. und n. Chr."
               },
-              "erklaerung": "Aus der kleinen Stadt wurde zuerst die stärkste Macht in Italien. Nach den Kriegen gegen Karthago beherrschte Rom das Mittelmeer. Unter Kaiser Trajan war das Reich 117 n. Chr. am größten.¹"
+              "erklaerung": "Aus der kleinen Stadt wurde zuerst die stärkste Macht in Italien. Nach den Kriegen gegen Karthago beherrschte Rom das Mittelmeer. Unter Kaiser Trajan war das Reich 117 n. Chr. am größten.¹",
+              "zusatz_verdeckt": true
             },
             {
               "typ": "details",
               "titel": "Mehr wissen: Wie alt ist die Wölfin?",
               "text": "Lange hielt man die Wölfin für ein Kunstwerk der Etrusker aus der Zeit um 500 v. Chr. Untersuchungen haben das in Frage gestellt: Sie könnte auch erst im Mittelalter gegossen worden sein. Das ist **umstritten**.²\n\nSicher ist: Die beiden Jungen wurden erst um 1500 n. Chr. dazugesetzt. Das Bild zeigt also, wie man sich die Sage viel später vorstellte."
+            },
+            {
+              "typ": "text",
+              "text": "*Rom ist riesig geworden. Aber wer lebte eigentlich in diesem Reich, und hatten alle die gleichen Rechte? Weiter zu Station 2.*"
             }
           ],
           "quellen": [
@@ -81,8 +104,12 @@
         },
         {
           "id": "rom-2",
-          "titel": "Aufgabe 2 · „Halte mich fest!“",
+          "titel": "Station 2 · Wer lebte im Reich?",
           "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Station 2: Wer lebte im Reich?** In der dritten Stunde habt ihr gesehen: Die römische Gesellschaft war wie eine Treppe. Oben standen Senatoren und Ritter, ganz unten die Versklavten. Wie es ihnen ging, zeigt ein Fundstück aus Rom."
+            },
             {
               "typ": "bild",
               "src": "tafelbilder/rom-zentrum-der-welt/media/rom_halsband.jpg",
@@ -95,13 +122,15 @@
                   "x": 50,
                   "y": 10,
                   "kurz": "Ring um den Hals",
-                  "text": "Ein **Ring aus Metall**. Er wurde um den Hals gelegt und ließ sich nicht einfach abnehmen."
+                  "text": "Ein **Ring aus Metall**. Er wurde um den Hals gelegt und ließ sich nicht einfach abnehmen.",
+                  "seite": "l"
                 },
                 {
                   "x": 50,
                   "y": 80,
                   "kurz": "Anhänger mit Schrift",
-                  "text": "Ein **Anhänger** mit lateinischer Inschrift. Übersetzt: „Ich bin geflohen. Halte mich fest! Wenn du mich zu meinem Herrn Zoninus zurückbringst, bekommst du eine Goldmünze.“¹"
+                  "text": "Ein **Anhänger** mit lateinischer Inschrift. Übersetzt: „Ich bin geflohen. Halte mich fest! Wenn du mich zu meinem Herrn Zoninus zurückbringst, bekommst du eine Goldmünze.“¹",
+                  "seite": "r"
                 }
               ]
             },
@@ -139,6 +168,10 @@
               "typ": "details",
               "titel": "Mehr wissen: Die Inschrift auf Latein",
               "text": "*Fugi. Tene me. Cum revocaveris me domino meo Zonino, accipis solidum.*\n\nEin *solidus* war eine Goldmünze der späten Kaiserzeit. Das Halsband zeigt: Auch als das Reich schon christlich war, gab es noch Sklaverei.²"
+            },
+            {
+              "typ": "text",
+              "text": "*Viele Versklavte waren Kriegsgefangene von jenseits der Grenzen. Wer lebte dort? Weiter zu Station 3.*"
             }
           ],
           "quellen": [
@@ -151,8 +184,12 @@
         },
         {
           "id": "rom-3",
-          "titel": "Aufgabe 3 · Mauer oder Marktplatz?",
+          "titel": "Station 3 · Mauer oder Marktplatz?",
           "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Station 3: Wer lebte an den Grenzen?** In der vierten Stunde ging es um den **Limes**, die römische Grenze mitten durch das Gebiet des heutigen Deutschlands. Auf der anderen Seite lebten Menschen, die die Römer „Germanen“ nannten. War der Limes eher eine Mauer oder eher ein Marktplatz?"
+            },
             {
               "typ": "bild",
               "src": "tafelbilder/rom-zentrum-der-welt/media/rom_saalburg.jpg",
@@ -217,7 +254,7 @@
             },
             {
               "typ": "mehrfach",
-              "frage": "Mauer oder Marktplatz? Wie lebten die Römer und ihre Nachbarn jenseits des Limes miteinander? Wähle alle richtigen Antworten.",
+              "frage": "Mauer oder Marktplatz? Wie lebten die Römer und die Menschen jenseits des Limes miteinander? Wähle alle richtigen Antworten.",
               "antworten": [
                 {
                   "text": "Sie führten Krieg gegeneinander.",
@@ -247,6 +284,10 @@
               "typ": "merke",
               "titel": "Mehr zum Limes",
               "text": "Schaltet auf dem Globus „Grenzanlagen“ ein und klickt auf den Limes. Dort wartet eine eigene Schriftrolle: **„Am Limes“**."
+            },
+            {
+              "typ": "text",
+              "text": "*Jahrhundertelang hielt Rom seine Grenzen. Doch dann geriet das Reich in Not. Weiter zu Station 4.*"
             }
           ],
           "quellen": [
@@ -260,8 +301,12 @@
         },
         {
           "id": "rom-4",
-          "titel": "Aufgabe 4 · Die Stadt, die die Welt eroberte",
+          "titel": "Station 4 · Wie es zu Ende ging",
           "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Station 4: Wie es zu Ende ging.** In der fünften Stunde habt ihr gesehen: Streit im Inneren und die Völkerwanderung schwächten das Reich. Im Jahr 410 geschah dann etwas, das viele Menschen tief erschreckte: Die Stadt Rom selbst wurde erobert und geplündert. Ein Mann, der weit weg lebte, schrieb darüber:"
+            },
             {
               "typ": "quelle",
               "titel": "Eine schlimme Nachricht erreicht Hieronymus in Bethlehem (Brief von 412 n. Chr.)",
@@ -312,6 +357,10 @@
                   "hilfe": "Lies den letzten Teil des Satzes noch einmal: Was hatte Rom vorher selbst getan?"
                 }
               ]
+            },
+            {
+              "typ": "text",
+              "text": "*Das Westreich ging unter. Aber ist von Rom gar nichts geblieben? Weiter zu Station 5.*"
             }
           ],
           "quellen": [
@@ -324,8 +373,12 @@
         },
         {
           "id": "rom-5",
-          "titel": "Aufgabe 5 · Vom Verbot zur Staatsreligion",
+          "titel": "Station 5 · Was blieb von Rom?",
           "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Station 5: Was blieb von Rom?** In der sechsten Stunde ging es um das Erbe Roms. Eine Religion, die am Anfang verboten war, wurde zur Religion des ganzen Reiches und lebt bis heute weiter: das **Christentum**."
+            },
             {
               "typ": "reihenfolge",
               "frage": "Vom Verbot zur Staatsreligion: Bringt die Karten in die richtige Reihenfolge.",
@@ -349,12 +402,13 @@
                   "zusatz": "395 n. Chr."
                 }
               ],
-              "tipp": "Erst verboten, dann erlaubt, dann Religion des ganzen Staates.",
+              "tipp": "Die Jahreszahlen, durcheinander: **380 · 313 · 395 n. Chr.** Die Verfolgung kam zuerst. Erst verboten, dann erlaubt, dann Religion des ganzen Staates.",
               "feedback": {
                 "richtig": "Alles in der richtigen Reihenfolge!",
                 "falsch": "Schaut euch die Jahreszahlen noch einmal an."
               },
-              "erklaerung": "Im 4. Jahrhundert wurde das Christentum erst erlaubt und dann zur Religion des Staates. Das Christentum und viele römische Spuren sind bis heute eine Grundlage der europäischen Kultur.¹"
+              "erklaerung": "Im 4. Jahrhundert wurde das Christentum erst erlaubt und dann zur Religion des Staates. Das Christentum und viele römische Spuren sind bis heute eine Grundlage der europäischen Kultur.¹",
+              "zusatz_verdeckt": true
             },
             {
               "typ": "details",
@@ -367,6 +421,11 @@
               "titel": "Bonus für schnelle Teams: Hör mal!",
               "unterschrift": "Das Seikilos-Lied ist eines der ältesten Lieder, von denen Text und Noten vollständig erhalten sind. Es steht auf einem Grabstein aus Kleinasien, das damals zum Römischen Reich gehörte. Der griechische Text heißt übersetzt: „Solange du lebst, strahle! Gräme dich über gar nichts! Das Leben dauert nur kurz, und das Ende fordert die Zeit.“² Heutige Aufnahme: So könnte das Lied geklungen haben.",
               "lizenz": "Gesang: Marcus Harvey, Wikimedia Commons, CC BY-SA 2.5 (Ausschnitt)."
+            },
+            {
+              "typ": "merke",
+              "titel": "Geschafft!",
+              "text": "Ihr seid einmal durch die Geschichte Roms gereist. Die Römer selbst glaubten, ihr Reich sei die ganze Welt. Aber war Rom wirklich das **Zentrum der Welt**? Das findet ihr jetzt heraus: Zur selben Zeit gab es noch andere große Reiche."
             }
           ],
           "quellen": [
@@ -384,7 +443,7 @@
       "schriftrolle": true,
       "modus": "vignetten",
       "titel": "Am Limes: Grenze zwischen Römern und … wem eigentlich?",
-      "einleitung": "**Eine Grenze quer durch Deutschland, über 500 Kilometer lang.** Auf der einen Seite das Römische Reich. Auf der anderen Seite Menschen, die die Römer „Germanen“ nannten. Aber wer waren die eigentlich?\n\nVignette 1 und 2 zeigen euch die Grenze und den Handel. In Vignette 3 und 4 werdet ihr zu Quellen-Detektiven: Was schreibt ein Römer über „die Germanen“, und kann man ihm glauben? Vignette 5 erzählt von Krieg und Frieden.\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette. Die Kästen „Mehr wissen“ sind für alle, die es genauer wissen wollen.",
+      "einleitung": "**Eine Grenze quer durch das heutige Deutschland, über 500 Kilometer lang.** Auf der einen Seite das Römische Reich. Auf der anderen Seite Menschen, die die Römer „Germanen“ nannten. Aber wer waren die eigentlich? Und wer erzählt uns von ihnen?\n\nFolgt der Spur in fünf Schritten: Erst schaut ihr euch die Grenze an (1) und was über sie hinweg gehandelt wurde (2). Dann werdet ihr zu Quellen-Detektiven: Was schreibt ein Römer über „die Germanen“ (3), und gab es die überhaupt (4)? Zum Schluss geht es um Krieg und Frieden (5).\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette. Die Kästen „Mehr wissen“ sind für alle, die es genauer wissen wollen.",
       "vignetten": [
         {
           "id": "limes-1",
@@ -392,7 +451,7 @@
           "bloecke": [
             {
               "typ": "text",
-              "text": "Um 100 n. Chr. begannen die Römer, ihre Grenze in Germanien auszubauen. Sie verlief vom Rhein bei Koblenz bis an die Donau bei Regensburg: etwa **550 Kilometer**. Diese Grenze nennen wir heute **Limes**.¹\n\nAm Limes standen fast **900 Wachtürme** und etwa **60 Kastelle**, also Lager für Soldaten, dazu viele kleine Posten. Davor zogen die Römer eine Palisade aus Holz, später an vielen Stellen einen Wall und einen Graben, in Raetien sogar eine Mauer aus Stein.¹"
+              "text": "Um 100 n. Chr. begannen die Römer, ihre Grenze in Germanien auszubauen. Sie verlief vom Rhein bei Koblenz bis an die Donau bei Regensburg, quer durch das Gebiet des heutigen Deutschlands: etwa **550 Kilometer**. Diese Grenze nennen wir heute **Limes**.¹\n\nAm Limes standen fast **900 Wachtürme** und etwa **60 Kastelle**, also Lager für Soldaten, dazu viele kleine Posten. Davor zogen die Römer eine Palisade aus Holz, später an vielen Stellen einen Wall und einen Graben, in Raetien sogar eine Mauer aus Stein.¹"
             },
             {
               "typ": "bild",
@@ -476,6 +535,10 @@
               "typ": "details",
               "titel": "Mehr wissen: Welterbe",
               "text": "Der Obergermanisch-Raetische Limes ist seit 2005 **UNESCO-Welterbe**, zusammen mit dem Hadrianswall in Britannien. Heute sieht man oft nur noch Hügel im Wald, Gräben und Grundmauern.³"
+            },
+            {
+              "typ": "text",
+              "text": "*Eine Grenze mit Toren? Dann muss etwas hinüber- und herübergegangen sein. Was? Weiter zu Vignette 2.*"
             }
           ],
           "quellen": [
@@ -516,7 +579,7 @@
             {
               "typ": "sortieren",
               "titel": "Händler am Tor",
-              "frage": "Was brachten Händler aus dem Römischen Reich mit? Was kauften die Römer aus Germanien? Sortiere.",
+              "frage": "Was brachten Händler aus dem Römischen Reich mit? Was kauften die Römer aus Germanien, also aus dem Gebiet des heutigen Deutschlands? Sortiere.",
               "kategorien": [
                 {
                   "name": "aus dem Römischen Reich",
@@ -564,6 +627,10 @@
               "typ": "details",
               "titel": "Mehr wissen: Menschen als Ware",
               "text": "Über die Grenze wurden auch Menschen verkauft: Gefangene aus Kriegen zwischen den Gruppen jenseits des Limes kamen als Versklavte ins Reich. Denkt an die Stunde zur Sklaverei.²"
+            },
+            {
+              "typ": "text",
+              "text": "*Fast alles, was wir über die Menschen jenseits des Limes lesen können, haben Römer aufgeschrieben. Kann man ihnen glauben? Weiter zu Vignette 3.*"
             }
           ],
           "quellen": [
@@ -585,11 +652,12 @@
           "bloecke": [
             {
               "typ": "text",
-              "text": "Fast alles, was wir über die Menschen jenseits des Limes **lesen** können, haben **Römer** aufgeschrieben. Die Menschen dort selbst schrieben (fast) nichts auf.¹\n\nDas bekannteste Buch heißt **„Germania“**. Der Römer Tacitus schrieb es um 98 n. Chr. Lies drei kurze Stellen daraus. Prüfe sie wie ein Detektiv: Wer schreibt? Was weiß er wirklich? Und was will er?"
+              "text": "Fast alles, was wir über die Menschen im Gebiet des heutigen Deutschlands zur Römerzeit **lesen** können, haben **Römer** aufgeschrieben. Die Menschen dort selbst schrieben (fast) nichts auf.¹\n\nDas bekannteste Buch heißt **„Germania“**. Der Römer Tacitus schrieb es um 98 n. Chr. Lest drei kurze Stellen daraus und prüft sie wie Detektive: Wer schreibt? Was weiß er wirklich? Und was will er?"
             },
             {
               "typ": "quelle",
               "titel": "Wie die Menschen in Germanien aussehen",
+              "einleitung": "Germanien nannten die Römer das Land östlich des Rheins und nördlich der Donau, ungefähr das Gebiet des heutigen Deutschlands.",
               "autor": "Tacitus (um 58–120 n. Chr.), Senator in Rom. Dass er selbst in Germanien war, ist nicht bekannt. Er las ältere Bücher und hörte Berichte von Soldaten und Händlern.²",
               "text": "Ich selbst glaube: Die Völker Germaniens haben sich nie mit anderen Völkern vermischt. Deshalb sehen alle gleich aus, obwohl es so viele Menschen sind: wilde blaue Augen, rotblondes Haar, große Körper. Sie sind aber nur für einen Angriff stark.",
               "nachweis": "Tacitus, Germania 4.³",
@@ -688,6 +756,10 @@
               "typ": "details",
               "titel": "Mehr wissen: Ein missbrauchtes Buch",
               "text": "Die „Germania“ wurde im 15. Jahrhundert wiederentdeckt. Später lasen viele sie so, als beschreibe sie die „Vorfahren der Deutschen“. Im Nationalsozialismus wurde vor allem die Stelle über das „unvermischte Volk“ benutzt, um Menschen nach „Rassen“ einzuteilen und auszugrenzen. Das hat mit dem, was Tacitus wollte, nichts zu tun. Gerade deshalb ist es wichtig, Quellen genau zu prüfen.⁴"
+            },
+            {
+              "typ": "text",
+              "text": "*Tacitus schreibt immer von „den Germanen“, als wären sie ein einziges Volk. Stimmt das? Weiter zu Vignette 4.*"
             }
           ],
           "quellen": [
@@ -709,7 +781,7 @@
           "bloecke": [
             {
               "typ": "text",
-              "text": "Jenseits von Rhein und Donau lebten **viele verschiedene Gruppen**: Chatten, Cherusker, Hermunduren, Markomannen, Friesen und viele mehr. Sie sprachen ähnliche Sprachen. Aber sie hatten keinen gemeinsamen König, keinen gemeinsamen Staat und oft auch keine gemeinsamen Ziele. Manchmal kämpften sie sogar gegeneinander.¹\n\nDer Name **„Germanen“** ist ein **Sammelname der Römer**. Bekannt gemacht hat ihn vor allem Julius Caesar: Er nannte die Menschen östlich des Rheins so. Ob sich die Menschen dort selbst „Germanen“ nannten, wissen wir nicht. Eigene Zeugnisse dafür fehlen.¹ Sogar Tacitus wusste, dass der Name neu war:"
+              "text": "Im Gebiet des heutigen Deutschlands lebten damals **viele verschiedene Gruppen**: Chatten im heutigen Hessen, Cherusker an der Weser, Hermunduren ungefähr im heutigen Thüringen und Franken, Friesen an der Nordseeküste und viele mehr. Sie sprachen ähnliche Sprachen. Aber sie hatten keinen gemeinsamen König, keinen gemeinsamen Staat und oft auch keine gemeinsamen Ziele. Manchmal kämpften sie sogar gegeneinander.¹\n\nDer Name **„Germanen“** ist ein **Sammelname der Römer**. Bekannt gemacht hat ihn vor allem Julius Caesar: Er nannte die Menschen östlich des Rheins so. Ob sich die Menschen dort selbst „Germanen“ nannten, wissen wir nicht. Eigene Zeugnisse dafür fehlen.¹ Sogar Tacitus wusste, dass der Name neu war:"
             },
             {
               "typ": "quelle",
@@ -761,12 +833,12 @@
                 "richtig": "Genau. „Die Germanen“ als ein Volk gab es nicht.",
                 "falsch": "Lies den Text noch einmal."
               },
-              "erklaerung": "„Germanen“ ist ein Name, den Römer vielen verschiedenen Gruppen gaben. Deshalb sagen Fachleute heute lieber: **die Menschen in Germanien** oder **germanische Gruppen** und nennen, wenn möglich, den Namen der Gruppe, zum Beispiel die Chatten."
+              "erklaerung": "„Germanen“ ist ein Name, den Römer vielen verschiedenen Gruppen gaben. Deshalb sagen Fachleute heute lieber: **die Menschen in Germanien** (im Gebiet des heutigen Deutschlands) oder **germanische Gruppen** und nennen, wenn möglich, den Namen der Gruppe, zum Beispiel die Chatten."
             },
             {
               "typ": "merke",
               "titel": "Merke",
-              "text": "Die Römer nannten die Menschen jenseits von Rhein und Donau **„Germanen“**. Das war ein **Sammelname von außen**. In Wirklichkeit gab es viele verschiedene Gruppen. Besser sagen wir: die Menschen in Germanien oder zum Beispiel: die Chatten, die Cherusker, die Hermunduren."
+              "text": "Die Römer nannten die Menschen jenseits von Rhein und Donau, also im Gebiet des heutigen Deutschlands, **„Germanen“**. Das war ein **Sammelname von außen**. In Wirklichkeit gab es viele verschiedene Gruppen. Besser sagen wir: die Menschen im Gebiet des heutigen Deutschlands, oder genauer: die Chatten, die Cherusker, die Hermunduren. Aber Vorsicht: Sie waren nicht „die ersten Deutschen“. Deutschland entstand erst viele hundert Jahre später."
             },
             {
               "typ": "aufgabe",
@@ -786,6 +858,10 @@
               "typ": "details",
               "titel": "Mehr wissen: Warum gerade der Rhein?",
               "text": "Caesar eroberte Gallien bis zum Rhein (58–51 v. Chr.). In seinem Bericht beschreibt er die Menschen links des Rheins als Gallier und rechts davon als Germanen, als wäre der Fluss eine Grenze zwischen zwei Völkern. Archäologische Funde zeigen aber: Auf beiden Seiten lebten die Menschen oft ähnlich. Die Grenze am Rhein passte Caesar gut, denn so konnte er erklären, warum er nicht weiter erobern musste.¹\n\nTacitus schreibt übrigens weiter, die Menschen hätten den Namen später auch für sich selbst benutzt. Prüfen können wir das nicht: Von ihnen selbst gibt es dazu keine Texte.²"
+            },
+            {
+              "typ": "text",
+              "text": "*Diese Gruppen taten sich manchmal auch zusammen, zum Beispiel gegen Rom. Weiter zu Vignette 5.*"
             }
           ],
           "quellen": [
@@ -804,7 +880,7 @@
           "bloecke": [
             {
               "typ": "text",
-              "text": "**Arminius** war der Sohn eines Anführers der **Cherusker**. Als junger Mann diente er im römischen Heer, wurde römischer Bürger und sogar Ritter.¹\n\nIm Jahr **9 n. Chr.** führte er ein Bündnis mehrerer Gruppen gegen die Römer. In einem Waldgebiet lockte er den römischen Feldherrn Varus in einen Hinterhalt. Drei römische Legionen wurden vernichtet. Nach dieser **Varusschlacht** gaben die Römer den Plan auf, das Land bis zur Elbe zu erobern.¹\n\nAber nicht alle waren auf der Seite des Arminius: Sein eigener Schwiegervater Segestes hatte Varus gewarnt. Später kämpfte Arminius gegen Marbod, den König der Markomannen. Am Ende töteten ihn Leute aus seiner eigenen Verwandtschaft.²"
+              "text": "**Arminius** war der Sohn eines Anführers der **Cherusker**. Als junger Mann diente er im römischen Heer, wurde römischer Bürger und sogar Ritter.¹\n\nIm Jahr **9 n. Chr.** führte er ein Bündnis mehrerer Gruppen gegen die Römer. In einem Waldgebiet, wahrscheinlich im heutigen Niedersachsen, lockte er den römischen Feldherrn Varus in einen Hinterhalt. Drei römische Legionen wurden vernichtet. Nach dieser **Varusschlacht** gaben die Römer den Plan auf, das Land bis zur Elbe zu erobern.¹\n\nAber nicht alle waren auf der Seite des Arminius: Sein eigener Schwiegervater Segestes hatte Varus gewarnt. Später kämpfte Arminius gegen Marbod, den König der Markomannen. Am Ende töteten ihn Leute aus seiner eigenen Verwandtschaft.²"
             },
             {
               "typ": "reihenfolge",
@@ -834,12 +910,13 @@
                   "zusatz": "476 n. Chr."
                 }
               ],
-              "tipp": "Erst v. Chr., dann n. Chr. Bei n. Chr. gilt: kleinere Zahl = früher.",
+              "tipp": "Die Jahreszahlen, durcheinander: **um 260 n. Chr. · 9 n. Chr. · 476 n. Chr. · 58–51 v. Chr. · ab etwa 100 n. Chr.** Erst v. Chr., dann n. Chr. Bei n. Chr. gilt: kleinere Zahl = früher.",
               "feedback": {
                 "richtig": "Richtig!",
                 "falsch": "Schaut auf die Jahreszahlen."
               },
-              "erklaerung": "Nach der Varusschlacht blieben Rhein und Donau lange die Grenze. Um 100 n. Chr. bauten die Römer den Limes aus. Um 260 gaben sie ihn auf: Das Reich steckte in einer Krise, und Gruppen wie die Alamannen griffen an.³"
+              "erklaerung": "Nach der Varusschlacht blieben Rhein und Donau lange die Grenze. Um 100 n. Chr. bauten die Römer den Limes aus. Um 260 gaben sie ihn auf: Das Reich steckte in einer Krise, und Gruppen wie die Alamannen griffen an.³",
+              "zusatz_verdeckt": true
             },
             {
               "typ": "details",
@@ -864,7 +941,7 @@
             {
               "typ": "merke",
               "titel": "Zurück zur großen Frage",
-              "text": "Für die Römer war Rom die Mitte der Welt, und hinter dem Limes lebten „Barbaren“. Die Menschen in Germanien sahen das vielleicht ganz anders. Nur: Sie haben es uns nicht aufgeschrieben."
+              "text": "Für die Römer war Rom die Mitte der Welt, und hinter dem Limes lebten „Barbaren“. Die Menschen in Germanien, im Gebiet des heutigen Deutschlands, sahen das vielleicht ganz anders. Nur: Sie haben es uns nicht aufgeschrieben."
             }
           ],
           "quellen": [

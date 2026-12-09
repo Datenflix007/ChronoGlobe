@@ -54,7 +54,7 @@ In allen Textfeldern gilt: `**fett**`, `*kursiv*`, eine Leerzeile beginnt einen 
 | `merke` | `text`, `titel` (Standard „Merke“) | gelber Merkkasten |
 | `erzaehlung` | `text`, `titel`, `hinweis` | Erzählung mit Hinweis „Diese Geschichte ist erfunden …“ |
 | `quelle` | `text`, `titel`, `nachweis`, `autor`, `woerter` | Quellenauszug als Zitat. `autor` erscheint als Kasten „Wer schreibt hier?“, `woerter: [{wort, erklaerung}]` als Worterklärungen darunter |
-| `bild` | `src`, `alt`, `titel`, `unterschrift`, `lizenz`, `markierungen` | Bild mit Bildunterschrift. `markierungen: [{x, y, kurz, text}]` setzt rote Nummern ins Bild (x/y in Prozent): `kurz` steht direkt am Bild, `text` in der Legende darunter |
+| `bild` | `src`, `alt`, `titel`, `unterschrift`, `lizenz`, `markierungen` | Bild mit Bildunterschrift. `markierungen: [{x, y, kurz, text, seite}]` setzt rote Nummern ins Bild (x/y in Prozent): `kurz` steht **neben** dem Bild (links oder rechts, je nach x; mit `seite: "l"`/`"r"` festlegen) und ist mit einer Linie mit der Nummer verbunden, `text` steht in der Legende darunter. Auf schmalen Bildschirmen bleibt nur die Legende |
 | `aufgabe` | `titel` (Standard „Arbeitsauftrag“), `text`, `aufgaben: [ "…" \| {text, hilfe, stern} ]` | Arbeitsauftrag für die Schülerinnen und Schüler. `hilfe` ist aufklappbar, `stern: true` markiert eine Zusatzaufgabe |
 | `details` | `titel` (Standard „Mehr wissen“), `text` | aufklappbarer Kasten für Vertiefung: Forschungsstand, Unsicheres, Umstrittenes. So bleibt der Schülertext einfach und die Fachlichkeit trotzdem erhalten |
 | `audio` | `src`, `titel`, `unterschrift`, `lizenz` | Abspielleiste, z. B. für Musik oder Hörtext |
@@ -85,7 +85,7 @@ Diese Felder gibt es bei allen Quizarten:
 | `wahrfalsch` | `aussagen: [{text, richtig: true/false, feedback}]`, `mischen` (Standard aus) | „stimmt / stimmt nicht“ je Aussage |
 | `luecke` | `text` mit `{{Lösung}}` oder `{{Lösung\|andere Schreibweise}}`, `woerter` (Wörterkasten, optional) | Lückentext; Groß-/Kleinschreibung egal |
 | `zuordnen` | `paare: [{links, rechts}]`, `mischen` | Auswahlliste je Begriff |
-| `reihenfolge` | `elemente: [ "…" \| {text, zusatz} ]` in **richtiger** Reihenfolge (angezeigt wird gemischt), `oben`/`unten` (z. B. „früher“/„später“) | Karten mit Finger oder Maus ziehen; Tastatur: Karte anwählen, Pfeil hoch/runter. `zusatz` steht klein unter der Karte (z. B. die Jahreszahl) |
+| `reihenfolge` | `elemente: [ "…" \| {text, zusatz} ]` in **richtiger** Reihenfolge (angezeigt wird gemischt), `oben`/`unten` (z. B. „früher“/„später“) | Karten mit Finger oder Maus ziehen; Tastatur: Karte anwählen, Pfeil hoch/runter. `zusatz` steht klein unter der Karte (z. B. die Jahreszahl). Mit `zusatz_verdeckt: true` erscheint er erst nach der richtigen Lösung; die Jahreszahlen dann als `tipp` (gemischt) anbieten |
 | `sortieren` | `kategorien: [{name, elemente: [ … ]}]` | Kärtchen in Körbe ziehen oder antippen (Kärtchen, dann Korb) |
 | `beschriften` | `src`, `alt`, `lizenz`, `ziele: [{x, y, text}]`, `extra` (Ablenker) | Kärtchen auf die Nummern im Bild ziehen oder antippen (Kärtchen, dann Nummer) |
 | `zahl` | `antwort`, `toleranz` (± erlaubt), `einheit` | Schätzfrage, z. B. Jahreszahl; Hinweis „zu groß/zu klein“ |
@@ -114,6 +114,22 @@ Die Kachel in der Übersicht zeigt, wie viele Quizfragen der Vignette schon rich
 ## Schriftrollen ohne Reich
 
 Neben den Reichen kennt `js/app.js` Schriftrollen, die zu keinem Reich gehören (`ROLLEN_EXTRA`). Bisher: `limes`. Sie erscheint als Knopf „Schriftrolle „Am Limes“ öffnen“ in der Infokarte der Grenzen zu Germanien (Obergermanisch-Raetischer Limes, Rhein, Donau), sobald die Vignetten-Datei einen Eintrag `"limes"` mit Vignetten hat. Der Reiter „Karte“ zeigt dann die Karte des Römischen Reichs.
+
+## Sprachen
+
+Die Bedienung der Schriftrollen (Knöpfe, Anweisungen, Rückmeldungen) steht in `data/sprache.json` (Englisch,
+Französisch, Farsi; Deutsch im Code, `js/sprache.js`). Inhalte übersetzt man je Tafelbild als ganze Rolle:
+
+```json
+"daten": { "vignetten": { "datei": "vignetten.json", "art": "ersetzen",
+  "sprachen": { "en": "vignetten.en.json", "fr": "vignetten.fr.json", "fa": "vignetten.fa.json" } } }
+```
+
+`vignetten.<sprache>.json` hat denselben Aufbau wie `vignetten.json`, enthält aber nur die übersetzten Reiche.
+Fehlt ein Reich, sehen die Schüler:innen die deutsche Fassung mit Hinweis. Belege (`quellen`, `nachweis`) bleiben
+deutsch. Farsi wird von rechts nach links gesetzt. Die Sprache gehört zum Zustand (`sprache`); in Live-Sessions gibt
+die Lehrkraft sie vor („Sprache für alle“) und kann mit dem Schülerrecht „Sprache: selbst wählen“ die eigene Wahl
+erlauben oder wieder entziehen.
 
 ## Neue Bausteine ergänzen
 

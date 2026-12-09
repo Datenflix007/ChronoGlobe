@@ -77,12 +77,13 @@ returns boolean language sql immutable as $$
   select p_state is not null and jsonb_typeof(p_state) = 'object' and pg_column_size(p_state) <= 65536;
 $$;
 
--- Schülerrechte prüfen: genau die vier Schlüssel mit 'lehrer' oder 'selbst'
+-- Schülerrechte prüfen: die vier Schlüssel zeit, globus, reiche, routen, dazu optional sprache (Sprache selbst wählen),
+-- jeweils mit 'lehrer' oder 'selbst'
 create or replace function public.cg_rechte_ok(p_rechte jsonb)
 returns boolean language sql immutable as $$
   select jsonb_typeof(p_rechte) = 'object'
-     and (select count(*) from jsonb_object_keys(p_rechte)) = 4
      and p_rechte ?& array['zeit', 'globus', 'reiche', 'routen']
+     and not exists (select 1 from jsonb_object_keys(p_rechte) k where k not in ('zeit', 'globus', 'reiche', 'routen', 'sprache'))
      and not exists (select 1 from jsonb_each_text(p_rechte) where value not in ('lehrer', 'selbst'));
 $$;
 

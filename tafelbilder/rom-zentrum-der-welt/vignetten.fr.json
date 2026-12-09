@@ -1,0 +1,963 @@
+{
+  "_hinweis": "Übersetzung (fr) der Schriftrollen „Römisches Reich“ und „Am Limes“. Grundlage: vignetten.json. Belege (quellen, nachweis) bleiben deutsch.",
+  "sprache": "fr",
+  "reiche": {
+    "rom": {
+      "name": "Empire romain",
+      "schriftrolle": true,
+      "modus": "wiederholung",
+      "titel": "",
+      "einleitung": "**Tour express : Rome en cinq étapes.** Pendant les dernières heures, vous avez voyagé à travers l’histoire de Rome, de sa fondation à la fin de l’Empire d’Occident. Maintenant, vous refaites le parcours en accéléré : chaque étape correspond à une heure de notre séquence.\n\nFaites les exercices à deux. Combien d’étapes réussirez-vous en trois minutes ?\n\nAstuce : regardez d’abord attentivement l’image ou la source. Vous pouvez toucher les numéros rouges sur l’image.",
+      "vignetten": [
+        {
+          "id": "rom-1",
+          "titel": "Étape 1 · Comment tout a commencé",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Étape 1 : Comment tout a commencé.** Vous vous souvenez de notre première heure ? Les Romains se racontaient une histoire sur le début de leur ville : la **légende de Romulus et Rémus**.\n\nUne légende est un récit très ancien. Elle contient parfois un fond de vérité, mais une grande partie est inventée. Personne ne sait si Romulus et Rémus ont vraiment existé."
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_woelfin.jpg",
+              "alt": "Statue en bronze d’une louve sous laquelle sont assis deux petits garçons",
+              "titel": "La louve et les jumeaux",
+              "markierungen": [
+                {
+                  "x": 13,
+                  "y": 26,
+                  "kurz": "Louve",
+                  "text": "La **louve** : elle a trouvé les jumeaux au bord du Tibre et les a allaités."
+                },
+                {
+                  "x": 58,
+                  "y": 62,
+                  "kurz": "Romulus et Rémus",
+                  "text": "Les jumeaux **Romulus et Rémus**. Bébés, ils devaient mourir dans le fleuve. Plus tard, Romulus aurait fondé la ville de Rome."
+                }
+              ],
+              "unterschrift": "Statue en bronze aux musées du Capitole, Rome.",
+              "lizenz": "Foto: Wilfredo Rodríguez, Wikimedia Commons, CC0."
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Regarde bien !",
+              "aufgaben": [
+                {
+                  "text": "Les Romains racontaient que leur fondateur avait été élevé par une louve. Pourquoi justement une louve ? Que voulaient-ils dire sur eux-mêmes ?",
+                  "hilfe": "Une louve est forte, sauvage et protège ses petits. Comment les Romains aimaient-ils sans doute se voir ?"
+                }
+              ]
+            },
+            {
+              "typ": "text",
+              "text": "Ce qui est sûr : en plusieurs siècles, un petit village au bord du Tibre est devenu un empire mondial. Comment cela s’est-il passé, étape par étape ?"
+            },
+            {
+              "typ": "reihenfolge",
+              "frage": "Remettez dans l’ordre les étapes du village à l’empire mondial.",
+              "oben": "plus tôt",
+              "unten": "plus tard",
+              "elemente": [
+                {
+                  "text": "Romulus fonde la ville de Rome. C’est ce que raconte la légende.",
+                  "zusatz": "753 av. J.-C."
+                },
+                {
+                  "text": "Rome combat Carthage. Hannibal traverse les Alpes avec des éléphants, mais à la fin Rome gagne.",
+                  "zusatz": "218–146 av. J.-C."
+                },
+                {
+                  "text": "Auguste devient le premier empereur.",
+                  "zusatz": "27 av. J.-C."
+                },
+                {
+                  "text": "L’empire est plus grand que jamais : de l’Atlantique à l’Euphrate.",
+                  "zusatz": "117 apr. J.-C."
+                }
+              ],
+              "tipp": "Voici les dates, mais dans le désordre : **27 av. J.-C. · 117 apr. J.-C. · 753 av. J.-C. · 218 av. J.-C.** Classez d’abord les nombres. Pour « av. J.-C. », plus le nombre est grand, plus c’est ancien.",
+              "feedback": {
+                "richtig": "C’est exactement ainsi que Rome a grandi !",
+                "falsch": "Faites attention à av. J.-C. et apr. J.-C."
+              },
+              "erklaerung": "La petite ville est d’abord devenue la plus grande puissance d’Italie. Après les guerres contre Carthage, Rome a dominé la Méditerranée. Sous l’empereur Trajan, l’empire atteint sa plus grande taille en 117 apr. J.-C.¹",
+              "zusatz_verdeckt": true
+            },
+            {
+              "typ": "details",
+              "titel": "Pour aller plus loin : quel âge a la louve ?",
+              "text": "Longtemps, on a pensé que la louve était une œuvre étrusque d’environ 500 av. J.-C. Des analyses l’ont remis en question : elle pourrait avoir été fondue seulement au Moyen Âge. C’est **discuté**.²\n\nCe qui est sûr : les deux garçons ont été ajoutés vers 1500 apr. J.-C. L’image montre donc comment on imaginait la légende beaucoup plus tard."
+            },
+            {
+              "typ": "text",
+              "text": "*Rome est devenue immense. Mais qui vivait vraiment dans cet empire, et tout le monde avait-il les mêmes droits ? Passez à l’étape 2.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Christ, Kaiserzeit.",
+            "Vgl. Kapitolinische Museen, Lupa Capitolina (Objektbeschreibung); zur Datierung umstritten."
+          ],
+          "source_ids": [
+            "christ2009"
+          ]
+        },
+        {
+          "id": "rom-2",
+          "titel": "Étape 2 · Qui vivait dans l’empire ?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Étape 2 : Qui vivait dans l’empire ?** Pendant la troisième heure, vous avez vu que la société romaine était comme un escalier. En haut se trouvaient les sénateurs et les chevaliers, tout en bas les personnes réduites en esclavage. Un objet trouvé à Rome montre ce qu’elles vivaient."
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_halsband.jpg",
+              "alt": "Anneau de métal avec une plaque carrée portant des lettres latines",
+              "titel": "Un collier de bronze",
+              "unterschrift": "Une personne réduite en esclavage devait porter un tel collier. Il date de la fin de l’époque romaine (IVe/Ve siècle apr. J.-C.). Museo Nazionale Romano, Rome.",
+              "lizenz": "Foto: Mark Landon, Wikimedia Commons, CC BY 4.0.",
+              "markierungen": [
+                {
+                  "x": 50,
+                  "y": 10,
+                  "kurz": "Anneau autour du cou",
+                  "text": "Un **anneau de métal**. On le mettait autour du cou et on ne pouvait pas l’enlever facilement.",
+                  "seite": "l"
+                },
+                {
+                  "x": 50,
+                  "y": 80,
+                  "kurz": "Plaque avec inscription",
+                  "text": "Une **plaque** avec une inscription latine. Traduction : « Je me suis enfui. Retiens-moi ! Si tu me ramènes à mon maître Zoninus, tu recevras une pièce d’or. »¹",
+                  "seite": "r"
+                }
+              ]
+            },
+            {
+              "typ": "wahrfalsch",
+              "frage": "Qui portait un tel collier ? Vrai ou faux ?",
+              "aussagen": [
+                {
+                  "text": "Tous les habitants de l’Empire romain avaient les mêmes droits.",
+                  "richtig": false,
+                  "feedback": "La société était organisée comme un escalier. Tout le monde n’avait pas les mêmes droits."
+                },
+                {
+                  "text": "Les sénateurs et les chevaliers étaient en haut de la société.",
+                  "richtig": true
+                },
+                {
+                  "text": "Les personnes réduites en esclavage pouvaient aller où elles voulaient, à tout moment.",
+                  "richtig": false,
+                  "feedback": "Le collier montre le contraire : celui qui s’enfuyait devait être ramené."
+                },
+                {
+                  "text": "En Italie, les personnes réduites en esclavage formaient une grande partie de la population.",
+                  "richtig": true,
+                  "feedback": "Si : en Italie vivaient beaucoup de personnes réduites en esclavage."
+                }
+              ],
+              "feedback": {
+                "richtig": "Tout est juste !",
+                "falsch": "Pense aux marches de la société romaine."
+              },
+              "erklaerung": "En haut se trouvaient les sénateurs et les chevaliers, puis les citoyens romains. Tout en bas se trouvaient les personnes réduites en esclavage. Elles appartenaient à leur maître comme une chose. Celui qui s’enfuyait était recherché et puni.²"
+            },
+            {
+              "typ": "details",
+              "titel": "Pour aller plus loin : l’inscription en latin",
+              "text": "*Fugi. Tene me. Cum revocaveris me domino meo Zonino, accipis solidum.*\n\nUn *solidus* était une pièce d’or de la fin de l’Empire. Le collier montre qu’il y avait encore de l’esclavage alors que l’empire était déjà chrétien.²"
+            },
+            {
+              "typ": "text",
+              "text": "*Beaucoup de personnes réduites en esclavage étaient des prisonniers de guerre venus d’au-delà des frontières. Qui vivait là-bas ? Passez à l’étape 3.*"
+            }
+          ],
+          "quellen": [
+            "CIL XV 7194 [Übers. d. Verf.]; vgl. Trimble, Zoninus Collar.",
+            "Vgl. Woolf, Rome."
+          ],
+          "source_ids": [
+            "woolf2012"
+          ]
+        },
+        {
+          "id": "rom-3",
+          "titel": "Étape 3 · Mur ou place de marché ?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Étape 3 : Qui vivait aux frontières ?** La quatrième heure portait sur le **limes**, la frontière romaine qui traversait le territoire de l’Allemagne actuelle. De l’autre côté vivaient des gens que les Romains appelaient « Germains ». Le limes était-il plutôt un mur ou plutôt une place de marché ?"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_saalburg.jpg",
+              "alt": "Porte de pierre avec deux tours et un pont de bois devant",
+              "titel": "Une porte dans le limes",
+              "unterschrift": "La porte principale du fort romain de la Saalburg, dans le Taunus. Le fort se trouvait sur le limes.",
+              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0.",
+              "markierungen": [
+                {
+                  "x": 22,
+                  "y": 24,
+                  "kurz": "Tour",
+                  "text": "Deux **tours** : de là-haut, les gardes voyaient loin dans le pays."
+                },
+                {
+                  "x": 52,
+                  "y": 36,
+                  "kurz": "Créneaux",
+                  "text": "Des **créneaux** sur le mur : les soldats pouvaient s’abriter derrière."
+                },
+                {
+                  "x": 41,
+                  "y": 62,
+                  "kurz": "Porte",
+                  "text": "La **porte** : c’est par là que marchands et voyageurs entraient dans le fort, mais seulement sous surveillance."
+                },
+                {
+                  "x": 54,
+                  "y": 54,
+                  "kurz": "Statue de l’empereur",
+                  "text": "Une **statue** de l’empereur Antonin le Pieux. Elle n’a été installée que vers 1900."
+                },
+                {
+                  "x": 72,
+                  "y": 76,
+                  "kurz": "Pont sur le fossé",
+                  "text": "Un **pont** sur le fossé devant le mur."
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Pour aller plus loin : la porte est-elle authentique ?",
+              "text": "Pas tout à fait. De la Saalburg, il ne restait que les fondations. L’empereur Guillaume II a fait reconstruire le fort vers 1900, comme on se l’imaginait alors. La photo montre donc une **reconstitution**.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un Romain parle des Hermundures (vers 98 apr. J.-C.)",
+              "autor": "Tacite, un sénateur romain. À Rome, il a écrit un livre sur les pays au-delà du Rhin et du Danube.",
+              "text": "Les Hermundures sont fidèles aux Romains. C’est pourquoi ils sont les seuls à commercer non seulement sur la rive [du Danube], mais au cœur du pays, dans la plus belle ville de la province de Rétie [sans doute Augsbourg]. Ils passent partout et sans garde.",
+              "nachweis": "Tacitus, Germania 41,1.¹",
+              "woerter": [
+                {
+                  "wort": "Hermundures",
+                  "erklaerung": "un groupe qui vivait au nord du Danube, à peu près dans l’actuelle Franconie et la Thuringe"
+                },
+                {
+                  "wort": "Province de Rétie",
+                  "erklaerung": "territoire romain dans l’actuelle Allemagne du Sud et la Suisse"
+                }
+              ]
+            },
+            {
+              "typ": "mehrfach",
+              "frage": "Mur ou place de marché ? Comment les Romains et les gens au-delà du limes vivaient-ils ensemble ? Choisis toutes les bonnes réponses.",
+              "antworten": [
+                {
+                  "text": "Ils se faisaient la guerre.",
+                  "richtig": true
+                },
+                {
+                  "text": "Ils faisaient du commerce ensemble.",
+                  "richtig": true
+                },
+                {
+                  "text": "Ils s’empruntaient des objets et des idées.",
+                  "richtig": true
+                },
+                {
+                  "text": "Ils n’avaient aucun contact. Le limes les séparait complètement.",
+                  "feedback": "Regarde la porte et lis la source : on faisait du commerce par-dessus la frontière."
+                }
+              ],
+              "tipp": "Plusieurs réponses sont justes. Regarde la porte : à quoi sert une porte dans une frontière ?",
+              "feedback": {
+                "richtig": "Exact : guerre, commerce et échanges existaient côte à côte.",
+                "falsch": "Pense à l’heure sur le limes."
+              },
+              "erklaerung": "Les Romains combattaient leurs voisins. Mais ils commerçaient aussi et apprenaient les uns des autres. Le limes était une frontière, mais pas la fin de tout contact."
+            },
+            {
+              "typ": "merke",
+              "titel": "Plus sur le limes",
+              "text": "Sur le globe, active « Frontières » et clique sur le limes. Un rouleau rien que pour lui t’y attend : **« Au limes »**."
+            },
+            {
+              "typ": "text",
+              "text": "*Pendant des siècles, Rome a tenu ses frontières. Mais ensuite, l’empire est entré en crise. Passez à l’étape 4.*"
+            }
+          ],
+          "quellen": [
+            "Tac. Germ. 41,1 [Übers. d. Verf.].",
+            "Vgl. Schallmayer, Limes."
+          ],
+          "source_ids": [
+            "tacitus-germania",
+            "schallmayer2011"
+          ]
+        },
+        {
+          "id": "rom-4",
+          "titel": "Étape 4 · Comment cela s’est terminé",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Étape 4 : Comment cela s’est terminé.** Pendant la cinquième heure, vous avez vu que les conflits internes et les grandes migrations ont affaibli l’empire. En 410, il s’est passé quelque chose qui a profondément choqué beaucoup de gens : la ville de Rome elle-même a été prise et pillée. Un homme qui vivait très loin a écrit à ce sujet :"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Une terrible nouvelle parvient à Jérôme à Bethléem (lettre de 412 apr. J.-C.)",
+              "text": "Ma voix s’étrangle dans ma gorge et les sanglots coupent mes mots : elle est prise, la ville qui avait pris le monde entier.",
+              "nachweis": "Hieronymus, Brief 127,12.¹",
+              "autor": "Jérôme, un savant chrétien. Il vivait alors à Bethléem, loin de Rome, et a appris la prise de la ville par une lettre.",
+              "woerter": [
+                {
+                  "wort": "sanglots",
+                  "erklaerung": "pleurs bruyants et saccadés"
+                }
+              ]
+            },
+            {
+              "typ": "einfach",
+              "frage": "En quelle année a pris fin le pouvoir impérial en Occident ?",
+              "antworten": [
+                {
+                  "text": "476 apr. J.-C.",
+                  "richtig": true
+                },
+                {
+                  "text": "410 apr. J.-C.",
+                  "feedback": "En 410, les Wisigoths ont pris la ville de Rome (voir la source). Mais il y a eu des empereurs en Occident jusqu’en 476."
+                },
+                {
+                  "text": "395 apr. J.-C.",
+                  "feedback": "En 395, l’empire a été partagé entre l’Occident et l’Orient. La fin de l’Empire d’Occident est venue plus tard."
+                },
+                {
+                  "text": "117 apr. J.-C.",
+                  "feedback": "En 117 apr. J.-C., l’empire était à son apogée, pas à sa fin."
+                }
+              ],
+              "tipp": "D’abord l’empire a été partagé, puis Rome a été pillée, enfin le pouvoir impérial a pris fin en Occident.",
+              "feedback": {
+                "richtig": "Juste !",
+                "falsch": "Pas encore."
+              },
+              "erklaerung": "Des crises internes et les grandes migrations ont affaibli l’empire. En 395, il a été partagé. En 410, les Wisigoths ont pillé Rome. En 476 apr. J.-C., le pouvoir impérial a pris fin en Occident. L’Empire d’Orient a continué d’exister.²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Réfléchis !",
+              "aufgaben": [
+                {
+                  "text": "Jérôme n’était pas sur place. Pourtant, il est profondément bouleversé. Pourquoi cette nouvelle était-elle si terrible pour lui ?",
+                  "hilfe": "Relis la dernière partie de la phrase : qu’avait fait Rome elle-même auparavant ?"
+                }
+              ]
+            },
+            {
+              "typ": "text",
+              "text": "*L’Empire d’Occident a disparu. Mais ne reste-t-il vraiment rien de Rome ? Passez à l’étape 5.*"
+            }
+          ],
+          "quellen": [
+            "Hier. epist. 127,12 [Übers. d. Verf.].",
+            "Vgl. Demandt, Spätantike."
+          ],
+          "source_ids": [
+            "demandt2007"
+          ]
+        },
+        {
+          "id": "rom-5",
+          "titel": "Étape 5 · Que reste-t-il de Rome ?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Étape 5 : Que reste-t-il de Rome ?** La sixième heure portait sur l’héritage de Rome. Une religion d’abord interdite est devenue la religion de tout l’empire et existe encore aujourd’hui : le **christianisme**."
+            },
+            {
+              "typ": "reihenfolge",
+              "frage": "De l’interdiction à la religion d’État : remettez les cartes dans l’ordre.",
+              "oben": "plus tôt",
+              "unten": "plus tard",
+              "elemente": [
+                {
+                  "text": "Les chrétiens sont persécutés parce qu’ils ne font pas de sacrifices à l’empereur.",
+                  "zusatz": "avant 313 apr. J.-C."
+                },
+                {
+                  "text": "Les chrétiens peuvent pratiquer leur foi ouvertement.",
+                  "zusatz": "313 apr. J.-C."
+                },
+                {
+                  "text": "Le christianisme devient religion d’État.",
+                  "zusatz": "380 apr. J.-C."
+                },
+                {
+                  "text": "L’empire est partagé entre l’Occident et l’Orient.",
+                  "zusatz": "395 apr. J.-C."
+                }
+              ],
+              "tipp": "Les dates, dans le désordre : **380 · 313 · 395 apr. J.-C.** La persécution vient en premier. D’abord interdit, puis permis, puis religion de tout l’État.",
+              "feedback": {
+                "richtig": "Tout est dans le bon ordre !",
+                "falsch": "Regardez encore les dates."
+              },
+              "erklaerung": "Au IVe siècle, le christianisme a d’abord été autorisé, puis il est devenu religion d’État. Le christianisme et de nombreuses traces romaines sont encore aujourd’hui une base de la culture européenne.¹",
+              "zusatz_verdeckt": true
+            },
+            {
+              "typ": "details",
+              "titel": "Pour aller plus loin : comment s’appellent ces décisions ?",
+              "text": "En 313, les empereurs Constantin et Licinius se sont mis d’accord à Milan pour tolérer toutes les religions (**édit de Milan**). En 380, l’empereur Théodose a promulgué la loi *Cunctos populos* : tous les habitants de l’empire devaient adopter la foi chrétienne.¹"
+            },
+            {
+              "typ": "audio",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_seikilos.mp3",
+              "titel": "Bonus pour les équipes rapides : écoutez !",
+              "unterschrift": "La chanson de Seikilos est l’une des plus anciennes chansons dont le texte et la musique nous sont parvenus en entier. Elle est gravée sur une pierre tombale d’Asie Mineure, qui faisait alors partie de l’Empire romain. Le texte grec signifie : « Tant que tu vis, brille ! Ne t’afflige de rien ! La vie est courte, et le temps exige sa fin. »² Enregistrement moderne : voici comment la chanson aurait pu sonner.",
+              "lizenz": "Gesang: Marcus Harvey, Wikimedia Commons, CC BY-SA 2.5 (Ausschnitt)."
+            },
+            {
+              "typ": "merke",
+              "titel": "Bravo, c’est fini !",
+              "text": "Vous avez parcouru toute l’histoire de Rome. Les Romains eux-mêmes croyaient que leur empire était le monde entier. Mais Rome était-elle vraiment le **centre du monde** ? C’est ce que vous allez découvrir maintenant : à la même époque, il existait d’autres grands empires."
+            }
+          ],
+          "quellen": [
+            "Vgl. Demandt, Spätantike.",
+            "Seikilos-Inschrift (Grabstele, Nationalmuseum Kopenhagen) [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "demandt2007"
+          ]
+        }
+      ]
+    },
+    "limes": {
+      "name": "Au limes",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "Au limes : une frontière entre les Romains et … qui, au juste ?",
+      "einleitung": "**Une frontière qui traverse l’Allemagne actuelle, longue de plus de 500 kilomètres.** D’un côté l’Empire romain. De l’autre, des gens que les Romains appelaient « Germains ». Mais qui étaient-ils vraiment ? Et qui nous parle d’eux ?\n\nSuivez la piste en cinq étapes : d’abord vous observez la frontière (1) et ce qui s’échangeait par-dessus (2). Ensuite vous devenez détectives des sources : qu’écrit un Romain sur « les Germains » (3), et ont-ils seulement existé (4) ? Enfin, il est question de guerre et de paix (5).\n\nLes petits chiffres dans le texte (¹ ²) renvoient aux références sous chaque vignette. Les encadrés « Pour aller plus loin » sont pour ceux qui veulent en savoir plus.",
+      "vignetten": [
+        {
+          "id": "limes-1",
+          "titel": "Une frontière à travers le pays",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Vers 100 apr. J.-C., les Romains ont commencé à renforcer leur frontière en Germanie. Elle allait du Rhin près de Coblence jusqu’au Danube près de Ratisbonne, à travers le territoire de l’Allemagne actuelle : environ **550 kilomètres**. Aujourd’hui, nous appelons cette frontière le **limes**.¹\n\nLe long du limes se dressaient presque **900 tours de guet** et environ **60 forts**, c’est-à-dire des camps de soldats, ainsi que de nombreux petits postes. Devant, les Romains ont construit une palissade en bois, plus tard à beaucoup d’endroits un talus et un fossé, et en Rétie même un mur de pierre.¹"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_saalburg.jpg",
+              "alt": "Porte de pierre avec deux tours et un pont de bois devant",
+              "titel": "La porte de la Saalburg",
+              "markierungen": [
+                {
+                  "x": 22,
+                  "y": 24,
+                  "kurz": "Tour",
+                  "text": "Des **tours** : de là-haut, les gardes voyaient loin dans le pays."
+                },
+                {
+                  "x": 52,
+                  "y": 36,
+                  "kurz": "Créneaux",
+                  "text": "Des **créneaux** sur le mur : les soldats pouvaient s’abriter derrière."
+                },
+                {
+                  "x": 41,
+                  "y": 62,
+                  "kurz": "Porte",
+                  "text": "La **porte** : c’est par là qu’on entrait, mais seulement sous surveillance."
+                },
+                {
+                  "x": 72,
+                  "y": 76,
+                  "kurz": "Pont sur le fossé",
+                  "text": "Un **pont** sur le fossé."
+                }
+              ],
+              "unterschrift": "Le fort romain de la Saalburg, dans le Taunus. Environ 500 soldats y vivaient.²",
+              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0."
+            },
+            {
+              "typ": "details",
+              "titel": "Pour aller plus loin : la porte est-elle authentique ?",
+              "text": "Pas tout à fait. De la Saalburg, il ne restait que les fondations. L’empereur Guillaume II a fait reconstruire le fort entre 1897 et 1907, comme on se l’imaginait alors. La statue de l’empereur devant la porte est elle aussi récente. La photo montre une **reconstitution** : une idée de ce à quoi cela aurait pu ressembler.²"
+            },
+            {
+              "typ": "einfach",
+              "frage": "À quoi servait surtout le limes ?",
+              "antworten": [
+                {
+                  "text": "Les Romains contrôlaient qui et quoi passait la frontière.",
+                  "richtig": true
+                },
+                {
+                  "text": "Il devait arrêter de grandes armées, comme le mur d’un château fort.",
+                  "feedback": "Une palissade en bois était bien trop faible pour cela. Contre de grandes attaques, seuls les soldats des forts pouvaient aider."
+                },
+                {
+                  "text": "Personne n’avait jamais le droit de le traverser.",
+                  "feedback": "Si ! Il y avait des portes. Les marchands passaient s’ils payaient la douane."
+                },
+                {
+                  "text": "Il séparait deux pays qui existent encore aujourd’hui.",
+                  "feedback": "L’Allemagne n’existait pas encore, et pour longtemps."
+                }
+              ],
+              "tipp": "Regarde l’image : à quoi sert une porte dans une frontière ?",
+              "feedback": {
+                "richtig": "Exactement !",
+                "falsch": "Pas encore."
+              },
+              "erklaerung": "Le limes n’était pas un mur de forteresse. C’était une **frontière surveillée** : celui qui voulait passer devait franchir une porte, était contrôlé et payait la douane.¹"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Sur le globe",
+              "aufgaben": [
+                "Règle la frise chronologique sur 150 apr. J.-C. et active « Frontières ». Suis le limes du Rhin au Danube.",
+                {
+                  "text": "Ta ville d’école se trouve-t-elle à l’intérieur ou à l’extérieur de l’Empire romain ?",
+                  "hilfe": "La Thuringe se trouvait à l’extérieur, loin au nord de la frontière."
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Pour aller plus loin : patrimoine mondial",
+              "text": "Le limes de Germanie supérieure et de Rétie est inscrit au **patrimoine mondial de l’UNESCO** depuis 2005, avec le mur d’Hadrien en Bretagne. Aujourd’hui, on ne voit souvent plus que des buttes dans la forêt, des fossés et des fondations.³"
+            },
+            {
+              "typ": "text",
+              "text": "*Une frontière avec des portes ? Alors quelque chose a dû passer dans les deux sens. Quoi ? Passez à la vignette 2.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schallmayer, Limes.",
+            "Vgl. Schallmayer, Limes; Saalburgmuseum.",
+            "Vgl. UNESCO, Frontiers of the Roman Empire."
+          ],
+          "source_ids": [
+            "schallmayer2011",
+            "unesco-roemergrenzen"
+          ]
+        },
+        {
+          "id": "limes-2",
+          "titel": "Qu’est-ce qui passait la frontière ?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Le limes n’était pas la fin du monde. Des marchands passaient la frontière avec leurs marchandises. À la porte, ils payaient la **douane**.¹\n\nDans les villages au-delà de la frontière, les archéologues trouvent encore aujourd’hui des objets romains : de la vaisselle rouge, des verres, des chaudrons en bronze et des pièces de monnaie. En échange, les Romains achetaient ce qu’ils n’avaient presque pas chez eux.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un Romain parle des Hermundures (vers 98 apr. J.-C.)",
+              "autor": "Tacite, un sénateur romain. À Rome, il a écrit un livre sur les pays au-delà du Rhin et du Danube. Plus d’informations sur lui dans la vignette 3.",
+              "text": "Les Hermundures sont fidèles aux Romains. C’est pourquoi ils sont les seuls à commercer non seulement sur la rive [du Danube], mais au cœur du pays, dans la plus belle ville de la province de Rétie [sans doute Augsbourg]. Ils passent partout et sans garde.",
+              "nachweis": "Tacitus, Germania 41,1.³",
+              "woerter": [
+                {
+                  "wort": "Hermundures",
+                  "erklaerung": "un groupe au nord du Danube, à peu près dans l’actuelle Franconie et la Thuringe"
+                },
+                {
+                  "wort": "sans garde",
+                  "erklaerung": "Les autres ne pouvaient venir que sous surveillance et seulement jusqu’à certains marchés."
+                }
+              ]
+            },
+            {
+              "typ": "sortieren",
+              "titel": "Des marchands à la porte",
+              "frage": "Qu’apportaient les marchands de l’Empire romain ? Qu’achetaient les Romains en Germanie, c’est-à-dire sur le territoire de l’Allemagne actuelle ? Trie.",
+              "kategorien": [
+                {
+                  "name": "de l’Empire romain",
+                  "elemente": [
+                    "Vin",
+                    "vaisselle rouge",
+                    "Verres",
+                    "Pièces de monnaie",
+                    "Bijoux en bronze"
+                  ]
+                },
+                {
+                  "name": "de Germanie",
+                  "elemente": [
+                    "Ambre",
+                    "Fourrures et cuir",
+                    "Bœufs",
+                    "Plumes d’oie",
+                    "cheveux blonds pour des perruques"
+                  ]
+                }
+              ],
+              "tipp": "Qu’est-ce qui pousse en Italie, et qu’est-ce qu’on trouve plutôt dans les forêts et sur les côtes du Nord ? On trouve l’ambre au bord de la mer Baltique.",
+              "feedback": {
+                "richtig": "Super, un vrai commerce frontalier !",
+                "falsch": "Presque. Réfléchis : que savaient bien fabriquer les Romains ?"
+              },
+              "erklaerung": "De l’empire venaient des objets fabriqués par des artisans dans des ateliers romains : vaisselle, verre, bronze et monnaies, ainsi que du vin. Du Nord venaient des matières premières et des animaux. Des poètes romains racontent même que des Romaines se faisaient faire des perruques avec des cheveux blonds de Germanie.⁴"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Réfléchis !",
+              "aufgaben": [
+                {
+                  "text": "Tacite dit que les Hermundures sont « fidèles ». Pourquoi justement eux ont-ils le droit d’entrer dans l’empire sans garde ?",
+                  "hilfe": "Celui qui est fidèle ne pose pas de problèmes. Que gagnent les deux côtés au commerce ?"
+                },
+                {
+                  "text": "« Mur ou place de marché ? » Choisis et justifie avec l’image et la source.",
+                  "stern": true
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Pour aller plus loin : des êtres humains comme marchandise",
+              "text": "On vendait aussi des êtres humains par-dessus la frontière : des prisonniers des guerres entre les groupes au-delà du limes arrivaient dans l’empire comme esclaves. Pense à l’heure sur l’esclavage.²"
+            },
+            {
+              "typ": "text",
+              "text": "*Presque tout ce que nous pouvons lire sur les gens au-delà du limes a été écrit par des Romains. Peut-on les croire ? Passez à la vignette 3.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schallmayer, Limes.",
+            "Vgl. Wolters, Die Römer in Germanien.",
+            "Tac. Germ. 41,1 [Übers. d. Verf.].",
+            "Ov. am. 1,14,45–46 (Haar aus Germanien); Plin. nat. 10,53–54 (Gänsefedern); vgl. Wolters, Die Römer in Germanien."
+          ],
+          "source_ids": [
+            "schallmayer2011",
+            "wolters-germanien",
+            "tacitus-germania",
+            "plinius"
+          ]
+        },
+        {
+          "id": "limes-3",
+          "titel": "Un Romain écrit sur « les Germains »",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Presque tout ce que nous pouvons **lire** sur les gens du territoire de l’Allemagne actuelle à l’époque romaine a été écrit par des **Romains**. Les gens de là-bas n’ont (presque) rien écrit eux-mêmes.¹\n\nLe livre le plus connu s’appelle **« La Germanie »**. Le Romain Tacite l’a écrit vers 98 apr. J.-C. Lisez trois courts passages et examinez-les comme des détectives : qui écrit ? Que sait-il vraiment ? Et que veut-il ?"
+            },
+            {
+              "typ": "quelle",
+              "titel": "À quoi ressemblent les gens de Germanie",
+              "einleitung": "Les Romains appelaient Germanie le pays à l’est du Rhin et au nord du Danube, à peu près le territoire de l’Allemagne actuelle.",
+              "autor": "Tacite (vers 58–120 apr. J.-C.), sénateur à Rome. On ne sait pas s’il est lui-même allé en Germanie. Il a lu des livres plus anciens et entendu des récits de soldats et de marchands.²",
+              "text": "Je crois pour ma part que les peuples de Germanie ne se sont jamais mélangés avec d’autres peuples. C’est pourquoi ils se ressemblent tous, bien qu’ils soient si nombreux : des yeux bleus farouches, des cheveux d’un blond roux, de grands corps. Mais ils ne sont forts que pour l’attaque.",
+              "nachweis": "Tacitus, Germania 4.³",
+              "woerter": [
+                {
+                  "wort": "mélangés",
+                  "erklaerung": "ici : avoir des enfants avec des gens d’autres peuples"
+                }
+              ]
+            },
+            {
+              "typ": "quelle",
+              "titel": "Comment vivent les gens de Germanie",
+              "text": "Il est bien connu que les peuples des Germains n’habitent pas dans des villes. … Ils habitent isolés et dispersés, là où une source, un champ ou un bois leur plaît.",
+              "nachweis": "Tacitus, Germania 16.³"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un éloge qui cache une intention",
+              "text": "Là-bas, les bonnes mœurs comptent plus qu’ailleurs les bonnes lois.",
+              "nachweis": "Tacitus, Germania 19.³",
+              "woerter": [
+                {
+                  "wort": "mœurs",
+                  "erklaerung": "règles de bonne conduite qui ne sont écrites nulle part"
+                },
+                {
+                  "wort": "ailleurs",
+                  "erklaerung": "ici, Tacite pense surtout : à Rome"
+                }
+              ]
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Détectives des sources",
+              "aufgaben": [
+                {
+                  "text": "**Qui** écrit, **quand** et **où** ?",
+                  "hilfe": "Lis l’encadré « Qui écrit ? »."
+                },
+                {
+                  "text": "Tacite affirme : ils se ressemblent tous. Est-ce possible s’ils sont « si nombreux » ? Qu’en penses-tu ?"
+                },
+                {
+                  "text": "Par « ailleurs », Tacite pense à Rome. Que veut-il dire à ses lecteurs romains ?",
+                  "hilfe": "Il fait l’éloge des étrangers pour critiquer les Romains : à Rome, il y a beaucoup de lois, mais les Romains se conduisent-ils bien ?"
+                },
+                {
+                  "text": "Vous vous souvenez des Xiongnu ? Un historien des Han a écrit sur eux : « Ils n’ont pas de villes entourées de murs. » Que remarquez-vous ?",
+                  "stern": true,
+                  "hilfe": "Les deux fois, un étranger décrit ce qui manque aux autres. Qui écrit ici sur qui ?"
+                }
+              ]
+            },
+            {
+              "typ": "wahrfalsch",
+              "titel": "Peut-on croire Tacite ?",
+              "frage": "Vérifie les affirmations sur « La Germanie ».",
+              "aussagen": [
+                {
+                  "text": "Tacite a certainement vécu lui-même en Germanie.",
+                  "richtig": false,
+                  "feedback": "Nous n’en savons rien. Il tenait son savoir surtout de livres et de récits."
+                },
+                {
+                  "text": "Tacite écrivait pour des Romains, pas pour les gens de Germanie.",
+                  "richtig": true
+                },
+                {
+                  "text": "Quand Tacite fait l’éloge des étrangers, il veut parfois tendre un miroir aux Romains.",
+                  "richtig": true
+                },
+                {
+                  "text": "Comme Tacite était un Romain célèbre, tout ce qu’il écrit est vrai.",
+                  "richtig": false,
+                  "feedback": "Les auteurs célèbres écrivent aussi de leur point de vue. Il faut vérifier chaque source."
+                }
+              ],
+              "feedback": {
+                "richtig": "Vous êtes de vrais détectives des sources !",
+                "falsch": "Relis l’encadré « Qui écrit ? »."
+              },
+              "erklaerung": "« La Germanie » est une source importante. Mais elle montre le **regard d’un Romain** sur des étrangers : une **image venue de l’extérieur**. Nous ne savons presque pas comment les gens de Germanie se voyaient eux-mêmes."
+            },
+            {
+              "typ": "merke",
+              "titel": "Quelle voix manque ?",
+              "text": "Ce sont presque uniquement des Romains qui parlent des gens au-delà du limes. Ces gens ne nous ont laissé aucun livre. Les fouilles en disent davantage : maisons, tombes, outils et bijoux."
+            },
+            {
+              "typ": "details",
+              "titel": "Pour aller plus loin : d’où Tacite tenait-il son savoir ?",
+              "text": "Tacite a surtout utilisé des livres plus anciens, par exemple un ouvrage aujourd’hui perdu de Pline l’Ancien sur les guerres de Germanie. S’y ajoutaient des récits d’officiers et de marchands. Beaucoup de chercheurs pensent que « La Germanie » voulait aussi montrer aux Romains ce qu’ils avaient eux-mêmes perdu, par exemple la simplicité et la fidélité.²"
+            },
+            {
+              "typ": "details",
+              "titel": "Pour aller plus loin : un livre détourné",
+              "text": "« La Germanie » a été redécouverte au XVe siècle. Plus tard, beaucoup l’ont lue comme si elle décrivait les « ancêtres des Allemands ». Sous le national-socialisme, le passage sur le « peuple non mélangé » a surtout été utilisé pour classer les gens en « races » et les exclure. Cela n’a rien à voir avec ce que voulait Tacite. C’est justement pour cela qu’il est important d’examiner les sources avec soin.⁴"
+            },
+            {
+              "typ": "text",
+              "text": "*Tacite parle toujours « des Germains » comme s’ils formaient un seul peuple. Est-ce vrai ? Passez à la vignette 4.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Steuer, „Germanen“ aus Sicht der Archäologie.",
+            "Vgl. Pohl, Die Germanen.",
+            "Tac. Germ. 4; 16; 19 [Übers. d. Verf.].",
+            "Vgl. Krebs, Ein gefährliches Buch."
+          ],
+          "source_ids": [
+            "steuer2021",
+            "pohl2004",
+            "tacitus-germania",
+            "krebs2012"
+          ]
+        },
+        {
+          "id": "limes-4",
+          "titel": "« Les Germains » ont-ils vraiment existé ?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Sur le territoire de l’Allemagne actuelle vivaient alors **beaucoup de groupes différents** : les Chattes dans l’actuelle Hesse, les Chérusques sur la Weser, les Hermundures à peu près dans l’actuelle Thuringe et en Franconie, les Frisons sur la côte de la mer du Nord, et bien d’autres. Ils parlaient des langues proches. Mais ils n’avaient ni roi commun, ni État commun, et souvent pas non plus de buts communs. Parfois, ils se battaient même entre eux.¹\n\nLe nom **« Germains »** est un **nom collectif donné par les Romains**. C’est surtout Jules César qui l’a fait connaître : il appelait ainsi les gens à l’est du Rhin. Nous ne savons pas si les gens de là-bas s’appelaient eux-mêmes « Germains ». Il n’existe pas de témoignage de leur part.¹ Même Tacite savait que ce nom était récent :"
+            },
+            {
+              "typ": "quelle",
+              "titel": "D’où vient ce nom ?",
+              "autor": "Encore Tacite, dans la même « Germanie » (vers 98 apr. J.-C.).",
+              "text": "D’ailleurs, le nom de « Germanie » est nouveau et n’est apparu que récemment. Les premiers qui ont franchi le Rhin et chassé les Gaulois s’appellent aujourd’hui Tongres. À l’époque, on les appelait Germains. C’est ainsi que le nom d’une seule tribu est devenu peu à peu le nom de tous.",
+              "nachweis": "Tacitus, Germania 2,3.²",
+              "woerter": [
+                {
+                  "wort": "Gaulois",
+                  "erklaerung": "les habitants de l’actuelle France, conquis à l’époque par les Romains"
+                },
+                {
+                  "wort": "Tongres",
+                  "erklaerung": "un groupe près du Rhin, dans l’actuelle Belgique"
+                }
+              ]
+            },
+            {
+              "typ": "wahrfalsch",
+              "titel": "« Les Germains » – est-ce juste ?",
+              "frage": "Vrai ou faux ?",
+              "aussagen": [
+                {
+                  "text": "Les Germains étaient un peuple avec un roi commun.",
+                  "richtig": false,
+                  "feedback": "Il y avait beaucoup de groupes avec leurs propres chefs."
+                },
+                {
+                  "text": "Les Romains ont donné un nom commun à beaucoup de groupes différents.",
+                  "richtig": true
+                },
+                {
+                  "text": "Les groupes au-delà du limes se battaient parfois aussi entre eux.",
+                  "richtig": true
+                },
+                {
+                  "text": "Certains hommes venus d’au-delà de la frontière servaient comme soldats dans l’armée romaine.",
+                  "richtig": true,
+                  "feedback": "Si ! Arminius en est un exemple, plus de détails dans la vignette 5."
+                },
+                {
+                  "text": "« Les Germains » sont la même chose que les Allemands d’aujourd’hui.",
+                  "richtig": false,
+                  "feedback": "L’Allemagne n’est apparue que des centaines d’années plus tard. À l’époque, beaucoup de groupes différents vivaient ici, et des gens arrivaient et partaient."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exactement. « Les Germains » en tant que peuple unique n’ont pas existé.",
+                "falsch": "Relis le texte."
+              },
+              "erklaerung": "« Germains » est un nom que les Romains ont donné à beaucoup de groupes différents. C’est pourquoi les spécialistes préfèrent dire aujourd’hui : **les gens de Germanie** (sur le territoire de l’Allemagne actuelle) ou **des groupes germaniques**, et ils nomment si possible le groupe, par exemple les Chattes."
+            },
+            {
+              "typ": "merke",
+              "titel": "À retenir",
+              "text": "Les Romains appelaient **« Germains »** les gens au-delà du Rhin et du Danube, c’est-à-dire sur le territoire de l’Allemagne actuelle. C’était un **nom collectif venu de l’extérieur**. En réalité, il y avait beaucoup de groupes différents. Il vaut mieux dire : les gens du territoire de l’Allemagne actuelle, ou plus précisément : les Chattes, les Chérusques, les Hermundures. Mais attention : ce n’étaient pas « les premiers Allemands ». L’Allemagne n’est apparue que des centaines d’années plus tard."
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Faites le lien !",
+              "aufgaben": [
+                {
+                  "text": "Connaissez-vous aujourd’hui des noms collectifs que d’autres utilisent pour un groupe, alors que ce groupe ne se nomme pas ainsi lui-même ?",
+                  "hilfe": "Pensez à des noms pour des gens d’un autre pays, d’une autre ville ou d’une autre école."
+                },
+                {
+                  "text": "Les Han aussi ont donné un nom à leurs voisins du Nord : Xiongnu. Qui a donné le nom dans les deux cas ?",
+                  "stern": true
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Pour aller plus loin : pourquoi justement le Rhin ?",
+              "text": "César a conquis la Gaule jusqu’au Rhin (58–51 av. J.-C.). Dans son récit, il décrit les gens à gauche du Rhin comme des Gaulois et ceux de droite comme des Germains, comme si le fleuve était une frontière entre deux peuples. Mais les découvertes archéologiques montrent que, des deux côtés, les gens vivaient souvent de façon semblable. La frontière du Rhin arrangeait bien César : elle lui permettait d’expliquer pourquoi il n’avait pas besoin de conquérir plus loin.¹\n\nTacite écrit d’ailleurs que ces gens auraient plus tard utilisé ce nom pour eux-mêmes. Nous ne pouvons pas le vérifier : il n’existe aucun texte d’eux à ce sujet.²"
+            },
+            {
+              "typ": "text",
+              "text": "*Ces groupes s’alliaient parfois, par exemple contre Rome. Passez à la vignette 5.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Pohl, Die Germanen; Steuer, „Germanen“ aus Sicht der Archäologie.",
+            "Tac. Germ. 2,3 [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "pohl2004",
+            "steuer2021",
+            "tacitus-germania"
+          ]
+        },
+        {
+          "id": "limes-5",
+          "titel": "Guerre et paix",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Arminius** était le fils d’un chef des **Chérusques**. Jeune homme, il a servi dans l’armée romaine, est devenu citoyen romain et même chevalier.¹\n\nEn **9 apr. J.-C.**, il a mené une alliance de plusieurs groupes contre les Romains. Dans une région boisée, probablement dans l’actuelle Basse-Saxe, il a attiré le général romain Varus dans une embuscade. Trois légions romaines ont été anéanties. Après cette **bataille de Varus** (forêt de Teutobourg), les Romains ont renoncé à conquérir le pays jusqu’à l’Elbe.¹\n\nMais tout le monde n’était pas du côté d’Arminius : son propre beau-père Ségeste avait prévenu Varus. Plus tard, Arminius a combattu Marbod, le roi des Marcomans. Finalement, il a été tué par des membres de sa propre famille.²"
+            },
+            {
+              "typ": "reihenfolge",
+              "titel": "Frise chronologique du limes",
+              "frage": "Remettez les événements dans l’ordre.",
+              "oben": "plus tôt",
+              "unten": "plus tard",
+              "elemente": [
+                {
+                  "text": "César conquiert la Gaule jusqu’au Rhin.",
+                  "zusatz": "58–51 av. J.-C."
+                },
+                {
+                  "text": "Arminius bat Varus lors de la bataille de Varus.",
+                  "zusatz": "9 apr. J.-C."
+                },
+                {
+                  "text": "Les Romains renforcent le limes.",
+                  "zusatz": "à partir de 100 apr. J.-C. environ"
+                },
+                {
+                  "text": "Les Romains abandonnent le limes et se replient sur le Rhin et le Danube.",
+                  "zusatz": "vers 260 apr. J.-C."
+                },
+                {
+                  "text": "L’Empire romain d’Occident prend fin.",
+                  "zusatz": "476 apr. J.-C."
+                }
+              ],
+              "tipp": "Les dates, dans le désordre : **vers 260 apr. J.-C. · 9 apr. J.-C. · 476 apr. J.-C. · 58–51 av. J.-C. · à partir de 100 apr. J.-C. environ** D’abord av. J.-C., puis apr. J.-C. Après J.-C. : plus petit nombre = plus tôt.",
+              "feedback": {
+                "richtig": "Juste !",
+                "falsch": "Regardez les dates."
+              },
+              "erklaerung": "Après la bataille de Varus, le Rhin et le Danube sont longtemps restés la frontière. Vers 100 apr. J.-C., les Romains ont renforcé le limes. Vers 260, ils l’ont abandonné : l’empire traversait une crise, et des groupes comme les Alamans attaquaient.³",
+              "zusatz_verdeckt": true
+            },
+            {
+              "typ": "details",
+              "titel": "Pour aller plus loin : où a eu lieu la bataille ?",
+              "text": "Tacite parle de la « forêt de Teutobourg ». L’endroit exact de la bataille est **discuté**. Beaucoup de chercheurs pensent à Kalkriese, près d’Osnabrück : des archéologues y ont trouvé des milliers d’objets romains, dont le masque d’un cavalier. D’autres jugent aussi d’autres lieux possibles.⁴"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Réfléchis !",
+              "aufgaben": [
+                {
+                  "text": "Arminius a d’abord été soldat romain, puis ennemi de Rome. Qu’est-ce que cela montre sur la frontière entre « Romains » et « Germains » ?",
+                  "hilfe": "La frontière entre les gens était-elle aussi nette qu’une ligne sur la carte ?"
+                },
+                {
+                  "text": "Au XIXe siècle, Arminius est devenu en Allemagne le héros « Hermann ». Son monument se trouve près de Detmold. Pourquoi est-ce problématique si l’on pense à la vignette 4 ?",
+                  "stern": true,
+                  "hilfe": "Pour qui Arminius a-t-il combattu : pour « les Allemands », ou pour lui-même et ses alliés ?"
+                }
+              ]
+            },
+            {
+              "typ": "merke",
+              "titel": "Retour à la grande question",
+              "text": "Pour les Romains, Rome était le centre du monde, et derrière le limes vivaient des « barbares ». Les gens de Germanie, sur le territoire de l’Allemagne actuelle, voyaient peut-être les choses tout autrement. Seulement : ils ne nous l’ont pas écrit."
+            }
+          ],
+          "quellen": [
+            "Vell. 2,118; Tac. ann. 1,55–60; vgl. Wolters, Die Römer in Germanien.",
+            "Tac. ann. 2,44–46; 2,88; vgl. Wolters, Die Römer in Germanien.",
+            "Vgl. Schallmayer, Limes.",
+            "Tac. ann. 1,60; vgl. Wolters, Die Schlacht im Teutoburger Wald."
+          ],
+          "source_ids": [
+            "wolters-germanien",
+            "wolters2008",
+            "schallmayer2011",
+            "tacitus-germania"
+          ]
+        }
+      ]
+    }
+  }
+}
