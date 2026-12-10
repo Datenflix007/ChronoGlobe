@@ -314,6 +314,14 @@ Schreibtest.
 - Öffnet oder schließt die Lehrkraft ein Fenster und ist „Fenster mitsenden“ an, passiert das bei allen, auch bei „selbst bedienen“.
 - Die Lehrerhinweise werden nie mitgesendet.
 - Sobald Schüler:innen abweichen, erscheint „Zur Lehreransicht zurück“.
+- Gibt die Lehrkraft etwas Neues frei (Sprache, Suche, Reiche-Liste, Ebenen, Zeitriegel, Globus), zeigt das Schülergerät
+  einen kurzen Hinweis in der gewählten Sprache („Freigegeben: …“, Schlüssel `ui.frei*` in `data/sprache.json`) und hebt
+  das Bedienelement einige Sekunden hervor (Klasse `cg-neu`). Auf dem Handy ist die Suche eine Lupe, die sich beim
+  Antippen über die Kopfzeile öffnet; die Sprache ist die Weltkugel oben rechts.
+- Lehnt die Datenbank eine Freigabe ab (Installation älter als die App, siehe `docs/SETUP.md`, Abschnitt 2), zeigt das
+  Lehrermenü unter „Schülerrechte“ einen roten Hinweis und stellt die Schalter auf den tatsächlich gespeicherten Stand
+  zurück (`lehrerWarnung`, `lehrerKontrollen` in `js/session.js`). Vorher ging das nur still in der Konsole verloren.
+  Lokal nachstellen: `?sync=lokal&db=alt` (Test in `tests/test_sprache_browser.py`).
 - Die vier Rechte sind unabhängig von der Sichtbarkeit des Schülermenüs. Ein
   ausgeblendetes Menü macht also weder den Zeitriegel noch den Globus
   bedienbar; maßgeblich bleibt allein der Wert in `rechte`.
@@ -399,6 +407,15 @@ Beim Start wird eine Detailstufe bestimmt. Sie gehört zum Gerät, nicht zum Unt
 | `hoch` | Laptop/PC | alles (Ebenen und Reichsflächen werden auch hier erst beim Einschalten geladen) |
 
 Erzwingen mit `app.html?detail=niedrig|mittel|hoch`; das Gerät merkt sich die Wahl (`localStorage` `cg.detail`), `?detail=auto` setzt zurück. Das CSS kann über `html[data-detail]` darauf reagieren.
+
+### Smartphone-Ansicht (`handyEinrichten` in `js/app.js`, Klasse `html.handy`)
+
+Auf dem Handy (hochkant bis 560 px Breite, quer bis 480 px Höhe) stehen oben nur der Titel und der Menü-Knopf ☰
+(`#btnBurger`). Suche, Sprache, „Erste Schritte“, Lehrerhinweise und „Infos zu den Reichen“ hängt die App oben ins
+Menü um (Abschnitt `ps-werkzeuge`; dieselben Elemente, IDs und Ereignisse bleiben). Die Laschen „Menü“ und „Infos“
+über dem Globus entfallen, der Präsentations-Knopf ebenso. Die Zeitleiste startet verkleinert, außer man hat sie
+selbst schon einmal umgestellt. Dreht man das Gerät aus dem Format heraus, kommt alles an seinen Platz zurück.
+Nicht für Schüler:innen in Sessions (dort stehen die wenigen freigegebenen Knöpfe oben) und nicht im Präsentationsfenster.
 
 „Bewegung reduzieren“ (Systemeinstellung) schaltet die automatische Drehung und die Kameraflüge ab. `state.rotate` bleibt dabei unverändert. Ein Klick auf „Drehen“ geht vor.
 

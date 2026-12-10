@@ -794,11 +794,13 @@
   function buildTicks() {
     var ticks = $('#ticks'); ticks.innerHTML = '';
     var letzte = -99;   // Position (%) der letzten Beschriftung: an Übergängen zwischen Teilen nicht überlappen
+    // Mindestabstand zweier Beschriftungen: 3,6 % oder 44 px, je nachdem, was größer ist (schmale Bildschirme)
+    var breite = ticks.clientWidth || (window.innerWidth - 40), abstand = Math.max(3.6, 4400 / Math.max(200, breite));
     SEGS.forEach(function (S0, si) { if (S0.aus) return; (S0.teile || [S0]).forEach(function (S, ti, alle) {
       var kurz = S.kurz || (S.b - S.a) * S.major / Math.max(1, S.bis - S.von) * 100 < 6;   // weniger als 6 % je Beschriftung
       for (var y = Math.ceil(S.von / S.tick) * S.tick; ti < alle.length - 1 || S.mittel ? y < S.bis : y <= S.bis; y += S.tick) {
         var t = document.createElement('div'), p = pct(y); t.style.left = p + '%';
-        if (y % S.major || p - letzte < 3.6) { t.className = 'tick minor'; }
+        if (y % S.major || p - letzte < abstand) { t.className = 'tick minor'; }
         else {
           t.className = 'tick' + (y % S.alt ? ' odd' : ''); letzte = p;
           var l = el('span', 'tk-l', si ? String(y) : y === 0 ? (kurz ? 'Chr.' : 'Chr. Geb.') : kurz ? shortYear(y) : fmtYear(y)), sh = el('span', 'tk-s', si ? String(y) : y === 0 ? '0' : shortYear(y));
@@ -818,6 +820,7 @@
       d.appendChild(el('b', null, S.name)); d.appendChild(el('span', null, S.sub));
       d.title = S.name + ' (' + fmtYear(S.von) + ' bis ' + fmtYear(S.bis) + '), ' + S.sub;
       d.addEventListener('click', function () { if (!(state.year >= S.von && state.year <= S.bis)) setYear(S.start); });
+      if ((bar.clientWidth || innerWidth) * (S.b - S.a) < 64) d.classList.add('eng');   // zu schmal für den Namen (CSS)
       bar.appendChild(d);
     }); });
     zeitspruenge().forEach(function (z) {
@@ -4633,6 +4636,61 @@
     }
   }
 
+  /* ---------- Smartphone: alles hinter einem Menü-Knopf ----------
+     Auf dem Handy (hochkant bis 560 px Breite, quer bis 480 px Höhe) stehen oben nur Titel und der Menü-Knopf (☰).
+     Suche, Sprache, „Erste Schritte“, Lehrerhinweise und „Infos zu den Reichen“ wandern oben ins Menü (dieselben
+     Elemente, nur umgehängt: Ereignisse und IDs bleiben). Die Laschen „Menü“ und „Infos“ am Globus entfallen,
+     die Zeitleiste startet verkleinert (eigene Wahl geht vor). Verlässt das Gerät das Format (Drehen), kommt alles zurück.
+     Nicht für Schüler:innen in Sessions (wenige Knöpfe, die Lehrkraft gibt sie oben frei) und nicht im Präsentationsfenster. */
+  var HANDY_MQ = window.matchMedia('(max-width: 560px), (max-height: 480px)');
+  function handyEinrichten(setTlMini) {
+    var html = document.documentElement;
+    if ((window.CG && CG.modus === 'session' && CG.rolle === 'schueler') || /[?&]praesentation=/.test(location.search)) return;
+    var burger = el('button', 'ghost burger'); burger.id = 'btnBurger'; burger.type = 'button';
+    burger.setAttribute('aria-controls', 'panelBody'); burger.setAttribute('aria-expanded', 'false');
+    burger.title = tx('ui.menue', 'Menü'); burger.setAttribute('aria-label', burger.title);
+    burger.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    $('.top-btns').appendChild(burger);
+    burger.addEventListener('click', function () { setPanel(!$('#panel').classList.contains('collapsed'), true); });
+    new MutationObserver(function () { burger.setAttribute('aria-expanded', !$('#panel').classList.contains('collapsed')); })
+      .observe($('#panel'), { attributes: true, attributeFilter: ['class'] });
+
+    var sec = el('section', 'ps-werkzeuge'); sec.id = 'mmWerkzeuge';
+    var infos = el('button', 'ghost mit-ico mm-infos'); infos.type = 'button';
+    infos.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg><span class="lbl"></span>';
+    infos.addEventListener('click', function () { setPanel(true, true); setSide(false, true); });
+    var umhaengen = ['#suche', '#sprachOrt', '#btnInfo', '#btnLehrer'].map(function (q) { return { e: $(q) }; }).filter(function (x) { return x.e; });
+    var knoepfe = el('div', 'row mm-knoepfe');
+    function anwenden() {
+      var an = HANDY_MQ.matches;
+      if (an === html.classList.contains('handy')) return;
+      html.classList.toggle('handy', an);
+      if (an) {
+        umhaengen.forEach(function (x) { x.zurueck = { eltern: x.e.parentNode, danach: x.e.nextSibling }; });
+        umhaengen.forEach(function (x) { (/^btn/.test(x.e.id) ? knoepfe : sec).appendChild(x.e); });
+        knoepfe.appendChild(infos); sec.appendChild(knoepfe);
+        var pb = $('#panelBody'), erste = pb.querySelector('section:not(.cg-lehrer)');
+        pb.insertBefore(sec, erste);
+        setPanel(true, true); setSide(true, true);
+        var tl = null; try { tl = localStorage.getItem('tafelbild.tl'); } catch (e) {}
+        if (tl === null) setTlMini(true, true);
+      } else {
+        umhaengen.slice().reverse().forEach(function (x) { var z = x.zurueck; if (z) z.eltern.insertBefore(x.e, z.danach && z.danach.parentNode === z.eltern ? z.danach : null); });
+        if (sec.parentNode) sec.parentNode.removeChild(sec);
+        var tl2 = null; try { tl2 = localStorage.getItem('tafelbild.tl'); } catch (e) {}
+        if (tl2 === null) setTlMini(false, true);
+      }
+    }
+    // Beschriftung „Infos zu den Reichen“ wie im Infoband (Sprache, Tafelbild); ohne Infoband kein Knopf
+    var infoTitel = function () {
+      infos.querySelector('.lbl').textContent = ($('#sideTitle') || {}).textContent || 'Infos';
+      infos.hidden = html.classList.contains('ohne-infoband') || html.classList.contains('cg-ui-ohne-infokarten');
+    };
+    new MutationObserver(infoTitel).observe($('#panel'), { attributes: true, attributeFilter: ['class'] });
+    anwenden(); infoTitel();
+    if (HANDY_MQ.addEventListener) HANDY_MQ.addEventListener('change', anwenden); else HANDY_MQ.addListener(anwenden);
+  }
+
   /* ---------- Bedienung ---------- */
   function bind() {
     $('#sideToggle').addEventListener('click', function () { setSide(!$('#side').classList.contains('collapsed')); });
@@ -4699,6 +4757,7 @@
     }
     $('#tlToggle').addEventListener('click', function () { setTlMini(!$('#timeline').classList.contains('mini')); });
     try { if (localStorage.getItem('tafelbild.tl') === '0') setTlMini(true, true); } catch (e) {}
+    handyEinrichten(setTlMini);
     $('#tglRom').addEventListener('click', function () { setState({ reiche: { rom: !state.on.rom } }); });
     $('#tglHan').addEventListener('click', function () { setState({ reiche: { han: !state.on.han } }); });
     $('#tglOrte').addEventListener('click', function () { setState({ globus: { orte: !state.orte } }); });
@@ -5478,7 +5537,13 @@
     DATA.regionen.forEach(function (f) { BYID[f.properties.id] = f; if (f.properties.bis > SEG('ming').von || (MA_DURCHGEHEND && f.properties.bis > ANTIKE_ENDE + 1)) MITTEL[f.properties.reich] = 1; });
     (DATA.wanderungen || []).forEach(function (w, i) { w.__lauf = lauf(w.pfad); vwVorbereiten(w, i); });
     alexVorbereiten();
-    initGlobe(); buildChips(); buildTicks(); buildLanes(); bind(); wbRolleBinden(); lastKey = ''; setYear(state.year);
+    initGlobe(); buildChips(); buildTicks(); buildLanes(); bind();
+    // Gerät gedreht oder Fenster verändert: Beschriftungen der Zeitleiste neu verteilen
+    var tickBreite = ($('#ticks') || {}).clientWidth;
+    window.addEventListener('resize', function () {
+      clearTimeout(buildTicks.t);
+      buildTicks.t = setTimeout(function () { var b = $('#ticks').clientWidth; if (b && b !== tickBreite) { tickBreite = b; buildTicks(); updateMarkers(); } }, 250);
+    }); wbRolleBinden(); lastKey = ''; setYear(state.year);
     tafelbildAnwenden(window.CG ? CG.tafelbild : null);
     reichAbschnitteOrdnen();
     sucheEinrichten();

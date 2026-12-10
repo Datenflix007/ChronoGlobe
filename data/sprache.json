@@ -32,6 +32,41 @@
    "fr": "Utilisation, données et licences",
    "fa": "راهنمای استفاده، داده‌ها و مجوزها"
   },
+  "ui.freiEbenen": {
+   "en": "layers in the menu",
+   "fr": "calques dans le menu",
+   "fa": "لایه‌ها در منو"
+  },
+  "ui.freiGlobus": {
+   "en": "rotate and zoom the globe yourself",
+   "fr": "tourner et zoomer le globe vous-même",
+   "fa": "چرخاندن و بزرگ‌نمایی کره توسط خودتان"
+  },
+  "ui.freiReiche": {
+   "en": "list of empires in the menu",
+   "fr": "liste des empires dans le menu",
+   "fa": "فهرست امپراتوری‌ها در منو"
+  },
+  "ui.freiSprache": {
+   "en": "choose your language (top right)",
+   "fr": "choisir la langue (en haut à droite)",
+   "fa": "انتخاب زبان (بالا سمت راست)"
+  },
+  "ui.freiSuche": {
+   "en": "search (top)",
+   "fr": "recherche (en haut)",
+   "fa": "جستجو (بالا)"
+  },
+  "ui.freiZeit": {
+   "en": "use the timeline yourself",
+   "fr": "utiliser la frise vous-même",
+   "fa": "استفادهٔ خودتان از خط زمان"
+  },
+  "ui.freigegeben": {
+   "en": "Now allowed",
+   "fr": "Désormais autorisé",
+   "fa": "اکنون مجاز است"
+  },
   "ui.globus": {
    "en": "Globe",
    "fr": "Globe",
