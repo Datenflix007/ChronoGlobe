@@ -179,9 +179,9 @@
     if (globe) texturenSetzen();   // startet jetzt 8k, Relief und Sternenhimmel
     START.danach.splice(0).forEach(function (fn) { try { fn(); } catch (e) { console.warn(e); } });
   }
-  function startBeenden() {   // nach dem Aufbau: auf eine ruhige Lücke warten, höchstens 2 s
+  function startBeenden() {   // nach dem Aufbau: auf eine ruhige Lücke warten, höchstens 5 s (schwache Geräte ohne Lücke: erst flüssig zeigen)
     var weiter = function () { setTimeout(startFertig, 0); };
-    if (window.requestIdleCallback) requestIdleCallback(weiter, { timeout: 2000 }); else setTimeout(weiter, 1200);
+    if (window.requestIdleCallback) requestIdleCallback(weiter, { timeout: 5000 }); else setTimeout(weiter, 2500);
   }
 
   /* ---------- Globus ---------- */
