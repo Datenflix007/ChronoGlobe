@@ -1440,3 +1440,34 @@ html.cg-sprache-aus .sprach-ort{display:none}
 .cg-warnung{margin:4px 0 8px;padding:8px 10px;border-radius:8px;background:rgba(224,80,60,.14);border:1px solid rgba(224,80,60,.55);
   color:#ffd2c9;font-size:12.5px;line-height:1.45;white-space:pre-line}
 .cg-warnung[hidden]{display:none}
+
+/* =====================================================================================================
+   Smartphone: Menü-Knopf (☰) statt vieler Knöpfe (js/app.js handyEinrichten, Klasse html.handy)
+   ===================================================================================================== */
+.burger{display:none}
+.handy .burger{display:inline-flex;justify-content:center;width:40px;padding:0!important}
+.handy .burger .ico{width:20px;height:20px}
+.handy .burger[aria-expanded="true"]{border-color:rgba(92,194,255,.6);background:rgba(30,50,72,.95)}
+.handy .top{gap:8px}
+.handy .top h1.kopf{flex:1 1 auto;max-width:none}
+.handy .top-btns{margin-left:auto}
+/* keine Laschen „Menü“ und „Infos“ über dem Globus: geöffnet wird über ☰ bzw. „Infos zu den Reichen“ im Menü */
+.handy .panel.collapsed,.handy .side.collapsed{display:none}
+/* Menü als Blatt unter der Kopfzeile über die ganze Breite */
+.handy .panel:not(.collapsed),.handy .side:not(.collapsed){left:calc(8px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));width:auto;
+  top:calc(54px + env(safe-area-inset-top,0px))}
+.handy .panel-head .ptoggle svg{transform:rotate(90deg)}
+/* Werkzeuge oben im Menü */
+.ps-werkzeuge{display:flex;flex-direction:column;gap:8px}
+.ps-werkzeuge .suche{margin:0;width:100%;min-width:0;flex:none}
+.ps-werkzeuge .suche input{width:100%;height:40px;font-size:15px}
+.ps-werkzeuge .such-kbd{display:none}
+.ps-werkzeuge .such-liste{position:static;max-height:45vh;margin-top:4px;width:100%}
+.ps-werkzeuge .sprach-ort{display:block}
+.ps-werkzeuge .cg-sprachwahl{width:100%;height:40px;font-size:14px;padding:0 10px;background-color:var(--flaeche)}
+.mm-knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.mm-knoepfe .ghost{flex:1 1 calc(50% - 6px);height:40px;justify-content:center;gap:7px;display:inline-flex;align-items:center;
+  border-radius:10px;background:var(--flaeche);border:1px solid var(--line);font:550 13.5px var(--ui);color:var(--txt)}
+.mm-knoepfe .ghost[hidden]{display:none}
+.mm-knoepfe .lbl{display:inline!important}
+.handy #btnPraes{display:none!important}   /* Handy: kein zweiter Bildschirm */

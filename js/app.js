@@ -4636,6 +4636,61 @@
     }
   }
 
+  /* ---------- Smartphone: alles hinter einem Menü-Knopf ----------
+     Auf dem Handy (hochkant bis 560 px Breite, quer bis 480 px Höhe) stehen oben nur Titel und der Menü-Knopf (☰).
+     Suche, Sprache, „Erste Schritte“, Lehrerhinweise und „Infos zu den Reichen“ wandern oben ins Menü (dieselben
+     Elemente, nur umgehängt: Ereignisse und IDs bleiben). Die Laschen „Menü“ und „Infos“ am Globus entfallen,
+     die Zeitleiste startet verkleinert (eigene Wahl geht vor). Verlässt das Gerät das Format (Drehen), kommt alles zurück.
+     Nicht für Schüler:innen in Sessions (wenige Knöpfe, die Lehrkraft gibt sie oben frei) und nicht im Präsentationsfenster. */
+  var HANDY_MQ = window.matchMedia('(max-width: 560px), (max-height: 480px)');
+  function handyEinrichten(setTlMini) {
+    var html = document.documentElement;
+    if ((window.CG && CG.modus === 'session' && CG.rolle === 'schueler') || /[?&]praesentation=/.test(location.search)) return;
+    var burger = el('button', 'ghost burger'); burger.id = 'btnBurger'; burger.type = 'button';
+    burger.setAttribute('aria-controls', 'panelBody'); burger.setAttribute('aria-expanded', 'false');
+    burger.title = tx('ui.menue', 'Menü'); burger.setAttribute('aria-label', burger.title);
+    burger.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    $('.top-btns').appendChild(burger);
+    burger.addEventListener('click', function () { setPanel(!$('#panel').classList.contains('collapsed'), true); });
+    new MutationObserver(function () { burger.setAttribute('aria-expanded', !$('#panel').classList.contains('collapsed')); })
+      .observe($('#panel'), { attributes: true, attributeFilter: ['class'] });
+
+    var sec = el('section', 'ps-werkzeuge'); sec.id = 'mmWerkzeuge';
+    var infos = el('button', 'ghost mit-ico mm-infos'); infos.type = 'button';
+    infos.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg><span class="lbl"></span>';
+    infos.addEventListener('click', function () { setPanel(true, true); setSide(false, true); });
+    var umhaengen = ['#suche', '#sprachOrt', '#btnInfo', '#btnLehrer'].map(function (q) { return { e: $(q) }; }).filter(function (x) { return x.e; });
+    var knoepfe = el('div', 'row mm-knoepfe');
+    function anwenden() {
+      var an = HANDY_MQ.matches;
+      if (an === html.classList.contains('handy')) return;
+      html.classList.toggle('handy', an);
+      if (an) {
+        umhaengen.forEach(function (x) { x.zurueck = { eltern: x.e.parentNode, danach: x.e.nextSibling }; });
+        umhaengen.forEach(function (x) { (/^btn/.test(x.e.id) ? knoepfe : sec).appendChild(x.e); });
+        knoepfe.appendChild(infos); sec.appendChild(knoepfe);
+        var pb = $('#panelBody'), erste = pb.querySelector('section:not(.cg-lehrer)');
+        pb.insertBefore(sec, erste);
+        setPanel(true, true); setSide(true, true);
+        var tl = null; try { tl = localStorage.getItem('tafelbild.tl'); } catch (e) {}
+        if (tl === null) setTlMini(true, true);
+      } else {
+        umhaengen.slice().reverse().forEach(function (x) { var z = x.zurueck; if (z) z.eltern.insertBefore(x.e, z.danach && z.danach.parentNode === z.eltern ? z.danach : null); });
+        if (sec.parentNode) sec.parentNode.removeChild(sec);
+        var tl2 = null; try { tl2 = localStorage.getItem('tafelbild.tl'); } catch (e) {}
+        if (tl2 === null) setTlMini(false, true);
+      }
+    }
+    // Beschriftung „Infos zu den Reichen“ wie im Infoband (Sprache, Tafelbild); ohne Infoband kein Knopf
+    var infoTitel = function () {
+      infos.querySelector('.lbl').textContent = ($('#sideTitle') || {}).textContent || 'Infos';
+      infos.hidden = html.classList.contains('ohne-infoband') || html.classList.contains('cg-ui-ohne-infokarten');
+    };
+    new MutationObserver(infoTitel).observe($('#panel'), { attributes: true, attributeFilter: ['class'] });
+    anwenden(); infoTitel();
+    if (HANDY_MQ.addEventListener) HANDY_MQ.addEventListener('change', anwenden); else HANDY_MQ.addListener(anwenden);
+  }
+
   /* ---------- Bedienung ---------- */
   function bind() {
     $('#sideToggle').addEventListener('click', function () { setSide(!$('#side').classList.contains('collapsed')); });
@@ -4702,6 +4757,7 @@
     }
     $('#tlToggle').addEventListener('click', function () { setTlMini(!$('#timeline').classList.contains('mini')); });
     try { if (localStorage.getItem('tafelbild.tl') === '0') setTlMini(true, true); } catch (e) {}
+    handyEinrichten(setTlMini);
     $('#tglRom').addEventListener('click', function () { setState({ reiche: { rom: !state.on.rom } }); });
     $('#tglHan').addEventListener('click', function () { setState({ reiche: { han: !state.on.han } }); });
     $('#tglOrte').addEventListener('click', function () { setState({ globus: { orte: !state.orte } }); });

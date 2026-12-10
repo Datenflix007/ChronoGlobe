@@ -408,6 +408,15 @@ Beim Start wird eine Detailstufe bestimmt. Sie gehört zum Gerät, nicht zum Unt
 
 Erzwingen mit `app.html?detail=niedrig|mittel|hoch`; das Gerät merkt sich die Wahl (`localStorage` `cg.detail`), `?detail=auto` setzt zurück. Das CSS kann über `html[data-detail]` darauf reagieren.
 
+### Smartphone-Ansicht (`handyEinrichten` in `js/app.js`, Klasse `html.handy`)
+
+Auf dem Handy (hochkant bis 560 px Breite, quer bis 480 px Höhe) stehen oben nur der Titel und der Menü-Knopf ☰
+(`#btnBurger`). Suche, Sprache, „Erste Schritte“, Lehrerhinweise und „Infos zu den Reichen“ hängt die App oben ins
+Menü um (Abschnitt `ps-werkzeuge`; dieselben Elemente, IDs und Ereignisse bleiben). Die Laschen „Menü“ und „Infos“
+über dem Globus entfallen, der Präsentations-Knopf ebenso. Die Zeitleiste startet verkleinert, außer man hat sie
+selbst schon einmal umgestellt. Dreht man das Gerät aus dem Format heraus, kommt alles an seinen Platz zurück.
+Nicht für Schüler:innen in Sessions (dort stehen die wenigen freigegebenen Knöpfe oben) und nicht im Präsentationsfenster.
+
 „Bewegung reduzieren“ (Systemeinstellung) schaltet die automatische Drehung und die Kameraflüge ab. `state.rotate` bleibt dabei unverändert. Ein Klick auf „Drehen“ geht vor.
 
 ### Ebenen bei Bedarf (`NACHLADEN` in `js/app.js`)
