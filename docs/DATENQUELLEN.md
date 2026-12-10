@@ -263,3 +263,7 @@ Daten: `weltbilder_plinius.py`, `weltbilder_ebstorf.py`; Belege aus den Volltext
 
 - `data/ebenen/archaeologische-funde.json`: 33 Funde mit Entstehungszeit, Fundjahr und Aufbewahrungsort (Renfrew/Bahn 2016, Van De Mieroop 2016, George 2003 zum Gilgamesch-Epos, Shaw 2000).
 - Alexanderzug in `build_fruehe_kulturen.py` (acht Etappen nach Arrian, *Anabasis* I–VII; Wege schematisch).
+
+## Reichsgrenzen mit Beleg (seit 11.12.2026)
+
+Außengrenzen der antiken Reiche außer Rom nach Cliopatria v0.2.2 (CC BY 4.0), geprüft und korrigiert am Brill-Atlas zum Neuen Pauly (2010). Rom: Vergleich mit AWMC/Barrington, Anpassung offen. Ausführlich: `docs/REICHSGRENZEN.md`, Issue #20.

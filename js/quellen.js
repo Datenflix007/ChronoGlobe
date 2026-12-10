@@ -29,7 +29,8 @@
     primary_source: 'Primärquelle',
     research_archive: 'Forschungsarchiv',
     dataset_catalogue: 'Datensatzkatalog',
-    gazetteer: 'Ortsverzeichnis (Gazetteer)'
+    gazetteer: 'Ortsverzeichnis (Gazetteer)',
+    historical_atlas: 'Historischer Atlas'
   };
 
   function element(name, className, text) {

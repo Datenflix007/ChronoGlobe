@@ -458,6 +458,10 @@
     if (m.kontext) return !!(c && c.schriftrolle === true);
     return !(c && c.schriftrolle === false);
   }
+  function gebietZeit(p) {   // Zeit der ganzen Region; abgeglichene Flächen sind in Zeitabschnitte geteilt (gebiet_von/gebiet_bis)
+    var v = p.gebiet_von != null ? p.gebiet_von : p.von, b = p.gebiet_von != null ? p.gebiet_bis : p.bis;
+    return fmtYear(v) + (b < M(p.reich).bis ? ' bis ' + fmtYear(b) : '');
+  }
   function polyLabel(f) {
     var p = f.properties; if (p.kind === 'land') return '';
     if (p.glied) {
@@ -471,8 +475,12 @@
     var b = document.createElement('b'); b.textContent = p.name; d.appendChild(b);
     d.appendChild(document.createElement('br'));
     d.appendChild(document.createTextNode(p.reich === 'ming' ? 'Ming-Dynastie (1368–1644) · Fläche vereinfacht'
-      : reich + (p.art === 'einfluss' ? ' (Einfluss)' : '') + ' · ' + fmtYear(p.von) + (p.bis < M(p.reich).bis ? ' bis ' + fmtYear(p.bis) : '')));
+      : reich + (p.art === 'einfluss' ? ' (Einfluss)' : '') + ' · ' + gebietZeit(p)));
     d.appendChild(document.createElement('br'));
+    if (p.beleg) {   // Herkunft der Fläche (Referenzdaten, Atlasprüfung; build_reiche.py → reichsabgleich.py)
+      var q = document.createElement('small'); q.className = 'gbeleg'; q.textContent = 'Grenzen: ' + p.beleg; d.appendChild(q);
+      d.appendChild(document.createElement('br'));
+    }
     var k = document.createElement('small'); k.textContent = hatRolle(p.reich) ? 'Klick: Schriftrolle öffnen' : 'Europa (Kontext) · keine Schriftrolle'; d.appendChild(k);
     if (gliederAt(f, state.year).length) { d.appendChild(document.createElement('br')); d.appendChild(el('small', null, 'Näher heranzoomen: Glieder einzeln')); }
     return '<div class="gtip">' + d.innerHTML + '</div>';
@@ -3282,6 +3290,9 @@
       row(b, 'Zeit', Themen.zeitText(o));
       if (o.beschreibung) row(b, 'Beschreibung', o.beschreibung);
       if (o.beleg) row(b, 'Beleg', o.beleg);
+      if (o.url && /^https:\/\//.test(o.url)) {   // optionaler Link je Objekt (z. B. RE-Artikel bei Wikisource)
+        var lk = el('a', 'small tmore', o.link || 'Quelle öffnen'); lk.href = o.url; lk.target = '_blank'; lk.rel = 'noopener'; b.appendChild(lk);
+      }
       if (o.unsicher) row(b, 'Hinweis', 'Lage oder Datierung unsicher.').classList.add('twarn');
       if (d.hinweis) row(b, 'Zur Ebene', d.hinweis).classList.add('twarn');
       row(b, 'Quellen der Ebene', (d.quellen || []).map(function (q) { return q.zitat + (q.lizenz ? ' (' + q.lizenz + ')' : ''); }).join(' · ') || '–');

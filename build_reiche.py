@@ -2,8 +2,9 @@
 """Erzeugt data/reiche.json: Provinzen/Regionen mit Erwerbs- und Verlustjahr,
 Ereignisse (Texte für Karten), Schlachten, Orte und Nachbarreiche.
 
-Alle Flächen sind grob von Hand gezeichnete Polygone (lon, lat), die an die
-Küstenlinie aus data/land.json angepasst werden. Grenzen nur ungefähr!
+Die Regionen sind von Hand gezeichnete Polygone (lon, lat) mit Namen, Erwerbs- und Verlustjahr. Ihre Außengrenzen
+werden danach mit belegten Referenzumrissen abgeglichen und am Fachatlas geprüft (reichsabgleich.py, Issue #20);
+jede Region trägt source_ids und einen Beleg.
 
 Aufruf (im Ordner tafelbild):  python build_reiche.py
 Benötigt: shapely (pip install shapely)
@@ -426,6 +427,19 @@ reg('ostgot','Pannonien (Föderaten)',pannonia.intersection(box(16,44,20.5,48.5)
 reg('angels','Ostengland (Siedlungsgebiet)',angl_ost,449)
 
 # ======================================================================
+#  Abgleich mit belegten Referenzumrissen und Prüfung am Fachatlas (reichsabgleich.py, Issue #20):
+#  Außengrenzen nach Cliopatria v0.2.2, Korrekturen und Belege nach kuratiert/reichsgrenzen_atlas.json.
+#  Namen, Erwerbs- und Verlustjahre der Regionen bleiben wie oben gezeichnet.
+# ======================================================================
+import reichsabgleich
+#  Rom ist ausgenommen: Die handgezeichneten Provinzen passen zur Barrington-Karte (AWMC) etwa so gut wie der
+#  Cliopatria-Umriss (Vergleich 60 v., 117 und 200 n. Chr. in docs/REICHSGRENZEN.md); Rom wird provinzweise an
+#  AWMC/Barrington und den Brill-Atlas angepasst (offen, Issue #20).
+ABGLEICH_OHNE = {'rom'}
+R = reichsabgleich.abgleichen(R, META, [r for r in ORDER if r in reichsabgleich.referenz_reiche() and r not in ABGLEICH_OHNE], land=LAND)
+reichsabgleich.nur_beleg(R, ABGLEICH_OHNE)
+
+# ======================================================================
 #  Überlappungen zeitabhängig auflösen
 # ======================================================================
 def clipland(g):
@@ -451,7 +465,7 @@ for r in sorted(R, key=lambda r: PRIO.index(r['reich'])):  # stabile Sortierung:
         if act: g = g0.difference(unary_union([over[i]['g'] for i in act])).buffer(0)
         g = set_precision(g, 0.001)
         if g.is_empty or g.area < 0.02: continue
-        pieces.append(dict(r, g=g, von=a, bis=b))
+        pieces.append(dict(r, g=g, von=a, bis=b, gebiet_von=r.get('gebiet_von', a0), gebiet_bis=r.get('gebiet_bis', b0)))
 
 def rnd(o):
     if isinstance(o, (list, tuple)): return [rnd(x) for x in o]
@@ -474,6 +488,10 @@ for i, p in enumerate(pieces):
     if not gm: continue
     pr = {'id': i, 'reich': p['reich'], 'name': p['name'], 'von': p['von'], 'bis': p['bis'], 'art': p['art']}
     if p['seite']: pr['seite'] = p['seite']
+    if p.get('source_ids'): pr['source_ids'] = p['source_ids']
+    if p.get('beleg'): pr['beleg'] = p['beleg']
+    if p.get('gebiet_von') is not None and (p['gebiet_von'], p['gebiet_bis']) != (p['von'], p['bis'] if p['bis'] is not None else META[p['reich']]['bis']):
+        pr['gebiet_von'], pr['gebiet_bis'] = p['gebiet_von'], p['gebiet_bis']
     feats.append({'type': 'Feature', 'properties': pr, 'geometry': gm})
 
 # ======================================================================

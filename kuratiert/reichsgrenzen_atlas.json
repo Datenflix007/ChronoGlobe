@@ -1,0 +1,596 @@
+{
+ "_hinweis": "Prüfung der Reichsflächen an Fachatlanten (Issue #20). Je Reich: pruefungen = Abschnitte, in denen der abgeglichene Umriss mit einer Atlaskarte verglichen wurde (quelle = ID in data/sources.json, karte = Seite und Titel, befund = Ergebnis); korrekturen = Änderungen am Referenzumriss nach dem Atlas (plus/minus: GeoJSON-Geometrien in lon/lat, von/bis wie in den Reichsdaten: bis = erstes Jahr ohne Korrektur). Seitenangaben zum Brill-Atlas = Atlasseite der engl. Ausgabe 2010 (deutsche Ausgabe 2007 mit gleicher Kartenfolge nicht geprüft). Verwendet von reichsabgleich.py.",
+ "quellen": {
+  "brill-atlas-2010": {
+   "kurz": "Brill-Atlas",
+   "voll": "Wittke/Olshausen/Szydlak (Hg.), Brill’s Historical Atlas of the Ancient World, Leiden/Boston 2010"
+  }
+ },
+ "reiche": {
+  "seleu": {
+   "pruefungen": [
+    {
+     "von": -300,
+     "bis": -281,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 115",
+     "titel": "The kingdoms of the Diadochi (c. 303 BC)",
+     "befund": "Ausdehnung von Mesopotamien bis Baktrien und Sogdien stimmt mit dem Referenzumriss überein. Arachosien, Paropamisaden und Gedrosien sind nach dem Vertrag von 304/303 v. Chr. an Sandrakottos (Maurya) gefallen; der Referenzumriss endet entsprechend. Media Atropatene und Armenien liegen außerhalb. Abweichung: Kappadokien gehört nicht zum Kernreich (Korrektur)."
+    },
+    {
+     "von": -281,
+     "bis": -200,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 117",
+     "titel": "The Hellenistic world in the 3rd cent. BC",
+     "befund": "Kernland Nordsyrien und Babylonien, dazu große Teile Kleinasiens bis zum Aufstieg Pergamons. Der Kommentar nennt Kappadokien als eigenes Königreich (Korrektur). Die Parther setzen sich ab den 230er-Jahren in Hyrkanien und Komisene fest (Karte: Erweiterungen um 239 und 235 v. Chr.); der Referenzumriss zählt Hekatompylos bis 165 v. Chr. zu den Seleukiden (Korrektur). Baktrien löst sich unter Diodotos."
+    },
+    {
+     "von": -200,
+     "bis": -63,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 129",
+     "titel": "The Hellenistic world in the 2nd cent. BC",
+     "befund": "Nach 188 v. Chr. ohne Kleinasien diesseits des Tauros; Koilesyrien seit 200 seleukidisch. Persis um 150 v. Chr. abgefallen (im Referenzumriss ab 164). Karmanien und Gedrosien zeigt die Karte als abgefallen bzw. nur unbestimmt beeinflusst, ohne Jahr; Korrektur ab dem Tod Antiochos’ III. (187 v. Chr.), der Zeitpunkt ist eine Annahme. Medien und Babylonien bis zur parthischen Eroberung (um 148–141 v. Chr.)."
+    }
+   ],
+   "korrekturen": [
+    {
+     "von": -300,
+     "bis": -240,
+     "grund": "Kappadokien als eigenes Königreich, nur lose von den Seleukiden abhängig (Brill-Atlas S. 115, 117 mit Kommentar S. 116)",
+     "kurz": "Kappadokien abgezogen (Brill-Atlas S. 117)",
+     "minus": [
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          33.5,
+          37.6
+         ],
+         [
+          33.5,
+          39.6
+         ],
+         [
+          35.0,
+          40.0
+         ],
+         [
+          37.0,
+          39.9
+         ],
+         [
+          38.5,
+          39.0
+         ],
+         [
+          38.0,
+          37.8
+         ],
+         [
+          36.0,
+          37.4
+         ],
+         [
+          34.5,
+          37.3
+         ],
+         [
+          33.5,
+          37.6
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "von": -235,
+     "bis": -164,
+     "grund": "Hyrkanien und Komisene mit Hekatompylos parthisch seit den Erweiterungen um 239/235 v. Chr. (Brill-Atlas S. 117)",
+     "kurz": "Komisene/Hyrkanien abgezogen (Brill-Atlas S. 117)",
+     "minus": [
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          52.3,
+          35.5
+         ],
+         [
+          52.3,
+          37.3
+         ],
+         [
+          54.0,
+          37.4
+         ],
+         [
+          56.0,
+          37.9
+         ],
+         [
+          57.2,
+          36.7
+         ],
+         [
+          56.2,
+          35.5
+         ],
+         [
+          52.3,
+          35.5
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "von": -187,
+     "bis": -63,
+     "grund": "Karmanien und Gedrosien im 2. Jh. v. Chr. nicht mehr seleukidisch (Brill-Atlas S. 129; Zeitpunkt nicht datiert, hier ab 187 v. Chr. angenommen)",
+     "kurz": "Karmanien/Gedrosien abgezogen (Brill-Atlas S. 129)",
+     "minus": [
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          54.5,
+          31.5
+         ],
+         [
+          57.5,
+          31.3
+         ],
+         [
+          60.5,
+          30.0
+         ],
+         [
+          63.5,
+          29.5
+         ],
+         [
+          66.5,
+          28.0
+         ],
+         [
+          66.5,
+          24.0
+         ],
+         [
+          54.5,
+          24.0
+         ],
+         [
+          54.5,
+          31.5
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "parth": {
+   "pruefungen": [
+    {
+     "von": -247,
+     "bis": -141,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 117",
+     "titel": "The Hellenistic world in the 3rd cent. BC",
+     "befund": "Parthisches Kernland um Nisa ab etwa 247 v. Chr., Erweiterungen um 239 und 235 v. Chr. nach Hyrkanien und Komisene. Der Referenzumriss (Cliopatria) beginnt erst 239 v. Chr. und zählt Hekatompylos erst ab 164 v. Chr. dazu (Korrektur)."
+    },
+    {
+     "von": -141,
+     "bis": -63,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 129",
+     "titel": "The Hellenistic world in the 2nd cent. BC",
+     "befund": "Medien und Babylonien um 148–141 v. Chr. erobert, Mesopotamien bis zum Euphrat. Persis ist nach 140 v. Chr. ein eigenes Königreich, Karmanien und Gedrosien stehen nur unter unbestimmtem Einfluss; der Referenzumriss rechnet sie schon zum Partherreich (Korrektur bis 100 v. Chr., Ende des Kartenzeitraums). Drangiane: Reich der Saken ab etwa 139 v. Chr."
+    },
+    {
+     "von": -63,
+     "bis": 224,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 215",
+     "titel": "The Arsacid kingdom in the 1st and 2nd cents. AD (to AD 224)",
+     "befund": "Vom Euphrat bis Arachosien und Gedrosien, mit Vasallenkönigreichen (Persis, Elymais, Charakene, Adiabene, Media Atropatene); der Referenzumriss stimmt im Großen überein. Armenien ist Vasall unter arsakidischen Königen (im Globus als Einflussgebiet). Im Osten das Indo-Parthische Reich und die Kuschan."
+    }
+   ],
+   "korrekturen": [
+    {
+     "von": -235,
+     "bis": -164,
+     "grund": "Hyrkanien und Komisene mit Hekatompylos parthisch seit den Erweiterungen um 239/235 v. Chr. (Brill-Atlas S. 117)",
+     "kurz": "Komisene/Hyrkanien ergänzt (Brill-Atlas S. 117)",
+     "plus": [
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          52.3,
+          35.5
+         ],
+         [
+          52.3,
+          37.3
+         ],
+         [
+          54.0,
+          37.4
+         ],
+         [
+          56.0,
+          37.9
+         ],
+         [
+          57.2,
+          36.7
+         ],
+         [
+          56.2,
+          35.5
+         ],
+         [
+          52.3,
+          35.5
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "von": -141,
+     "bis": -100,
+     "grund": "Persis eigenes Königreich, Karmanien und Gedrosien nur unbestimmter Einfluss (Brill-Atlas S. 129)",
+     "kurz": "Persis/Karmanien/Gedrosien abgezogen (Brill-Atlas S. 129)",
+     "minus": [
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          50.3,
+          30.6
+         ],
+         [
+          51.5,
+          31.6
+         ],
+         [
+          54.5,
+          31.5
+         ],
+         [
+          54.5,
+          24.0
+         ],
+         [
+          50.3,
+          24.0
+         ],
+         [
+          50.3,
+          30.6
+         ]
+        ]
+       ]
+      },
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          54.5,
+          31.5
+         ],
+         [
+          57.5,
+          31.3
+         ],
+         [
+          60.5,
+          30.0
+         ],
+         [
+          63.5,
+          29.5
+         ],
+         [
+          66.5,
+          28.0
+         ],
+         [
+          66.5,
+          24.0
+         ],
+         [
+          54.5,
+          24.0
+         ],
+         [
+          54.5,
+          31.5
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "ptol": {
+   "pruefungen": [
+    {
+     "von": -300,
+     "bis": -281,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 115",
+     "titel": "The kingdoms of the Diadochi (c. 303 BC)",
+     "befund": "Ägypten, Kyrenaika und Zypern ptolemäisch, Koilesyrien zeitweise (320–303/301 v. Chr.). Im Referenzumriss fehlt die Kyrenaika bis 292 v. Chr. (Korrektur)."
+    },
+    {
+     "von": -281,
+     "bis": -200,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 117, 121",
+     "titel": "The Hellenistic world in the 3rd cent. BC; The Ptolemaic Kingdom (323–30 BC)",
+     "befund": "Ägypten mit Koilesyrien bis 200 v. Chr., Zypern; Kyrenaika unter Magas bis 246 v. Chr. selbständig (stimmt mit dem Referenzumriss überein). Stützpunkte in der Ägäis und an den Küsten Kleinasiens sind im Globus nur dort Fläche, wo der Referenzumriss sie enthält."
+    },
+    {
+     "von": -200,
+     "bis": -30,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 120, 121",
+     "titel": "The realm of Cleopatra VII (47–30 BC); The Ptolemaic Kingdom",
+     "befund": "Nach 200 v. Chr. Ägypten, Kyrenaika und Zypern. Laut Kommentar fallen die Kyrenaika 74 v. Chr. und Zypern 58 v. Chr. an Rom; ab Mitte 43 v. Chr. beherrscht Kleopatra VII. Zypern wieder. Der Referenzumriss führt Zypern bis 51 v. Chr. und ab 50 v. Chr. nicht mehr (Korrekturen)."
+    }
+   ],
+   "korrekturen": [
+    {
+     "von": -300,
+     "bis": -291,
+     "grund": "Kyrenaika um 303 v. Chr. ptolemäisch (Brill-Atlas S. 115)",
+     "kurz": "Kyrenaika ergänzt (Brill-Atlas S. 115)",
+     "plus": [
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          19.9,
+          30.3
+         ],
+         [
+          19.9,
+          32.95
+         ],
+         [
+          21.5,
+          33.05
+         ],
+         [
+          23.2,
+          32.85
+         ],
+         [
+          25.1,
+          31.9
+         ],
+         [
+          25.1,
+          30.3
+         ],
+         [
+          19.9,
+          30.3
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "von": -58,
+     "bis": -43,
+     "grund": "Zypern 58 v. Chr. römisch (Brill-Atlas, Kommentar S. 120)",
+     "kurz": "Zypern abgezogen (Brill-Atlas S. 120)",
+     "minus": [
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          32.2,
+          34.5
+         ],
+         [
+          34.7,
+          34.5
+         ],
+         [
+          34.7,
+          35.8
+         ],
+         [
+          32.2,
+          35.8
+         ],
+         [
+          32.2,
+          34.5
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "von": -43,
+     "bis": -30,
+     "grund": "Zypern ab Mitte 43 v. Chr. wieder unter Kleopatra VII. (Brill-Atlas S. 120, Karte C)",
+     "kurz": "Zypern ergänzt (Brill-Atlas S. 120)",
+     "plus": [
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          32.2,
+          34.5
+         ],
+         [
+          34.7,
+          34.5
+         ],
+         [
+          34.7,
+          35.8
+         ],
+         [
+          32.2,
+          35.8
+         ],
+         [
+          32.2,
+          34.5
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "karth": {
+   "pruefungen": [
+    {
+     "von": -300,
+     "bis": -146,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 71, 139",
+     "titel": "The Phoenician and West Phoenician/Carthaginian world (9th–2nd cents. BC); The First and Second Punic Wars",
+     "befund": "Küste von der Großen Syrte bis zum Atlantik, Westsizilien, Sardinien und Ibiza stimmen mit dem karthagischen Herrschafts- und Einflussbereich auf S. 71 überein. Die Küstenorte Südspaniens zählt der Atlas zum karthagischen Bereich; als Fläche erscheinen sie im Globus erst mit der Herrschaft der Barkiden."
+    }
+   ]
+  },
+  "sasan": {
+   "pruefungen": [
+    {
+     "von": 224,
+     "bis": 651,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 217, 219, 241",
+     "titel": "The Sassanid Empire (AD 224–651); Romans and Sassanids (3rd cent.); Byzantine-Sassanid conflicts",
+     "befund": "Westgrenze am Euphrat bzw. in Obermesopotamien, Kaukasusländer, Küste Omans (Mazun) und Ostiran stimmen überein. S. 217 zeigt die größte Ausdehnung um 270 n. Chr. mit Sogdien und dem Kuschanschahr bis zum Indus; der Referenzumriss nimmt dort nur Baktrien auf, die Kuschan bleiben ein eigenes Reich."
+    }
+   ]
+  },
+  "westgot": {
+   "pruefungen": [
+    {
+     "von": 418,
+     "bis": 711,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 235",
+     "titel": "The Germanic successor-states to the Western Roman Empire",
+     "befund": "Regnum Tolosanum (418–507) von der Loire bis zu den Pyrenäen, ab Eurich Hispanien außer dem Suebenreich; nach Vouillé (507) Regnum Toletanum mit Septimanien. Stimmt mit dem abgeglichenen Umriss überein."
+    }
+   ]
+  },
+  "vandal": {
+   "pruefungen": [
+    {
+     "von": 429,
+     "bis": 534,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 235",
+     "titel": "The Germanic successor-states to the Western Roman Empire",
+     "befund": "Africa proconsularis, Numidien, Mauretanien bis zur Tingitana, Tripolitanien, dazu Sardinien, Korsika und die Balearen. Stimmt überein."
+    }
+   ]
+  },
+  "burgund": {
+   "pruefungen": [
+    {
+     "von": 413,
+     "bis": 534,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 235",
+     "titel": "The Germanic successor-states to the Western Roman Empire",
+     "befund": "Erstes Reich um Worms (413–436/437), zweites Reich ab 443 um Genf, Lyon und Vienne. Stimmt überein."
+    }
+   ]
+  },
+  "sueben": {
+   "pruefungen": [
+    {
+     "von": 411,
+     "bis": 585,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 235",
+     "titel": "The Germanic successor-states to the Western Roman Empire",
+     "befund": "Suebenreich in Gallaecia mit Braga. Stimmt überein."
+    }
+   ]
+  },
+  "franken": {
+   "pruefungen": [
+    {
+     "von": 457,
+     "bis": 843,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 235",
+     "titel": "The Germanic successor-states to the Western Roman Empire",
+     "befund": "Reich von Soissons (465–486/87) und das Frankenreich der Merowinger ab 482. Die kleinen Teilreiche vor Chlodwig sind im Atlas nicht einzeln dargestellt."
+    }
+   ]
+  },
+  "alaman": {
+   "pruefungen": [
+    {
+     "von": 260,
+     "bis": 506,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 235",
+     "titel": "The Germanic successor-states to the Western Roman Empire",
+     "befund": "Die Alamannen erscheinen nur als Name im späteren fränkischen Gebiet zwischen Oberrhein und Donau, ohne eigene Fläche und ohne Jahresgrenzen; die Prüfung ist daher nur grob."
+    }
+   ]
+  },
+  "syagrius": {
+   "pruefungen": [
+    {
+     "von": 461,
+     "bis": 487,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 235",
+     "titel": "The Germanic successor-states to the Western Roman Empire",
+     "befund": "Römisches Königreich des Syagrius zwischen Somme und Loire (465–486/87)."
+    }
+   ]
+  },
+  "ostgot": {
+   "pruefungen": [
+    {
+     "von": 456,
+     "bis": 553,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 235",
+     "titel": "The Germanic successor-states to the Western Roman Empire",
+     "befund": "Ostgotenreich in Italien, Dalmatien und an der mittleren Donau (Sirmium), 493–555. Die Zeit als Föderaten in Pannonien (456–473) ist auf dieser Karte nicht dargestellt."
+    }
+   ]
+  }
+ }
+}
