@@ -73,15 +73,24 @@
      Bis dahin ist f.geometry null: Globus und Karte lassen solche Flächen aus und zeichnen nach dem Laden neu.
      Flächen aus Tafelbild-Daten bringen ihre Geometrie selbst mit. */
   var FLAECHEN_LADEN = {};   // Reich → Promise (läuft oder fertig)
-  /* Tafelbild: Die Flächen der beim Start eingeschalteten Reiche (reiche.aktiv, z. B. Rom und Han) laden gleich mit den
-     Kerndaten statt erst nach dem Aufbau. Nur bei wenigen Reichen; der freie Modus schaltet fast alle ein. */
+  /* Vorladen (alle Modi): Sobald eine Kerndatei (data/kern/*.json) da ist, laden die Flächen der Reiche, die beim Start
+     sichtbar sein werden, schon parallel zu den übrigen Daten statt erst nach dem Aufbau. Sichtbar heißt: eingeschaltet
+     (reiche.aktiv des Tafelbilds bzw. des freien Modus; ohne Liste die Hauptreiche) und mit Gebiet im Startjahr.
+     Andere Reiche laden wie bisher erst beim Einschalten. Ein Fehler hier ist harmlos: geometrieLaden versucht es dann. */
   var GEO_VORAB = {};
-  function geoVorab(tb) {
-    var aktiv = tb && tb.id && tb.reiche && tb.reiche.aktiv, liste = (window.CG_VERSION && CG_VERSION.dateien) || {};
-    if (!Array.isArray(aktiv) || aktiv.length > 6) return;
-    aktiv.forEach(function (r) {
-      if (!GEO_VORAB[r] && liste['data/geo/' + r + '.json']) { GEO_VORAB[r] = load('data/geo/' + r + '.json'); GEO_VORAB[r].catch(function () {}); }
-    });
+  function geoVorab(tb, d) {
+    try {
+      var jahr = tb && tb.start && tb.start.jahr, aktiv = tb && tb.reiche && tb.reiche.aktiv;
+      var liste = (window.CG_VERSION && CG_VERSION.dateien) || {};
+      if (typeof jahr !== 'number' || !d || !Array.isArray(d.regionen)) return d;
+      d.regionen.forEach(function (f) {
+        var p = f.properties || {}, r = p.reich;
+        if (f.geometry || !r || GEO_VORAB[r] || !liste['data/geo/' + r + '.json'] || !(p.von <= jahr && jahr < p.bis)) return;
+        var an = Array.isArray(aktiv) ? aktiv.indexOf(r) >= 0 : !!(d.meta && d.meta[r] && d.meta[r].haupt);
+        if (an) { GEO_VORAB[r] = load('data/geo/' + r + '.json'); GEO_VORAB[r].catch(function () {}); }
+      });
+    } catch (e) { console.warn(e); }
+    return d;
   }
   function ohneGeometrie(f) { return !f.geometry; }
   function geometrieLaden(r) {
@@ -5431,21 +5440,24 @@
     return LAND_FLAT_P[r] || (LAND_FLAT_P[r] = load(LAND_FLAT_DATEI[r]).then(function (x) { LAND_FLAT[r] = x; return x; },
       function (e) { console.warn(e); return null; }));
   }
-  nachDemStart(function () { landLaden(); landFlachLaden('rom'); landFlachLaden('han'); });
-  (window.CG && CG.bereit ? CG.bereit : Promise.resolve(null)).then(function (tb) { geoVorab(tb); return Promise.all([daten('reiche', 'data/kern/reiche.json'), null, null, null, daten('handel', 'data/handel.json'), daten('zhenghe', 'data/zhenghe.json'),
+  nachDemStart(function () {   // genaue Küsten nur für eingeschaltete Hauptreiche; sonst lädt drawMap sie bei Bedarf
+    landLaden(); ['rom', 'han'].forEach(function (r) { if (state.on[r]) landFlachLaden(r); });
+  });
+  (window.CG && CG.bereit ? CG.bereit : Promise.resolve(null)).then(function (tb) { var vorab = function (d) { return geoVorab(tb, d); };
+    return Promise.all([daten('reiche', 'data/kern/reiche.json').then(vorab), null, null, null, daten('handel', 'data/handel.json'), daten('zhenghe', 'data/zhenghe.json'),
     daten('texte', 'data/texte.json'), daten('literatur', 'data/literatur.json'),
     null,   // Römerstraßen, ORBIS, Han-Seidenstraße, Limes: bei Bedarf (siehe NACHLADEN)
     null,
-    daten('fruehe_reiche', 'data/kern/fruehe_reiche.json').catch(function (e) { console.warn(e); return null; }),
+    daten('fruehe_reiche', 'data/kern/fruehe_reiche.json').then(vorab).catch(function (e) { console.warn(e); return null; }),
     null,
     null,
     daten('netze', 'data/netze/index.json').catch(function (e) { console.warn(e); return null; }),
     // Vignetten: fehlt die Datei, bleibt die Rolle mit leeren Platzhaltern nutzbar. ?vignetten=demo zeigt alle Bausteine.
     daten('vignetten', /[?&]vignetten=demo\b/.test(location.search) ? 'data/vignetten_demo.json' : 'data/vignetten.json').catch(function (e) { console.warn(e); return {}; }),
     daten('themen', 'data/ebenen/index.json').catch(function (e) { console.warn(e); return null; }),
-    daten('mittelalter_reiche', 'data/kern/mittelalter_reiche.json').catch(function (e) { console.warn(e); return null; }),
-    daten('kolonialreiche', 'data/kern/kolonialreiche.json').catch(function (e) { console.warn(e); return null; }),
-    daten('neuzeit_reiche', 'data/kern/neuzeit_reiche.json').catch(function (e) { console.warn(e); return null; }),
+    daten('mittelalter_reiche', 'data/kern/mittelalter_reiche.json').then(vorab).catch(function (e) { console.warn(e); return null; }),
+    daten('kolonialreiche', 'data/kern/kolonialreiche.json').then(vorab).catch(function (e) { console.warn(e); return null; }),
+    daten('neuzeit_reiche', 'data/kern/neuzeit_reiche.json').then(vorab).catch(function (e) { console.warn(e); return null; }),
     daten('buende', 'data/buende.json').catch(function (e) { console.warn(e); return null; }),
     window.CGSprache ? CGSprache.laden().then(function () { return vigUebersetzung(CGSprache.aktuell()); }) : null]); }).then(function (res) {
     DATA = res[0]; HANDEL = res[4]; ZHD = res[5];
