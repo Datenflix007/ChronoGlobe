@@ -41,6 +41,8 @@ Ein Tafelbild ist ein Ordner `tafelbilder/<id>/`. Er legt fest, was vom Kern (Gl
 | `hauptreiche` | nein | `["rom", "han"]`: Rom und Han als hervorgehobene Hauptreiche (eigene Schalter oben im Menü, breite Spuren in der Zeitleiste, große Infokarten, Linien vom Menü zum Reich beim Start). Fehlt das Feld, sind beide gewöhnliche Reiche wie alle anderen (so auch im freien Modus). Gesetzt in „Rom – Zentrum der Welt?“ und „Aufbruch aus Europa?“. |
 | `netze_verfuegbar` | nein | Liste von Netz-ids (`data/netze/index.json`), z. B. `["kabel"]`: Nur diese Netze stehen im Menü „Handels- und Verkehrsnetze“. Dafür muss `ebenen.verfuegbar` `"netze"` enthalten. |
 | `schueler_ui` | nein | Voreinstellung „Schüleransicht anpassen“ für Live-Sessions, z. B. `{ "ebenen": true, "infokarten": false }`. Schlüssel: `reiche`, `ebenen`, `suche` (Standard `false`), `spuren`, `infokarten` (Standard `true`); siehe `docs/ARCHITEKTUR.md` |
+| `infokarten` | nein | `true` zeigt rechts das Infoband mit den Infokarten der Reiche. Standard in Tafelbildern: aus (nur im freien Modus sichtbar), damit der Globus im Mittelpunkt steht. |
+| `uebersetzung` | nein | Wörterbuch für Texte dieses Tafelbilds, z. B. `{ "en": "sprache.en.json", "fr": "sprache.fr.json", "fa": "sprache.fa.json" }`; siehe `docs/SPRACHEN.md` |
 | `daten` | nein | Daten-Overlays, siehe unten |
 
 **Ebenen**

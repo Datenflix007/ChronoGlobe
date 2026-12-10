@@ -8,7 +8,7 @@
 <title>ChronoGlobe</title>
 <meta name="description" content="Interaktiver Globus mit Zeitleiste: Römisches Reich und Han-Reich im Vergleich (Entwurf).">
 <link rel="icon" href="img/icons/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/style.css?v=faa90ee2f1">
+<link rel="stylesheet" href="css/style.css?v=6516ae4ddc">
 <!-- Früh anfordern: Startdaten und Vorschau-Textur laden parallel zu den Bibliotheken (gleiche Adressen wie
      cgUrl in js/app.js; die ?v=-Angaben setzt tools/version_setzen.py). Die Skripte laufen mit defer in derselben
      Reihenfolge wie bisher, nach dem Aufbau der Seite. -->
@@ -26,23 +26,23 @@
 <link rel="preload" href="data/kern/mittelalter_reiche.json?v=a03273d0c2" as="fetch" crossorigin>
 <link rel="preload" href="data/land.json?v=8af6f461cc" as="fetch" crossorigin>
 <link rel="preload" href="img/earth-blue-marble-2k.webp" as="image" type="image/webp" crossorigin>
-<script defer src="js/version.js?v=f8f9cd7263"></script>
+<script defer src="js/version.js?v=9a07df4c0f"></script>
 <script defer src="js/offline.js?v=dcd0fc8076"></script>
 <script defer src="vendor/globe.gl.min.js?v=c245d2f7cd"></script>
 <script defer src="vendor/d3.min.js?v=7d28c4f53c"></script>
 <script defer src="js/texte.js?v=d3d2097e04"></script>
-<script defer src="js/sprache.js?v=b136ea9a40"></script>
+<script defer src="js/sprache.js?v=ce3fd802b7"></script>
 <script defer src="js/vignetten.js?v=2cfaec0c9b"></script>
 <script defer src="js/strassenzeit.js?v=48765db05f"></script>
 <script defer src="js/netze.js?v=7201f82c00"></script>
 <script defer src="js/synctakt.js?v=4d85700f0b"></script>
-<script defer src="js/session.js?v=0d938c848e"></script>
-<script defer src="js/praesentation.js?v=ccc6ea481b"></script>
+<script defer src="js/session.js?v=b469ca9f5e"></script>
+<script defer src="js/praesentation.js?v=4e18d08bfe"></script>
 <script defer src="js/tafelbild.js?v=bb5e65b2ca"></script>
 <script defer src="js/themen.js?v=2b9969dcc6"></script>
 <script defer src="js/suche.js?v=6a8d482b44"></script>
 <script defer src="js/markdown.js?v=83d7c9416c"></script>
-<script defer src="js/app.js?v=131ee24777"></script>
+<script defer src="js/app.js?v=93f8550288"></script>
 </head>
 <body>
 <div id="globe" aria-label="Drehbarer Globus"></div>
@@ -50,15 +50,10 @@
 
 <header class="top">
   
-  <h1 style="display: flex; align-items: center; gap: 10px; margin: 0;">
-    <!-- <img
-        src="img/icons/favicon.png"
-        alt="Logo"
-        style="width: 36px; height: 36px; object-fit: contain; flex-shrink: 0;"
-    > -->
+  <h1 class="kopf">
     <a href="index.html" id="h1kopf" class="h1home" title="Zur Startseite von ChronoGlobe">ChronoGlobe</a>
     <span id="h1sub"></span>
-</h1>
+  </h1>
   <div class="suche" id="suche" role="search" hidden>
     <input id="sucheFeld" type="search" placeholder="Suchen …" data-i18n-ph="ui.suchen" autocomplete="off" spellcheck="false"
       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sucheListe"
@@ -69,8 +64,8 @@
   </div>
   <div class="top-btns">
     <span id="sprachOrt" class="sprach-ort"></span>
-    <button id="btnInfo" class="ghost" title="Bedienung, Hinweise zu Daten und Lizenzen" data-i18n="ui.ersteSchritte" data-i18n-title="ui.ersteSchritteT">Erste Schritte</button>
-    <button id="btnLehrer" class="ghost" title="Unterrichtsreihe, Ziele, Sachanalyse, Didaktik und Verlaufsplan" data-i18n="ui.lehrerhinweise" data-i18n-title="ui.lehrerhinweiseT">Lehrerhinweise</button>
+    <button id="btnInfo" class="ghost mit-ico" title="Bedienung, Hinweise zu Daten und Lizenzen" data-i18n-title="ui.ersteSchritteT"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".6" class="voll"/></svg><span class="lbl" data-i18n="ui.ersteSchritte">Erste Schritte</span></button>
+    <button id="btnLehrer" class="ghost mit-ico" title="Unterrichtsreihe, Ziele, Sachanalyse, Didaktik und Verlaufsplan" data-i18n-title="ui.lehrerhinweiseT"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg><span class="lbl" data-i18n="ui.lehrerhinweise">Lehrerhinweise</span></button>
   </div>
 </header>
 
@@ -313,7 +308,7 @@
           <div class="legend" id="legend"></div>
           <div class="credit" data-i18n="ui.kartenHinweis">Schematische Darstellung (Entwurf), Grenzen ungefähr</div>
         </div>
-        <div class="roll-view vg" id="vigView" data-view="vig"></div>
+        <div class="roll-view vg" id="vigView" data-view="vig" data-i18n-aus></div>
         <div class="roll-bar">
           <div class="roll-tabs" role="tablist" aria-label="Inhalt der Schriftrolle">
             <button id="tabVig" role="tab" aria-selected="true" aria-controls="vigView">Vignetten</button>
@@ -392,10 +387,10 @@
       <h2 id="lmt">Lehrerhinweise</h2>
       <button id="lmodalClose" class="small">Schließen</button>
     </div>
-    <p class="lentwurf">Inhalte aus <code id="lquelle">lehrerhinweise/*.md</code> in diesem Repository.</p>
-    <div class="ltabs" role="tablist" aria-label="Lehrerhinweise" id="ltabs"></div>
+    <p class="lentwurf" data-i18n-aus>Inhalte aus <code id="lquelle">lehrerhinweise/*.md</code> in diesem Repository.</p>
+    <div class="ltabs" role="tablist" aria-label="Lehrerhinweise" id="ltabs" data-i18n-aus></div>
 
-    <div id="lpanels"></div>
+    <div id="lpanels" data-i18n-aus></div>
   </div>
 </div>
 

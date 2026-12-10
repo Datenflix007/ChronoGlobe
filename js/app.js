@@ -457,7 +457,7 @@
       .polygonCapCurvatureResolution(1)   // fein unterteilt, damit die flach liegenden Flächen nicht in die Kugel einsinken
       .polygonsTransitionDuration(900)
       .polygonLabel(polyLabel)
-      .labelLat('lat').labelLng('lng').labelText(function (d) { return d.kind === 'handel' ? d.name.replace(/Ó/g, 'O') : d.name; })
+      .labelLat('lat').labelLng('lng').labelText(function (d) { var n = labelSprache(d.name); return d.kind === 'handel' ? n.replace(/Ó/g, 'O') : n; })
       .labelAltitude(0.0014).labelResolution(2)
       .labelColor(labelColor)
       .labelSize(labelSize).labelDotRadius(labelDot)
@@ -1008,12 +1008,18 @@
     Vignetten.render($('#vigView'), daten, ctx);
   }
   function tx(k, de) { return window.CGSprache ? CGSprache.t(k, de) : de; }
+  /* Beschriftungen auf dem Globus (WebGL-Schrift kennt nur einfache lateinische Zeichen): Übersetzung nur, wenn darstellbar */
+  function labelSprache(n) {
+    if (!window.CGSprache || CGSprache.aktuell() === 'de' || !n) return n;
+    var u = CGSprache.ue(n); return /^[\x20-\x7e]*$/.test(u) ? u : n;
+  }
   /* Sprachwechsel: Beschriftungen und offene Schriftrolle neu zeichnen. Eigene Wahl geht als Zustand an die Session. */
   function spracheGewechselt(sp, quelle) {
     if ($('#nbTitel')) $('#nbTitel').textContent = HAUPT_MARKIERT ? tx('ui.nachbarreiche', 'Nachbarreiche') : tx('ui.reicheKulturen', 'Reiche und Kulturen');
     vigUebersetzung(sp).then(function () {
       if (mapOpen && FENSTER.rolle && CGSprache.aktuell() === sp) { var y = $('#vigView').scrollTop; renderVignetten(FENSTER.rolle.reich); $('#vigView').scrollTop = y; }
     });
+    if (globe) refreshLabels();
     if (quelle === 'nutzer') zustandGemeldet('lokal');
   }
   function openMap(r, view) {
@@ -5181,6 +5187,10 @@
     if (Array.isArray(ev) && ev.indexOf('handel') < 0) $('#handelSec').hidden = true;
     if (Array.isArray(rv) && !DATA.reihen.some(function (r) { return rv.indexOf(r) >= 0; })) $('.ps-reiche').hidden = true;
     if (Array.isArray(tb.netze_verfuegbar) && $('#netzBox')) $('#netzBox').open = true;   // eigene Netz-Auswahl: Menü gleich offen
+    // Infokarten rechts gibt es nur beim freien Erkunden; ein Tafelbild kann sie mit "infokarten": true zurückholen
+    var mitInfoband = !tb.id || tb.infokarten === true;
+    $('#side').hidden = !mitInfoband;
+    document.documentElement.classList.toggle('ohne-infoband', !mitInfoband);
     // Fokuspunkte → Knöpfe im Menü
     var box = $('#fokusBtns'); box.innerHTML = '';
     (tb.fokuspunkte || []).forEach(function (f) {

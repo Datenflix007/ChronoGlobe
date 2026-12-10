@@ -452,6 +452,7 @@
     var us = el('summary'); us.appendChild(el('span', 'cg-h3', 'Schüleransicht anpassen')); ui.appendChild(us);
     ui.appendChild(el('p', 'hint', 'Was die Schüler:innen auf ihren Geräten sehen. Freigeschaltete Filter wirken nur auf dem eigenen Gerät; deine Filter gelten weiter für alle.'));
     Object.keys(UI_TXT).forEach(function (k) {
+      if (k === 'infokarten' && document.documentElement.classList.contains('ohne-infoband')) return;   // Tafelbild ohne Infoband
       var l = el('label', 'cg-check'), c = el('input'); c.type = 'checkbox'; c.checked = !!L.ui[k]; c.dataset.ui = k;
       c.addEventListener('change', function () { L.ui[k] = c.checked; S.rechteSenden(true); });
       l.appendChild(c); l.appendChild(document.createTextNode(' ' + UI_TXT[k])); ui.appendChild(l);

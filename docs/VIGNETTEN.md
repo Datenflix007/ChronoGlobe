@@ -117,6 +117,8 @@ Neben den Reichen kennt `js/app.js` Schriftrollen, die zu keinem Reich gehören 
 
 ## Sprachen
 
+Alle übrigen Texte (Menü, Zeitleiste, Reiche, Ereignisse, Infofenster) übersetzt das Wörterbuch, siehe `docs/SPRACHEN.md`.
+
 Die Bedienung der Schriftrollen (Knöpfe, Anweisungen, Rückmeldungen) steht in `data/sprache.json` (Englisch,
 Französisch, Farsi; Deutsch im Code, `js/sprache.js`). Inhalte übersetzt man je Tafelbild als ganze Rolle:
 

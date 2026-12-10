@@ -65,6 +65,29 @@ with sync_playwright() as p:
     check('Ohne Übersetzung: deutsche Fassung mit Hinweis', warte(A, "!!document.querySelector('#vigView .vg-sprhinweis')"))
     A.select_option('#sprachOrt select', 'de'); A.close()
 
+    # --- Wörterbuch (data/sprache/<sp>.json, tafelbilder/<id>/sprache.<sp>.json): Inhalte, nicht nur Bedienung ---
+    for sp in ('en', 'fr', 'fa'):
+        wb = json.load(open(os.path.join(ROOT, 'data', 'sprache', sp + '.json'), encoding='utf-8'))
+        check('Wörterbuch %s: Muster und Texte' % sp, isinstance(wb.get('muster'), dict) and len(wb.get('texte', {})) > 500)
+    W = neu(); W.goto(URL + 'app.html?tafelbild=rom-zentrum-der-welt&sprache=fr'); warte(W, 'window.ChronoGlobe && window.CGSprache', 15000); W.wait_for_timeout(1500)
+    check('fr: Titel des Tafelbilds übersetzt', W.inner_text('#h1sub') == 'Rome – le centre du monde ?', W.inner_text('#h1sub'))
+    check('fr: Reichsnamen im Menü übersetzt', 'Empire romain' in W.inner_text('#tglRom'), W.inner_text('#tglRom'))
+    check('fr: Jahreszahl übersetzt', 'apr. J.-C.' in W.inner_text('#yearOut'), W.inner_text('#yearOut'))
+    W.evaluate("ChronoGlobe.setState({ jahr: 300 })"); W.wait_for_timeout(500)
+    check('fr: Jahreszahl folgt der Zeitleiste', W.inner_text('#yearOut').replace('\u00a0', ' ') == '300 apr. J.-C.', W.inner_text('#yearOut'))
+    check('fr: Hilfe übersetzt', 'Déplacer le globe' in W.inner_text('#modal'))
+    check('fr: Lehrerhinweise bleiben deutsch (ausgenommen)', W.evaluate("!!document.querySelector('#lpanels[data-i18n-aus]')"))
+    check('Tafelbild: keine Infokarten rechts', not W.is_visible('#side'))
+    check('fr: nichts fehlt in der Startansicht', W.evaluate('CGSprache.fehlend().length') == 0, W.evaluate('CGSprache.fehlend().slice(0, 5)'))
+    W.select_option('#sprachOrt select', 'fa'); W.wait_for_timeout(600)
+    check('fa: persische Ziffern in der Jahreszahl', '۳۰۰' in W.inner_text('#yearOut'), W.inner_text('#yearOut'))
+    W.select_option('#sprachOrt select', 'de'); W.wait_for_timeout(600)
+    check('Zurück zu Deutsch: Originaltexte', W.inner_text('#tglRom').strip() == 'Römisches Reich' and W.inner_text('#yearOut') == '300 n. Chr.', W.inner_text('#yearOut'))
+    W.close()
+    F = neu(); F.goto(URL + 'app.html?modus=frei'); warte(F, 'window.ChronoGlobe', 15000); F.wait_for_timeout(1200)
+    check('Freier Modus: Infokarten rechts sichtbar', F.is_visible('#side'))
+    F.close()
+
     # --- Live-Session (lokal) ---
     L = neu(); L.goto(URL + 'index.html?sync=lokal'); L.wait_for_timeout(800)
     L.click('#btnStarten'); warte(L, "document.querySelector('#nsCode').textContent.length >= 4")

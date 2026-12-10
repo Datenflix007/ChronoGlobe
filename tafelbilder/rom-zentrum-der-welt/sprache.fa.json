@@ -1,0 +1,11 @@
+{
+ "_hinweis": "Übersetzung (Farsi) der Texte dieses Tafelbilds (Titel, Fokuspunkte …); ergänzt data/sprache/fa.json und geht vor.",
+ "sprache": "fa",
+ "texte": {
+  "Rom - Das Zentrum der Welt?": "رم – مرکز جهان؟",
+  "Rom – Zentrum der Welt?": "رم – مرکز جهان؟",
+  "China/Han": "چین/هان",
+  "→ Rom": "← رم",
+  "→ China": "← چین"
+ }
+}

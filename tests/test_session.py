@@ -39,6 +39,12 @@ with sync_playwright() as p:
     try: b = p.chromium.launch(channel='msedge', headless=True, args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
     except Exception: b = p.chromium.launch(headless=True, args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
     ctx = b.new_context(viewport={'width': 1400, 'height': 900}, bypass_csp=True); ctx.route(URL + '**', serve)
+    # Infokarten rechts gibt es in Tafelbildern nur mit "infokarten": true; die Schritte unten brauchen sie
+    def mit_infoband(route):
+        u = urllib.parse.urlparse(route.request.url); fp = os.path.join(ROOT, urllib.parse.unquote(u.path.lstrip('/')))
+        d = json.load(open(fp, encoding='utf-8')); d['infokarten'] = True
+        route.fulfill(status=200, content_type='application/json', body=json.dumps(d))
+    ctx.route('**/tafelbilder/*/tafelbild.json*', mit_infoband)
     errs = []
     def neu():
         pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('dialog', lambda d: d.accept()); return pg
@@ -247,7 +253,7 @@ with sync_playwright() as p:
     ctx2 = b.new_context(viewport={'width': 1400, 'height': 900}, bypass_csp=True); ctx2.route(URL + '**', serve)
     def mit_ui(route):
         u = urllib.parse.urlparse(route.request.url); fp = os.path.join(ROOT, urllib.parse.unquote(u.path.lstrip('/')))
-        d = json.load(open(fp, encoding='utf-8')); d['schueler_ui'] = {'ebenen': True, 'infokarten': False}
+        d = json.load(open(fp, encoding='utf-8')); d['schueler_ui'] = {'ebenen': True, 'infokarten': False}; d['infokarten'] = True
         route.fulfill(status=200, content_type='application/json', body=json.dumps(d))
     ctx2.route('**/tafelbilder/*/tafelbild.json*', mit_ui)
     L2 = ctx2.new_page(); L2.on('pageerror', lambda e: errs.append(str(e))); L2.goto(URL + 'index.html?sync=lokal'); L2.wait_for_timeout(800)
@@ -258,6 +264,14 @@ with sync_playwright() as p:
     check('Voreinstellung aus tafelbild.json: Lehrermenü übernimmt sie', T2.is_checked('#cgUi input[data-ui="ebenen"]') and not T2.is_checked('#cgUi input[data-ui="infokarten"]'))
     check('Voreinstellung aus tafelbild.json: Schülergerät zeigt Ebenen, keine Infokarten',
           warte(S2, "document.documentElement.classList.contains('cg-ui-ebenen') && document.documentElement.classList.contains('cg-ui-ohne-infokarten')", 6000))
+
+    # --- Tafelbild ohne Infoband (Standard): kein Schalter „Infokarten“ in „Schüleransicht anpassen“ ---
+    ctx3 = b.new_context(viewport={'width': 1400, 'height': 900}, bypass_csp=True); ctx3.route(URL + '**', serve)
+    L3 = ctx3.new_page(); L3.on('pageerror', lambda e: errs.append(str(e))); L3.goto(URL + 'index.html?sync=lokal'); L3.wait_for_timeout(800)
+    L3.click('#btnStarten'); warte(L3, "document.querySelector('#nsCode').textContent.length >= 4")
+    T3 = ctx3.new_page(); T3.goto(L3.get_attribute('#nsOeffnen', 'href')); warte(T3, 'window.ChronoGlobe', 15000); T3.wait_for_timeout(1200)
+    check('Tafelbild ohne Infoband: kein Infoband, vier Schalter für die Schüleransicht',
+          not T3.is_visible('#side') and T3.locator('#cgUi input[data-ui]').count() == 4 and T3.locator('#cgUi input[data-ui="infokarten"]').count() == 0)
 
     check('keine Skriptfehler', not errs, '; '.join(errs[:3]))
     b.close()

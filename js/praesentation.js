@@ -32,7 +32,8 @@
     var kanal = null; try { kanal = sessionStorage.getItem('cg.praesKanal'); } catch (e) {}
     if (!kanal) { kanal = zufall(); try { sessionStorage.setItem('cg.praesKanal', kanal); } catch (e) {} }
     var bc = new BroadcastChannel('cg.praes.' + kanal), letzt = '', zuletztDa = 0, timer = null;
-    var b = el('button', 'ghost', 'Präsentation'); b.id = 'btnPraes'; b.type = 'button';
+    var b = el('button', 'ghost mit-ico'); b.id = 'btnPraes'; b.type = 'button';
+    b.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span class="lbl">Präsentation</span>';
     b.title = 'Zweites Fenster ohne Menü öffnen, z. B. für den Fernseher oder das Smartboard (Bildschirm erweitern, Fenster hinüberziehen)';
     box.insertBefore(b, box.firstChild);
     function zustand() {

@@ -125,6 +125,20 @@ for tid in ids:
             for x, w in su.items():
                 if x not in ('reiche', 'ebenen', 'suche', 'spuren', 'infokarten'): F(tid, 'schueler_ui: unbekannter Schlüssel „%s“ (reiche, ebenen, suche, spuren, infokarten)' % x)
                 elif not isinstance(w, bool): F(tid, 'schueler_ui.%s muss true/false sein' % x)
+    ik = t.get('infokarten')   # Infoband rechts: im Tafelbild standardmäßig aus, true holt es zurück
+    if ik is not None and not isinstance(ik, bool): F(tid, 'infokarten muss true/false sein')
+    ub = t.get('uebersetzung')   # Wörterbuch für Texte dieses Tafelbilds (js/sprache.js): {"en": "sprache.en.json", …}
+    if ub is not None:
+        if not isinstance(ub, dict): F(tid, 'uebersetzung: {sprache: datei}')
+        else:
+            for code, datei in ub.items():
+                if code not in ('en', 'fr', 'fa'): F(tid, 'uebersetzung: unbekannte Sprache „%s“ (erlaubt: en, fr, fa)' % code); continue
+                up = os.path.join(ordner, datei or '')
+                if not datei or not os.path.isfile(up): F(tid, 'Übersetzung fehlt: %s' % datei); continue
+                try:
+                    u = lade(up)
+                    if not isinstance(u.get('texte', {}), dict) or not isinstance(u.get('muster', {}), dict): F(tid, '%s: „texte“ und „muster“ müssen Objekte sein' % datei)
+                except Exception as ex: F(tid, 'Übersetzung %s ist kein gültiges JSON: %s' % (datei, ex))
     lh = t.get('lehrerhinweise')
     if lh is not None:
         if not isinstance(lh, dict) or not isinstance(lh.get('reiter'), list): F(tid, 'lehrerhinweise: {ordner, reiter: [...]}')

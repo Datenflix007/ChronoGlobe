@@ -150,5 +150,10 @@
         "fa": "vignetten.fa.json"
       }
     }
+  },
+  "uebersetzung": {
+    "en": "sprache.en.json",
+    "fr": "sprache.fr.json",
+    "fa": "sprache.fa.json"
   }
 }

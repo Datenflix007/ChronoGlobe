@@ -1,0 +1,11 @@
+{
+ "_hinweis": "Übersetzung (English) der Texte dieses Tafelbilds (Titel, Fokuspunkte …); ergänzt data/sprache/en.json und geht vor.",
+ "sprache": "en",
+ "texte": {
+  "Rom - Das Zentrum der Welt?": "Rome – the centre of the world?",
+  "Rom – Zentrum der Welt?": "Rome – centre of the world?",
+  "China/Han": "China/Han",
+  "→ Rom": "→ Rome",
+  "→ China": "→ China"
+ }
+}

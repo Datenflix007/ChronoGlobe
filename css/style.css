@@ -910,7 +910,7 @@ code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
 .cg-schueler .ps-ansicht,.cg-schueler #tglRot,.cg-schueler #tglStandort{display:none!important}
 .cg-schueler:not(.cg-ui-reiche) .ps-reiche,.cg-schueler:not(.cg-ui-ebenen) .ps-ebenen{display:none!important}
 .cg-schueler.cg-ui-ohne-spuren .lanes,.cg-schueler.cg-ui-ohne-spuren .lanes-toggle{display:none!important}
-.cg-schueler.cg-ui-ohne-infokarten #side{display:none!important}
+.cg-schueler.cg-ui-ohne-infokarten #side,.ohne-infoband #side{display:none!important}
 .cg-zeit-aus #year,.cg-zeit-aus #play,.cg-zeit-aus #yMinus,.cg-zeit-aus #yPlus,.cg-zeit-aus #lanes button,.cg-zeit-aus .epoch{pointer-events:none;opacity:.55}
 .cg-globus-aus #globe{cursor:default}
 .cg-badge{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font:600 13px var(--ui);box-shadow:0 4px 14px rgba(0,0,0,.4);max-width:calc(100vw - 24px)}
@@ -1290,3 +1290,106 @@ html.cg-sprache-aus .sprach-ort{display:none}
 /* Farsi: Schriftrolle von rechts nach links */
 #vigView[dir=rtl] .vg-anw,#vigView[dir=rtl] .vg-h{text-align:right}
 #vigView[dir=rtl] .vg-karte-rf{flex-direction:row-reverse}
+
+/* =====================================================================================================
+   Aufgeräumte Oberfläche (Dezember 2026): ruhigere Kopfzeile, Menü als Liste, weniger Rahmen.
+   Steht bewusst am Ende und überschreibt ältere Regeln; Sessions (cg-lehrkraft, cg-schueler) und das
+   Präsentationsfenster (cg-praes) behalten ihre eigenen Anpassungen weiter unten in der Kaskade.
+   ===================================================================================================== */
+:root{--panel:rgba(13,22,34,.86);--line:rgba(255,255,255,.11);--flaeche:rgba(255,255,255,.055);--flaeche2:rgba(255,255,255,.1)}
+
+/* Kopfzeile: oben klein, wo man ist; darunter der Titel. Rechts eine Werkzeugleiste in einer Höhe. */
+.top{gap:14px;padding:12px 16px}
+.top h1.kopf{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;flex:0 1 auto;line-height:1.15}
+.top h1.kopf .h1home{font-size:11px;font-weight:650;letter-spacing:1.1px;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.top h1.kopf #h1sub{display:block;margin:0;font-size:19px;font-weight:650;color:var(--txt);letter-spacing:.1px;max-width:min(46vw,560px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1.kopf #h1sub:empty{display:none}
+.top h1.kopf:has(#h1sub:empty) .h1home{font-size:19px;letter-spacing:.1px;text-transform:none;color:var(--txt)}
+.top-btns{gap:6px;flex:none;align-items:center}
+.top-btns .ghost,.top-btns .cg-sprachwahl{height:36px;display:inline-flex;align-items:center;gap:7px;margin:0;padding:0 12px;border-radius:10px;
+  background:var(--panel);border:1px solid var(--line);font:550 13.5px var(--ui);color:var(--txt);white-space:nowrap;backdrop-filter:blur(6px)}
+.top-btns .ghost:hover,.top-btns .cg-sprachwahl:hover{background:rgba(30,45,64,.95);border-color:rgba(255,255,255,.24)}
+.ico{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.ico .voll{fill:currentColor;stroke:none}
+.top-btns .cg-sprachwahl{appearance:none;-webkit-appearance:none;padding:0 12px 0 32px;
+  background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef3f8' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18'/%3E%3C/svg%3E") no-repeat 10px center/16px}
+.top-btns .cg-sprachwahl option{font-weight:500}
+.suche input{height:36px;padding-top:0;padding-bottom:0;border-radius:10px;background:var(--panel)}
+#btnPraes.on{border-color:#e0b04a;color:#ffd98a}
+/* weniger Platz: zuerst die Beschriftungen der Werkzeuge, dann die Suche kürzen */
+@media (max-width:1320px){.top-btns .mit-ico .lbl{display:none}.top-btns .mit-ico{padding:0 10px}}
+@media (max-width:760px){
+  .top{gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) 8px calc(10px + env(safe-area-inset-left,0px))}
+  .top h1.kopf .h1home{display:none}
+  .top h1.kopf #h1sub{font-size:15.5px;max-width:42vw}
+  .top h1.kopf:has(#h1sub:empty) .h1home{display:inline}
+  .suche{flex:1 1 90px;min-width:70px}
+  .top-btns .ghost,.top-btns .cg-sprachwahl{height:34px}
+  .top-btns .cg-sprachwahl{width:34px;padding:0;color:transparent;background-position:center}
+  .top-btns .cg-sprachwahl option{color:#111}
+}
+
+/* Menü: gleichmäßige Abstände, Abschnitte durch feine Linien getrennt */
+.panel{width:284px;padding:12px 12px 10px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.panel-head{margin:-2px -2px 8px 2px}
+.panel-head span{font-size:14px}
+.ptoggle{width:30px;height:30px;border-radius:8px;background:var(--flaeche)}
+.panel section{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.panel section:first-of-type{border-top:0;padding-top:2px}
+.panel h2{font-size:11px;letter-spacing:1.1px;margin:0 0 8px}
+.seg{border-radius:10px;background:var(--flaeche);border-color:transparent;padding:3px;gap:3px}
+.seg button{padding:7px 8px;font-size:14px;border-radius:8px}
+.seg button.on{box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.small{padding:7px 8px;font-size:13px;border-radius:9px;background:var(--flaeche);border-color:transparent}
+.small:hover{background:var(--flaeche2)}
+.row{gap:6px;margin-top:8px}
+.hint{font-size:12.5px;line-height:1.45}
+.panel .hint{margin:6px 0 2px}
+
+/* Ebenen und Handel als ruhige Liste mit Kästchen statt Kachelraster */
+.ebenen-grid,.hsub-grid{display:flex;flex-direction:column;gap:1px}
+.ebenen-grid .chip.plain,.hsub-grid .chip.plain,.wb-chips .chip,.ps-ebenen>.chip.plain,.ehem-knopf{
+  margin:0;width:100%;min-height:34px;padding:6px 8px;gap:10px;border:0;border-radius:8px;background:transparent;font-size:13.5px;line-height:1.25;white-space:normal}
+.ebenen-grid .chip.plain:hover,.hsub-grid .chip.plain:hover,.wb-chips .chip:hover,.ps-ebenen>.chip.plain:hover,.ehem-knopf:hover{background:var(--flaeche)}
+.ebenen-grid .chip.plain.on,.hsub-grid .chip.plain.on,.wb-chips .chip.on,.ps-ebenen>.chip.plain.on,.ehem-knopf.on{background:transparent;border:0}
+.chip.plain::before{width:15px;height:15px;border-radius:4px;border-width:1.8px}
+.chip.plain:disabled{opacity:.45}
+.wb-sec{border-top:0;margin:4px 0 0;padding:6px 0 0;gap:2px}
+.wb-kopf{margin:4px 8px 2px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.wb-chips{flex-direction:column;gap:1px}
+.ps-ebenen>.chip.plain{font-weight:600}
+.hsub{padding-left:6px;margin-top:2px;border-left:2px solid var(--line);margin-left:9px}
+.limes-leg{margin:2px 0 6px 32px}
+
+/* Reiche: kompakte Marken */
+.reich-paar{gap:6px}
+.reich-paar .chip{border-radius:10px}
+.nb-grid{gap:5px}
+.chip.nb{padding:6px 8px;border-radius:8px;font-size:12.5px;border-color:transparent;background:var(--flaeche)}
+.chip.nb.on{border-color:transparent;box-shadow:inset 0 0 0 1px var(--c)}
+.aufklapp>summary{padding:6px 2px;border-radius:8px}
+.aufklapp>summary:hover{background:var(--flaeche)}
+.tipp{margin-top:10px!important;padding:10px 2px 0;border-top:1px solid var(--line)}
+
+/* Hinweis auf den Urheber: einmal unten im Menü statt als schwebende Plakette über der Zeitleiste */
+.tl-credit{display:none}
+.credit-m{display:block;margin:12px 2px 2px;font-size:12px;color:var(--mut);text-decoration:none}
+.credit-m b{color:var(--txt);font-weight:600}
+.credit-m:hover{color:var(--txt)}
+
+/* Infoband (nur freier Modus) und Zeitleiste im gleichen ruhigen Stil */
+.side{border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.timeline{border-radius:14px}
+
+/* Live-Session (Lehrkraft): Statusanzeige nicht unter dem Leuchtstift, sondern über der Zeitleiste */
+.cg-lehrkraft .cg-badge{top:auto;bottom:calc(var(--tlh,140px) + 22px)}
+@media (max-width:560px){
+  #suche,#btnPraes{display:none!important}   /* Telefon: kein zweiter Bildschirm, Suche über das Menü nicht nötig */
+  .top h1.kopf{flex:1 1 auto}
+  .top h1.kopf #h1sub{max-width:none}
+}
+/* Leuchtstift-Leiste unter der Kopfzeile, damit sie Suche und Werkzeuge nicht verdeckt */
+.stift-leiste{top:60px}
+/* Lehrermenü der Live-Session behält seinen eigenen Rahmen und Innenabstand */
+.panel section.cg-lehrer{padding:12px;margin:0 0 12px;border:1px solid rgba(92,194,255,.35);border-radius:12px}
+.panel section.cg-lehrer + section{border-top:0}
