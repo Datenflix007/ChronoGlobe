@@ -73,11 +73,21 @@
      Bis dahin ist f.geometry null: Globus und Karte lassen solche Flächen aus und zeichnen nach dem Laden neu.
      Flächen aus Tafelbild-Daten bringen ihre Geometrie selbst mit. */
   var FLAECHEN_LADEN = {};   // Reich → Promise (läuft oder fertig)
+  /* Tafelbild: Die Flächen der beim Start eingeschalteten Reiche (reiche.aktiv, z. B. Rom und Han) laden gleich mit den
+     Kerndaten statt erst nach dem Aufbau. Nur bei wenigen Reichen; der freie Modus schaltet fast alle ein. */
+  var GEO_VORAB = {};
+  function geoVorab(tb) {
+    var aktiv = tb && tb.id && tb.reiche && tb.reiche.aktiv, liste = (window.CG_VERSION && CG_VERSION.dateien) || {};
+    if (!Array.isArray(aktiv) || aktiv.length > 6) return;
+    aktiv.forEach(function (r) {
+      if (!GEO_VORAB[r] && liste['data/geo/' + r + '.json']) { GEO_VORAB[r] = load('data/geo/' + r + '.json'); GEO_VORAB[r].catch(function () {}); }
+    });
+  }
   function ohneGeometrie(f) { return !f.geometry; }
   function geometrieLaden(r) {
     if (FLAECHEN_LADEN[r]) return FLAECHEN_LADEN[r];
     if (!DATA.regionen.some(function (f) { return f.properties.reich === r && ohneGeometrie(f); })) return (FLAECHEN_LADEN[r] = Promise.resolve());
-    FLAECHEN_LADEN[r] = load('data/geo/' + r + '.json').then(function (g) {
+    FLAECHEN_LADEN[r] = (GEO_VORAB[r] || load('data/geo/' + r + '.json')).then(function (g) {
       DATA.regionen.forEach(function (f) { if (f.properties.reich === r && ohneGeometrie(f) && g[f.properties.id]) f.geometry = g[f.properties.id]; });
     }, function (e) { console.warn(e); });   // fehlt die Datei: Reich ohne Flächen (kein erneuter Versuch, sonst Endlosschleife)
     return FLAECHEN_LADEN[r];
@@ -145,6 +155,26 @@
   function drehenAn() { return state.rotate && (!RUHIG.matches || DREHEN_GEWOLLT); }
   function flugDauer(ms) { return RUHIG.matches ? 0 : ms; }
 
+  /* ---------- Start: zuerst das, was man sieht ----------
+     Bis die Daten da sind und der Globus steht, lädt die App nur, was dafür nötig ist: Vorschau-Textur (2k), Kerndaten
+     und die Flächen der eingeschalteten Reiche des Tafelbilds (geoVorab). Große Texturen (8k, Relief, Sternenhimmel)
+     und die Küsten der flachen Karten kommen danach, sobald der Browser eine ruhige Lücke hat.
+     Grund (gemessen beim Tafelbild „Rom – Zentrum der Welt?“): Die großen Bilder belegten beim Start ~2,9 MB
+     Bandbreite neben den Daten, und ihr Hochladen auf die Grafikkarte blockierte den Hauptthread für Sekunden,
+     während die Daten schon da waren. */
+  var START = { laeuft: true, danach: [] };
+  function nachDemStart(fn) { if (START.laeuft) START.danach.push(fn); else fn(); }
+  function startFertig() {
+    if (!START.laeuft) return;
+    START.laeuft = false;
+    if (globe) texturenSetzen();   // startet jetzt 8k, Relief und Sternenhimmel
+    START.danach.splice(0).forEach(function (fn) { try { fn(); } catch (e) { console.warn(e); } });
+  }
+  function startBeenden() {   // nach dem Aufbau: auf eine ruhige Lücke warten, höchstens 2 s
+    var weiter = function () { setTimeout(startFertig, 0); };
+    if (window.requestIdleCallback) requestIdleCallback(weiter, { timeout: 2000 }); else setTimeout(weiter, 1200);
+  }
+
   /* ---------- Globus ---------- */
   /* Grundtexturen liegen als WebP in img/ (deutlich kleiner). Browser ohne WebP (Safari < 14) bekommen die
      ursprünglichen JPG/PNG aus img/fallback/ (nicht im Offline-Paket, siehe tools/version_setzen.py). */
@@ -163,34 +193,50 @@
   var TEX = { fertig: {}, laeuft: {} };
   function texturStufen(vorschau, ziel, ansicht) {
     if (TEX.fertig[ziel] || !vorschau || vorschau === ziel) return ziel;
+    if (START.laeuft) return vorschau;   // große Fassung erst nach dem Start (siehe START), dann ruft startFertig() erneut auf
     if (!TEX.laeuft[ziel]) {
       var bild = TEX.laeuft[ziel] = new Image();
       bild.crossOrigin = 'anonymous';
       bild.onload = function () {
         TEX.fertig[ziel] = true;
         if (globe && state.mode === ansicht && globe.globeImageUrl() === vorschau) { globe.globeImageUrl(ziel); scharfStellen(ziel); }
+        if (globe) texturenSetzen();   // nächste Stufe (4k → 8k), falls die Kamera inzwischen nah ist
       };
       bild.onerror = function () { TEX.fertig[ziel] = true; };   // dann eben direkt (three.js meldet den Fehler)
       bild.src = ziel;
     }
     return vorschau;
   }
-  function schemTexture() {   // 8192er-Fassung aus Natural Earth 1:10 Mio. (build_schema_kacheln.py), vorher die 4096er
-    var klein = texturPfad('earth-schematic', '.png');
-    return kann8k() ? texturStufen(klein, texturPfad('earth-schematic-8k', '.png'), 'schem') : klein;
+  /* 8k nur aus der Nähe: In der Gesamtansicht (Höhe ~2,7) zeigt der Globus eine Halbkugel auf wenigen hundert
+     Bildpunkten, dafür reicht die 4096er-Fassung mehrfach. Die 8192er (Satellit ~2,4 MB, auf der Grafikkarte über
+     128 MB samt Mipmaps, ihr Hochladen hält die Seite merklich an) lädt erst, wenn die Kamera einmal näher als
+     NAH_ALT heranfährt (Zoomen, Fokus „→ Rom“/„→ China“), und bleibt danach. */
+  var NAH_ALT = 1.4;
+  function texturNahPruefen() {
+    if (TEX.nah || !globe) return;
+    var cam = globe.camera && globe.camera();
+    if (cam && cam.position.length() / 100 - 1 < NAH_ALT) { TEX.nah = true; texturenSetzen(); }   // Globusradius 100
   }
-  /* Satellitenbild: NASA Blue Marble Next Generation (Juli 2004) in 8192×4096. Geräte, deren Grafikkarte
-     so große Texturen nicht kann (manche ältere Tablets), und Geräte im Profil „niedrig“ bekommen die 4096er-Fassung.
-     Zuerst erscheint die 2048er-Vorschau (~150 KB), damit der Globus sofort sichtbar ist. */
+  function schemTexture() {   // 8192er-Fassung aus Natural Earth 1:10 Mio. (build_schema_kacheln.py), sonst die 4096er
+    var klein = texturPfad('earth-schematic', '.png'), gross = texturPfad('earth-schematic-8k', '.png');
+    if (!kann8k()) return klein;
+    if (TEX.fertig[gross]) return gross;
+    return TEX.nah ? texturStufen(klein, gross, 'schem') : klein;
+  }
+  /* Satellitenbild: NASA Blue Marble Next Generation (Juli 2004). Zuerst die 2048er-Vorschau (~150 KB), damit der
+     Globus sofort sichtbar ist, nach dem Start die 4096er, aus der Nähe die 8192er (siehe NAH_ALT). Geräte, deren
+     Grafikkarte so große Texturen nicht kann (manche ältere Tablets), und das Profil „niedrig“ bleiben bei 4096. */
   function satTexture() {
-    var ziel = kann8k() ? texturPfad('earth-blue-marble-8k', '.jpg') : texturPfad('earth-blue-marble', '.jpg');
-    return texturStufen(WEBP ? 'img/earth-blue-marble-2k.webp' : null, ziel, 'sat');
+    var p2k = WEBP ? 'img/earth-blue-marble-2k.webp' : null, p4k = texturPfad('earth-blue-marble', '.jpg'), p8k = texturPfad('earth-blue-marble-8k', '.jpg');
+    if (!kann8k()) return texturStufen(p2k, p4k, 'sat');
+    if (TEX.fertig[p8k]) return p8k;
+    return texturStufen(TEX.fertig[p4k] ? p4k : p2k, TEX.nah ? p8k : p4k, 'sat');   // vorschau = was gerade zu sehen ist
   }
   /* Kacheln für die Nahansicht, Stufe 6 weltweit bis ±72°, Stufen 7–8 nur in der Region Europa–China:
      Satellit: img/tiles (build_kacheln.py, NASA Blue Marble Next Generation, bis 500 m/Pixel),
      schematisch: img/tiles_schem (build_schema_kacheln.py, Natural Earth 1:10 Mio.).
-     Unter den Kacheln bleibt eine Kopie der Grundkugel mit dem 8k-Bild sichtbar: Fehlende Kacheln (außerhalb
-     der Region), gröbere Stufen und die Polargebiete zeigen dann das 8k-Bild statt Schwarz.
+     Unter den Kacheln bleibt eine Kopie der Grundkugel mit der Grundtextur sichtbar (aus der Nähe 8k, siehe NAH_ALT): Fehlende Kacheln (außerhalb
+     der Region), gröbere Stufen und die Polargebiete zeigen dann die Grundtextur statt Schwarz.
      'data:,' als Adresse heißt „keine Kachel“: Es wird nichts geladen, die Grundkugel bleibt sichtbar. */
   var KACHELN = { region: [-20, -15, 150, 62], stufenRegion: [7, 8], min: 6, max: GERAET.kachelMax, polar: 72, an: null, basis: null, te: null, bereich: {} };
   function kachelBereich(z, box) {
@@ -371,8 +417,8 @@
     var sat = state.mode === 'sat';
     var tex = sat ? satTexture() : schemTexture();
     if (globe.globeImageUrl() !== tex) { globe.globeImageUrl(tex); scharfStellen(tex); }
-    var relief = sat && GERAET.relief ? texturPfad('earth-topology', '.jpg') : '';
-    var himmel = sat && GERAET.himmel ? texturPfad('night-sky', '.jpg') : '';
+    var relief = sat && GERAET.relief && !START.laeuft ? texturPfad('earth-topology', '.jpg') : '';   // Relief und Sternenhimmel
+    var himmel = sat && GERAET.himmel && !START.laeuft ? texturPfad('night-sky', '.jpg') : '';      // erst nach dem Start
     if (globe.bumpImageUrl() !== relief) globe.bumpImageUrl(relief);
     if (globe.backgroundImageUrl() !== himmel) globe.backgroundImageUrl(himmel);
     globe.backgroundColor(sat ? '#000010' : '#14202e');
@@ -441,6 +487,7 @@
     c.autoRotate = drehenAn(); c.autoRotateSpeed = 0.35;
     c.minDistance = 106; c.maxDistance = 520;   // nah heran: dort greifen die 500-m-Kacheln
     c.zoomSpeed = 0.9; c.enablePan = false;
+    c.addEventListener('change', texturNahPruefen);   // 8k erst aus der Nähe (NAH_ALT)
     globe.pointOfView({ lat: 36, lng: 62, altitude: homeAlt() }, 0);
     texturenSetzen();
     function sizeGlobe() { var g = $('#globe'); globe.width(g.clientWidth || window.innerWidth).height(g.clientHeight || window.innerHeight); }
@@ -1071,9 +1118,9 @@
 
     svg.append('rect').attr('width', W).attr('height', H).attr('fill', 'url(#sea)');
     svg.append('path').attr('d', path(d3.geoGraticule().step([10, 10])())).attr('fill', 'none').attr('stroke', 'rgba(70,90,95,.28)').attr('stroke-width', 0.7);
-    var landFlach = LAND_FLAT[r] || LAND;
+    var landFlach = LAND_FLAT[r] || (LAND_FLAT_DATEI[r] ? null : LAND);   // Rom/Han: eigene, genauere Küsten
     if (landFlach) svg.append('path').attr('d', path(landFlach)).attr('fill', '#efe3c2').attr('stroke', '#8d7b57').attr('stroke-width', 1.1).attr('stroke-linejoin', 'round');
-    else LAND_P.then(function () { if (mapOpen && mapReich === r) drawMap(r, true); });   // Küsten kommen noch (landLaden)
+    else (landFlachLaden(r) || landLaden()).then(function () { if (mapOpen && mapReich === r) drawMap(r, true); });   // Küsten kommen noch
 
     // Regionen: eigene + eingeblendete Nachbarn
     var feats = [];
@@ -3487,7 +3534,7 @@
       b.appendChild(bar); b.appendChild(inhalt);
       function zeichne() { inhalt.innerHTML = ''; Texte.render(inhalt, T, LIT, { land: LANDF, handel: HANDEL, zhenghe: ZHD }, { niveau: TX_NIV }); }
       zeichne();
-      if (!LANDF) LAND_P.then(function () { if (inhalt.isConnected) zeichne(); });   // Küsten der Textkarte kommen noch
+      if (!LANDF) landLaden().then(function () { if (inhalt.isConnected) zeichne(); });   // Küsten der Textkarte kommen noch
     });
   }
   function textBtn(b, id) {
@@ -5370,11 +5417,22 @@
   if (window.ResizeObserver) new ResizeObserver(setTlh).observe(tl);
   globusAnlegen();   // nicht auf die Daten warten (siehe globusAnlegen)
   /* Weltküsten (data/land.json, ~450 KB) braucht nur die flache Karte der Nachbarreiche und die Karten in den
-     Schülertexten. Sie laden parallel, der Start wartet nicht darauf; drawMap und openText zeichnen nach. */
-  var LAND_P = load('data/land.json').then(function (x) {
-    LAND = x; LANDF = { type: 'Feature', properties: { kind: 'land' }, geometry: x.geometry }; return x;
-  }, function (e) { console.warn(e); return null; });
-  (window.CG && CG.bereit ? CG.bereit : Promise.resolve(null)).then(function () { return Promise.all([daten('reiche', 'data/kern/reiche.json'), null, load('data/land_rom.json'), load('data/land_han.json'), daten('handel', 'data/handel.json'), daten('zhenghe', 'data/zhenghe.json'),
+     Schülertexten; die genaueren Küsten von Rom und Han (data/land_rom.json, data/land_han.json) nur deren flache
+     Karte. Alle drei laden erst nach dem Start (nachDemStart) oder sobald eine Karte sie braucht; drawMap und
+     openText zeichnen nach. */
+  var LAND_P = null, LAND_FLAT_DATEI = { rom: 'data/land_rom.json', han: 'data/land_han.json' }, LAND_FLAT_P = {};
+  function landLaden() {
+    return LAND_P || (LAND_P = load('data/land.json').then(function (x) {
+      LAND = x; LANDF = { type: 'Feature', properties: { kind: 'land' }, geometry: x.geometry }; return x;
+    }, function (e) { console.warn(e); return null; }));
+  }
+  function landFlachLaden(r) {
+    if (!LAND_FLAT_DATEI[r]) return null;
+    return LAND_FLAT_P[r] || (LAND_FLAT_P[r] = load(LAND_FLAT_DATEI[r]).then(function (x) { LAND_FLAT[r] = x; return x; },
+      function (e) { console.warn(e); return null; }));
+  }
+  nachDemStart(function () { landLaden(); landFlachLaden('rom'); landFlachLaden('han'); });
+  (window.CG && CG.bereit ? CG.bereit : Promise.resolve(null)).then(function (tb) { geoVorab(tb); return Promise.all([daten('reiche', 'data/kern/reiche.json'), null, null, null, daten('handel', 'data/handel.json'), daten('zhenghe', 'data/zhenghe.json'),
     daten('texte', 'data/texte.json'), daten('literatur', 'data/literatur.json'),
     null,   // Römerstraßen, ORBIS, Han-Seidenstraße, Limes: bei Bedarf (siehe NACHLADEN)
     null,
@@ -5390,7 +5448,7 @@
     daten('neuzeit_reiche', 'data/kern/neuzeit_reiche.json').catch(function (e) { console.warn(e); return null; }),
     daten('buende', 'data/buende.json').catch(function (e) { console.warn(e); return null; }),
     window.CGSprache ? CGSprache.laden().then(function () { return vigUebersetzung(CGSprache.aktuell()); }) : null]); }).then(function (res) {
-    DATA = res[0]; LAND_FLAT.rom = res[2]; LAND_FLAT.han = res[3]; HANDEL = res[4]; ZHD = res[5];
+    DATA = res[0]; HANDEL = res[4]; ZHD = res[5];
     TEXTE = res[6]; res[7].titel.forEach(function (t) { LIT[t.id] = t; }); VIG = res[14];
     reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheErgaenzen(res[17]); reicheErgaenzen(res[18]); gliederLaden(res[19]); reicheFiltern(window.CG && CG.tafelbild); hauptreicheSetzen(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
     initTrade(); initZh(); buildZhChips(); initNetze(res[13]); initThemen(res[15]); wbIndexLaden();
@@ -5428,6 +5486,7 @@
       setzeRechte: function (fn) { DARF = typeof fn === 'function' ? fn : function () { return true; }; }, globe: globe, homeAlt: homeAlt,
       stift: stiftLeiste, stiftModus: stiftModus };
     document.dispatchEvent(new CustomEvent('chronoglobe:bereit'));
+    startBeenden();
   }).catch(function (err) {
     var m = document.createElement('div'); m.className = 'toast show'; m.style.bottom = '50%';
     m.textContent = 'Daten konnten nicht geladen werden. Bitte die Seite über einen Webserver öffnen (nicht per Doppelklick). ' + err.message;
