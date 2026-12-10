@@ -58,6 +58,8 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
 8. **Git:**
    - Nicht pushen und nicht nach `main` mergen ohne Rückfrage.
    - Commit-Nachrichten ohne „Co-Authored-By“-Zeile.
+   - Autor und Committer jedes Commits: `Felix Staacke <92328872+Datenflix007@users.noreply.github.com>`, nie Claude/Anthropic (sonst erscheint Claude auf GitHub als Contributor). Vor dem ersten Commit `git config user.name` und `git config user.email` entsprechend setzen.
+   - Auch Pull-Request-Texte ohne Hinweis „Generated with Claude Code“.
 
 ## Wichtige Dokumente
 
