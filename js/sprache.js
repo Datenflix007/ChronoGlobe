@@ -225,7 +225,10 @@
     });
     document.documentElement.lang = aktuell;
     document.documentElement.classList.toggle('cg-rtl', rtl());
-    document.querySelectorAll('select.cg-sprachwahl').forEach(function (s) { s.value = aktuell; });
+    document.querySelectorAll('select.cg-sprachwahl').forEach(function (s) {
+      s.value = aktuell;
+      var g = s.querySelector('optgroup'); if (g) g.label = KI_HINWEIS[aktuell] || KI_HINWEIS.de;   // in der gewählten Sprache
+    });
     if (!wurzel && (aktuell !== 'de' || beob)) { baum(document); beobachten(); }
   }
 
@@ -270,14 +273,24 @@
     return true;
   }
 
-  /* Auswahlfeld (select) für eine Sprache; ändert die Sprache als eigene Wahl */
+  /* Hinweis im Auswahlfeld über den übersetzten Sprachen: Sie sind mit KI übersetzt (Original: Deutsch).
+     Steht jeweils in der gewählten Sprache. */
+  var KI_HINWEIS = { de: 'KI-übersetzt', en: 'AI-translated', fr: 'Traduit par IA', fa: 'ترجمه‌شده با هوش مصنوعی' };
+  /* Auswahlfeld (select) für eine Sprache; ändert die Sprache als eigene Wahl.
+     Deutsch steht oben, die übrigen Sprachen in einer Gruppe mit dem KI-Hinweis als Überschrift. */
   function waehler(cls) {
     var s = document.createElement('select');
     s.className = 'cg-sprachwahl' + (cls ? ' ' + cls : '');
     s.setAttribute('translate', 'no');
     s.setAttribute('aria-label', 'Sprache / Language');
     s.title = 'Sprache / Language / Langue / زبان';
-    LISTE.forEach(function (x) { var o = document.createElement('option'); o.value = x.code; o.textContent = x.kurz + ' · ' + x.name; s.appendChild(o); });
+    var gruppe = document.createElement('optgroup');
+    gruppe.label = KI_HINWEIS[aktuell] || KI_HINWEIS.de;
+    LISTE.forEach(function (x) {
+      var o = document.createElement('option'); o.value = x.code; o.textContent = x.kurz + ' · ' + x.name;
+      (x.code === 'de' ? s : gruppe).appendChild(o);
+    });
+    s.appendChild(gruppe);
     s.value = aktuell;
     s.addEventListener('change', function () { setzen(s.value, 'nutzer'); });
     return s;
