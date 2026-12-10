@@ -13,7 +13,22 @@
   }
   if (location.protocol !== 'https:' && q !== 'an') return;
 
-  var anmeldung = navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function (e) { console.warn('Service Worker:', e); return null; });
+  /* Erst anmelden, wenn die Seite steht: Beim ersten Besuch lädt der Service Worker beim Installieren alle Startdateien
+     (~1,8 MB übertragen) und konkurrierte sonst mit dem Start der App um die Bandbreite. Ein schon installierter
+     Service Worker steuert die Seite davon unabhängig ab dem ersten Aufruf.
+     App (app.html): nach chronoglobe:bereit und dem Nachladen der großen Texturen; andere Seiten: nach „load“.
+     Der Knopf „Offline speichern“ meldet sofort an. */
+  var anmeldung = null;
+  function anmelden() {
+    return anmeldung || (anmeldung = navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function (e) { console.warn('Service Worker:', e); return null; }));
+  }
+  function inRuhe(ms) { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(anmelden, { timeout: 5000 }); else anmelden(); }, ms); }
+  if (document.getElementById('globe')) {
+    var los = false, weiter = function () { if (!los) { los = true; inRuhe(4000); } };
+    document.addEventListener('chronoglobe:bereit', weiter);
+    setTimeout(weiter, 20000);   // falls die App nicht startet (Daten fehlen): trotzdem anmelden
+  } else if (document.readyState === 'complete') inRuhe(0);
+  else window.addEventListener('load', function () { inRuhe(500); });
 
   function knopfEinrichten() {
     var k = document.getElementById('offlineKnopf'); if (!k) return;
@@ -21,7 +36,7 @@
     var text = k.textContent;
     k.addEventListener('click', function () {
       k.disabled = true; k.textContent = 'Wird gespeichert …';
-      anmeldung.then(function () { return navigator.serviceWorker.ready; }).then(function (r) {
+      anmelden().then(function () { return navigator.serviceWorker.ready; }).then(function (r) {
         navigator.serviceWorker.addEventListener('message', function hoeren(e) {
           var d = e.data || {};
           if (d.art === 'fortschritt') k.textContent = 'Wird gespeichert … ' + Math.round(d.fertig / d.gesamt * 100) + ' %';
