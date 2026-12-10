@@ -66,11 +66,12 @@ Prüfregeln, Zeitfilter und PR-Link stehen in einem Modul, das Globus, Editor un
 ```js
 { format: 'chronoglobe-ebene/1', id, name, farbe: '#rrggbb', beschreibung, hinweis?,
   quellen: [{ zitat, url?, lizenz? }],                     // mindestens eine
-  objekte: [{ id, typ: 'punkt' | 'linie' | 'flaeche', name, von, bis?, beschreibung?, beleg?, unsicher?,
+  objekte: [{ id, typ: 'punkt' | 'linie' | 'flaeche', name, von, bis?, beschreibung?, beleg?, url?, link?, unsicher?,
               koordinaten }] }                              // punkt [lng, lat] · linie/flaeche [[lng, lat], …]
 ```
 
 - Jahre als ganze Zahlen, v. Chr. negativ. Ohne `bis` bleibt ein Objekt bis zum Ende der Zeitleiste sichtbar (z. B. Bauwerke).
+- `url` (nur `https://`) und `link` (Linktext): optionaler Verweis je Objekt, z. B. auf den Artikel einer Enzyklopädie. Die Infokarte zeigt ihn als Link; geladen wird dabei nichts.
 - `unsicher: true` zeichnet Linien gestrichelt und zeigt einen Hinweis.
 - Flächen erscheinen auf dem Globus als Umriss. Gefüllte Flächen wären ein nächster Schritt; sie bräuchten eine eigene Polygon-Ebene neben den Reichen.
 

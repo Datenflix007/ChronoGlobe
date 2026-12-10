@@ -5,7 +5,7 @@
    Themenebene (data/ebenen/<id>.json oder im Beitrag unter "ebene"):
      { format: 'chronoglobe-ebene/1', id, name, farbe: '#rrggbb', beschreibung, hinweis?,
        quellen: [{ zitat, url?, lizenz? }],                        // mindestens eine (docs/GRUNDREGELN.md)
-       objekte: [{ id, typ: 'punkt'|'linie'|'flaeche', name, von, bis?, beschreibung?, beleg?, unsicher?,
+       objekte: [{ id, typ: 'punkt'|'linie'|'flaeche', name, von, bis?, beschreibung?, beleg?, url?, link?, unsicher?,
                    koordinaten }] }                                 // punkt [lng, lat] · linie [[lng, lat], …] · flaeche [[lng, lat], …] (Ring)
      von/bis: Jahre (negativ = v. Chr.). Ohne bis bleibt ein Objekt bis zum Ende der Zeitleiste sichtbar.
 
