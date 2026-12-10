@@ -314,6 +314,14 @@ Schreibtest.
 - Öffnet oder schließt die Lehrkraft ein Fenster und ist „Fenster mitsenden“ an, passiert das bei allen, auch bei „selbst bedienen“.
 - Die Lehrerhinweise werden nie mitgesendet.
 - Sobald Schüler:innen abweichen, erscheint „Zur Lehreransicht zurück“.
+- Gibt die Lehrkraft etwas Neues frei (Sprache, Suche, Reiche-Liste, Ebenen, Zeitriegel, Globus), zeigt das Schülergerät
+  einen kurzen Hinweis in der gewählten Sprache („Freigegeben: …“, Schlüssel `ui.frei*` in `data/sprache.json`) und hebt
+  das Bedienelement einige Sekunden hervor (Klasse `cg-neu`). Auf dem Handy ist die Suche eine Lupe, die sich beim
+  Antippen über die Kopfzeile öffnet; die Sprache ist die Weltkugel oben rechts.
+- Lehnt die Datenbank eine Freigabe ab (Installation älter als die App, siehe `docs/SETUP.md`, Abschnitt 2), zeigt das
+  Lehrermenü unter „Schülerrechte“ einen roten Hinweis und stellt die Schalter auf den tatsächlich gespeicherten Stand
+  zurück (`lehrerWarnung`, `lehrerKontrollen` in `js/session.js`). Vorher ging das nur still in der Konsole verloren.
+  Lokal nachstellen: `?sync=lokal&db=alt` (Test in `tests/test_sprache_browser.py`).
 - Die vier Rechte sind unabhängig von der Sichtbarkeit des Schülermenüs. Ein
   ausgeblendetes Menü macht also weder den Zeitriegel noch den Globus
   bedienbar; maßgeblich bleibt allein der Wert in `rechte`.

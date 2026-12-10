@@ -71,8 +71,11 @@ Die automatischen Tests (`tests/test_session.py`) laufen über den lokalen Über
 
 ### Fehlerbild bei einer unvollständigen Schema-Migration
 
-Die lokalen Tests prüfen nur `?sync=lokal`; sie können deshalb eine
-veraltete produktive Supabase-RPC nicht entdecken. Wenn ein Klick im
+Die lokalen Tests prüfen nur `?sync=lokal` (mit `&db=alt` auch das Verhalten
+einer alten Datenbank); eine veraltete produktive Supabase-RPC entdecken sie
+nicht. Das Lehrermenü zeigt in diesem Fall unter „Schülerrechte“ einen roten
+Hinweis („… Datenbank dieser Installation ist älter als die App …“) und setzt
+den Schalter zurück. Wenn ein Klick im
 Lehrermenü keine Freigabe auf dem Schülergerät auslöst, im Netzwerk- oder
 Konsolenprotokoll aber ein `PGRST202` mit
 `teacher_update_rechte` und `p_schueler_ui` steht, ist die Datenbank noch

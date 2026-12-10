@@ -94,14 +94,7 @@
            optionalen Parameter ebenfalls. */
         var p = { p_code: code, p_token: tok, p_rechte: r, p_fenster_mitsenden: mit };
         if (ui !== undefined) p.p_schueler_ui = ui;
-        // Das Recht „sprache“ kennt erst die neue sql/schema.sql. Ältere Datenbanken lehnen den fünften Schlüssel ab:
-        // dann ohne ihn speichern (Schüler:innen folgen der Sprache der Lehrkraft) und auf die Migration hinweisen.
-        return rpc('teacher_update_rechte', p).catch(function (e) {
-          if (!('sprache' in r) || !/Rechte/.test(String(e && e.message || e))) throw e;
-          console.warn('Datenbank kennt das Recht „sprache“ noch nicht: sql/schema.sql erneut ausführen (docs/SETUP.md).');
-          var kern = Object.assign({}, r); delete kern.sprache;
-          return rpc('teacher_update_rechte', Object.assign({}, p, { p_rechte: kern }));
-        });
+        return rpc('teacher_update_rechte', p);   // Rückfall bei älterer Datenbank: rechteSpeichern
       },
       offenSetzen: function (code, tok, offen) { return rpc('set_session_open', { p_code: code, p_token: tok, p_is_open: offen }); },
       beenden: function (code, tok) { return rpc('delete_session', { p_code: code, p_token: tok }); },
@@ -157,6 +150,11 @@
         });
       },
       rechteSetzen: function (code, tok, r, mit, ui) {
+        // ?db=alt stellt eine Datenbank vor der Migration nach (ohne Recht „sprache“ und ohne p_schueler_ui; Tests)
+        if (/[?&]db=alt\b/.test(location.search)) {
+          if (ui !== undefined) return Promise.reject(new Error('Could not find the function public.teacher_update_rechte(p_code, p_fenster_mitsenden, p_rechte, p_schueler_ui, p_token) in the schema cache'));
+          if ('sprache' in r) return Promise.reject(new Error('Ungültige Rechte'));
+        }
         return new Promise(function (ok) {
           var s = lehrer(code, tok); s.rechte = r; s.fenster_mitsenden = mit; if (ui) s.schueler_ui = ui; s.seq++; schreiben(code, s);
           senden(code, 'rechte', { rechte: r, fenster_mitsenden: mit, schueler_ui: s.schueler_ui || null, seq: s.seq }); ok();
@@ -183,6 +181,19 @@
     };
   }
   var WEG = LOKAL ? lokalWeg() : supabaseWeg();
+  /* Rechte speichern. Das Recht „sprache“ kennt erst die neue sql/schema.sql; ältere Datenbanken lehnen den fünften
+     Schlüssel mit „Ungültige Rechte“ ab. Dann ohne ihn speichern und { ohneSprache: true } melden: Die Lehrkraft sieht
+     im Lehrermenü einen Hinweis, statt dass die Freigabe still verloren geht (vorher nur in der Konsole). */
+  function rechteSpeichern(code, tok, r, mit, ui) {
+    return WEG.rechteSetzen(code, tok, r, mit, ui).then(function () { return {}; }, function (e) {
+      if (!('sprache' in r) || !/Rechte/.test(String(e && e.message || e))) throw e;
+      var kern = Object.assign({}, r); delete kern.sprache;
+      return WEG.rechteSetzen(code, tok, kern, mit, ui).then(function () { return { ohneSprache: true }; });
+    });
+  }
+  /* Ist der Fehler „Datenbank zu alt“? (PostgREST findet die Funktion mit p_schueler_ui nicht) */
+  function dbZuAlt(e) { return /PGRST202|Could not find the function|schueler_ui|schema cache/i.test(String(e && (e.code || '') + ' ' + (e.message || e))); }
+  var DB_HINWEIS = 'Einmalig sql/schema.sql im SQL-Editor von Supabase ausführen (Anleitung: docs/SETUP.md, Abschnitt 2).';
 
   /* ---------- Landingpage: Session anlegen ---------- */
   S.erstellen = function (tafelbildId, titel) {
@@ -321,8 +332,24 @@
     var tbUi = window.CG && CG.tafelbild && CG.tafelbild.schueler_ui;
     L.ui = uiNorm(o.schueler_ui || tbUi);
     S.lehrer = L;
+    function kopie() { return { rechte: Object.assign({}, L.rechte), mitsenden: L.mitsenden, ui: Object.assign({}, L.ui) }; }
+    L.bestaetigt = kopie();   // zuletzt gespeicherter Stand: dorthin zurück, wenn das Speichern scheitert
     S.rechteSenden = function (schuelerUiAendern) {
-      return WEG.rechteSetzen(SITZ.code, SITZ.token, L.rechte, L.mitsenden, schuelerUiAendern ? L.ui : undefined);
+      var spracheGewollt = L.rechte.sprache;
+      return rechteSpeichern(SITZ.code, SITZ.token, L.rechte, L.mitsenden, schuelerUiAendern ? L.ui : undefined).then(function (r) {
+        L.rechte.sprache = r.ohneSprache ? 'lehrer' : L.rechte.sprache;   // gespeichert ist nur, was die Datenbank kennt
+        if (r.ohneSprache && spracheGewollt === 'selbst') lehrerWarnung(L, 'sprache', 'Die Freigabe „Sprache“ ist nicht angekommen: Die Datenbank dieser Installation kennt sie noch nicht. ' + DB_HINWEIS + ' Bis dahin sehen alle deine Sprache.');
+        else if (!r.ohneSprache) lehrerWarnung(L, 'sprache', null);
+        lehrerWarnung(L, 'speichern', null);
+        L.bestaetigt = kopie(); lehrerKontrollen(L);
+      }, function (e) {
+        console.warn('Rechte nicht gespeichert:', e);
+        var b = L.bestaetigt; L.rechte = Object.assign({}, b.rechte); L.mitsenden = b.mitsenden; L.ui = Object.assign({}, b.ui);
+        lehrerKontrollen(L);
+        lehrerWarnung(L, 'speichern', dbZuAlt(e)
+          ? 'Die Schüleransicht wurde nicht übertragen: Die Datenbank dieser Installation ist älter als die App. ' + DB_HINWEIS
+          : 'Die Änderung wurde nicht übertragen (Verbindung unterbrochen?). Bitte noch einmal versuchen.');
+      });
     };
     if (!o.schueler_ui && tbUi) S.rechteSenden(true);
     // Fortsetzen nach Reload: gespeicherten Lehrerzustand übernehmen
@@ -377,6 +404,23 @@
     } }, false);
   }
 
+  /* Schalter im Lehrermenü auf den Stand von L bringen (nach einem gescheiterten Speichern) */
+  function lehrerKontrollen(L) {
+    document.querySelectorAll('.cg-lehrer .cg-seg button[data-recht]').forEach(function (b) {
+      var an = L.rechte[b.dataset.recht] === b.dataset.wert; b.classList.toggle('on', an); b.setAttribute('aria-pressed', an);
+    });
+    var f = document.getElementById('cgFenster'); if (f) f.checked = L.mitsenden;
+    document.querySelectorAll('.cg-lehrer input[data-ui]').forEach(function (c) { c.checked = !!L.ui[c.dataset.ui]; });
+  }
+  /* Sichtbare Hinweise im Lehrermenü, je Art einer (text null = diese Art ausblenden). Vor dem Aufbau des Menüs
+     gemerkt und danach gezeigt. */
+  function lehrerWarnung(L, art, text) {
+    L.warnungen = L.warnungen || {};
+    if (text) L.warnungen[art] = text; else delete L.warnungen[art];
+    L.warnung = Object.keys(L.warnungen).map(function (k) { return L.warnungen[k]; }).join('\n\n');
+    var w = document.querySelector('.cg-lehrer .cg-warnung'); if (!w) return;
+    w.hidden = !L.warnung; w.textContent = L.warnung;
+  }
   function lehrerMenu(L) {
     var CGL = window.ChronoGlobe, tb = (window.CG && CG.tafelbild) || {};
     var sec = el('section', 'cg-lehrer'); sec.setAttribute('aria-label', 'Lehrermenü');
@@ -426,6 +470,8 @@
       sz.appendChild(el('span', 'hint', 'Wechsel gilt sofort für alle Geräte.')); sec.appendChild(sz);
     }
     sec.appendChild(el('h3', 'cg-h3', 'Schülerrechte'));
+    var warn = el('p', 'cg-warnung'); warn.setAttribute('role', 'alert'); warn.hidden = !L.warnung; warn.textContent = L.warnung || '';
+    sec.appendChild(warn);
     var tab = el('div', 'cg-rechte');
     Object.keys(RECHTE_TXT).forEach(function (k) {
       var z = el('div', 'cg-recht'); z.appendChild(el('span', 'cg-rname', RECHTE_TXT[k]));
@@ -496,6 +542,32 @@
     zur.addEventListener('click', function () { abw = { zeit: false, globus: false, fenster: false, filter: false }; hinweis(); if (T) anwenden(T, null, true); });
     function hinweis() { zur.hidden = !(abw.zeit || abw.globus || abw.fenster || abw.filter); }
 
+    /* Neu freigegeben? Kurzer Hinweis (in der gewählten Sprache) und das Bedienelement einige Sekunden hervorheben,
+       damit Schüler:innen merken, dass sie jetzt selbst etwas einstellen dürfen. Entzug bleibt still. */
+    function freigabeMelden(altR, altUI) {
+      var tx = function (k, de) { return window.CGSprache ? CGSprache.t(k, de) : de; }, neu = [], ziele = [];
+      function neuFrei(an, alt, k, de, sel) { if (an && !alt) { neu.push(tx(k, de)); if (sel) ziele.push(sel); } }
+      neuFrei(R.sprache === 'selbst', altR.sprache === 'selbst', 'ui.freiSprache', 'Sprache selbst wählen (oben rechts)', '#sprachOrt select');
+      neuFrei(UI.suche, altUI.suche, 'ui.freiSuche', 'Suche (oben)', '#suche');
+      neuFrei(UI.reiche, altUI.reiche, 'ui.freiReiche', 'Reiche-Liste im Menü', '#panel');
+      neuFrei(UI.ebenen, altUI.ebenen, 'ui.freiEbenen', 'Ebenen im Menü', '#panel');
+      neuFrei(R.zeit === 'selbst', altR.zeit === 'selbst', 'ui.freiZeit', 'Zeitleiste selbst bedienen', '#year');
+      neuFrei(R.globus === 'selbst', altR.globus === 'selbst', 'ui.freiGlobus', 'Globus selbst drehen und zoomen', null);
+      if (!neu.length) return;
+      var t = document.getElementById('toast');
+      if (t) {
+        // kommen Freigaben kurz nacheinander (je Klick ein Ereignis), alle zusammen zeigen
+        var liste = freigabeMelden.liste = (freigabeMelden.liste || []).concat(neu.filter(function (x) { return (freigabeMelden.liste || []).indexOf(x) < 0; }));
+        t.textContent = tx('ui.freigegeben', 'Freigegeben') + ': ' + liste.join(' · '); t.classList.add('show');
+        clearTimeout(freigabeMelden.t);
+        freigabeMelden.t = setTimeout(function () { t.classList.remove('show'); freigabeMelden.liste = []; }, 7000);
+      }
+      ziele.forEach(function (sel) {
+        var e = document.querySelector(sel); if (!e) return;
+        e.classList.remove('cg-neu'); void e.offsetWidth; e.classList.add('cg-neu');
+        setTimeout(function () { e.classList.remove('cg-neu'); }, 3800);
+      });
+    }
     function rechteAnwenden() {
       // „ui:…“ fragt die Schüleransicht ab (z. B. ob die Suche Reiche einblenden darf), sonst die vier Schülerrechte
       CGL.setzeRechte(function (k) { return k.indexOf('ui:') === 0 ? !!UI[k.slice(3)] : R[k] === 'selbst'; });
@@ -562,9 +634,11 @@
         else if (ev === 'fokus') { abw.globus = false; hinweis(); anwenden(T, alt, false); }
         else anwenden(T, alt, false);
       } else if (ev === 'rechte') {
+        var altR = R, altUI = UI;
         R = Object.assign({}, RECHTE_STANDARD, p.rechte || {}); mitsenden = p.fenster_mitsenden !== false;
         if ('schueler_ui' in p) UI = uiNorm(p.schueler_ui);
         rechteAnwenden();
+        freigabeMelden(altR, altUI);
       } else if (ev === 'beendet') {
         sperre('Session beendet', 'Die Lehrkraft hat die Session beendet. Vielen Dank fürs Mitmachen!');
         if (S.abo) S.abo.stop();

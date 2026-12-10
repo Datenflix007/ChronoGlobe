@@ -794,11 +794,13 @@
   function buildTicks() {
     var ticks = $('#ticks'); ticks.innerHTML = '';
     var letzte = -99;   // Position (%) der letzten Beschriftung: an Übergängen zwischen Teilen nicht überlappen
+    // Mindestabstand zweier Beschriftungen: 3,6 % oder 44 px, je nachdem, was größer ist (schmale Bildschirme)
+    var breite = ticks.clientWidth || (window.innerWidth - 40), abstand = Math.max(3.6, 4400 / Math.max(200, breite));
     SEGS.forEach(function (S0, si) { if (S0.aus) return; (S0.teile || [S0]).forEach(function (S, ti, alle) {
       var kurz = S.kurz || (S.b - S.a) * S.major / Math.max(1, S.bis - S.von) * 100 < 6;   // weniger als 6 % je Beschriftung
       for (var y = Math.ceil(S.von / S.tick) * S.tick; ti < alle.length - 1 || S.mittel ? y < S.bis : y <= S.bis; y += S.tick) {
         var t = document.createElement('div'), p = pct(y); t.style.left = p + '%';
-        if (y % S.major || p - letzte < 3.6) { t.className = 'tick minor'; }
+        if (y % S.major || p - letzte < abstand) { t.className = 'tick minor'; }
         else {
           t.className = 'tick' + (y % S.alt ? ' odd' : ''); letzte = p;
           var l = el('span', 'tk-l', si ? String(y) : y === 0 ? (kurz ? 'Chr.' : 'Chr. Geb.') : kurz ? shortYear(y) : fmtYear(y)), sh = el('span', 'tk-s', si ? String(y) : y === 0 ? '0' : shortYear(y));
@@ -818,6 +820,7 @@
       d.appendChild(el('b', null, S.name)); d.appendChild(el('span', null, S.sub));
       d.title = S.name + ' (' + fmtYear(S.von) + ' bis ' + fmtYear(S.bis) + '), ' + S.sub;
       d.addEventListener('click', function () { if (!(state.year >= S.von && state.year <= S.bis)) setYear(S.start); });
+      if ((bar.clientWidth || innerWidth) * (S.b - S.a) < 64) d.classList.add('eng');   // zu schmal für den Namen (CSS)
       bar.appendChild(d);
     }); });
     zeitspruenge().forEach(function (z) {
@@ -5478,7 +5481,13 @@
     DATA.regionen.forEach(function (f) { BYID[f.properties.id] = f; if (f.properties.bis > SEG('ming').von || (MA_DURCHGEHEND && f.properties.bis > ANTIKE_ENDE + 1)) MITTEL[f.properties.reich] = 1; });
     (DATA.wanderungen || []).forEach(function (w, i) { w.__lauf = lauf(w.pfad); vwVorbereiten(w, i); });
     alexVorbereiten();
-    initGlobe(); buildChips(); buildTicks(); buildLanes(); bind(); wbRolleBinden(); lastKey = ''; setYear(state.year);
+    initGlobe(); buildChips(); buildTicks(); buildLanes(); bind();
+    // Gerät gedreht oder Fenster verändert: Beschriftungen der Zeitleiste neu verteilen
+    var tickBreite = ($('#ticks') || {}).clientWidth;
+    window.addEventListener('resize', function () {
+      clearTimeout(buildTicks.t);
+      buildTicks.t = setTimeout(function () { var b = $('#ticks').clientWidth; if (b && b !== tickBreite) { tickBreite = b; buildTicks(); updateMarkers(); } }, 250);
+    }); wbRolleBinden(); lastKey = ''; setYear(state.year);
     tafelbildAnwenden(window.CG ? CG.tafelbild : null);
     reichAbschnitteOrdnen();
     sucheEinrichten();

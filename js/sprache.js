@@ -227,7 +227,7 @@
     document.documentElement.classList.toggle('cg-rtl', rtl());
     document.querySelectorAll('select.cg-sprachwahl').forEach(function (s) {
       s.value = aktuell;
-      var g = s.querySelector('optgroup'); if (g) g.label = KI_HINWEIS[aktuell] || KI_HINWEIS.de;   // in der gewählten Sprache
+      var g = s.querySelector('option.ki-hinweis'); if (g) g.textContent = kiHinweis();   // in der gewählten Sprache
     });
     if (!wurzel && (aktuell !== 'de' || beob)) { baum(document); beobachten(); }
   }
@@ -274,23 +274,25 @@
   }
 
   /* Hinweis im Auswahlfeld über den übersetzten Sprachen: Sie sind mit KI übersetzt (Original: Deutsch).
-     Steht jeweils in der gewählten Sprache. */
+     Steht jeweils in der gewählten Sprache. Bewusst eine gesperrte Zeile statt <optgroup>: Eine Gruppe rückt die
+     Einträge ein und übernimmt in manchen Browsern den dunklen Hintergrund des Feldes; die Zeile lässt sich gestalten. */
   var KI_HINWEIS = { de: 'KI-übersetzt', en: 'AI-translated', fr: 'Traduit par IA', fa: 'ترجمه‌شده با هوش مصنوعی' };
+  function kiHinweis() { return '— ' + (KI_HINWEIS[aktuell] || KI_HINWEIS.de) + ' —'; }
   /* Auswahlfeld (select) für eine Sprache; ändert die Sprache als eigene Wahl.
-     Deutsch steht oben, die übrigen Sprachen in einer Gruppe mit dem KI-Hinweis als Überschrift. */
+     Deutsch steht oben, darunter die gesperrte Hinweiszeile und die übrigen Sprachen. */
   function waehler(cls) {
     var s = document.createElement('select');
     s.className = 'cg-sprachwahl' + (cls ? ' ' + cls : '');
     s.setAttribute('translate', 'no');
     s.setAttribute('aria-label', 'Sprache / Language');
     s.title = 'Sprache / Language / Langue / زبان';
-    var gruppe = document.createElement('optgroup');
-    gruppe.label = KI_HINWEIS[aktuell] || KI_HINWEIS.de;
     LISTE.forEach(function (x) {
-      var o = document.createElement('option'); o.value = x.code; o.textContent = x.kurz + ' · ' + x.name;
-      (x.code === 'de' ? s : gruppe).appendChild(o);
+      if (x.code !== 'de' && !s.querySelector('option.ki-hinweis')) {
+        var h = document.createElement('option'); h.className = 'ki-hinweis'; h.disabled = true; h.value = ''; h.textContent = kiHinweis();
+        s.appendChild(h);
+      }
+      var o = document.createElement('option'); o.value = x.code; o.textContent = x.kurz + ' · ' + x.name; s.appendChild(o);
     });
-    s.appendChild(gruppe);
     s.value = aktuell;
     s.addEventListener('change', function () { setzen(s.value, 'nutzer'); });
     return s;

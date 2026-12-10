@@ -105,6 +105,10 @@ with sync_playwright() as p:
 
     T.click('.cg-seg button[data-recht="sprache"][data-wert="selbst"]')
     check('Recht erteilt: Sprachwahl sichtbar', warte(S, "CGSession.schueler.rechte().sprache === 'selbst' && !!document.querySelector('#sprachOrt select').offsetParent"))
+    check('Recht erteilt: Hinweis bei Schüler:innen', warte(S, "document.getElementById('toast').classList.contains('show') && /choisir la langue/.test(document.getElementById('toast').textContent)", 4000),
+          S.evaluate("document.getElementById('toast').textContent"))
+    check('Sprachwahl: Zeile „KI-übersetzt“ über den übersetzten Sprachen, nicht wählbar',
+          S.evaluate("(() => { const o = [...document.querySelectorAll('#sprachOrt select option')]; const h = o.findIndex(x => x.classList.contains('ki-hinweis')); return h === 1 && o[h].disabled && o[0].value === 'de' && /Traduit par IA/.test(o[h].textContent); })()"))
     S.select_option('#sprachOrt select', 'fa')
     T.evaluate("ChronoGlobe.setState({ jahr: 200 })")
     check('mit Recht: eigene Sprache bleibt bei Updates', warte(S, ST + '.jahr === 200') and S.evaluate(ST + '.sprache') == 'fa')
@@ -113,6 +117,17 @@ with sync_playwright() as p:
     S.select_option('#sprachOrt select', 'fa'); S.wait_for_timeout(300)
     T.click('.cg-seg button[data-recht="sprache"][data-wert="lehrer"]')
     check('Recht entzogen: Schüler folgt wieder der Lehrkraft', warte(S, ST + ".sprache === 'en' && !document.querySelector('#sprachOrt select').offsetParent"))
+
+    # --- ältere Datenbank (vor sql/schema.sql mit Recht „sprache“ und p_schueler_ui), nachgestellt mit ?db=alt ---
+    L2 = neu(); L2.goto(URL + 'index.html?sync=lokal&db=alt'); L2.wait_for_timeout(800)
+    L2.click('#btnStarten'); warte(L2, "document.querySelector('#nsCode').textContent.length >= 4")
+    T2 = neu(); T2.goto(L2.get_attribute('#nsOeffnen', 'href') + '&db=alt'); warte(T2, 'window.ChronoGlobe', 15000); T2.wait_for_timeout(1200)
+    T2.click('.cg-seg button[data-recht="sprache"][data-wert="selbst"]')
+    check('alte Datenbank: Lehrkraft sieht Hinweis statt stiller Fehlfreigabe', warte(T2, "(() => { const w = document.querySelector('.cg-lehrer .cg-warnung'); return w && !w.hidden && /Sprache/.test(w.textContent) && /schema\\.sql/.test(w.textContent); })()", 4000))
+    check('alte Datenbank: Schalter „Sprache“ zeigt den gespeicherten Stand', T2.evaluate("document.querySelector('.cg-seg button[data-recht=sprache].on').dataset.wert") == 'lehrer')
+    T2.evaluate("document.querySelector('.cg-lehrer input[data-ui=suche]').click()")
+    check('alte Datenbank: Schüleransicht nicht übertragen → Hinweis, Kästchen zurückgesetzt',
+          warte(T2, "/Schüleransicht wurde nicht übertragen/.test(document.querySelector('.cg-lehrer .cg-warnung').textContent) && !document.querySelector('.cg-lehrer input[data-ui=suche]').checked", 4000))
 
     check('keine Skriptfehler', not errs, '; '.join(errs[:3]))
     b.close()

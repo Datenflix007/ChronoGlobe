@@ -447,7 +447,6 @@ code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
 @media (max-width:520px){
   .top h1{font-size:16px}
   .tl-tools{display:none}
-  .tick.odd{display:none}
   .year{font-size:20px}
   .close span{display:none}
   .cartouche .ct{font-size:15px}.cartouche .cs{font-size:11.5px}
@@ -1384,7 +1383,7 @@ html.cg-sprache-aus .sprach-ort{display:none}
 /* Live-Session (Lehrkraft): Statusanzeige nicht unter dem Leuchtstift, sondern über der Zeitleiste */
 .cg-lehrkraft .cg-badge{top:auto;bottom:calc(var(--tlh,140px) + 22px)}
 @media (max-width:560px){
-  #suche,#btnPraes{display:none!important}   /* Telefon: kein zweiter Bildschirm, Suche über das Menü nicht nötig */
+  #btnPraes{display:none!important}   /* Telefon: kein zweiter Bildschirm (Suche: Lupe, siehe „Tablet und Smartphone“) */
   .top h1.kopf{flex:1 1 auto}
   .top h1.kopf #h1sub{max-width:none}
 }
@@ -1393,3 +1392,51 @@ html.cg-sprache-aus .sprach-ort{display:none}
 /* Lehrermenü der Live-Session behält seinen eigenen Rahmen und Innenabstand */
 .panel section.cg-lehrer{padding:12px;margin:0 0 12px;border:1px solid rgba(92,194,255,.35);border-radius:12px}
 .panel section.cg-lehrer + section{border-top:0}
+
+/* =====================================================================================================
+   Tablet und Smartphone (Dezember 2026, 2. Runde)
+   ===================================================================================================== */
+/* Sprachwahl: Hinweiszeile „— KI-übersetzt —“ (js/sprache.js) hell, klein, ohne Einrückung */
+.cg-sprachwahl option.ki-hinweis{color:#5d6b7c;background:#eef2f6;font-size:12px;font-weight:650;font-style:normal;letter-spacing:.2px}
+
+/* Kopfzeile: der Titel wird gekürzt statt unter das Suchfeld zu laufen (Tablet hochkant, Handy quer) */
+.top h1.kopf{overflow:hidden;max-width:min(46vw,560px)}
+.top h1.kopf #h1sub{max-width:100%}
+@media (max-width:1024px){
+  .top h1.kopf{flex:0 1 auto}
+  .suche{flex:0 1 240px;min-width:120px}
+}
+
+/* Handy: Suche als Lupe, die sich beim Antippen über die ganze Kopfzeile öffnet.
+   Ersetzt das frühere Ausblenden: Schüler:innen haben kein Menü und brauchen die freigegebene Suche dort. */
+@media (max-width:560px){
+  #suche{display:block}
+  .top .suche{flex:0 0 36px;width:36px;min-width:36px;margin-left:auto}
+  .top .suche input{height:36px;width:100%;padding:0 0 0 34px;color:transparent;cursor:pointer;
+    background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef3f8' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") no-repeat 9px center/18px}
+  .top .suche input::placeholder{color:transparent}
+  .top .suche:focus-within{position:absolute;left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));width:auto;z-index:90}
+  .top .suche:focus-within input{color:var(--txt);cursor:text;background-color:#0f1a28;border-color:rgba(92,194,255,.6)}
+  .top .suche:focus-within input::placeholder{color:var(--mut)}
+  .top .suche + .top-btns{margin-left:6px}
+}
+
+/* Schüler:innen: frisch freigegebene Bedienung kurz hervorheben (js/session.js, Klasse cg-neu) */
+.cg-neu{animation:cgNeu 1.2s ease-out 3}
+@keyframes cgNeu{0%{box-shadow:0 0 0 0 rgba(92,194,255,.9)}100%{box-shadow:0 0 0 12px rgba(92,194,255,0)}}
+@media (prefers-reduced-motion:reduce){.cg-neu{animation:none;outline:2px solid #5cc2ff;outline-offset:2px}}
+/* Schüler:innen mit freigegebener Sprache: auf breiteren Geräten Kürzel und Name sichtbar, auf dem Handy die Weltkugel */
+.cg-schueler .top-btns .cg-sprachwahl{border-color:rgba(92,194,255,.45)}
+
+/* Handy quer und andere flache Fenster: Ereignisspuren aus, damit der Globus Platz behält */
+@media (max-height:480px){
+  .lanes,.lanes-toggle{display:none}
+  .epbar .ep span{display:none}
+}
+/* Epochenleiste: Abschnitte, die zu schmal für ihren Namen sind (js/app.js buildEpochs → .eng), ohne Text */
+.epbar .ep.eng:not(.on) b,.epbar .ep.eng:not(.on) span{visibility:hidden}
+.epbar .ep.eng.on{padding:0 3px}
+/* Lehrermenü: Hinweis, wenn eine Freigabe nicht gespeichert werden konnte (js/session.js lehrerWarnung) */
+.cg-warnung{margin:4px 0 8px;padding:8px 10px;border-radius:8px;background:rgba(224,80,60,.14);border:1px solid rgba(224,80,60,.55);
+  color:#ffd2c9;font-size:12.5px;line-height:1.45;white-space:pre-line}
+.cg-warnung[hidden]{display:none}
