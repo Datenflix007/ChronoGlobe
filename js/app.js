@@ -321,6 +321,7 @@
     if (p.kind === 'land') return '#e7dcc0';
     var c = regionColor(f, state.year), a = p.art === 'einfluss' ? 0.3 : M(p.reich).haupt ? 0.62 : M(p.reich).kontext ? 0.4 : 0.55;
     if (p.glied) c = mischHex(c, p.nr % 2 ? '#ffffff' : '#000000', [0.06, 0.22, 0.14][p.nr % 3]);   // Glieder: Töne der Bundesfarbe
+    if (p.ton != null) c = mischHex(c, p.ton % 2 ? '#ffffff' : '#000000', [0.02, 0.14, 0.26, 0.2, 0.1, 0.32][p.ton % 6]);   // weitere Reiche: Töne je Gebilde
     if (f.__flash && Date.now() - f.__flash < 1300) return rgba(c, Math.min(0.9, a + 0.25));
     return rgba(c, a);
   }
@@ -481,7 +482,7 @@
       var q = document.createElement('small'); q.className = 'gbeleg'; q.textContent = 'Grenzen: ' + p.beleg; d.appendChild(q);
       d.appendChild(document.createElement('br'));
     }
-    var k = document.createElement('small'); k.textContent = hatRolle(p.reich) ? 'Klick: Schriftrolle öffnen' : 'Europa (Kontext) · keine Schriftrolle'; d.appendChild(k);
+    var k = document.createElement('small'); k.textContent = hatRolle(p.reich) ? 'Klick: Schriftrolle öffnen' : p.reich === 'weitere' ? 'Nachbarreich (Kontext) · keine Schriftrolle' : 'Europa (Kontext) · keine Schriftrolle'; d.appendChild(k);
     if (gliederAt(f, state.year).length) { d.appendChild(document.createElement('br')); d.appendChild(el('small', null, 'Näher heranzoomen: Glieder einzeln')); }
     return '<div class="gtip">' + d.innerHTML + '</div>';
   }

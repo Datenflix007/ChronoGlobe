@@ -271,3 +271,29 @@ def nur_beleg(R, reiche, eigene_id='reiche-eigene-rekonstruktion'):
         karten = ['%s %s' % (atlas['quellen'].get(p['quelle'], {}).get('kurz', p['quelle']), p['karte']) for p in pr]
         r['source_ids'] = [eigene_id] + sorted({p['quelle'] for p in pr})
         r['beleg'] = 'Umriss von Hand (noch nicht mit Referenzdaten abgeglichen)' + (' · verglichen: ' + ', '.join(dict.fromkeys(karten)) if karten else '')
+
+
+WEITERE_DATEI = os.path.join(HERE, 'kuratiert', 'reichsgrenzen_weitere.json')
+
+
+def weitere(reich):
+    """Regionen des Kontext-Reichs „Weitere Reiche und Völker“: je Cliopatria-Gebilde eine Folge von Umrissen;
+    aufeinanderfolgende fast gleiche Umrisse werden zusammengefasst. ton unterscheidet benachbarte Gebilde farblich."""
+    d = json.load(io.open(WEITERE_DATEI, encoding='utf-8'))
+    nach = OrderedDict()
+    for s in d['gebilde']: nach.setdefault(s['gemeinwesen'], []).append(s)
+    aus = []
+    for nr, (n, ss) in enumerate(nach.items()):
+        ss.sort(key=lambda s: s['von'])
+        folge = []
+        for s in ss:
+            g = shape(s['geometry']).buffer(0)
+            if folge and folge[-1]['bis'] >= s['von'] and _gleich(folge[-1]['g'], g, REF_ANTEIL * 2):
+                folge[-1]['bis'] = max(folge[-1]['bis'], s['bis']); continue
+            folge.append({'g': g, 'von': s['von'], 'bis': s['bis'], 'stand': s['von']})
+        for f in folge:
+            if f['bis'] <= f['von']: continue
+            aus.append({'reich': reich, 'name': ss[0]['name'], 'g': f['g'], 'von': f['von'], 'bis': f['bis'], 'art': 'kern', 'seite': None,
+                        'ton': nr % 6, 'source_ids': ['cliopatria-2025'],
+                        'beleg': 'Umriss: Cliopatria (%s, Stand %s) · noch nicht am Atlas geprüft' % (n, _spanne(f['von'], f['bis']))})
+    return aus

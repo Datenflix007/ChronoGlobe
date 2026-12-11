@@ -82,6 +82,29 @@ Geprüft am 11.12.2026 für Parther, Kuschan, Han, Xiongnu und Xianbei.
 - **Lücke:** Zwischen Parthern und Han fehlen eigene Reiche in Mittelasien: griechisch-baktrische und indo-griechische Reiche (Brill S. 133), Yuezhi, Saken, Kangju, Wusun. Sie sind bisher nicht als Reiche in ChronoGlobe angelegt.
 - **Zur Prüfung vorgesehen:** Tan Qixiang, *Zhongguo lishi ditu ji*, Bd. 2 (Qin, Han). CHGIS (Harvard) taugt nicht als Quelle: Die Flächen vor 1350 sind lückenhaft, und die Lizenz verbietet die Weitergabe.
 
+## Weitere Reiche und Völker (Kontext)
+
+Zwischen den großen Reichen blieben weite Flächen leer, z. B. in Kleinasien, Mittelasien, Indien, Arabien und Korea. Das Kontext-Reich `weitere` („Weitere Reiche und Völker“, 300 v. Chr. bis 650 n. Chr.) füllt sie:
+
+- **Daten:** 179 Gebilde aus Cliopatria v0.2.2, die nicht schon als eigenes Reich in ChronoGlobe stehen.
+  - Beispiele: Pontos, Kappadokien, Armenien, Pergamon, Griechisch-Baktrien, Indo-Griechen, Yuezhi, Wusun, Indo-Skythen, Satavahana, Shunga, Nabatäer, Himyar, Aksum, Goguryeo.
+  - Datei: `kuratiert/reichsgrenzen_weitere.json`; deutsche Namen nach der Tabelle `DEUTSCH` in `tools/reichsgrenzen_referenz.py`.
+- **Ausgeschlossen:**
+  - Bündnisse und Oberhoheiten.
+  - Gebilde, die andere Dateien zeigen: China nach den Han, Kalifat, Awaren, Langobarden, Makedonien, Achämeniden, chinesische Staaten bis 221 v. Chr.
+- **Darstellung:**
+  - Die Gebilde füllen nur Lücken, weil sie in der Überlappungsauflösung zuletzt kommen.
+  - Benachbarte Gebilde haben verschiedene Töne der Kontextfarbe (Feld `ton`).
+  - Keine Schriftrolle.
+  - Farbe gedämpftes Mauve (`#b0788f`), damit die Flächen auf dem Satellitenbild sichtbar bleiben.
+  - Im freien Modus eingeschaltet, in Tafelbildern aus (kann im Menü unter den Kontext-Reichen zugeschaltet werden).
+- **Beleg:** „Umriss: Cliopatria (…, Stand …) · noch nicht am Atlas geprüft“.
+- **Übersetzung:** Englisch, Französisch und Persisch zeigen den englischen Originalnamen.
+
+**Was leer bleibt:** Gebiete ohne staatliche Gebilde im Datensatz, z. B. die Steppe Kasachstans, das tibetische Hochland vor dem 7. Jahrhundert und Mittel- und Nordeuropa außerhalb Roms. Dort lebten Völker ohne Staat (Kelten, Germanen, Sarmaten, Qiang …). Der Datensatz zeichnet sie nicht als Fläche, und eine eigene Ebene für Kulturen ohne Staat gibt es in ChronoGlobe noch nicht.
+
+**Alpen 120 v. Chr.:** Auch der Brill-Atlas S. 141 lässt die Alpen zwischen Gallia transalpina und Italien frei. Die Alpenvölker wurden erst 25–14 v. Chr. unterworfen; die Alpenprovinzen erscheinen deshalb ab 15 v. Chr.
+
 ## Stand der Atlasprüfung
 
 Geprüft: Rom (S. 141, 177; siehe oben), Seleukiden, Ptolemäer, Parther (auch S. 133), Kuschan (S. 205), Karthago, Sasaniden und die germanischen Nachfolgestaaten (Westgoten, Vandalen, Burgunder, Sueben, Franken, Alamannen, Reich von Soissons, Ostgoten). Befunde und Korrekturen stehen in `kuratiert/reichsgrenzen_atlas.json`. Korrekturen:

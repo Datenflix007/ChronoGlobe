@@ -75,12 +75,14 @@ META = {
               kurz='Beherrscht um 1400 den Balkan und den Westen Kleinasiens; erobert 1453 Konstantinopel.'),
  'angels': dict(name='Angelsachsen', von=449, bis=927, farbe='#8c7f6a', zentrum=[0.3, 52.3], kontext=True,
               kurz='Nach dem Abzug Roms (410) siedeln Angeln, Sachsen und Jüten im Osten Britanniens; Kleinkönigreiche entstehen.'),
+ 'weitere': dict(name='Weitere Reiche und Völker', von=-300, bis=650, farbe='#b0788f', zentrum=[70, 38], kontext=True,
+              kurz='Nachbarn der großen Reiche von Arabien bis Korea (z. B. Pontos, Armenien, Griechisch-Baktrien, Yuezhi, Wusun, Satavahana, Goguryeo); Umrisse nach dem Datensatz Cliopatria, nicht am Atlas geprüft.'),
 }
 ORDER = list(META.keys())
 # Bei Überlappung gewinnt das frühere Reich. Die Nachfolgestaaten stehen VOR Rom: Sie nehmen Westrom die Gebiete ab,
 # auch wenn das formale Ende einer weströmischen Provinz später datiert ist.
 KONTEXT = ['osman', 'syagrius', 'sueben', 'vandal', 'burgund', 'odoaker', 'ostgot', 'angels', 'franken', 'alaman', 'westgot']   # Westgoten zuletzt: ihre großen Flächen füllen nur, was frei ist
-PRIO = KONTEXT + [k for k in ORDER if k not in KONTEXT]
+PRIO = KONTEXT + [k for k in ORDER if k not in KONTEXT and k != 'weitere'] + ['weitere']   # weitere Reiche füllen nur Lücken
 
 # ======================================================================
 #  Geometrien
@@ -444,6 +446,8 @@ for _r in _ROM:
 ABGLEICH_OHNE = {'rom'}
 R = reichsabgleich.abgleichen(R, META, [r for r in ORDER if r in reichsabgleich.referenz_reiche() and r not in ABGLEICH_OHNE], land=LAND)
 reichsabgleich.nur_beleg(R, ABGLEICH_OHNE)
+#  Weitere Reiche und Völker (Kontext): füllen die Lücken zwischen den Reichen (kuratiert/reichsgrenzen_weitere.json)
+R += reichsabgleich.weitere('weitere')
 
 # ======================================================================
 #  Überlappungen zeitabhängig auflösen
@@ -496,6 +500,7 @@ for i, p in enumerate(pieces):
     if p['seite']: pr['seite'] = p['seite']
     if p.get('source_ids'): pr['source_ids'] = p['source_ids']
     if p.get('beleg'): pr['beleg'] = p['beleg']
+    if p.get('ton') is not None: pr['ton'] = p['ton']
     if p.get('gebiet_von') is not None and (p['gebiet_von'], p['gebiet_bis']) != (p['von'], p['bis'] if p['bis'] is not None else META[p['reich']]['bis']):
         pr['gebiet_von'], pr['gebiet_bis'] = p['gebiet_von'], p['gebiet_bis']
     feats.append({'type': 'Feature', 'properties': pr, 'geometry': gm})

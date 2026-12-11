@@ -3923,26 +3923,28 @@
       "institution": "Seshat Global History Databank",
       "publication_year": 2025,
       "version": "Daten: Release v0.2.2 (Commit 04b4e06)",
-      "description": "Offener Datensatz mit Umrissen politischer Gebilde und Jahresspannen. ChronoGlobe nutzt ihn als Referenz für die Außengrenzen der antiken Reiche außer Rom (reichsabgleich.py).",
+      "description": "Offener Datensatz mit Umrissen politischer Gebilde und Jahresspannen. ChronoGlobe nutzt ihn als Referenz für die Außengrenzen der antiken Reiche außer Rom (reichsabgleich.py) und für das Kontext-Reich „Weitere Reiche und Völker“ (300 v. Chr. bis 650 n. Chr., 179 Gebilde).",
       "historical_period": { "start": -3400, "end": 2024, "description": "weltweit" },
       "geographic_scope": ["weltweit"],
       "categories": ["reiche_grenzen"],
       "primary_category": "reiche_grenzen",
       "source_type": "gis_dataset",
       "usage_status": "used",
-      "status_basis": "Ausgewählte, vereinfachte Umrisse in kuratiert/reichsgrenzen_referenz.json; Abgleich der Flächen in build_reiche.py.",
+      "status_basis": "Ausgewählte, vereinfachte Umrisse in kuratiert/reichsgrenzen_referenz.json (Abgleich der Flächen in build_reiche.py) und kuratiert/reichsgrenzen_weitere.json (weitere Reiche und Völker, deutsche Namen nach tools/reichsgrenzen_referenz.py).",
       "doi": "10.1038/s41597-025-04516-9",
       "dataset_url": "https://github.com/Seshat-Global-History-Databank/cliopatria",
       "canonical_url": "https://doi.org/10.1038/s41597-025-04516-9",
       "license": { "name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/", "note": "Namensnennung: Bennett u. a. 2025; verändert (ausgewählt, vereinfacht, mit Atlaskorrekturen)." },
       "local_files": [
         { "path": "kuratiert/reichsgrenzen_referenz.json", "role": "Referenzumrisse (Auszug)" },
+        { "path": "kuratiert/reichsgrenzen_weitere.json", "role": "weitere Reiche und Völker (Auszug)" },
         { "path": "tools/reichsgrenzen_referenz.py", "role": "Aufbereitung" },
         { "path": "reichsabgleich.py", "role": "Abgleich" },
         { "path": "data/reiche.json", "role": "abgeglichene Reichsflächen" }
       ],
       "used_by_layers": [
-        { "id": "reiche", "label": "Reichsflächen", "description": "Außengrenzen der antiken Reiche außer Rom" }
+        { "id": "reiche", "label": "Reichsflächen", "description": "Außengrenzen der antiken Reiche außer Rom" },
+        { "id": "weitere", "label": "Weitere Reiche und Völker", "description": "Nachbarreiche als Kontext, 300 v. Chr. bis 650 n. Chr." }
       ],
       "modifications": ["auf ChronoGlobe-Reiche abgebildet", "vereinfacht (0,03°)", "Korrekturen nach dem Brill-Atlas"],
       "limitations": ["Für Europa beruht Cliopatria nach Tabelle 1 der Veröffentlichung teils auf älteren Atlanten (u. a. Droysen 1886, Shepherd 1926) neben neueren; deshalb die Prüfung am Brill-Atlas.", "Grenzen sind Darstellungen einer Lesart; Unsicherheiten nennt der Datensatz nicht je Fläche."],

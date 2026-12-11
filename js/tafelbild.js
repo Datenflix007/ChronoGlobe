@@ -26,7 +26,7 @@
     beschreibung: 'Der ganze Globus mit allen Daten, frei durchklickbar.', ordner: '',
     start: { jahr: 117, ansicht: 'sat', kamera: 'eurasien', drehen: true },
     // Alle Reiche sind an: sonst bleiben Gebiete zeitweise leer (z. B. Ägypten 300–30 v. Chr. ohne die Ptolemäer)
-    reiche: { verfuegbar: 'alle', aktiv: ['rom', 'han', 'karth', 'ptol', 'seleu', 'parth', 'maurya', 'kusch', 'gupta', 'xiong', 'xianb', 'hunnen',
+    reiche: { verfuegbar: 'alle', aktiv: ['rom', 'han', 'karth', 'ptol', 'seleu', 'parth', 'maurya', 'kusch', 'gupta', 'xiong', 'xianb', 'hunnen', 'weitere',
       'alaman', 'sueben', 'vandal', 'burgund', 'odoaker', 'syagrius', 'mesopotamien', 'aegypten', 'nubien', 'indus', 'minoer', 'mykener', 'hethiter', 'athen', 'sparta', 'theben', 'makedonien', 'shang', 'perser',
       // Mittelalter (data/mittelalter_reiche.json) und Reiche, die nach 480 weiterbestehen: keine leere Zeit nach Westrom
       'sasan', 'franken', 'westgot', 'ostgot', 'angels', 'osman', 'langob', 'kalifat', 'andalus', 'iberien', 'china_ma', 'steppen', 'mongolen',
