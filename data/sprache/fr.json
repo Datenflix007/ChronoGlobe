@@ -685,7 +685,7 @@
   "Angeln, Sachsen und Jüten setzen nach Britannien über": "Angles, Saxons et Jutes passent en Bretagne",
   "Angeln, Sachsen, Jüten": "Angles, Saxons, Jutes",
   "Neupersisches Reich, löst 224 n. Chr. die Parther ab. Dauerkonflikt mit Rom bzw. Ostrom.": "Empire néo-perse, remplace les Parthes en 224 apr. J.-C. Conflit permanent avec Rome puis l’Empire d’Orient.",
-  "Dakien und Arabia sind Provinzen. Mesopotamien wurde im Partherkrieg (114–117) nur kurz erobert und ist nicht eingezeichnet. Hadrian (117–138) sichert die Grenzen.": "La Dacie et l’Arabie sont des provinces. La Mésopotamie ne fut conquise que brièvement pendant la guerre parthique (114–117) et n’est pas représentée. Hadrien (117–138) consolide les frontières.",
+  "Dakien und Arabia sind Provinzen. Armenien und Mesopotamien wurden im Partherkrieg (114–117) nur kurz erobert; die Karte zeigt sie bis 116. Hadrian (117–138) gibt sie auf und sichert die Grenzen.": "La Dacie et l’Arabie sont des provinces. L’Arménie et la Mésopotamie ne furent conquises que brièvement pendant la guerre parthique (114–117) ; la carte les montre jusqu’en 116. Hadrien (117–138) y renonce et consolide les frontières.",
   "Aufstände führen zum Abzug aus dem Tarimbecken; Ban Yong stellt den Einfluss ab 123 n. Chr. teilweise wieder her.": "Des révoltes entraînent le retrait du bassin du Tarim ; à partir de 123 apr. J.-C., Ban Yong rétablit en partie l’influence Han.",
   "Trajan erobert Mesopotamien (114–117 n. Chr.); Hadrian gibt die Eroberungen auf.": "Trajan conquiert la Mésopotamie (114–117 apr. J.-C.) ; Hadrien abandonne ces conquêtes.",
   "Im Krieg gegen die Samniten (326–304 v. Chr.) wird Kampanien römisch; Rom legt planmäßig Militärkolonien an.": "Pendant la guerre contre les Samnites (326–304 av. J.-C.), la Campanie devient romaine ; Rome fonde méthodiquement des colonies militaires.",
@@ -1059,7 +1059,13 @@
   "Karte verzerrt auf den Globus legen": "Poser la carte déformée sur le globe",
   "Fahrten ausgeblendet": "Voyages masqués",
   "Fahrten einblenden": "Afficher les voyages",
-  "Die Fahrten des Zheng He stehen unter „Handel & Austausch“.": "Les voyages de Zheng He se trouvent sous « Commerce et échanges »."
+  "Die Fahrten des Zheng He stehen unter „Handel & Austausch“.": "Les voyages de Zheng He se trouvent sous « Commerce et échanges ».",
+  "Osrhoene (Provinz 195)": "Osrhoène (province en 195)",
+  "Weitere Gebiete": "Autres territoires",
+  "Baleares (123 v. Chr.)": "Baléares (123 av. J.-C.)",
+  "Hispania Baetica (oberes Baetis-Tal)": "Hispanie Bétique (haute vallée du Baetis)",
+  "Mesopotamia (Provinz 198, Osten 363 an die Sasaniden)": "Mésopotamie (province en 198, l’est cédé aux Sassanides en 363)",
+  "Armenia, Mesopotamia und Assyria (Provinzen Trajans)": "Arménie, Mésopotamie et Assyrie (provinces de Trajan)"
  },
  "bleibt": [
   "2Africa",

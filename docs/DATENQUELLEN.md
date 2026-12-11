@@ -266,4 +266,4 @@ Daten: `weltbilder_plinius.py`, `weltbilder_ebstorf.py`; Belege aus den Volltext
 
 ## Reichsgrenzen mit Beleg (seit 11.12.2026)
 
-Außengrenzen der antiken Reiche außer Rom nach Cliopatria v0.2.2 (CC BY 4.0), geprüft und korrigiert am Brill-Atlas zum Neuen Pauly (2010). Rom: Vergleich mit AWMC/Barrington, Anpassung offen. Ausführlich: `docs/REICHSGRENZEN.md`, Issue #20.
+Römische Provinzen nach AWMC geodata (Barrington, ODbL) und Brill-Atlas S. 141/177; Außengrenzen der übrigen antiken Reiche nach Cliopatria v0.2.2 (CC BY 4.0), geprüft und korrigiert am Brill-Atlas zum Neuen Pauly (2010). Ausführlich: `docs/REICHSGRENZEN.md`, Issue #20.

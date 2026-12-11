@@ -1,12 +1,12 @@
 # Reichsgrenzen: Referenzdaten, Atlasprüfung, Belege
 
-Stand: 11.12.2026 · Issue #20 · Branch `daten/atlas-reichsgrenzen-re`
+Stand: 11.12.2026 (Rom neu, Seidenstraße geprüft) · Issue #20 · Branch `daten/atlas-reichsgrenzen-re`
 
 ## Worum es geht
 
-Die Reichsflächen waren von Hand gezeichnet und ohne nachprüfbare Herkunft. Jetzt gilt für die antiken Reiche in `data/reiche.json` (außer Rom):
+Die Reichsflächen waren von Hand gezeichnet und ohne nachprüfbare Herkunft. Jetzt gilt für die antiken Reiche in `data/reiche.json`:
 
-1. **Außengrenze aus offenen Daten:** Cliopatria v0.2.2 (Bennett u. a. 2025, CC BY 4.0). Der Datensatz enthält Umrisse politischer Gebilde mit Jahresspannen.
+1. **Außengrenze aus offenen Daten:** für Rom AWMC/Barrington (siehe unten), für die übrigen antiken Reiche Cliopatria v0.2.2 (Bennett u. a. 2025, CC BY 4.0). Der Datensatz enthält Umrisse politischer Gebilde mit Jahresspannen.
 2. **Prüfung am Fachatlas:** Brill’s Historical Atlas of the Ancient World (Wittke/Olshausen/Szydlak 2010; dt. 2007 als Supplement 3 zum Neuen Pauly). Abweichungen werden nach dem Atlas korrigiert.
 3. **Beleg je Fläche:** Jede Fläche trägt `source_ids` und `beleg`. Der Tooltip auf dem Globus zeigt den Beleg („Grenzen: …“).
 
@@ -21,6 +21,8 @@ Die benannten Regionen (Provinzen, Erwerbungen) mit Erwerbs- und Verlustjahr ble
 | `kuratiert/reichsgrenzen_atlas.json` | Atlasprüfung: je Reich `pruefungen` (Zeitraum, Karte, Befund) und `korrekturen` (`plus`/`minus` als GeoJSON, Zeitraum, Grund) |
 | `reichsabgleich.py` | Abgleich (von `build_reiche.py` aufgerufen) |
 | `rohdaten/cliopatria/` | nur lokal (`.gitignore`): `cliopatria.geojson` aus Release v0.2.2 |
+| `tools/rom_provinzen.py` | zeichnet die römischen Regionen aus AWMC-Daten und Brill-Atlas S. 141/177 → `kuratiert/rom_regionen.json` (ODbL) |
+| `rohdaten/awmc/` | nur lokal: `Cultural-Data/political_shading/roman_empire_*` aus github.com/AWMC/geodata (Commit 7ecf8bc) |
 
 Die Atlas-PDF liegt nur lokal beim Autor und nicht im Repository.
 
@@ -39,23 +41,50 @@ Für jedes Reich und jeden Zeitabschnitt:
 
 Danach laufen wie bisher die Überlappungsauflösung in `build_reiche.py` und `build_grenzen.py`.
 
-## Warum Rom (noch) nicht
+## Rom: Provinzen nach AWMC/Barrington und Brill-Atlas
 
-Vergleich mit den AWMC-Daten nach dem Barrington Atlas (AWMC geodata, ODbL), Landfläche, Römisches Reich ohne Einflussgebiete:
+Für Rom passt Cliopatria schlechter als der Fachatlas. Vergleich mit den AWMC-Daten (Landfläche, Römisches Reich ohne Einflussgebiete, Übereinstimmung als IoU):
 
-| Stichjahr | Handfläche: Übereinstimmung (IoU) | Cliopatria-Abgleich: Übereinstimmung (IoU) |
+| Stichjahr | alte Handfläche | Cliopatria |
 |---|---|---|
 | 60 v. Chr. | 0,69 | 0,58 |
 | 117 n. Chr. | 0,81 | 0,77 |
 | 200 n. Chr. | 0,81 | 0,82 |
 
-Cliopatria ist für Rom nicht genauer als die Handzeichnung. 60 v. Chr. rechnet es etwa die libysche Syrtenküste schon zu Rom. Beide Fassungen zählen ganz Hispanien außer dem Nordwesten zu Rom, die AWMC-Daten nur den Süden und Osten.
+Seit dem 11.12.2026 werden die römischen Regionen (Republik und Kaiserzeit bis 481) mit `tools/rom_provinzen.py` neu gezeichnet (Ergebnis: `kuratiert/rom_regionen.json`, 63 Regionen):
 
-Rom wird deshalb provinzweise an AWMC/Barrington und an den Brill-Atlas angepasst (S. 141, 176f., 206f., 224f.). Das ist noch offen. Bis dahin tragen die römischen Flächen den Beleg „Umriss von Hand (noch nicht mit Referenzdaten abgeglichen)“.
+- **Provinzgrenzen um 200 n. Chr.:** AWMC geodata (nach dem Barrington Atlas, ODbL). Die Linien werden zu Flächen geschlossen.
+  - Wo AWMC keine Linie hat, sind Schnittlinien nach dem Brill-Atlas S. 177 gesetzt: Hellespont/Bosporus, Bithynia et Pontus, Galatia–Cappadocia, Cilicia–Syria (Amanos).
+- **Republik:** Erwerbungszonen nach Brill-Atlas S. 141.
+  - Die Karte ist über 33 Orte georeferenziert (Polynom 2. Grades, Lagefehler im Mittel etwa 0,15°).
+  - Abgegriffen sind die Erwerbungen 206 v. Chr. und die Ausdehnung bis 133 v. Chr. in Hispanien.
+  - Africa vetus folgt dem AWMC-Umfang von 60 v. Chr. (fossa regia).
+- **Trajans Ostprovinzen** (Armenia, Mesopotamia, Assyria, 114–117): AWMC-Umfang 117 abzüglich Umfang 200.
+- **Neu dazugekommen:** Baleares (123 v. Chr.), Hispania Baetica (oberes Baetis-Tal), Osrhoene (195), Mesopotamia (198–363). Die doppelte Fläche „Noricum und Ostalpen“ ist entfallen.
+- **Jahre:** Erwerbs- und Verlustjahre wie bisher in `build_reiche.py`.
+- **Nicht neu gezeichnet:** römische Einflussgebiete (Klientelstaaten) und Byzanz um 1400. Ebenfalls noch nicht abgebildet sind die Provinzgrenzen nach Diokletian (Brill S. 225, AWMC „post_diocletian“).
+
+Jede römische Fläche nennt im Beleg die Herkunft (z. B. „Provinzgrenze um 200 n. Chr. nach AWMC/Barrington; Erwerbung 206 v. Chr. nach Brill S. 141 · geprüft: Brill-Atlas S. 141“).
+
+## Seidenstraße: Prüfung der Reiche Richtung China
+
+Geprüft am 11.12.2026 für Parther, Kuschan, Han, Xiongnu und Xianbei.
+
+- **Parther:** Brill S. 117, 129, 133 und 215. Die Ostausdehnung nach Margiane, Areia und Drangiane erst nach 160 v. Chr. (S. 133) passt zum Referenzumriss ab 164 v. Chr.
+- **Kuschan:** Brill S. 205. Baktrien bis Gandhara und Mathura stimmt.
+- **Han:** Kein Fachatlas zur Hand; der Brill-Atlas deckt China nicht ab. Cliopatria datiert einige Erwerbungen später als die Ereignisjahre im Build-Skript:
+  - Hexi-Korridor erst ab 110 statt 121 v. Chr.;
+  - Yunnan erst ab 91 statt 109 v. Chr.;
+  - Korea erst ab 91 statt 108 v. Chr.
+
+  `reichsabgleich.py` übernimmt deshalb das Erwerbsjahr aus dem Build-Skript, wenn der nächste Cliopatria-Stand höchstens 30 Jahre später folgt („Vorlauf“; im Beleg vermerkt). Für die Jahre 6–29 n. Chr. (Xin-Dynastie) liefert Cliopatria keinen brauchbaren Han-Umriss; dort bleibt die Handfläche.
+- **Xiongnu, Xianbei:** Abfolge stimmt mit den Ereignisjahren überein (Ordos 127 v. Chr. an die Han, Hexi 121 v. Chr., Aufstieg der Xianbei nach 87/93 n. Chr.).
+- **Lücke:** Zwischen Parthern und Han fehlen eigene Reiche in Mittelasien: griechisch-baktrische und indo-griechische Reiche (Brill S. 133), Yuezhi, Saken, Kangju, Wusun. Sie sind bisher nicht als Reiche in ChronoGlobe angelegt.
+- **Zur Prüfung vorgesehen:** Tan Qixiang, *Zhongguo lishi ditu ji*, Bd. 2 (Qin, Han). CHGIS (Harvard) taugt nicht als Quelle: Die Flächen vor 1350 sind lückenhaft, und die Lizenz verbietet die Weitergabe.
 
 ## Stand der Atlasprüfung
 
-Geprüft: Seleukiden, Ptolemäer, Parther, Karthago, Sasaniden und die germanischen Nachfolgestaaten (Westgoten, Vandalen, Burgunder, Sueben, Franken, Alamannen, Reich von Soissons, Ostgoten). Befunde und Korrekturen stehen in `kuratiert/reichsgrenzen_atlas.json`. Korrekturen:
+Geprüft: Rom (S. 141, 177; siehe oben), Seleukiden, Ptolemäer, Parther (auch S. 133), Kuschan (S. 205), Karthago, Sasaniden und die germanischen Nachfolgestaaten (Westgoten, Vandalen, Burgunder, Sueben, Franken, Alamannen, Reich von Soissons, Ostgoten). Befunde und Korrekturen stehen in `kuratiert/reichsgrenzen_atlas.json`. Korrekturen:
 
 | Reich | Zeitraum | Korrektur | Atlas |
 |---|---|---|---|
@@ -68,7 +97,7 @@ Geprüft: Seleukiden, Ptolemäer, Parther, Karthago, Sasaniden und die germanisc
 | Ptolemäer | 58–44 v. Chr. | Zypern abgezogen (römisch) | Kommentar S. 120 |
 | Ptolemäer | 43–31 v. Chr. | Zypern ergänzt (Kleopatra VII.) | S. 120, Karte C |
 
-Noch nicht am Atlas geprüft (abgeglichen mit Cliopatria, Beleg sagt „noch nicht am Atlas geprüft“): Han, Xiongnu, Xianbei, Maurya, Kuschan, Gupta, Hunnen, Angelsachsen, Osmanen um 1400. Für China und Südasien deckt der Brill-Atlas diese Reiche nicht ab. Vorgesehen sind Tan Qixiang (Hg.), *Zhongguo lishi ditu ji* (1982–1988), und Schwartzberg (Hg.), *A Historical Atlas of South Asia* (1978/1992, online bei der Digital South Asia Library).
+Noch nicht am Atlas geprüft (abgeglichen mit Cliopatria, Beleg sagt „noch nicht am Atlas geprüft“): Han, Xiongnu, Xianbei, Maurya, Gupta, Hunnen, Angelsachsen, Osmanen um 1400. Für China und Südasien deckt der Brill-Atlas diese Reiche nicht ab. Vorgesehen sind Tan Qixiang (Hg.), *Zhongguo lishi ditu ji* (1982–1988), und Schwartzberg (Hg.), *A Historical Atlas of South Asia* (1978/1992, online bei der Digital South Asia Library).
 
 Ebenfalls offen: `data/fruehe_reiche.json` (Brill-Atlas S. 10–59, 86f., 104f., 112f.) und `data/mittelalter_reiche.json` (Byzanz: S. 236–253; sonst Kennedy, *An Historical Atlas of Islam*, 2002).
 
@@ -77,13 +106,14 @@ Ebenfalls offen: `data/fruehe_reiche.json` (Brill-Atlas S. 10–59, 86f., 104f.,
 - Atlaskarten zeigen oft Zeiträume, nicht Stichjahre. Die Jahresgrenzen der Flächen kommen aus den Referenzdaten, den Kommentaren des Atlas und den Ereignisjahren in `build_reiche.py`.
 - Cliopatria beruht für Europa laut der Veröffentlichung (Tabelle 1) teils auf älteren Atlanten (Droysen 1886, Shepherd 1926) neben neueren. Gerade deshalb wird am Brill-Atlas geprüft.
 - Korrekturpolygone sind von Hand nach der Atlaskarte gesetzt (Genauigkeit etwa 0,2–0,5°). Sie sind in `kuratiert/reichsgrenzen_atlas.json` nachvollziehbar.
-- Mehr Zeitabschnitte bedeuten mehr Flächen: `data/reiche.json` hat nach dem Abgleich rund 1100 statt 280 Flächen. Die App lädt die Flächen je Reich nach (`data/geo/`). Der Beleg steht in den Eigenschaften und damit auch in `data/kern/`.
+- Mehr Zeitabschnitte bedeuten mehr Flächen: `data/reiche.json` hat nach dem Abgleich rund 1300 statt 280 Flächen; `data/kern/reiche.json` wächst ungepackt von 123 auf rund 550 KB. Die App lädt die Flächen je Reich nach (`data/geo/`). Der Beleg steht in den Eigenschaften und damit auch in `data/kern/`.
 
 ## Neu erzeugen
 
 ```
 # einmalig: Cliopatria v0.2.2 nach rohdaten/cliopatria/ entpacken (siehe Kopf von tools/reichsgrenzen_referenz.py)
 python tools/reichsgrenzen_referenz.py
+python tools/rom_provinzen.py
 python build_reiche.py
 python build_fruehe_kulturen.py
 python build_mittelalter.py

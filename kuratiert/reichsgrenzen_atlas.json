@@ -189,6 +189,14 @@
      "befund": "Parthisches Kernland um Nisa ab etwa 247 v. Chr., Erweiterungen um 239 und 235 v. Chr. nach Hyrkanien und Komisene. Der Referenzumriss (Cliopatria) beginnt erst 239 v. Chr. und zählt Hekatompylos erst ab 164 v. Chr. dazu (Korrektur)."
     },
     {
+     "von": -171,
+     "bis": -90,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 133",
+     "titel": "The Hellenistic kingdoms of Indo-Bactria in the 2nd and 1st cents. BC",
+     "befund": "Um 170–160 v. Chr. ist nur das Gebiet um Nisa parthisch; Margiane, Areia und Drangiane gehören zu den griechisch-baktrischen Reichen und werden erst nach 160 v. Chr. unter Mithradates I. erobert (Karte A). Um 100–90 v. Chr. liegt Drangiane im Gebiet der Saken (Karte B). Der Referenzumriss dehnt das Reich ab 164 v. Chr. nach Osten aus; das passt. Die frühere Handfläche „Ost-Iran“ ab 210 v. Chr. war zu früh."
+    },
+    {
      "von": -141,
      "bis": -63,
      "quelle": "brill-atlas-2010",
@@ -589,6 +597,18 @@
      "karte": "S. 235",
      "titel": "The Germanic successor-states to the Western Roman Empire",
      "befund": "Ostgotenreich in Italien, Dalmatien und an der mittleren Donau (Sirmium), 493–555. Die Zeit als Föderaten in Pannonien (456–473) ist auf dieser Karte nicht dargestellt."
+    }
+   ]
+  },
+  "kusch": {
+   "pruefungen": [
+    {
+     "von": 30,
+     "bis": 240,
+     "quelle": "brill-atlas-2010",
+     "karte": "S. 205",
+     "titel": "From the Mediterranean to India. Overland and maritime routes in the 1st/2nd cents. AD",
+     "befund": "Kuschan zwischen Baktrien (Baktra), Kapisa und Gandhara (Taxila) bis in die Gangesebene; westlich davon das Indo-Parthische Reich in Arachosien und Drangiane. Stimmt mit dem Referenzumriss überein; Sogdien (Kangju) ist im Globus nicht als Reich dargestellt."
     }
    ]
   }

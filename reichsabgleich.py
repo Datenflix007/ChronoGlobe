@@ -11,7 +11,9 @@ Abgleich je Reich und Zeitabschnitt:
 2. Jede aktive Region wird auf E zugeschnitten. Was in E von keiner Region bedeckt ist, bekommt die nächstgelegene Region
    (Aufteilung nach kürzestem Abstand). Liegt ein Rest weiter als FERN Grad von jeder Region entfernt, wird er eine eigene
    Fläche „Weitere Gebiete“.
-3. Regionen, die in einem Abschnitt außerhalb von E liegen, fallen für diesen Abschnitt weg.
+3. Regionen, die in einem Abschnitt außerhalb von E liegen, fallen für diesen Abschnitt weg. Ausnahme (Vorlauf): Liegt das
+   Erwerbsjahr der Region höchstens VORLAUF Jahre vor dem Referenzstand, der sie enthält, gilt schon ab dem Erwerbsjahr
+   der Umriss dieses Stands (die Ereignisjahre im Build-Skript sind belegt, Cliopatria datiert gröber).
 4. Abschnitte, in denen das Build-Skript keine Region des Reichs zeichnet, bleiben leer (andere Datei zuständig).
    Gibt es für einen Abschnitt keinen Referenzumriss, bleiben die Handflächen unverändert (Beleg sagt das).
 5. Regionen der Art „einfluss“ (Tribut, Protektorat) bleiben unverändert.
@@ -32,6 +34,7 @@ from shapely import set_precision, voronoi_polygons
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(HERE, 'kuratiert', 'reichsgrenzen_referenz.json')
 ATLAS = os.path.join(HERE, 'kuratiert', 'reichsgrenzen_atlas.json')
+VORLAUF = 30        # Jahre: so weit darf ein Erwerbsjahr dem Referenzstand vorausgehen (siehe Vorlauf)
 FERN = 2.5          # Grad: Reste weiter weg werden eigene Fläche „Weitere Gebiete“
 MIN_FLAECHE = 0.01  # Grad²: kleinere Splitter verwerfen
 GLEICH = 0.05       # Grad²: Flächen zweier Abschnitte gelten als gleich, wenn sie sich um weniger unterscheiden …
@@ -165,6 +168,16 @@ def abgleichen(R, META, reiche, land=None, eigene_id='reiche-eigene-rekonstrukti
                 continue
             H = [(land.intersection(r['g']) if land is not None else r['g']).buffer(0) for r in akt]
             kerne = [h.intersection(E) for h in H]
+            # Vorlauf: Liegt das Erwerbsjahr einer Region (Ereignisjahr im Build-Skript) vor dem Referenzstand, der sie
+            # enthält, gilt bis dahin der Umriss des nächsten Stands (höchstens VORLAUF Jahre später).
+            vorlauf = []
+            for i, r in enumerate(akt):
+                nxt = next((x for x in stufen if x[0] >= b and x[0] - a <= VORLAUF and H[i].intersection(x[2]).area > 0.3), None)
+                if nxt is None: continue
+                fut = H[i].intersection(nxt[2])
+                if fut.area > max(0.3, 2 * kerne[i].area):
+                    kerne[i] = kerne[i].union(fut); vorlauf.append(r['name'])
+            info = dict(info, vorlauf=vorlauf)
             rest = E.difference(unary_union(H)) if H else E
             rest_teile = [p for p in _polys(rest.buffer(0)) if p.area >= MIN_FLAECHE]
             zuteilung = [[] for _ in akt]
@@ -197,7 +210,8 @@ def abgleichen(R, META, reiche, land=None, eigene_id='reiche-eigene-rekonstrukti
                 z = zus[-1]
                 zus[-1] = (z[0], z[1], z[2], z[3], s[4], {'ref': z[5]['ref'] + [x for x in s[5]['ref'] if x not in z[5]['ref']],
                                                           'korr': z[5]['korr'] + [x for x in s[5]['korr'] if x not in z[5]['korr']],
-                                                          'ohne': z[5].get('ohne') and s[5].get('ohne')})
+                                                          'ohne': z[5].get('ohne') and s[5].get('ohne'),
+                                                          'vorlauf': z[5].get('vorlauf', []) + [x for x in s[5].get('vorlauf', []) if x not in z[5].get('vorlauf', [])]})
             else: zus.append(s)
         for key, r, g, a, b, info in zus:
             basis = dict(r) if r else {'reich': reich, 'name': WEITERE, 'art': 'kern', 'seite': None}
@@ -207,13 +221,13 @@ def abgleichen(R, META, reiche, land=None, eigene_id='reiche-eigene-rekonstrukti
                 basis['gebiet_von'], basis['gebiet_bis'] = max(r['von'], rv), (r['bis'] if r['bis'] is not None else rb)
             if r is None and reich == 'rom' and a >= 395:   # Reichsteilung: West- oder Ostrom nach Lage
                 basis['seite'] = 'w' if g.centroid.x < 19.3 else 'o'
-            basis['source_ids'], basis['beleg'] = _beleg(atlas, reich, a, b, info, r is None, eigene_id)
+            basis['source_ids'], basis['beleg'] = _beleg(atlas, reich, a, b, info, r is None, eigene_id, r['name'] if r else None)
             aus.append(basis)
     for r in R: r.pop('_i', None)
     return aus
 
 
-def _beleg(atlas, reich, a, b, info, weitere, eigene_id):
+def _beleg(atlas, reich, a, b, info, weitere, eigene_id, r_name=None):
     """Kurzer Beleg für den Datenpunkt (Tooltip): Herkunft der Außengrenze und Atlasprüfung.
     Der ausführliche Befund steht in kuratiert/reichsgrenzen_atlas.json und docs/REICHSGRENZEN.md."""
     ids, teile = [], []
@@ -226,6 +240,8 @@ def _beleg(atlas, reich, a, b, info, weitere, eigene_id):
         teile.append('Außengrenze: Cliopatria (%s, Stand %s)' % (', '.join(namen), _spanne(v, w)))
         ids.append('cliopatria-2025')
         if not weitere: ids.append(eigene_id)
+    if r_name and r_name in info.get('vorlauf', []):
+        teile.append('Erwerbsjahr nach den Ereignisdaten, Umriss nach dem folgenden Cliopatria-Stand')
     for k in info.get('korr', []):
         if k not in teile: teile.append('Korrektur am Reich: ' + k)
     pr = _atlas_abschnitt(atlas, reich, a, b)

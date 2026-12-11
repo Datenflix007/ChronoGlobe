@@ -432,9 +432,15 @@ reg('angels','Ostengland (Siedlungsgebiet)',angl_ost,449)
 #  Namen, Erwerbs- und Verlustjahre der Regionen bleiben wie oben gezeichnet.
 # ======================================================================
 import reichsabgleich
-#  Rom ist ausgenommen: Die handgezeichneten Provinzen passen zur Barrington-Karte (AWMC) etwa so gut wie der
-#  Cliopatria-Umriss (Vergleich 60 v., 117 und 200 n. Chr. in docs/REICHSGRENZEN.md); Rom wird provinzweise an
-#  AWMC/Barrington und den Brill-Atlas angepasst (offen, Issue #20).
+#  Rom (Republik und Kaiserzeit bis 481): Regionen nach AWMC/Barrington und Brill-Atlas S. 141, 177
+#  (tools/rom_provinzen.py → kuratiert/rom_regionen.json). Sie ersetzen die oben gezeichneten römischen Kernregionen;
+#  Byzanz um 1400 und römische Einflussgebiete bleiben wie oben.
+_ROM = json.load(open(os.path.join(HERE, 'kuratiert', 'rom_regionen.json'), encoding='utf-8'))['regionen']
+R = [r for r in R if not (r['reich'] == 'rom' and r.get('art', 'kern') == 'kern' and r['von'] < 1400)]
+for _r in _ROM:
+    R.append({'reich': 'rom', 'name': _r['name'], 'g': shape(_r['geometry']).buffer(0), 'von': _r['von'],
+              'bis': _r['bis'], 'art': 'kern', 'seite': _r['seite'], 'source_ids': _r['source_ids'], 'beleg': _r['beleg']})
+#  Rom ist ausgenommen: Seine Regionen kommen provinzweise aus AWMC/Barrington und dem Brill-Atlas (siehe oben).
 ABGLEICH_OHNE = {'rom'}
 R = reichsabgleich.abgleichen(R, META, [r for r in ORDER if r in reichsabgleich.referenz_reiche() and r not in ABGLEICH_OHNE], land=LAND)
 reichsabgleich.nur_beleg(R, ABGLEICH_OHNE)
@@ -545,7 +551,7 @@ E = [
  ('rom',64,'Brand Roms','Nach dem Brand Roms lässt Nero Christen verfolgen. 67–70 n. Chr. kämpft Rom gegen den Jüdischen Aufstand.','64 n. Chr.','71'),
  ('rom',69,'Vierkaiserjahr','Galba, Otho, Vitellius und Vespasian kämpfen um die Herrschaft; Vespasian begründet die flavische Dynastie (69–96).','69 n. Chr.','71'),
  ('rom',98,'Trajan','Unter den Adoptivkaisern (96–180) erreicht das Reich seine größte Ausdehnung; Trajan erobert Dakien (101–106 n. Chr.).','98 n. Chr.','71'),
- ('rom',117,'Größte Ausdehnung','Dakien und Arabia sind Provinzen. Mesopotamien wurde im Partherkrieg (114–117) nur kurz erobert und ist nicht eingezeichnet. Hadrian (117–138) sichert die Grenzen.','117 n. Chr.','71'),
+ ('rom',117,'Größte Ausdehnung','Dakien und Arabia sind Provinzen. Armenien und Mesopotamien wurden im Partherkrieg (114–117) nur kurz erobert; die Karte zeigt sie bis 116. Hadrian (117–138) gibt sie auf und sichert die Grenzen.','117 n. Chr.','71'),
  ('rom',166,'Pest und Markomannenkriege','Unter Mark Aurel (161–180) wütet eine Seuche; an der Donau kämpft Rom gegen Markomannen (169–175, 178–180 n. Chr.).','166 n. Chr.','72'),
  ('rom',193,'Severer','Nach Bürgerkriegen setzt sich Septimius Severus durch (193–211). Caracalla gibt 212 n. Chr. fast allen freien Reichsbewohnern das Bürgerrecht (Constitutio Antoniniana).','193 n. Chr.','72'),
  ('rom',235,'Soldatenkaiser','Mit Maximinus Thrax beginnt die Zeit der Soldatenkaiser (235–284): rasch wechselnde Kaiser, Einfälle an Rhein, Donau und Euphrat.','235 n. Chr.','72'),
