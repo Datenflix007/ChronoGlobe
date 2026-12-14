@@ -154,6 +154,8 @@
   "uebersetzung": {
     "en": "sprache.en.json",
     "fr": "sprache.fr.json",
-    "fa": "sprache.fa.json"
+    "fa": "sprache.fa.json",
+    "es": "sprache.es.json",
+    "uk": "sprache.uk.json"
   }
 }

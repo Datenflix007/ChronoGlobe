@@ -1,4 +1,5 @@
-/* ChronoGlobe · Sprache der Oberfläche, der Inhalte und der Schriftrollen (Deutsch, Englisch, Französisch, Farsi).
+/* ChronoGlobe · Sprache der Oberfläche, der Inhalte und der Schriftrollen (Deutsch, Englisch, Französisch, Farsi,
+   Spanisch, Ukrainisch).
 
    Zwei Wege, die sich ergänzen:
    1. Schlüssel: data/sprache.json { "texte": { "schlüssel": { "en": …, "fr": …, "fa": … } } }.
@@ -25,7 +26,9 @@
     { code: 'de', name: 'Deutsch', kurz: 'DE' },
     { code: 'en', name: 'English', kurz: 'EN' },
     { code: 'fr', name: 'Français', kurz: 'FR' },
-    { code: 'fa', name: 'فارسی', kurz: 'FA', rtl: true }
+    { code: 'fa', name: 'فارسی', kurz: 'FA', rtl: true },
+    { code: 'es', name: 'Español', kurz: 'ES' },
+    { code: 'uk', name: 'Українська', kurz: 'UA' }
   ];
   var CODES = LISTE.map(function (x) { return x.code; });
   var LS = 'chronoglobe.sprache';
@@ -228,6 +231,7 @@
     document.querySelectorAll('select.cg-sprachwahl').forEach(function (s) {
       s.value = aktuell;
       var g = s.querySelector('option.ki-hinweis'); if (g) g.textContent = kiHinweis();   // in der gewählten Sprache
+      if (window.CGMeldung) wunschZeigen(s);
     });
     if (!wurzel && (aktuell !== 'de' || beob)) { baum(document); beobachten(); }
   }
@@ -276,8 +280,13 @@
   /* Hinweis im Auswahlfeld über den übersetzten Sprachen: Sie sind mit KI übersetzt (Original: Deutsch).
      Steht jeweils in der gewählten Sprache. Bewusst eine gesperrte Zeile statt <optgroup>: Eine Gruppe rückt die
      Einträge ein und übernimmt in manchen Browsern den dunklen Hintergrund des Feldes; die Zeile lässt sich gestalten. */
-  var KI_HINWEIS = { de: 'KI-übersetzt', en: 'AI-translated', fr: 'Traduit par IA', fa: 'ترجمه‌شده با هوش مصنوعی' };
+  var KI_HINWEIS = { de: 'KI-übersetzt', en: 'AI-translated', fr: 'Traduit par IA', fa: 'ترجمه‌شده با هوش مصنوعی', es: 'Traducido con IA', uk: 'Перекладено ШІ' };
   function kiHinweis() { return '— ' + (KI_HINWEIS[aktuell] || KI_HINWEIS.de) + ' —'; }
+  function wunschText() { return '➕ ' + t('meld.option', 'Sprache wünschen …'); }
+  function wunschZeigen(s) {
+    var o = s.querySelector('option.cg-wunsch'); if (!o) return;
+    o.textContent = wunschText(); o.hidden = o.disabled = CGMeldung.gesperrt();
+  }
   /* Auswahlfeld (select) für eine Sprache; ändert die Sprache als eigene Wahl.
      Deutsch steht oben, darunter die gesperrte Hinweiszeile und die übrigen Sprachen. */
   function waehler(cls) {
@@ -285,7 +294,7 @@
     s.className = 'cg-sprachwahl' + (cls ? ' ' + cls : '');
     s.setAttribute('translate', 'no');
     s.setAttribute('aria-label', 'Sprache / Language');
-    s.title = 'Sprache / Language / Langue / زبان';
+    s.title = 'Sprache / Language / Langue / زبان / Idioma / Мова';
     LISTE.forEach(function (x) {
       if (x.code !== 'de' && !s.querySelector('option.ki-hinweis')) {
         var h = document.createElement('option'); h.className = 'ki-hinweis'; h.disabled = true; h.value = ''; h.textContent = kiHinweis();
@@ -293,8 +302,16 @@
       }
       var o = document.createElement('option'); o.value = x.code; o.textContent = x.kurz + ' · ' + x.name; s.appendChild(o);
     });
+    if (window.CGMeldung) {   // unter den Sprachen: Wunsch nach einer weiteren (GitHub-Issue, js/meldung.js)
+      var w = document.createElement('option'); w.className = 'cg-wunsch'; w.value = '+wunsch'; w.textContent = wunschText();
+      s.appendChild(w);
+      ['pointerdown', 'focus'].forEach(function (e) { s.addEventListener(e, function () { wunschZeigen(s); }); });
+    }
     s.value = aktuell;
-    s.addEventListener('change', function () { setzen(s.value, 'nutzer'); });
+    s.addEventListener('change', function () {
+      if (s.value === '+wunsch') { s.value = aktuell; CGMeldung.oeffnen('sprache'); return; }
+      setzen(s.value, 'nutzer');
+    });
     return s;
   }
 

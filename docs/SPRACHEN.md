@@ -1,6 +1,6 @@
 # Sprachen: Oberfläche und Inhalte übersetzen
 
-ChronoGlobe kann komplett in Englisch, Französisch und Farsi erscheinen, nicht nur die Bedienung. Deutsch ist die
+ChronoGlobe kann komplett in Englisch, Französisch, Farsi, Spanisch und Ukrainisch erscheinen, nicht nur die Bedienung. Deutsch ist die
 Ausgangssprache; was nicht übersetzt ist, bleibt deutsch. Zuständig ist `js/sprache.js`.
 
 ## Drei Wege
@@ -76,3 +76,9 @@ Browser liefert `CGSprache.fehlend()` dieselbe Liste für das, was bisher angeze
 - Tafelbild „Rom – Zentrum der Welt?“: vollständig (Werkzeug meldet 0 fehlende Texte).
 - Freier Modus und die übrigen Tafelbilder: Reichsnamen, Abschnitte der Zeitleiste und Bedienung übersetzt; viele
   Ereignistexte, Orts- und Geographie-Einträge der übrigen Epochen fehlen noch (Werkzeug zeigt sie).
+
+## Sprachwunsch und Rückmeldungen
+
+Unter den Sprachen im Auswahlfeld steht „Sprache wünschen …“, unter „Erste Schritte“ der Knopf „Fehler oder Anmerkung
+melden“ (`js/meldung.js`). Beides öffnet nur einen vorausgefüllten Link auf „Neues Issue“ bei GitHub; die Seite sendet
+selbst nichts. Auf Geräten von Schüler:innen in Live-Sessions ist beides ausgeblendet.

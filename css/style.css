@@ -1491,3 +1491,12 @@ html.cg-sprache-aus .sprach-ort{display:none}
 @media (max-width:1600px){.cg-lehrkraft .top-btns .mit-ico .lbl{display:none}.cg-lehrkraft .top-btns .mit-ico{padding:0 10px}}
 @media (max-width:1100px){.cg-lang{display:none}.cg-kurz{display:inline}.top-btns .cg-stopp{padding:0 12px}}
 @media (max-width:560px){.top-btns .cg-zumir,.top-btns .cg-stopp{height:34px;padding:0 9px;font-size:13px}}
+/* Sprachwunsch und Fehler/Anmerkung (js/meldung.js) */
+.modal.meld{z-index:10000}
+.meld-frage{display:flex;flex-direction:column;gap:8px;font-weight:650}
+.meld-frage input,.meld-frage textarea{font:inherit;font-weight:400;padding:9px 10px;border-radius:8px;border:1px solid #9aa7b6;background:#fff;color:#111;width:100%;box-sizing:border-box}
+.meld-hinweis{font-size:13px;opacity:.8}
+.meld-knoepfe{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.meld-senden{text-decoration:none;color:inherit!important;display:inline-block}
+.meld-senden.aus{opacity:.45;pointer-events:none}
+.cg-schueler .cg-meld-zugang{display:none}
