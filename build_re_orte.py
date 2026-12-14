@@ -9,7 +9,7 @@ Die Artikeltexte bleiben bei Wikisource; die Ebene verlinkt sie nur (Feld url je
     python build_re_orte.py                    # fragt Wikidata ab (query.wikidata.org) und schreibt die Ebene
     python build_re_orte.py --json antwort.json  # verwendet eine gespeicherte Antwort der Abfrage (SPARQL-JSON)
 
-Die App lädt nichts von Wikidata oder Wikisource (CLAUDE.md, Regel 6); nur der Link in der Infokarte führt dorthin.
+Die App lädt nichts von Wikidata oder Wikisource (docs/REGELN.md, Regel 6); nur der Link in der Infokarte führt dorthin.
 """
 import io, json, os, re, sys, urllib.parse, urllib.request
 from collections import OrderedDict

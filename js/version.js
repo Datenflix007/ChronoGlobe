@@ -2,7 +2,7 @@
    Inhalts-Hashes der per fetch geladenen Dateien: cgUrl(u) hängt ?v=<hash> an, damit nach einem Deploy
    keine veralteten Dateien aus dem Browser-Cache kommen. sw.js nutzt dieselbe Liste. */
 self.CG_VERSION = {
-  stand: "e4290cd20d",
+  stand: "28df7a18c5",
   dateien: {
     "css/editor.css": "feb00bdf56",
     "css/landing.css": "17e27805f8",
@@ -151,11 +151,12 @@ self.CG_VERSION = {
     "docs/GRUNDREGELN.md": "15199b54bd",
     "docs/HANDELSNETZE.md": "4fa54ff4fb",
     "docs/KABEL.md": "2acf642dfb",
+    "docs/REGELN.md": "8a950d5571",
     "docs/REICHSGRENZEN.md": "24c957e714",
     "docs/SETUP.md": "af9f5e350e",
     "docs/SPRACHEN.md": "bff5a74f15",
     "docs/STRASSEN_ZEITMODELL.md": "22173f0995",
-    "docs/TAFELBILD_ERSTELLEN.md": "d31967b29e",
+    "docs/TAFELBILD_ERSTELLEN.md": "637dc62a63",
     "docs/VIGNETTEN.md": "678074cc59",
     "img/earth-blue-marble-2k.webp": "eab55178f1",
     "img/earth-blue-marble-8k.webp": "c51bc2d65f",
@@ -174,7 +175,7 @@ self.CG_VERSION = {
     "img/weltbilder/plinius_projektion.webp": "aa7d43cfee",
     "js/app.js": "0a1ca2947c",
     "js/config.js": "181d2e3b45",
-    "js/csp.js": "192c99afda",
+    "js/csp.js": "ba8567e0f9",
     "js/editor.js": "f7b6044f33",
     "js/ki.js": "ffa9e0abb1",
     "js/landing-globus.js": "2856a2def0",
@@ -223,7 +224,7 @@ self.CG_VERSION = {
     "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/09_material.md": "42c36bc9cb",
     "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/10_literatur.md": "5b802d3749",
     "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/README.md": "4675999bcf",
-    "tafelbilder/rom-zentrum-der-welt/media/LIZENZEN.md": "864905d655",
+    "tafelbilder/rom-zentrum-der-welt/media/LIZENZEN.md": "4eaaebdc6f",
     "tafelbilder/rom-zentrum-der-welt/media/gupta_vina.jpg": "da4c37aa2d",
     "tafelbilder/rom-zentrum-der-welt/media/han_pferd.jpg": "b6fbed2ee4",
     "tafelbilder/rom-zentrum-der-welt/media/kusch_buddha.jpg": "30b673149d",

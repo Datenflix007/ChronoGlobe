@@ -1,4 +1,4 @@
-/* ChronoGlobe: Content-Security-Policy – setzt die Datenschutzregel technisch durch (CLAUDE.md, Regel 6).
+/* ChronoGlobe: Content-Security-Policy – setzt die Datenschutzregel technisch durch (docs/REGELN.md, Regel 6).
    Steht als erstes Skript im <head> jeder Seite und fügt das <meta http-equiv="Content-Security-Policy"> ein.
    (GitHub Pages kann keine eigenen HTTP-Kopfzeilen senden; als Meta-Element gilt die Richtlinie ab dem Einfügen.)
 

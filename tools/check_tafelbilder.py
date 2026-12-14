@@ -6,7 +6,7 @@
 Geprüft werden Pflichtfelder und Typen, id = Ordnername, Startansicht, Zeitraum (ohne Jahr 0), Reiche (gegen
 data/reiche.json), Ebenen, Fokuspunkte, Lehrerhinweise und alle referenzierten Dateien (Vorschaubild, Markdown,
 Daten-Overlays, die gültiges JSON sein müssen). Ordner, die mit „_“ beginnen (z. B. _vorlage), werden als Vorlage
-nur auf gültiges JSON geprüft. Rückgabewert 1 bei Fehlern – nach jeder Kernänderung ausführen (CLAUDE.md).
+nur auf gültiges JSON geprüft. Rückgabewert 1 bei Fehlern – nach jeder Kernänderung ausführen (docs/REGELN.md).
 """
 import io, json, os, re, sys
 

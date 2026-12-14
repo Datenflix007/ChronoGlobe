@@ -55,18 +55,14 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
    - Die Content-Security-Policy (`js/csp.js`) erzwingt das. Keine Inline-Skripte, keine fremden Server.
    - Keine Namen, Konten oder personenbezogenen Daten.
 7. **Sprache:** Oberfläche, Kommentare und Dokumentation auf Deutsch.
-8. **Git:**
-   - Nicht pushen und nicht nach `main` mergen ohne Rückfrage.
-   - Commit-Nachrichten ohne „Co-Authored-By“-Zeile.
-   - Autor und Committer jedes Commits: `Felix Staacke <92328872+Datenflix007@users.noreply.github.com>`, nie Claude/Anthropic (sonst erscheint Claude auf GitHub als Contributor). Vor dem ersten Commit `git config user.name` und `git config user.email` entsprechend setzen.
-   - Auch Pull-Request-Texte ohne Hinweis „Generated with Claude Code“.
+8. **Git:** Nicht pushen und nicht nach `main` mergen ohne Rückfrage.
 
 ## Wichtige Dokumente
 
-- `docs/ARCHITEKTUR.md`: Kern, Zustand, Modi, Synchronisierung, Rechte
-- `docs/TAFELBILD_ERSTELLEN.md`: neues Tafelbild Schritt für Schritt
-- `docs/SETUP.md`: Supabase für Live-Sessions einrichten
-- `docs/EDITOR.md`: Editor, Beiträge als Pull Request, Themenebenen (`data/ebenen/`)
-- `docs/HANDELSNETZE.md`: Handels- und Verkehrsnetze (Datenmodell, Zeitfilter, Quellen, Download)
-- `docs/SPRACHEN.md`: Oberfläche und Inhalte übersetzen (Wörterbuch, Muster, fehlende Texte)
-- `docs/VIGNETTEN.md`, `docs/STRASSEN_ZEITMODELL.md`, `docs/DATENQUELLEN.md`, `docs/GRUNDREGELN.md`
+- `ARCHITEKTUR.md`: Kern, Zustand, Modi, Synchronisierung, Rechte
+- `TAFELBILD_ERSTELLEN.md`: neues Tafelbild Schritt für Schritt
+- `SETUP.md`: Supabase für Live-Sessions einrichten
+- `EDITOR.md`: Editor, Beiträge als Pull Request, Themenebenen (`data/ebenen/`)
+- `HANDELSNETZE.md`: Handels- und Verkehrsnetze (Datenmodell, Zeitfilter, Quellen, Download)
+- `SPRACHEN.md`: Oberfläche und Inhalte übersetzen (Wörterbuch, Muster, fehlende Texte)
+- `VIGNETTEN.md`, `STRASSEN_ZEITMODELL.md`, `DATENQUELLEN.md`, `GRUNDREGELN.md`

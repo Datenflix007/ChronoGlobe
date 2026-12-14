@@ -84,5 +84,5 @@ Neue Texte und Belege folgen den Grundregeln in `docs/GRUNDREGELN.md`.
 
 ## Was ein Tafelbild nicht kann
 
-- **Eigenes JavaScript:** Neue Funktionen gehören in den Kern und müssen dann für alle Tafelbilder funktionieren (`CLAUDE.md`).
+- **Eigenes JavaScript:** Neue Funktionen gehören in den Kern und müssen dann für alle Tafelbilder funktionieren (`REGELN.md`).
 - **Andere Abschnitte der Zeitleiste:** Die Abschnitte stehen im Kern (`SEGS` in `js/app.js`): Antike, Spätmittelalter (1400–1453), Frühe Neuzeit (1453–1850) und Moderne (1850–heute). `zeitraum` wählt daraus die passenden Abschnitte aus und begrenzt die wählbaren Jahre.

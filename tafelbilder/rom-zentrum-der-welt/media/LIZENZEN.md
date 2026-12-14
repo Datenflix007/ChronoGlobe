@@ -1,6 +1,6 @@
 # Bilder und Tonaufnahmen
 
-Alle Dateien stammen aus Wikimedia Commons und liegen hier, damit das Tafelbild nichts von fremden Servern lädt (CLAUDE.md, Regel 6).
+Alle Dateien stammen aus Wikimedia Commons und liegen hier, damit das Tafelbild nichts von fremden Servern lädt (docs/REGELN.md, Regel 6).
 Bilder sind auf höchstens 900 px verkleinert, Tonaufnahmen ohne Neukodierung gekürzt. Bei CC BY-SA gelten die bearbeiteten Fassungen unter derselben Lizenz.
 
 | Datei | Vorlage | Urheber | Lizenz | Bearbeitung |

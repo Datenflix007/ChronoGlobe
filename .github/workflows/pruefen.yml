@@ -1,4 +1,4 @@
-# Prüfungen aus CLAUDE.md (Regel 2) bei jedem Push und Pull Request.
+# Prüfungen aus docs/REGELN.md (Regel 2) bei jedem Push und Pull Request.
 # Schnelle Prüfungen zuerst; die Browsertests brauchen Playwright mit Chromium (WebGL über SwiftShader).
 name: Prüfen
 
