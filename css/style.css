@@ -906,9 +906,11 @@ code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
 /* Schüler:innen: kein Menü, keine Lehrerhinweise; nur Globus, Zeitleiste, Infoband und Fenster */
 .cg-schueler #btnLehrer,.cg-schueler #lmodal{display:none!important}
 /* Schüleransicht (schueler_ui): Menü nur mit freigeschalteter Reiche-Liste bzw. Ebenen-Schaltern, und nur diese Teile */
-.cg-schueler:not(.cg-ui-reiche):not(.cg-ui-ebenen) #panel{display:none!important}
+.cg-schueler:not(.cg-menue) #panel{display:none!important}
 .cg-schueler .ps-ansicht,.cg-schueler #tglRot,.cg-schueler #tglStandort{display:none!important}
-.cg-schueler:not(.cg-ui-reiche) .ps-reiche,.cg-schueler:not(.cg-ui-ebenen) .ps-ebenen{display:none!important}
+.cg-schueler:not(.cg-ui-reiche) .ps-reiche,.cg-schueler:not(.cg-ui-ebenen):not(.cg-frei-routen) .ps-ebenen{display:none!important}
+/* nur Recht „Routen, Orte …“: aus dem Abschnitt „Globus“ bleibt allein „Orte“ */
+.cg-schueler.cg-frei-routen:not(.cg-ui-ebenen) .ebenen-grid>:not(#tglOrte),.cg-schueler.cg-frei-routen:not(.cg-ui-ebenen) #kolChips{display:none!important}
 .cg-schueler.cg-ui-ohne-spuren .lanes,.cg-schueler.cg-ui-ohne-spuren .lanes-toggle{display:none!important}
 .cg-schueler.cg-ui-ohne-infokarten #side,.ohne-infoband #side{display:none!important}
 .cg-zeit-aus #year,.cg-zeit-aus #play,.cg-zeit-aus #yMinus,.cg-zeit-aus #yPlus,.cg-zeit-aus #lanes button,.cg-zeit-aus .epoch{pointer-events:none;opacity:.55}
@@ -1472,3 +1474,20 @@ html.cg-sprache-aus .sprach-ort{display:none}
 .mm-knoepfe .ghost[hidden]{display:none}
 .mm-knoepfe .lbl{display:inline!important}
 .handy #btnPraes{display:none!important}   /* Handy: kein zweiter Bildschirm */
+
+/* Live-Session: Menü-Knopf für Schüler:innen, sobald etwas im Menü freigegeben ist; er ersetzt die Lasche „Menü“ */
+.cg-schueler:not(.cg-menue) .burger{display:none!important}
+.cg-schueler.cg-menue .burger{display:inline-flex;justify-content:center;width:40px;padding:0!important;border-color:rgba(92,194,255,.6)}
+.cg-schueler.cg-menue .burger .ico{width:20px;height:20px}
+.cg-schueler.cg-menue .panel.collapsed{display:none}
+
+/* Live-Session (Lehrkraft): roter Knopf „Alle Rechte entziehen“ und „Alle zu mir“ in der Kopfzeile */
+.top-btns .cg-stopp{height:42px;padding:0 18px;background:#d93025;border:2px solid #ff8a80;color:#fff;font:750 15px var(--ui);box-shadow:0 2px 14px rgba(217,48,37,.55)}
+.top-btns .cg-stopp:hover{background:#b3261e;border-color:#fff}
+.top-btns .cg-stopp:disabled{opacity:.6}
+.top-btns .cg-zumir{border-color:rgba(255,138,128,.7)}
+.cg-kurz{display:none}
+/* zwei Knöpfe mehr: die übrigen Werkzeuge der Lehrkraft früher nur als Symbol, damit der Titel Platz behält */
+@media (max-width:1600px){.cg-lehrkraft .top-btns .mit-ico .lbl{display:none}.cg-lehrkraft .top-btns .mit-ico{padding:0 10px}}
+@media (max-width:1100px){.cg-lang{display:none}.cg-kurz{display:inline}.top-btns .cg-stopp{padding:0 12px}}
+@media (max-width:560px){.top-btns .cg-zumir,.top-btns .cg-stopp{height:34px;padding:0 9px;font-size:13px}}

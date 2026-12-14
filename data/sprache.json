@@ -37,6 +37,11 @@
    "fr": "calques dans le menu",
    "fa": "لایه‌ها در منو"
   },
+  "ui.freiRouten": {
+   "en": "routes, places and texts (menu ☰)",
+   "fr": "routes, lieux et textes (menu ☰)",
+   "fa": "مسیرها، مکان‌ها و متن‌ها (منو ☰)"
+  },
   "ui.freiGlobus": {
    "en": "rotate and zoom the globe yourself",
    "fr": "tourner et zoomer le globe vous-même",

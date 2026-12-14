@@ -2,12 +2,12 @@
    Inhalts-Hashes der per fetch geladenen Dateien: cgUrl(u) hängt ?v=<hash> an, damit nach einem Deploy
    keine veralteten Dateien aus dem Browser-Cache kommen. sw.js nutzt dieselbe Liste. */
 self.CG_VERSION = {
-  stand: "50cb4e8c09",
+  stand: "e4290cd20d",
   dateien: {
     "css/editor.css": "feb00bdf56",
     "css/landing.css": "17e27805f8",
     "css/quellen.css": "c09d90a377",
-    "css/style.css": "fb32e715f1",
+    "css/style.css": "a12e3b8ac3",
     "data/buende.json": "269d706625",
     "data/ebenen/archaeologische-funde.json": "a30fbf8217",
     "data/ebenen/delisch-attischer-seebund.json": "3058a747fc",
@@ -133,7 +133,7 @@ self.CG_VERSION = {
     "data/reiche.json": "b9f14e3426",
     "data/roemerstrassen.json": "368ee15915",
     "data/sources.json": "9e1f6ad7cb",
-    "data/sprache.json": "cc7623fd26",
+    "data/sprache.json": "272ca88f05",
     "data/sprache/en.json": "b92c8e142e",
     "data/sprache/fa.json": "a052cd9435",
     "data/sprache/fr.json": "afe43da582",
@@ -172,7 +172,7 @@ self.CG_VERSION = {
     "img/night-sky.webp": "17415248cf",
     "img/weltbilder/ebstorf_projektion.webp": "a7e85d9c24",
     "img/weltbilder/plinius_projektion.webp": "aa7d43cfee",
-    "js/app.js": "5949d7bf63",
+    "js/app.js": "0a1ca2947c",
     "js/config.js": "181d2e3b45",
     "js/csp.js": "192c99afda",
     "js/editor.js": "f7b6044f33",
@@ -185,7 +185,7 @@ self.CG_VERSION = {
     "js/offline.js": "3eb48b4f90",
     "js/praesentation.js": "4e18d08bfe",
     "js/quellen.js": "2f15678069",
-    "js/session.js": "9a0186916d",
+    "js/session.js": "26d47f76ea",
     "js/sprache.js": "3856711f4a",
     "js/strassenzeit.js": "48765db05f",
     "js/suche.js": "6a8d482b44",

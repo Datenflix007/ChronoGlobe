@@ -11,6 +11,9 @@
      zeit (Zeitriegel) · globus (drehen/zoomen) · reiche (Schriftrolle) · routen (Routen, Orte, Gesandtschaften, Texte)
      sprache (Sprache selbst wählen). Die Sprache der Lehrkraft (Zustand „sprache“) gilt für alle; mit „selbst“ dürfen
      Schüler:innen auf dem eigenen Gerät eine andere wählen. Wechselt die Lehrkraft die Sprache, gilt wieder ihre.
+     Mit „routen: selbst“ bekommen Schüler:innen den Menü-Knopf (☰) und darin Handel, Netze, Themenebenen und „Orte“.
+     Der rote Knopf „Alle Rechte entziehen“ in der Kopfzeile der Lehrkraft setzt alle Rechte und die Freigaben der
+     Schüleransicht zurück; „Alle zu mir“ holt nur die Ansicht aller Geräte zur Lehrkraft.
    Schüleransicht (schueler_ui, „Schüleransicht anpassen“): welche Bedienelemente die Schüler:innen sehen
      reiche (Reiche-Liste) · ebenen (Ebenen-Schalter) · suche · spuren (Spuren der Zeitleiste) · infokarten (Infoband).
      Freigeschaltete Filter wirken nur auf dem eigenen Gerät; stellt die Lehrkraft denselben Filter um, gilt ihr Wert.
@@ -510,6 +513,41 @@
     ui.appendChild(std);
     sec.appendChild(ui);
     var pb = document.querySelector('#panelBody'); pb.insertBefore(sec, pb.firstChild);
+    notKnoepfe(L);
+  }
+  /* Kopfzeile der Lehrkraft: immer sichtbar, auch bei eingeklapptem Menü (und auf dem Handy) */
+  function notKnoepfe(L) {
+    var ort = document.querySelector('.top-btns'); if (!ort) return;
+    function knopf(cls, lang, kurz, titel, fn) {
+      var b = el('button', 'ghost ' + cls); b.type = 'button'; b.title = titel; b.setAttribute('aria-label', lang);
+      b.appendChild(el('span', 'cg-lang', lang)); b.appendChild(el('span', 'cg-kurz', kurz));
+      b.addEventListener('click', function () { fn(b); });
+      return b;
+    }
+    var stopp = knopf('cg-stopp', 'Alle Rechte entziehen', 'Stopp', 'Sofort alle Schülerrechte und freigegebenen Menüs entziehen; alle sehen wieder deine Ansicht.', alleEntziehen);
+    var zumir = knopf('cg-zumir', 'Alle zu mir', 'Zu mir', 'Alle Geräte sofort zu deiner Ansicht holen (Karte, Jahr, Fenster). Die Rechte bleiben.', function () { S.senden('zurueck'); meldung('Alle sehen jetzt deine Ansicht.'); });
+    ort.insertBefore(zumir, ort.firstChild); ort.insertBefore(stopp, zumir);
+    function meldung(text) {
+      var t = document.getElementById('toast'); if (!t) return;
+      t.textContent = text; t.classList.add('show');
+      clearTimeout(meldung.t); meldung.t = setTimeout(function () { t.classList.remove('show'); }, 4000);
+    }
+    /* Erst die Rechte, dann die Schüleransicht getrennt: Ältere Datenbanken kennen p_schueler_ui nicht, die Rechte
+       kommen so trotzdem an. Zuletzt „zurueck“, wenn die Rechte gespeichert sind. Spuren und Infokarten sind
+       Anzeige-Einstellungen und bleiben. */
+    function alleEntziehen(b) {
+      b.disabled = true;
+      L.rechte = Object.assign({}, RECHTE_STANDARD); lehrerKontrollen(L);
+      S.rechteSenden().then(function () {
+        if (!(L.ui.reiche || L.ui.ebenen || L.ui.suche)) return;
+        L.ui.reiche = L.ui.ebenen = L.ui.suche = false; lehrerKontrollen(L);
+        return S.rechteSenden(true);
+      }).then(function () {
+        S.senden('zurueck'); b.disabled = false;
+        var ok = gleich(L.rechte, Object.assign({}, L.rechte, RECHTE_STANDARD)) && !(L.ui.reiche || L.ui.ebenen || L.ui.suche);
+        meldung(ok ? 'Alle Rechte entzogen. Alle sehen deine Ansicht.' : 'Nicht alles wurde übertragen. Bitte das Lehrermenü prüfen.');
+      });
+    }
   }
   function qrFenster() {
     var o = el('div', 'cg-sperre'), b = el('div', 'cg-sperre-box cg-qr-box');
@@ -528,12 +566,14 @@
     var R = Object.assign({}, RECHTE_STANDARD, o.rechte || {}), mitsenden = o.fenster_mitsenden !== false, UI = uiNorm(o.schueler_ui);
     var T = null, abw = { zeit: false, globus: false, fenster: false, filter: false }, wendet = 0, eigeneSprache = false;
     // Filter, die Schüler:innen mit freigeschalteter Schüleransicht selbst stellen dürfen (Schlüssel aus getState)
-    var FILTER = { reiche: 'reiche', globus: 'ebenen', handel: 'ebenen', strassen: 'ebenen', zh: 'ebenen', weltbild: 'ebenen' };
-    function eigenerFilter(k) { return !!UI[FILTER[k]]; }
+    var FILTER = { reiche: 'reiche', globus: 'ebenen', handel: 'ebenen', strassen: 'ebenen', zh: 'ebenen', weltbild: 'ebenen', netze: 'ebenen', themen: 'ebenen', kolonien: 'ebenen' };
+    // Recht „Routen, Orte …: selbst“: diese Schalter (und beim Globus nur „Orte“) gehören dann auch den Schüler:innen
+    var ROUTEN_FILTER = { handel: 1, strassen: 1, zh: 1, netze: 1, themen: 1 };
+    function eigenerFilter(k, s) { return !!UI[FILTER[k]] || (R.routen === 'selbst' && (k === 'globus' ? s === 'orte' : !!ROUTEN_FILTER[k])); }
     function filterAbweichung() {
       if (!T) return false;
       var st = CGL.getState();
-      return Object.keys(FILTER).some(function (k) { return eigenerFilter(k) && T[k] && st[k] && Object.keys(T[k]).some(function (s) { return !gleich(st[k][s], T[k][s]); }); });
+      return Object.keys(FILTER).some(function (k) { return T[k] && st[k] && typeof T[k] === 'object' && Object.keys(T[k]).some(function (s) { return eigenerFilter(k, s) && !gleich(st[k][s], T[k][s]); }); });
     }
     var takt = 1000 / rate(), zuletzt = 0;   // gemessener Abstand der Updates → Gleitdauer der Kamera
     S.schueler = { rechte: function () { return R; }, abweichung: function () { return abw; }, ui: function () { return UI; } };
@@ -551,6 +591,7 @@
       neuFrei(UI.suche, altUI.suche, 'ui.freiSuche', 'Suche (oben)', '#suche');
       neuFrei(UI.reiche, altUI.reiche, 'ui.freiReiche', 'Reiche-Liste im Menü', '#panel');
       neuFrei(UI.ebenen, altUI.ebenen, 'ui.freiEbenen', 'Ebenen im Menü', '#panel');
+      neuFrei(R.routen === 'selbst', altR.routen === 'selbst', 'ui.freiRouten', 'Routen, Orte und Texte (Menü ☰)', '#btnBurger');
       neuFrei(R.zeit === 'selbst', altR.zeit === 'selbst', 'ui.freiZeit', 'Zeitleiste selbst bedienen', '#year');
       neuFrei(R.globus === 'selbst', altR.globus === 'selbst', 'ui.freiGlobus', 'Globus selbst drehen und zoomen', null);
       if (!neu.length) return;
@@ -576,10 +617,12 @@
       h.classList.toggle('cg-zeit-aus', R.zeit !== 'selbst');
       h.classList.toggle('cg-globus-aus', R.globus !== 'selbst');
       h.classList.toggle('cg-ui-reiche', UI.reiche); h.classList.toggle('cg-ui-ebenen', UI.ebenen); h.classList.toggle('cg-ui-suche', UI.suche);
+      h.classList.toggle('cg-frei-routen', R.routen === 'selbst');
+      h.classList.toggle('cg-menue', UI.reiche || UI.ebenen || R.routen === 'selbst');   // Menü-Knopf ☰ zeigen
       h.classList.toggle('cg-ui-ohne-spuren', !UI.spuren); h.classList.toggle('cg-ui-ohne-infokarten', !UI.infokarten);
       h.classList.toggle('cg-sprache-aus', R.sprache !== 'selbst');
       if (R.sprache !== 'selbst') eigeneSprache = false;
-      if (!UI.reiche && !UI.ebenen) abw.filter = false;
+      if (!UI.reiche && !UI.ebenen && R.routen !== 'selbst') abw.filter = false;
       ['zeit', 'globus'].forEach(function (k) { if (R[k] !== 'selbst') abw[k] = false; });
       if (R.reiche !== 'selbst' && R.routen !== 'selbst') abw.fenster = false;
       hinweis();
@@ -588,14 +631,14 @@
     function anwenden(st, alt, alles) {
       if (!st || !st.v) return;
       var t = {};
-      ['ansicht', 'reiche', 'globus', 'handel', 'strassen', 'zh', 'niveau', 'zeichnung', 'weltbild'].forEach(function (k) {
+      ['ansicht', 'reiche', 'globus', 'handel', 'strassen', 'zh', 'netze', 'themen', 'kolonien', 'niveau', 'zeichnung', 'weltbild'].forEach(function (k) {
         if (!(k in st)) return;
-        if (alles || !FILTER[k] || !eigenerFilter(k) || !st[k] || typeof st[k] !== 'object') { t[k] = st[k]; return; }
+        if (alles || !FILTER[k] || !st[k] || typeof st[k] !== 'object') { t[k] = st[k]; return; }
         // freigeschalteter Filter: eigene Einstellung behalten, solange die Lehrkraft diesen Wert nicht neu setzt
         var vorher = (alt || st)[k] || {}, jetzt = CGL.getState()[k] || {}, teil = {};
         Object.keys(st[k]).forEach(function (s) {
           var eigen = !gleich(jetzt[s], vorher[s]), lehrerNeu = !gleich(vorher[s], st[k][s]);
-          if (!eigen || lehrerNeu) teil[s] = st[k][s];
+          if (!eigenerFilter(k, s) || !eigen || lehrerNeu) teil[s] = st[k][s];
         });
         t[k] = teil;
       });
