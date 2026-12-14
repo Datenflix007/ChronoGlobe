@@ -4653,11 +4653,12 @@
      Suche, Sprache, „Erste Schritte“, Lehrerhinweise und „Infos zu den Reichen“ wandern oben ins Menü (dieselben
      Elemente, nur umgehängt: Ereignisse und IDs bleiben). Die Laschen „Menü“ und „Infos“ am Globus entfallen,
      die Zeitleiste startet verkleinert (eigene Wahl geht vor). Verlässt das Gerät das Format (Drehen), kommt alles zurück.
-     Nicht für Schüler:innen in Sessions (wenige Knöpfe, die Lehrkraft gibt sie oben frei) und nicht im Präsentationsfenster. */
+     Schüler:innen in Sessions bekommen nur den Menü-Knopf (nichts wird umgehängt, Freigaben erscheinen oben); er ist
+     auf allen Geräten sichtbar, sobald die Lehrkraft etwas im Menü freigibt (html.cg-menue). Nicht im Präsentationsfenster. */
   var HANDY_MQ = window.matchMedia('(max-width: 560px), (max-height: 480px)');
   function handyEinrichten(setTlMini) {
     var html = document.documentElement;
-    if ((window.CG && CG.modus === 'session' && CG.rolle === 'schueler') || /[?&]praesentation=/.test(location.search)) return;
+    if (/[?&]praesentation=/.test(location.search)) return;
     var burger = el('button', 'ghost burger'); burger.id = 'btnBurger'; burger.type = 'button';
     burger.setAttribute('aria-controls', 'panelBody'); burger.setAttribute('aria-expanded', 'false');
     burger.title = tx('ui.menue', 'Menü'); burger.setAttribute('aria-label', burger.title);
@@ -4666,6 +4667,7 @@
     burger.addEventListener('click', function () { setPanel(!$('#panel').classList.contains('collapsed'), true); });
     new MutationObserver(function () { burger.setAttribute('aria-expanded', !$('#panel').classList.contains('collapsed')); })
       .observe($('#panel'), { attributes: true, attributeFilter: ['class'] });
+    if (window.CG && CG.modus === 'session' && CG.rolle === 'schueler') return;
 
     var sec = el('section', 'ps-werkzeuge'); sec.id = 'mmWerkzeuge';
     var infos = el('button', 'ghost mit-ico mm-infos'); infos.type = 'button';

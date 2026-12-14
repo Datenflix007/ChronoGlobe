@@ -193,9 +193,30 @@ with sync_playwright() as p:
     check('Reload Lehrkraft: stehen gelassene Beschriftung bleibt', T.evaluate(Z + '.length === 1 && ' + Z + '[0].fest'))
     T.click('.stift-alle'); check('„Alles löschen“ bei allen', warte(S, Z + '.length === 0', 5000))
 
-    # --- Schüleransicht anpassen (schueler_ui) ---
+    # --- Recht „Routen, Orte …“: Menü-Knopf und Schalter; roter Knopf entzieht alles ---
     S.reload(); warte(S, 'window.ChronoGlobe', 15000); S.wait_for_timeout(1200)
     sichtbar = lambda pg, sel: pg.evaluate("(() => { const e = document.querySelector('%s'); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none'; })()" % sel)
+    T.evaluate("ChronoGlobe.setState({ handel: { on: false }, globus: { orte: false } })"); warte(S, ST + '.handel.on === false')
+    check('Routen frei: Schülergerät hat Menü-Knopf', sichtbar(S, '#btnBurger'))
+    if not sichtbar(S, '#panel'): S.click('#btnBurger')
+    check('Routen frei: Menü mit Handel und „Orte“, ohne Reiche und übrige Ebenen', warte(S, "!document.querySelector('#panel').classList.contains('collapsed')")
+          and sichtbar(S, '#tglHandel') and sichtbar(S, '#tglOrte') and not sichtbar(S, '#tglSchl') and not sichtbar(S, '.ps-reiche') and not sichtbar(S, '.ps-ansicht'))
+    S.click('#tglHandel'); S.click('#tglOrte'); S.wait_for_timeout(300)
+    T.evaluate("ChronoGlobe.setState({ jahr: 130 })"); T.wait_for_timeout(900)
+    check('Routen frei: eigene Schalter bleiben, nur auf dem Schülergerät',
+          S.evaluate(ST + '.handel.on && ' + ST + '.globus.orte') is True and T.evaluate(ST + '.handel.on || ' + ST + '.globus.orte') is False)
+    netz = T.evaluate('Object.keys(' + ST + '.netze)[0] || null')
+    if netz:
+        T.evaluate("ChronoGlobe.setState({ netze: { '%s': true } })" % netz)
+        check('Netze der Lehrkraft kommen bei Schüler:innen an', warte(S, ST + ".netze['%s'] === true" % netz, 6000), netz)
+    T.click('.cg-stopp')
+    check('Stopp: alle Rechte wieder bei der Lehrkraft', warte(S, "Object.values(CGSession.schueler.rechte()).every(v => v === 'lehrer')")
+          and T.evaluate("[...document.querySelectorAll('.cg-seg button[data-recht].on')].every(b => b.dataset.wert === 'lehrer')"))
+    check('Stopp: Menü und Menü-Knopf weg', not sichtbar(S, '#panel') and not sichtbar(S, '#btnBurger'))
+    check('Stopp: Ansicht wie Lehrkraft', warte(S, ST + '.handel.on === false && ' + ST + '.globus.orte === false && ' + ST + '.jahr === 130'))
+    check('Stopp: „Alle zu mir“ und Stopp nur bei der Lehrkraft', sichtbar(T, '.cg-zumir') and S.locator('.cg-stopp, .cg-zumir').count() == 0)
+
+    # --- Schüleransicht anpassen (schueler_ui) ---
     check('UI Standard: kein Menü, keine Suche, Infokarten und Spuren sichtbar',
           not sichtbar(S, '#panel') and not sichtbar(S, '#sucheFeld') and sichtbar(S, '#side') and sichtbar(S, '#lanes'))
     check('UI: Lehrermenü „Schüleransicht anpassen“ mit fünf Schaltern', T.locator('#cgUi input[data-ui]').count() == 5)
