@@ -910,7 +910,7 @@ code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
 .cg-schueler .ps-ansicht,.cg-schueler #tglRot,.cg-schueler #tglStandort{display:none!important}
 .cg-schueler:not(.cg-ui-reiche) .ps-reiche,.cg-schueler:not(.cg-ui-ebenen):not(.cg-frei-routen) .ps-ebenen{display:none!important}
 /* nur Recht „Routen, Orte …“: aus dem Abschnitt „Globus“ bleibt allein „Orte“ */
-.cg-schueler.cg-frei-routen:not(.cg-ui-ebenen) .ebenen-grid>:not(#tglOrte){display:none!important}
+.cg-schueler.cg-frei-routen:not(.cg-ui-ebenen) .ebenen-grid>:not(#tglOrte),.cg-schueler.cg-frei-routen:not(.cg-ui-ebenen) #kolChips{display:none!important}
 .cg-schueler.cg-ui-ohne-spuren .lanes,.cg-schueler.cg-ui-ohne-spuren .lanes-toggle{display:none!important}
 .cg-schueler.cg-ui-ohne-infokarten #side,.ohne-infoband #side{display:none!important}
 .cg-zeit-aus #year,.cg-zeit-aus #play,.cg-zeit-aus #yMinus,.cg-zeit-aus #yPlus,.cg-zeit-aus #lanes button,.cg-zeit-aus .epoch{pointer-events:none;opacity:.55}
