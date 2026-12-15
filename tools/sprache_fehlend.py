@@ -42,7 +42,7 @@ ALLES_AN = """() => {
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('sprache', choices=['en', 'fr', 'fa'])
+    ap.add_argument('sprache', choices=['en', 'fr', 'fa', 'es', 'uk'])
     ap.add_argument('--seite', default='app.html?modus=frei')
     ap.add_argument('--vorlage', help='JSON-Vorlage mit den fehlenden Texten schreiben')
     ap.add_argument('--schnell', action='store_true')

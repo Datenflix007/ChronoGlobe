@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Übersetzung (fr) der Schriftrollen „Römisches Reich“ und „Am Limes“. Grundlage: vignetten.json. Belege (quellen, nachweis) bleiben deutsch.",
+  "_hinweis": "Übersetzung (fr) aller Schriftrollen des Tafelbilds (Römisches Reich, Am Limes und alle übrigen Reiche). Grundlage: vignetten.json. Belege (quellen, nachweis) bleiben deutsch.",
   "sprache": "fr",
   "reiche": {
     "rom": {
@@ -956,6 +956,1805 @@
             "schallmayer2011",
             "tacitus-germania"
           ]
+        }
+      ]
+    },
+    "han": {
+      "name": "Empire Han",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "**Presque aussi grand que Rome et presque aussi peuplé.** Pourtant, les deux empires ne savaient presque rien l’un de l’autre. Découvrez pourquoi !\n\n**Répartition du travail :** vignette 2 → ligne « Souverain » · vignette 4 → ligne « Fin » · vignette 5 → lignes « Croyances » et « Centre du monde ? ». Tout le monde lit la vignette 1 : ensuite, vous coloriez votre empire sur la carte. La vignette 3 est la tâche d’expert : votre empire connaissait-il Rome ?\n\nLes petits chiffres dans le texte (¹ ²) renvoient aux références sous chaque vignette.",
+      "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Avant les Han, la **dynastie** (famille régnante) des Qin avait unifié la Chine pour la première fois. Mais leur empire s’effondra rapidement. En 206 av. J.-C., Liu Bang fonda la dynastie Han.¹\n\nL’empereur Wu (141–87 av. J.-C.) agrandit beaucoup l’empire : au sud jusqu’à l’actuel Vietnam, au nord-est jusqu’en Corée, à l’ouest jusqu’au **bassin du Tarim**, une grande région désertique d’Asie centrale.¹ La capitale fut d’abord Chang’an, puis Luoyang à partir de 25 apr. J.-C."
+            },
+            {
+              "typ": "merke",
+              "titel": "Presque aussi grand que Rome",
+              "text": "En l’an 2 apr. J.-C., les fonctionnaires de l’Empire Han comptèrent près de 58 millions d’habitants. Pour l’Empire romain, les chercheurs estiment environ 60 millions.²"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/han_pferd.jpg",
+              "alt": "Cheval au galop en bronze vert",
+              "titel": "Un cheval qui vole",
+              "unterschrift": "Cheval en bronze de l’époque des Han orientaux (25–220 apr. J.-C.), trouvé près de Wuwei dans la province du Gansu. Le Gansu se trouvait sur la route de l’ouest. Musée provincial du Gansu, Lanzhou.",
+              "lizenz": "Foto: Gary Todd, Wikimedia Commons, CC0.",
+              "markierungen": [
+                {
+                  "x": 40,
+                  "y": 22,
+                  "kurz": "Bouche ouverte",
+                  "text": "Tête haute, **bouche ouverte** : le cheval hennit au galop."
+                },
+                {
+                  "x": 80,
+                  "y": 40,
+                  "kurz": "Queue levée",
+                  "text": "La **queue** vole vers le haut."
+                },
+                {
+                  "x": 22,
+                  "y": 74,
+                  "kurz": "trois sabots en l’air",
+                  "text": "**Trois sabots** sont en l’air."
+                },
+                {
+                  "x": 52,
+                  "y": 92,
+                  "kurz": "Oiseau",
+                  "text": "Un seul sabot touche quelque chose : un **oiseau** en vol. Le cheval est si rapide qu’il vole presque."
+                }
+              ]
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Regarde bien !",
+              "aufgaben": [
+                "À quoi vois-tu que le cheval est très rapide ? Cite deux caractéristiques.",
+                {
+                  "text": "Pour l’empereur Wu, les chevaux rapides venus de l’ouest avaient une grande valeur. À quoi lui servaient-ils, à ton avis ?",
+                  "stern": true,
+                  "hilfe": "Pense aux cavaliers xiongnu au nord (vignette 3)."
+                }
+              ]
+            }
+          ],
+          "quellen": [
+            "Vgl. Lewis, Early Chinese Empires.",
+            "Vgl. Scheidel, Rome and China."
+          ],
+          "source_ids": [
+            "lewis2007",
+            "scheidel2009"
+          ],
+          "id": "han-1",
+          "titel": "Comment l’empire s’est-il agrandi ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "À la tête de l’empire se trouvait l’empereur. On le considérait comme le **« Fils du Ciel »**. On croyait que le Ciel confie à un bon souverain la mission de gouverner. Si un empereur gouvernait mal, une autre famille pouvait prendre le pouvoir.¹\n\nL’empire était divisé en circonscriptions. Des **fonctionnaires** payés par l’État y travaillaient. Beaucoup étudiaient les enseignements de Confucius, un maître chinois.¹\n\nLa plupart des gens étaient des familles paysannes. Ils payaient des impôts, travaillaient pour l’État et servaient comme soldats. Il y avait aussi des personnes non libres. Mais elles comptaient beaucoup moins pour l’économie que les esclaves dans l’Italie romaine.²"
+            },
+            {
+              "typ": "einfach",
+              "frage": "Comment appelait-on l’empereur des Han ?",
+              "antworten": [
+                {
+                  "text": "« Fils du Ciel »",
+                  "richtig": true
+                },
+                {
+                  "text": "« Roi des rois »",
+                  "feedback": "C’est ainsi que se nommaient les souverains des Parthes et des Sassanides."
+                },
+                {
+                  "text": "« Chanyu »",
+                  "feedback": "C’était le titre du souverain des Xiongnu, les voisins des Han."
+                },
+                {
+                  "text": "« Pharaon »",
+                  "feedback": "C’est ainsi qu’on appelait les rois de l’Égypte ancienne."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exact ! Tu peux l’écrire dans ta ligne.",
+                "falsch": "Pas encore. Relis la vignette."
+              },
+              "titel": "Pour votre ligne « Souverain »"
+            }
+          ],
+          "quellen": [
+            "Vgl. Loewe, Government.",
+            "Vgl. Scheidel, Rome and China."
+          ],
+          "source_ids": [
+            "loewe2006",
+            "scheidel2009"
+          ],
+          "id": "han-2",
+          "titel": "Qui gouvernait ? Comment vivaient les gens ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Les voisins les plus importants étaient les Xiongnu, des peuples cavaliers de la steppe du nord. L’empereur cherchait des alliés contre eux. C’est pourquoi l’**envoyé** Zhang Qian partit très loin vers l’ouest à partir de 138 av. J.-C. Plus tard, des routes commerciales y apparurent, que nous appelons aujourd’hui les « routes de la soie ».¹\n\nLa soie de Chine arrivait jusqu’à Rome. Mais elle passait de main en main, par des **intermédiaires** chez les Parthes, les Kouchans et en Inde.¹ En 97 apr. J.-C., un messager du général Han Ban Chao devait même se rendre jusqu’à « Daqin » : c’est ainsi que la Chine appelait l’Empire romain.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un messager doit se rendre à Daqin (97 apr. J.-C.)",
+              "text": "Le gouverneur général Ban Chao envoya Gan Ying comme ambassadeur à Daqin. Il parvint jusqu’à Tiaozhi. Devant la grande mer, il voulut faire la traversée. Alors des marins de la frontière occidentale d’Anxi [la Parthie] lui dirent : « La mer est immense. Avec un bon vent, il faut trois mois pour la traverser ; avec un mauvais vent, cela peut prendre deux ans. C’est pourquoi tous ceux qui prennent la mer emportent des vivres pour trois ans. Sur la mer, les gens ont terriblement le mal du pays, et beaucoup meurent. » En entendant cela, Gan Ying renonça.",
+              "nachweis": "Hou Hanshu 88 (Bericht über die Westgebiete, Abschnitt Anxi)²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Réfléchis !",
+              "aufgaben": [
+                "Les marins venaient de l’Empire parthe. Les Parthes gagnaient de l’argent grâce au commerce de la soie.³ Pourquoi auraient-ils voulu faire peur à Gan Ying ?"
+              ]
+            },
+            {
+              "typ": "einfach",
+              "titel": "Un lien avec Rome ?",
+              "frage": "L’Empire Han avait-il un contact direct ou indirect avec Rome ?",
+              "antworten": [
+                {
+                  "text": "Direct : il y avait des guerres, des traités ou des ambassadeurs entre les deux empires.",
+                  "feedback": "Gan Ying n’est jamais arrivé à Rome. Un contact direct n’est pas attesté avec certitude."
+                },
+                {
+                  "text": "Indirect : les marchandises et les nouvelles arrivaient par d’autres peuples et marchands.",
+                  "richtig": true
+                },
+                {
+                  "text": "Aucun lien.",
+                  "feedback": "Si, il y avait un lien : la soie chinoise arrivait jusqu’à Rome."
+                }
+              ],
+              "mischen": false,
+              "tipp": "Relis la vignette : des personnes des deux empires se sont-elles rencontrées, ou seules des marchandises sont-elles arrivées ?",
+              "feedback": {
+                "richtig": "Exact ! Note-le dans ta vignette 3.",
+                "falsch": "Pas encore. Observe les routes commerciales et les ambassades sur le globe."
+              },
+              "erklaerung": "Il n’y eut pas de relations directes durables entre l’Empire Han et Rome. Gan Ying fit demi-tour, et les « ambassadeurs » de 166 étaient probablement des marchands. La soie partait vers l’ouest par des intermédiaires. Les Han ne connaissaient Rome que par ouï-dire."
+            }
+          ],
+          "quellen": [
+            "Vgl. Hansen, Silk Road.",
+            "Hou Hanshu 88 [Übers. d. Verf.]; vgl. Hill, Jade Gate.",
+            "Vgl. Leslie/Gardiner, Roman Empire."
+          ],
+          "source_ids": [
+            "hansen2012",
+            "hill2009",
+            "leslie-gardiner1996"
+          ],
+          "id": "han-3",
+          "titel": "Avec qui se battaient-ils et commerçaient-ils ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Au IIe siècle apr. J.-C., plusieurs groupes se disputaient le pouvoir à la cour impériale : les familles des impératrices, les **eunuques** (serviteurs influents à la cour) et les fonctionnaires. Les riches grands propriétaires devinrent plus puissants, beaucoup de paysans s’appauvrirent.¹\n\nEn 184 apr. J.-C. commença la révolte des « Turbans jaunes ». Pour la vaincre, des chefs d’armée reçurent beaucoup de pouvoir. En 220 apr. J.-C., le dernier empereur Han abdiqua. Ensuite, la Chine fut divisée (époque des Trois Royaumes).¹"
+            },
+            {
+              "typ": "merke",
+              "titel": "Comparaison avec Rome",
+              "text": "L’Empire Han prit fin en 220 apr. J.-C., soit plus de 250 ans avant la fin de l’Empire romain d’Occident (476 apr. J.-C.)."
+            },
+            {
+              "typ": "einfach",
+              "frage": "Quand l’Empire Han a-t-il pris fin ?",
+              "antworten": [
+                {
+                  "text": "220 apr. J.-C.",
+                  "richtig": true
+                },
+                {
+                  "text": "476 apr. J.-C.",
+                  "feedback": "C’est la fin de l’Empire romain d’Occident."
+                },
+                {
+                  "text": "184 apr. J.-C.",
+                  "feedback": "Cette année-là commença la révolte des Turbans jaunes. L’empire dura encore quelques décennies."
+                },
+                {
+                  "text": "9 apr. J.-C.",
+                  "feedback": "À cette époque, Wang Mang prit le pouvoir. Mais les Han revinrent en 23 apr. J.-C."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exact ! Tu peux l’écrire dans ta ligne.",
+                "falsch": "Pas encore. Relis la vignette."
+              },
+              "titel": "Pour votre ligne « Fin »"
+            }
+          ],
+          "quellen": [
+            "Vgl. Twitchett/Loewe, Cambridge History of China 1."
+          ],
+          "source_ids": [
+            "twitchett-loewe1986"
+          ],
+          "id": "han-4",
+          "titel": "Pourquoi et quand l’empire a-t-il disparu ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Croyances :** de nombreuses formes de croyance coexistaient : le culte des **ancêtres** (aïeux décédés), les enseignements de Confucius et des idées taoïstes. Au Ier siècle apr. J.-C., le **bouddhisme** arriva en Chine par l’Asie centrale.¹\n\n**Centre du monde ?** Oui ! La Chine se nommait *Zhongguo*, l’« Empire du Milieu ». On entendait par là le milieu de tout ce qui se trouve « sous le Ciel ». Les autres peuples devaient apporter des présents à l’empereur en guise de **tribut**. C’était le point de vue de la cour impériale ; les voisins se voyaient eux-mêmes autrement.¹"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Comment un livre d’histoire chinois décrit les Romains",
+              "text": "Les gens de ce pays sont tous grands et droits. Ils ressemblent aux gens de l’Empire du Milieu. C’est pourquoi le pays s’appelle Daqin [« Grand Qin »].",
+              "nachweis": "Hou Hanshu 88 (Abschnitt Daqin)²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Réfléchis !",
+              "aufgaben": [
+                "À qui l’auteur compare-t-il les Romains ?",
+                "Qu’est-ce que cela révèle de sa vision du monde ?"
+              ]
+            },
+            {
+              "typ": "audio",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/han_guqin.mp3",
+              "titel": "À écouter : le guqin",
+              "unterschrift": "Le guqin est une cithare à sept cordes et l’un des plus anciens instruments de Chine.³ Le morceau « Yangguan Sandie » est bien plus récent que l’époque Han. Enregistrement moderne.",
+              "lizenz": "Spiel: CharlieHuang, Wikimedia Commons, CC BY-SA 3.0 (Ausschnitt)."
+            },
+            {
+              "typ": "merke",
+              "titel": "Qui nous parle de cet empire ?",
+              "text": "Surtout des historiens chinois : Sima Qian écrivit le *Shiji* vers 90 av. J.-C. ; le *Hou Hanshu* raconte l’époque des Han postérieurs. Le Romain Pline ne connaissait la Chine que comme le lointain pays des « Sères », d’où venait la soie.⁴"
+            }
+          ],
+          "quellen": [
+            "Vgl. Lewis, Early Chinese Empires.",
+            "Hou Hanshu 88 [Übers. d. Verf.]; vgl. Hill, Jade Gate.",
+            "Vgl. UNESCO, Guqin and its Music.",
+            "Plin. nat. 12,84."
+          ],
+          "source_ids": [
+            "lewis2007",
+            "hill2009",
+            "plinius"
+          ],
+          "id": "han-5",
+          "titel": "Que croyaient-ils ? Centre du monde ?"
+        }
+      ]
+    },
+    "parth": {
+      "name": "Empire parthe",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "**Ils ont vaincu une armée romaine et n’ont laissé aucun livre d’histoire à eux.** Qui raconte alors leur histoire ?\n\n**Répartition du travail :** vignette 2 → ligne « Souverain » · vignette 4 → ligne « Fin » · vignette 5 → lignes « Croyances » et « Centre du monde ? ». Tout le monde lit la vignette 1 : ensuite, vous coloriez votre empire sur la carte. La vignette 3 est la tâche d’expert : votre empire connaissait-il Rome ?\n\nLes petits chiffres dans le texte (¹ ²) renvoient aux références sous chaque vignette.",
+      "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Au départ, les Parthes étaient un groupe de cavaliers iraniens. Sous leur chef Arsace Ier, ils s’emparèrent de la province de Parthie, au sud-est de la mer Caspienne.¹\n\nLe roi Mithridate Ier (vers 171–132 av. J.-C.) conquit la Mésopotamie, le pays de l’Euphrate et du Tigre. C’est là que se développa Ctésiphon, qui devint plus tard la ville des rois.¹\n\nÀ son apogée, l’empire s’étendait de l’Euphrate jusqu’aux confins de l’Inde. Il se trouvait exactement entre Rome et l’Empire Han."
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/parth_reiter.jpg",
+              "alt": "Relief en terre cuite : un cavalier sur un cheval qui bondit se retourne et bande son arc",
+              "titel": "La « flèche du Parthe »",
+              "unterschrift": "Un cavalier se retourne en plein galop et tire à l’arc vers l’arrière. Les Parthes étaient redoutés pour leur cavalerie.² Relief en terre cuite, Palazzo Madama, Turin.",
+              "lizenz": "Foto: Jean Chardin, Wikimedia Commons, CC BY-SA 3.0."
+            },
+            {
+              "typ": "details",
+              "titel": "En savoir plus : pourquoi est-ce incertain ?",
+              "text": "Nous ne savons pas avec certitude quand les Parthes prirent la Parthie : vers 247 ou vers 238 av. J.-C.¹"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schippmann, Parthische Geschichte.",
+            "Vgl. Wiesehöfer, Persien."
+          ],
+          "source_ids": [
+            "schippmann1980",
+            "wiesehoefer1993"
+          ],
+          "id": "parth-1",
+          "titel": "Comment l’empire s’est-il agrandi ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Le souverain se nommait **« Roi des rois »**. Sous lui, des **rois vassaux** et de puissantes familles nobles participaient au gouvernement. L’empire était donc moins dirigé depuis un centre que Rome ou l’Empire Han.¹\n\nDes gens très différents vivaient dans l’empire : des Grecs dans leurs cités, des Babyloniens, des communautés juives et la noblesse iranienne.¹"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/parth_muenze.jpg",
+              "alt": "Les deux faces d’une pièce d’argent : un roi barbu coiffé d’un bonnet et un archer assis avec une inscription grecque",
+              "titel": "Que voit-on sur la pièce ?",
+              "unterschrift": "Pièce d’argent du roi Mithridate II (vers 120–91 av. J.-C.). Les Parthes écrivaient en grec sur leurs pièces.",
+              "lizenz": "Foto: Classical Numismatic Group, Wikimedia Commons, CC BY-SA 3.0.",
+              "markierungen": [
+                {
+                  "x": 22,
+                  "y": 46,
+                  "kurz": "Avers : le roi",
+                  "text": "**Avers :** le roi Mithridate II avec une longue barbe."
+                },
+                {
+                  "x": 27,
+                  "y": 20,
+                  "kurz": "haut bonnet",
+                  "text": "Un **haut bonnet** orné de perles et d’une étoile : signe du roi."
+                },
+                {
+                  "x": 72,
+                  "y": 50,
+                  "kurz": "Revers : l’archer",
+                  "text": "**Revers :** un archer assis tient un arc. Il représente sans doute Arsace, le fondateur de la famille royale."
+                },
+                {
+                  "x": 74,
+                  "y": 13,
+                  "kurz": "« du roi »",
+                  "text": "Inscription grecque en haut : ΒΑΣΙΛΕΩΣ, « du roi »."
+                },
+                {
+                  "x": 90,
+                  "y": 58,
+                  "kurz": "« des rois »",
+                  "text": "Inscription grecque à droite : ΒΑΣΙΛΕΩΝ, « des rois ». Ensemble : « (pièce) **du Roi des rois** »."
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "En savoir plus : pourquoi le grec ?",
+              "text": "Des Grecs vivaient dans beaucoup de villes de l’Empire parthe depuis qu’Alexandre le Grand avait conquis la région. Les marchands de tout l’Orient comprenaient le grec. Qui écrit sur des pièces veut que beaucoup de gens puissent le lire."
+            },
+            {
+              "typ": "einfach",
+              "frage": "Quel titre portait le souverain des Parthes ?",
+              "antworten": [
+                {
+                  "text": "« Roi des rois »",
+                  "richtig": true
+                },
+                {
+                  "text": "« Fils du Ciel »",
+                  "feedback": "C’était le titre de l’empereur Han en Chine."
+                },
+                {
+                  "text": "« Empereur » (Auguste)",
+                  "feedback": "C’était le titre du souverain à Rome."
+                },
+                {
+                  "text": "« Chanyu »",
+                  "feedback": "C’était le titre du souverain des Xiongnu."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exact ! Tu peux l’écrire dans ta ligne.",
+                "falsch": "Pas encore. Relis la vignette."
+              },
+              "titel": "Pour votre ligne « Souverain »"
+            }
+          ],
+          "quellen": [
+            "Vgl. Wiesehöfer, Persien."
+          ],
+          "source_ids": [
+            "wiesehoefer1993"
+          ],
+          "id": "parth-2",
+          "titel": "Qui gouvernait ? Comment vivaient les gens ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Pour Rome, les Parthes étaient le seul adversaire de force égale. En 53 av. J.-C., le général Suréna vainquit l’armée romaine de Crassus à Carrhes. Les Parthes s’emparèrent des **enseignes**, les emblèmes des troupes romaines. Auguste les récupéra par des négociations en 20 av. J.-C.¹\n\nLes Parthes gagnaient aussi de l’argent grâce au commerce lointain comme **intermédiaires**. Un livre d’histoire chinois rapporte que la Parthie voulait empêcher la Chine et Rome de commercer directement.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Auguste raconte dans ses Res Gestae (vers 14 apr. J.-C.)",
+              "text": "J’ai contraint les Parthes à me rendre les dépouilles et les enseignes de trois armées romaines et à demander humblement l’amitié du peuple romain.",
+              "nachweis": "Augustus, Res gestae 29,2.³"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Réfléchis !",
+              "aufgaben": [
+                "Auguste récupéra les enseignes par des négociations, et non par une guerre. Comment un roi parthe aurait-il raconté la même histoire ?"
+              ]
+            },
+            {
+              "typ": "einfach",
+              "titel": "Un lien avec Rome ?",
+              "frage": "L’Empire parthe avait-il un contact direct ou indirect avec Rome ?",
+              "antworten": [
+                {
+                  "text": "Direct : il y avait des guerres, des traités ou des ambassadeurs entre les deux empires.",
+                  "richtig": true
+                },
+                {
+                  "text": "Indirect : les marchandises et les nouvelles arrivaient par d’autres peuples et marchands.",
+                  "feedback": "Les Parthes étaient eux-mêmes des intermédiaires. Mais avec Rome, il y avait plus que du commerce : pense à Carrhes."
+                },
+                {
+                  "text": "Aucun lien.",
+                  "feedback": "Pense à la bataille de Carrhes."
+                }
+              ],
+              "mischen": false,
+              "tipp": "Relis la vignette : des personnes des deux empires se sont-elles rencontrées, ou seules des marchandises sont-elles arrivées ?",
+              "feedback": {
+                "richtig": "Exact ! Note-le dans ta vignette 3.",
+                "falsch": "Pas encore. Observe les routes commerciales et les ambassades sur le globe."
+              },
+              "erklaerung": "Les Parthes avaient un contact direct avec Rome : par des guerres (Carrhes, la campagne de Trajan), des négociations (les enseignes) et le conflit autour de l’Arménie. En même temps, ils se trouvaient entre Rome et la Chine comme intermédiaires."
+            }
+          ],
+          "quellen": [
+            "Vgl. Winter/Dignas, Rom und das Perserreich.",
+            "Hou Hanshu 88, vgl. Hill, Jade Gate.",
+            "R. Gest. div. Aug. 29,2 [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "winter-dignas2001",
+            "hill2009"
+          ],
+          "id": "parth-3",
+          "titel": "Avec qui se battaient-ils et commerçaient-ils ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "À plusieurs reprises, des armées romaines marchèrent jusqu’à Ctésiphon et pillèrent la ville : en 116, 165 et 198 apr. J.-C. À cela s’ajoutaient des querelles pour le trône dans la famille royale. Et les rois vassaux devenaient de plus en plus indépendants.¹\n\nEn 224 apr. J.-C., Ardashir, un roi vassal de la Perside, vainquit le dernier roi parthe. Il fonda un nouvel empire : l’Empire sassanide.¹"
+            },
+            {
+              "typ": "einfach",
+              "frage": "Qui mit fin à la domination des Parthes en 224 apr. J.-C. ?",
+              "antworten": [
+                {
+                  "text": "Ardashir, un roi vassal de la Perside",
+                  "richtig": true
+                },
+                {
+                  "text": "L’empereur romain Trajan",
+                  "feedback": "Trajan prit Ctésiphon en 116. Mais son successeur abandonna ces conquêtes."
+                },
+                {
+                  "text": "L’Empire Han",
+                  "feedback": "L’Empire Han se trouvait loin à l’est et prit lui-même fin dès 220 apr. J.-C."
+                },
+                {
+                  "text": "Les Huns",
+                  "feedback": "Les Huns n’apparurent qu’au IVe siècle."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exact ! Tu peux l’écrire dans ta ligne.",
+                "falsch": "Pas encore. Relis la vignette."
+              },
+              "titel": "Pour votre ligne « Fin »"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schippmann, Parthische Geschichte."
+          ],
+          "source_ids": [
+            "schippmann1980"
+          ],
+          "id": "parth-4",
+          "titel": "Pourquoi et quand l’empire a-t-il disparu ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Croyances :** dans l’Empire parthe, de nombreuses religions coexistaient : des dieux iraniens et des coutumes zoroastriennes, des cultes grecs et babyloniens, et le judaïsme. Les rois les toléraient.¹\n\n**Centre du monde ?** Nous ne le savons pas exactement, car les textes des Parthes eux-mêmes manquent. Mais le titre « Roi des rois » montre une grande ambition. Et même un historien romain reconnut que Rome devait partager le monde avec les Parthes :"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un historien romain de l’époque d’Auguste",
+              "text": "Les Parthes, qui détiennent maintenant la domination sur l’Orient, comme s’ils s’étaient partagé le monde avec les Romains … Les Romains les attaquèrent trois fois, avec leurs meilleurs généraux et au temps de leur plus grande puissance. Pourtant, seuls de tous les peuples, les Parthes furent non seulement à leur hauteur, mais même supérieurs.",
+              "nachweis": "Pompeius Trogus, überliefert im Auszug des Justin, 41,1,1 und 41,1,7.²"
+            },
+            {
+              "typ": "merke",
+              "titel": "Qui nous parle de cet empire ?",
+              "text": "Aucune œuvre historique des Parthes eux-mêmes n’a été conservée. Nous les connaissons par des textes grecs, romains et chinois, c’est-à-dire du point de vue d’adversaires et de gens qui vivaient très loin. S’y ajoutent les pièces de monnaie.¹ Réfléchissez : quelle voix manque ici ?"
+            }
+          ],
+          "quellen": [
+            "Vgl. Wiesehöfer, Persien.",
+            "Iust. 41,1,1; 41,1,7 [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "wiesehoefer1993"
+          ],
+          "id": "parth-5",
+          "titel": "Que croyaient-ils ? Centre du monde ?"
+        }
+      ]
+    },
+    "sasan": {
+      "name": "Empire sassanide",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "**Un Grand Roi perse fit prisonnier un empereur romain et le fit graver dans la roche.** Qui était ce roi ?\n\n**Répartition du travail :** vignette 2 → ligne « Souverain » · vignette 4 → ligne « Fin » · vignette 5 → lignes « Croyances » et « Centre du monde ? ». Tout le monde lit la vignette 1 : ensuite, vous coloriez votre empire sur la carte. La vignette 3 est la tâche d’expert : votre empire connaissait-il Rome ?\n\nLes petits chiffres dans le texte (¹ ²) renvoient aux références sous chaque vignette.",
+      "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Ardashir Ier venait de la Perside, le cœur de l’ancien Empire perse. En 224 apr. J.-C., il vainquit les Parthes et fonda l’Empire sassanide.¹\n\nSon fils Shapur Ier agrandit l’empire : vers l’est jusqu’en Bactriane, où il s’empara de territoires des Kouchans, et vers l’ouest aux dépens de Rome.¹ L’empire comprenait la Mésopotamie et le plateau iranien. La capitale était Ctésiphon, sur le Tigre."
+            },
+            {
+              "typ": "details",
+              "titel": "En savoir plus : pourquoi est-ce incertain ?",
+              "text": "Ardashir régna de 224 à 240 ou 242, Shapur Ier jusqu’en 270 ou 272. Les années exactes ne sont pas certaines. C’est pourquoi les livres donnent souvent deux nombres (p. ex. 240/42).¹"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schippmann, Sasanidisches Reich."
+          ],
+          "source_ids": [
+            "schippmann1990"
+          ],
+          "id": "sasan-1",
+          "titel": "Comment l’empire s’est-il agrandi ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Le souverain se nommait **« Roi des rois de l’Iran et du non-Iran »**. Les Sassanides gouvernaient davantage depuis le centre que les Parthes. Le Grand Roi s’appuyait sur la haute noblesse, sur des fonctionnaires et sur les prêtres zoroastriens.¹\n\nOn imaginait la société divisée en **ordres** fixes : prêtres, guerriers, scribes, ainsi que paysans et artisans.¹"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Shapur Ier se présente (inscription, vers 262 apr. J.-C.)",
+              "text": "Moi, le seigneur Shapur, adorateur de Mazda, Roi des rois de l’Iran et du non-Iran, dont la lignée vient des dieux …",
+              "nachweis": "Inschrift Schapurs I. an der „Kaaba des Zarathustra“, § 1.²",
+              "autor": "Le roi Shapur Ier lui-même. Il fit graver ce texte dans la pierre, en trois langues.",
+              "woerter": [
+                {
+                  "wort": "Mazda",
+                  "erklaerung": "Ahura Mazda, le dieu suprême des zoroastriens"
+                },
+                {
+                  "wort": "non-Iran",
+                  "erklaerung": "les pays hors d’Iran que le roi voulait aussi dominer"
+                }
+              ]
+            },
+            {
+              "typ": "einfach",
+              "frage": "Comment se nommait le souverain des Sassanides ?",
+              "antworten": [
+                {
+                  "text": "« Roi des rois de l’Iran et du non-Iran »",
+                  "richtig": true
+                },
+                {
+                  "text": "« Fils du Ciel »",
+                  "feedback": "C’était le titre de l’empereur Han en Chine."
+                },
+                {
+                  "text": "« Chanyu »",
+                  "feedback": "C’était le titre du souverain des Xiongnu."
+                },
+                {
+                  "text": "« Roi suprême des grands rois »",
+                  "feedback": "C’est ainsi que se nommaient les rois Gupta en Inde."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exact ! Tu peux l’écrire dans ta ligne.",
+                "falsch": "Pas encore. Relis la vignette."
+              },
+              "titel": "Pour votre ligne « Souverain »"
+            }
+          ],
+          "quellen": [
+            "Vgl. Daryaee, Sasanian Persia.",
+            "ŠKZ § 1, nach der englischen Übersetzung bei Sasanika (Daryaee) [Übers. d. Verf.]; vgl. Huyse, Inschrift Šābuhrs I."
+          ],
+          "source_ids": [
+            "daryaee2009",
+            "huyse1999"
+          ],
+          "id": "sasan-2",
+          "titel": "Qui gouvernait ? Comment vivaient les gens ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Rome et l’Empire sassanide furent voisins pendant plus de 400 ans : tantôt ennemis, tantôt partenaires de traités.¹\n\nShapur Ier fit immortaliser ses victoires sur trois empereurs romains dans des reliefs rupestres et dans une inscription en trois langues : l’empereur Gordien III mourut en 244, Philippe l’Arabe dut payer pour la paix, et en 260 Valérien fut fait prisonnier.² L’inscription montre les événements du point de vue du vainqueur, comme les Res Gestae d’Auguste les montrent du point de vue romain."
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/sasan_relief.jpg",
+              "alt": "Grand relief rupestre : un roi à cheval, devant lui un homme agenouillé et un homme debout en vêtements romains",
+              "titel": "Un triomphe dans la pierre",
+              "unterschrift": "Relief rupestre de Naqsh-e Rostam (Iran). Ici, le vainqueur s’est fait représenter lui-même.",
+              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0.",
+              "markierungen": [
+                {
+                  "x": 57,
+                  "y": 30,
+                  "kurz": "Shapur Ier",
+                  "text": "**Shapur Ier**, le Roi des rois, sur son cheval. Il est plus grand que tous les autres."
+                },
+                {
+                  "x": 57,
+                  "y": 17,
+                  "kurz": "Couronne avec un globe",
+                  "text": "Une **couronne surmontée d’un grand globe** : c’est ainsi qu’on reconnaît le roi."
+                },
+                {
+                  "x": 25,
+                  "y": 62,
+                  "kurz": "Romain agenouillé",
+                  "text": "Un **empereur romain est agenouillé** devant le roi et implore sa grâce."
+                },
+                {
+                  "x": 33,
+                  "y": 38,
+                  "kurz": "Romain tenu par le poignet",
+                  "text": "Un second **Romain** : Shapur le tient fermement par le poignet, il est donc prisonnier."
+                }
+              ]
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Regarde bien !",
+              "aufgaben": [
+                "Comment le relief montre-t-il qui a gagné ? Fais attention à la taille, à la posture et au cheval.",
+                {
+                  "text": "Un artiste romain aurait sûrement représenté l’événement autrement. Comment ?",
+                  "stern": true
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "En savoir plus : quel empereur est lequel ?",
+              "text": "Les chercheurs interprètent l’image de différentes façons. On voit souvent dans le prisonnier tenu par le poignet Valérien (capturé en 260), dans l’homme agenouillé Philippe l’Arabe, qui dut payer pour la paix. Certains voient aussi Gordien III dans l’une des figures.³"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un Grand Roi perse écrit à l’empereur de Constantinople (590 apr. J.-C.)",
+              "text": "Dieu a voulu que le monde entier soit éclairé par deux yeux : par l’empire des Romains et par l’empire des Perses.",
+              "nachweis": "Sinngemäß nach Theophylaktos Simokates, Historien 4,11,2. Der Brief ist viel später geschrieben, zur Zeit Ostroms.⁴"
+            },
+            {
+              "typ": "einfach",
+              "titel": "Un lien avec Rome ?",
+              "frage": "L’Empire sassanide avait-il un contact direct ou indirect avec Rome ?",
+              "antworten": [
+                {
+                  "text": "Direct : il y avait des guerres, des traités ou des ambassadeurs entre les deux empires.",
+                  "richtig": true
+                },
+                {
+                  "text": "Indirect : les marchandises et les nouvelles arrivaient par d’autres peuples et marchands.",
+                  "feedback": "Il y avait bien plus que du commerce par d’autres : pense à l’empereur Valérien."
+                },
+                {
+                  "text": "Aucun lien.",
+                  "feedback": "Pense aux trois empereurs romains que Shapur a vaincus."
+                }
+              ],
+              "mischen": false,
+              "tipp": "Relis la vignette : des personnes des deux empires se sont-elles rencontrées, ou seules des marchandises sont-elles arrivées ?",
+              "feedback": {
+                "richtig": "Exact ! Note-le dans ta vignette 3.",
+                "falsch": "Pas encore. Observe les routes commerciales et les ambassades sur le globe."
+              },
+              "erklaerung": "Les Sassanides avaient un contact direct avec Rome : guerres, traités, ambassades et commerce à la frontière. Une lettre parle même de Rome et de la Perse comme des « deux yeux » du monde."
+            }
+          ],
+          "quellen": [
+            "Vgl. Winter/Dignas, Rom und das Perserreich.",
+            "Vgl. Huyse, Inschrift Šābuhrs I.",
+            "Vgl. Canepa, Two Eyes.",
+            "Theophyl. Sim. 4,11,2, nach Whitby/Whitby, Theophylact Simocatta."
+          ],
+          "source_ids": [
+            "winter-dignas2001",
+            "huyse1999",
+            "canepa2009",
+            "whitby1986"
+          ],
+          "id": "sasan-3",
+          "titel": "Avec qui se battaient-ils et commerçaient-ils ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "De 602 à 628, les Sassanides menèrent une longue guerre contre l’Empire romain d’Orient. Ensuite, les deux empires étaient épuisés. Suivirent des querelles pour le trône et de nombreux changements rapides de souverain.¹\n\nPuis vinrent les armées arabes musulmanes. Elles vainquirent les Sassanides à Qadisiyya (636/37) et à Nahavand (642). Avec la mort du dernier roi, Yazdgard III, l’empire prit fin en 651.¹"
+            },
+            {
+              "typ": "merke",
+              "titel": "Attention aux dates",
+              "text": "La fin des Sassanides se situe longtemps après la fin de l’Empire romain d’Occident (476). La frise chronologique de ce tableau numérique s’arrête dès 480. Les Sassanides eurent surtout face à eux la Rome tardive et l’Empire romain d’Orient."
+            },
+            {
+              "typ": "einfach",
+              "frage": "Qui conquit finalement l’Empire sassanide ?",
+              "antworten": [
+                {
+                  "text": "Les armées arabes musulmanes (jusqu’en 651)",
+                  "richtig": true
+                },
+                {
+                  "text": "L’Empire romain d’Orient",
+                  "feedback": "Les Sassanides combattirent longtemps l’Empire romain d’Orient. Mais ce sont d’autres qui les conquirent."
+                },
+                {
+                  "text": "Les Parthes",
+                  "feedback": "Les Parthes n’existaient plus depuis longtemps. Les Sassanides les avaient vaincus en 224."
+                },
+                {
+                  "text": "L’Empire Han",
+                  "feedback": "L’Empire Han avait déjà pris fin en 220 apr. J.-C."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exact ! Tu peux l’écrire dans ta ligne.",
+                "falsch": "Pas encore. Relis la vignette."
+              },
+              "titel": "Pour votre ligne « Fin »"
+            }
+          ],
+          "quellen": [
+            "Vgl. Daryaee, Sasanian Persia."
+          ],
+          "source_ids": [
+            "daryaee2009"
+          ],
+          "id": "sasan-4",
+          "titel": "Pourquoi et quand l’empire a-t-il disparu ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Croyances :** les Sassanides favorisèrent le **zoroastrisme**, une ancienne religion perse avec des **temples du feu**. Des chrétiens, des juifs, des manichéens et des bouddhistes vivaient aussi dans l’empire. Mais ils furent par moments persécutés.¹\n\n**Centre du monde ?** Une lettre d’un Grand Roi parle des « deux yeux » du monde : Rome et la Perse (voir vignette 3).² Ici, une source décrit elle-même un monde à deux centres.\n\nPlus tard, les califes arabes prirent pour modèle la culture de cour et l’administration des Sassanides. Le souvenir des rois perses vit encore aujourd’hui dans le *Shâhnâmeh* (« Livre des rois », vers l’an 1000).¹"
+            },
+            {
+              "typ": "beschriften",
+              "titel": "Légende la pièce d’or",
+              "frage": "Une pièce d’or de Shapur Ier : à l’avers le roi, au revers un feu sacré. Fais glisser les étiquettes sur les bons numéros.",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/sasan_muenze.jpg",
+              "alt": "Les deux faces d’une pièce d’or : un roi avec une haute couronne et un autel avec des flammes entre deux personnages",
+              "ziele": [
+                {
+                  "x": 31,
+                  "y": 52,
+                  "text": "Le roi Shapur Ier"
+                },
+                {
+                  "x": 22,
+                  "y": 24,
+                  "text": "Couronne en forme de muraille"
+                },
+                {
+                  "x": 74,
+                  "y": 20,
+                  "text": "feu sacré"
+                },
+                {
+                  "x": 74,
+                  "y": 58,
+                  "text": "Autel du feu"
+                },
+                {
+                  "x": 86,
+                  "y": 48,
+                  "text": "Gardiens"
+                }
+              ],
+              "extra": [
+                "Archer"
+              ],
+              "tipp": "Le feu brûle en haut de l’autel. Les gardiens se tiennent à gauche et à droite.",
+              "feedback": {
+                "richtig": "Tout est correctement légendé !",
+                "falsch": "Regarde encore attentivement les numéros marqués en rouge."
+              },
+              "erklaerung": "À l’avers, le roi avec une couronne qui ressemble à une muraille. Au revers, un autel du feu avec deux gardiens. Le feu était sacré dans le zoroastrisme.",
+              "lizenz": "Foto: Classical Numismatic Group, Wikimedia Commons, CC BY-SA 2.5."
+            },
+            {
+              "typ": "merke",
+              "titel": "Qui nous parle de cet empire ?",
+              "text": "Les Sassanides eux-mêmes, dans des reliefs rupestres et des inscriptions. S’y ajoutent des historiens romains et byzantins. Bien plus tard, le *Shâhnâmeh* persan rassembla des récits sur les rois.¹"
+            }
+          ],
+          "quellen": [
+            "Vgl. Daryaee, Sasanian Persia.",
+            "Theophyl. Sim. 4,11,2, nach Whitby/Whitby, Theophylact Simocatta."
+          ],
+          "source_ids": [
+            "daryaee2009",
+            "whitby1986"
+          ],
+          "id": "sasan-5",
+          "titel": "Que croyaient-ils ? Centre du monde ?"
+        }
+      ]
+    },
+    "kusch": {
+      "name": "Empire kouchan",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "**Un roi qui se faisait appeler « Kaisar », comme l’empereur à Rome.** Bienvenue à un carrefour du monde antique !\n\n**Répartition du travail :** vignette 2 → ligne « Souverain » · vignette 4 → ligne « Fin » · vignette 5 → lignes « Croyances » et « Centre du monde ? ». Tout le monde lit la vignette 1 : ensuite, vous coloriez votre empire sur la carte. La vignette 3 est la tâche d’expert : votre empire connaissait-il Rome ?\n\nLes petits chiffres dans le texte (¹ ²) renvoient aux références sous chaque vignette.",
+      "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Les Kouchans descendent des **Yuezhi**, un groupe de cavaliers venus de l’actuelle Chine occidentale. Les Xiongnu les chassèrent. Vers 130 av. J.-C., ils s’installèrent en Bactriane, dans l’actuel Afghanistan.¹\n\nAu Ier siècle apr. J.-C., Kujula Kadphisès unifia les groupes. Ses successeurs régnèrent de l’Afghanistan et du Pakistan jusqu’en Inde du Nord.¹ Le souverain le plus connu est Kanishka Ier."
+            },
+            {
+              "typ": "details",
+              "titel": "En savoir plus : pourquoi est-ce incertain ?",
+              "text": "La date du début du règne de Kanishka a longtemps été débattue. Aujourd’hui, beaucoup de chercheurs suivent la proposition de l’indologue Harry Falk : vers 127 apr. J.-C.²"
+            }
+          ],
+          "quellen": [
+            "Vgl. Mukherjee, Kuṣāṇa Empire.",
+            "Vgl. Falk, Era of the Kuṣāṇas."
+          ],
+          "source_ids": [
+            "mukherjee1988",
+            "falk2001"
+          ],
+          "id": "kusch-1",
+          "titel": "Comment l’empire s’est-il agrandi ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Dans l’Empire kouchan vivaient des gens parlant de nombreuses langues, avec de nombreuses religions et écritures. Kanishka fit employer la langue **bactrienne** sur les pièces et les inscriptions. Elle s’écrivait en lettres grecques.¹\n\nLes souverains portaient des titres venus de nombreux horizons. Une inscription donne à un souverain kouchan quatre titres à la fois : **Grand Roi**, **Roi des rois**, **Fils des dieux** et **Kaisar**.² Les textes disent peu de choses sur la vie quotidienne des gens ordinaires. Nous en savons davantage grâce aux fouilles et aux œuvres d’art.¹"
+            },
+            {
+              "typ": "zuordnen",
+              "titel": "Quatre titres pour un souverain",
+              "frage": "D’où vient chaque titre ? Associe.",
+              "paare": [
+                {
+                  "links": "maharaja (« Grand Roi »)",
+                  "rechts": "d’Inde"
+                },
+                {
+                  "links": "rajatiraja (« Roi des rois »)",
+                  "rechts": "sur le modèle iranien"
+                },
+                {
+                  "links": "devaputra (« Fils des dieux »)",
+                  "rechts": "semblable au « Fils du Ciel » chinois"
+                },
+                {
+                  "links": "kaisara",
+                  "rechts": "du mot latin Caesar (Rome)"
+                }
+              ],
+              "feedback": {
+                "richtig": "Exactement ! Les Kouchans reprirent des idées du pouvoir venues de tous les horizons.",
+                "falsch": "Regarde les mots : lequel rappelle Rome ?"
+              },
+              "erklaerung": "Les Kouchans reprirent des conceptions du pouvoir venues d’Inde, d’Iran, de Chine et de Rome. Le titre *kaisara* montre qu’on connaissait dans l’Empire kouchan le nom de l’empereur romain."
+            }
+          ],
+          "quellen": [
+            "Vgl. Mukherjee, Kuṣāṇa Empire.",
+            "Ara-Inschrift, vgl. Lüders, Inscription of Ara."
+          ],
+          "source_ids": [
+            "mukherjee1988"
+          ],
+          "id": "kusch-2",
+          "titel": "Qui gouvernait ? Comment vivaient les gens ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "L’Empire kouchan se trouvait sur des routes importantes entre la Chine, l’Iran et l’Inde.¹\n\nÀ Begram, des archéologues découvrirent un grand trésor : du verre romain, des sculptures indiennes en ivoire et des laques chinoises, le tout au même endroit.² Cette découverte montre comment le commerce reliait le monde. Mais elle ne prouve pas que Romains et Chinois se soient rencontrés directement.\n\nL’or romain arrivait dans le pays par le commerce avec l’Inde.³"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un manuel grec pour les navigateurs (Ier siècle apr. J.-C.)",
+              "text": "Tout au nord se trouve une très grande ville de l’intérieur appelée Thinai [en Chine]. De là, on apporte la soie grège, le fil de soie et les étoffes de soie par voie de terre à travers la Bactriane jusqu’à Barygaza [port de l’Inde occidentale] … Mais le pays n’est pas facile d’accès. Peu de gens en viennent, et rarement.",
+              "nachweis": "Periplus Maris Erythraei 64.⁴"
+            },
+            {
+              "typ": "merke",
+              "titel": "Sur le globe",
+              "text": "La Bactriane était le cœur du pays kouchan. Cherchez la route de la soie sur le globe : activez les routes commerciales et suivez-la de la Chine à travers la Bactriane jusqu’à la côte de l’Inde."
+            },
+            {
+              "typ": "einfach",
+              "titel": "Un lien avec Rome ?",
+              "frage": "L’Empire kouchan avait-il un contact direct ou indirect avec Rome ?",
+              "antworten": [
+                {
+                  "text": "Direct : il y avait des guerres, des traités ou des ambassadeurs entre les deux empires.",
+                  "feedback": "Des marchandises romaines arrivaient dans le pays. Mais des rencontres directes, des guerres ou des ambassadeurs ne sont pas attestés avec certitude."
+                },
+                {
+                  "text": "Indirect : les marchandises et les nouvelles arrivaient par d’autres peuples et marchands.",
+                  "richtig": true
+                },
+                {
+                  "text": "Aucun lien.",
+                  "feedback": "Pense au trésor de Begram avec son verre romain."
+                }
+              ],
+              "mischen": false,
+              "tipp": "Relis la vignette : des personnes des deux empires se sont-elles rencontrées, ou seules des marchandises sont-elles arrivées ?",
+              "feedback": {
+                "richtig": "Exact ! Note-le dans ta vignette 3.",
+                "falsch": "Pas encore. Observe les routes commerciales et les ambassades sur le globe."
+              },
+              "erklaerung": "L’Empire kouchan était relié à Rome par le commerce : du verre, du bronze et de l’or romains arrivaient dans le pays. Que des personnes des deux empires se soient rencontrées directement n’est pas attesté avec certitude."
+            }
+          ],
+          "quellen": [
+            "Vgl. Liu, Silk Road.",
+            "Vgl. Morris, Begram Hoard.",
+            "Vgl. McLaughlin, Distant East.",
+            "Peripl. M. Rubr. 64, nach Schoff, Periplus [Übers. d. Verf.]; vgl. Casson, Periplus."
+          ],
+          "source_ids": [
+            "liu2010",
+            "mclaughlin2010",
+            "schoff1912",
+            "casson1989"
+          ],
+          "id": "kusch-3",
+          "titel": "Avec qui se battaient-ils et commerçaient-ils ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Au IIIe siècle, les Sassanides conquirent la Bactriane. Ils y installèrent leurs propres souverains, les « Kouchanshahs ». Les parties indiennes de l’empire se morcelèrent en petits royaumes. Au IVe siècle, certains d’entre eux furent intégrés à l’Empire Gupta.¹"
+            },
+            {
+              "typ": "details",
+              "titel": "En savoir plus : pourquoi est-ce incertain ?",
+              "text": "L’Empire kouchan n’a pas disparu en un jour, mais s’est désagrégé peu à peu : en tant que grand empire vers 240 apr. J.-C., sous forme de restes jusqu’au IVe siècle.¹"
+            },
+            {
+              "typ": "einfach",
+              "frage": "Qui conquit l’ouest de l’Empire kouchan au IIIe siècle ?",
+              "antworten": [
+                {
+                  "text": "Les Sassanides de Perse",
+                  "richtig": true
+                },
+                {
+                  "text": "Les Romains",
+                  "feedback": "Les Romains ne sont jamais allés jusqu’en Bactriane."
+                },
+                {
+                  "text": "Les Han",
+                  "feedback": "L’Empire Han s’était lui-même effondré en 220 apr. J.-C."
+                },
+                {
+                  "text": "Les Gupta",
+                  "feedback": "Les Gupta ne reprirent que plus tard certaines parties indiennes."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exact ! Tu peux l’écrire dans ta ligne.",
+                "falsch": "Pas encore. Relis la vignette."
+              },
+              "titel": "Pour votre ligne « Fin »"
+            }
+          ],
+          "quellen": [
+            "Vgl. Kulke, Indische Geschichte."
+          ],
+          "source_ids": [
+            "kulke2005"
+          ],
+          "id": "kusch-4",
+          "titel": "Pourquoi et quand l’empire a-t-il disparu ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Croyances :** sur les pièces kouchanes, des dieux de Grèce, d’Iran et d’Inde figurent côte à côte : Hélios, Mithra, Nana, Shiva et même le Bouddha.¹ Dans la région du **Gandhara** apparurent certaines des plus anciennes images du Bouddha sous forme humaine. Des moines kouchans apportèrent des textes bouddhiques en Chine.¹\n\n**Centre du monde ?** Nous ne le savons pas. Mais les nombreux titres de souverain venus de tous les horizons montrent une grande ambition. L’empire était important surtout parce que des marchandises, des dieux et des idées venus de nombreuses directions s’y rencontraient."
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/kusch_buddha.jpg",
+              "alt": "Dessin des deux faces d’une pièce : un roi debout et un personnage debout avec une auréole",
+              "titel": "Le Bouddha sur une pièce",
+              "unterschrift": "Pièce de Kanishka (dessin de 1914). Un roi avec une inscription grecque et le Bouddha sur la même pièce.",
+              "lizenz": "Zeichnung aus: R. B. Whitehead, Indo-Greek Coins (1914), Wikimedia Commons, gemeinfrei.",
+              "markierungen": [
+                {
+                  "x": 25,
+                  "y": 45,
+                  "kurz": "Le roi Kanishka",
+                  "text": "**Avers :** le roi Kanishka, debout dans un long manteau, fait une offrande sur un petit autel."
+                },
+                {
+                  "x": 68,
+                  "y": 45,
+                  "kurz": "Bouddha",
+                  "text": "**Revers :** le Bouddha se tient debout dans une robe de moine."
+                },
+                {
+                  "x": 67,
+                  "y": 12,
+                  "kurz": "Auréole",
+                  "text": "Une **auréole** autour de la tête et un halo de lumière autour du corps."
+                },
+                {
+                  "x": 59,
+                  "y": 52,
+                  "kurz": "ΒΟΔΔΟ",
+                  "text": "L’inscription **ΒΟΔΔΟ** (« Boddo ») en lettres grecques signifie « Bouddha »."
+                }
+              ]
+            },
+            {
+              "typ": "merke",
+              "titel": "Qui nous parle de cet empire ?",
+              "text": "Les Kouchans eux-mêmes, par des pièces et des inscriptions. S’y ajoutent des récits chinois et des textes grecs comme le *Périple*. Une grande partie de ce que nous savons vient seulement des fouilles et de l’art. C’est pourquoi beaucoup de dates sont incertaines.¹"
+            }
+          ],
+          "quellen": [
+            "Vgl. Mukherjee, Kuṣāṇa Empire."
+          ],
+          "source_ids": [
+            "mukherjee1988"
+          ],
+          "id": "kusch-5",
+          "titel": "Que croyaient-ils ? Centre du monde ?"
+        }
+      ]
+    },
+    "gupta": {
+      "name": "Empire Gupta",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "**Un roi qui fait de la musique sur ses pièces d’or, et des savants dont la façon de calculer arrive jusque dans ton cahier de maths.** Voici l’Empire Gupta.\n\n**Répartition du travail :** vignette 2 → ligne « Souverain » · vignette 4 → ligne « Fin » · vignette 5 → lignes « Croyances » et « Centre du monde ? ». Tout le monde lit la vignette 1 : ensuite, vous coloriez votre empire sur la carte. La vignette 3 est la tâche d’expert : votre empire connaissait-il Rome ?\n\nLes petits chiffres dans le texte (¹ ²) renvoient aux références sous chaque vignette.",
+      "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Vers 320 apr. J.-C., le roi Chandragupta Ier inaugura sa propre ère. Son fils Samudragupta (vers 335–375) mena de nombreuses guerres. Ensuite, la famille des Gupta fut la plus grande puissance de l’Inde du Nord.¹\n\nUn poète de cour écrivit un chant à la louange de Samudragupta. Il fut gravé sur un pilier de pierre bien plus ancien qui se dresse aujourd’hui à Allahabad (Prayagraj). On y énumère les rois vaincus et les souverains qui devaient payer un **tribut**.²\n\nSous Chandragupta II (vers 375–415), l’empire atteignit sa plus grande étendue. Son centre était la plaine du Gange.¹"
+            }
+          ],
+          "quellen": [
+            "Vgl. Kulke/Rothermund, Geschichte Indiens.",
+            "Allahabad-Säuleninschrift, vgl. Fleet, Inscriptions of the Early Gupta Kings."
+          ],
+          "source_ids": [
+            "kulke-rothermund2006",
+            "fleet1888"
+          ],
+          "id": "gupta-1",
+          "titel": "Comment l’empire s’est-il agrandi ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Le souverain se nommait *maharajadhiraja*, **« Roi suprême des grands rois »**. Il ne gouvernait directement que le cœur du pays sur le Gange. Dans d’autres régions régnaient des princes dépendants. Ils payaient un tribut et aidaient à la guerre.¹\n\nLa société était divisée en groupes fixes dans lesquels on naissait (*varna* et *jati*, appelés plus tard « castes »).¹ Le moine chinois Faxian voyagea à travers le pays vers 400 apr. J.-C. et nota ce qu’il voyait :"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un pèlerin venu de Chine raconte (vers 400 apr. J.-C.)",
+              "text": "Les gens sont nombreux et heureux. Ils n’ont pas à faire inscrire leurs foyers sur des listes. Seuls ceux qui cultivent la terre du roi en remettent une partie de la récolte. … Le roi gouverne sans exécutions ; les criminels paient seulement une amende. … Les Chandalas passent pour des « gens mauvais » et habitent à l’écart des autres. Lorsqu’ils franchissent une porte de la ville ou vont au marché, ils frappent sur un morceau de bois. Ainsi les gens les reconnaissent et les évitent.",
+              "nachweis": "Faxian, Bericht über die buddhistischen Reiche, Kap. 16.²",
+              "autor": "Faxian, un moine bouddhiste venu de Chine. Il voyagea en Inde comme invité pour rassembler des écritures saintes.",
+              "woerter": [
+                {
+                  "wort": "Chandalas",
+                  "erklaerung": "un groupe tout en bas de la société, tenu à l’écart"
+                }
+              ]
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Réfléchis !",
+              "aufgaben": [
+                "Faxian était un moine bouddhiste et un invité. Qui allait bien dans son récit, et qui non ?"
+              ]
+            },
+            {
+              "typ": "einfach",
+              "frage": "Comment se nommait le souverain Gupta ?",
+              "antworten": [
+                {
+                  "text": "« Roi suprême des grands rois » (maharajadhiraja)",
+                  "richtig": true
+                },
+                {
+                  "text": "« Roi des rois de l’Iran et du non-Iran »",
+                  "feedback": "C’est ainsi que se nommaient les Sassanides."
+                },
+                {
+                  "text": "« Fils du Ciel »",
+                  "feedback": "C’était le titre de l’empereur Han en Chine."
+                },
+                {
+                  "text": "« Chanyu »",
+                  "feedback": "C’était le titre du souverain des Xiongnu."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exact ! Tu peux l’écrire dans ta ligne.",
+                "falsch": "Pas encore. Relis la vignette."
+              },
+              "titel": "Pour votre ligne « Souverain »"
+            }
+          ],
+          "quellen": [
+            "Vgl. Kulke, Indische Geschichte.",
+            "Faxian, Kap. 16, nach Legge, Faxian [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "kulke2005",
+            "legge1886"
+          ],
+          "id": "gupta-2",
+          "titel": "Qui gouvernait ? Comment vivaient les gens ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "L’Empire Gupta faisait partie d’un grand réseau commercial dans l’océan Indien. Par la mer, des marchandises partaient vers l’Asie du Sud-Est, la Chine, la Perse et le monde romain d’Orient.¹\n\nUn détail passionnant : dans les inscriptions, la pièce d’or des Gupta s’appelle *dinara*. Le mot vient du latin *denarius*, une pièce romaine.¹"
+            },
+            {
+              "typ": "merke",
+              "text": "Le commerce direct entre Rome et l’Inde fut le plus intense aux Ier et IIe siècles. C’était avant l’existence de l’Empire Gupta. Les Gupta vivaient à l’époque de la Rome tardive. Vérifiez-le sur la frise chronologique !",
+              "titel": "Attention aux dates"
+            },
+            {
+              "typ": "einfach",
+              "titel": "Un lien avec Rome ?",
+              "frage": "L’Empire Gupta avait-il un contact direct ou indirect avec Rome ?",
+              "antworten": [
+                {
+                  "text": "Direct : il y avait des guerres, des traités ou des ambassadeurs entre les deux empires.",
+                  "feedback": "Ce rouleau ne parle d’aucune guerre ni d’aucun ambassadeur entre les Gupta et Rome. Le lien passait par le commerce."
+                },
+                {
+                  "text": "Indirect : les marchandises et les nouvelles arrivaient par d’autres peuples et marchands.",
+                  "richtig": true
+                },
+                {
+                  "text": "Aucun lien.",
+                  "feedback": "Pense au mot *dinara*."
+                }
+              ],
+              "mischen": false,
+              "tipp": "Relis la vignette : des personnes des deux empires se sont-elles rencontrées, ou seules des marchandises sont-elles arrivées ?",
+              "feedback": {
+                "richtig": "Exact ! Note-le dans ta vignette 3.",
+                "falsch": "Pas encore. Observe les routes commerciales et les ambassades sur le globe."
+              },
+              "erklaerung": "L’Empire Gupta était relié au monde romain d’Orient par le commerce maritime dans l’océan Indien. Le mot *dinara* rappelle la monnaie romaine. Le lien passait par les marchands et les marchandises."
+            }
+          ],
+          "quellen": [
+            "Vgl. Thapar, Early India."
+          ],
+          "source_ids": [
+            "thapar2002"
+          ],
+          "id": "gupta-3",
+          "titel": "Avec qui se battaient-ils et commerçaient-ils ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "À partir du milieu du Ve siècle, des guerriers cavaliers venus du nord-ouest, qu’on appelait en Inde les « Huna », avancèrent. Skandagupta put encore les repousser vers 455. Mais au début du VIe siècle, leurs chefs conquirent des parties de l’Inde du Nord. En même temps, de nombreux princes devinrent indépendants. Vers 550, la domination des Gupta prit fin.¹"
+            },
+            {
+              "typ": "details",
+              "titel": "En savoir plus : qu’est-ce qui est débattu ?",
+              "text": "Cela rappelle Rome et les grandes migrations. Mais attention : la question de savoir si les Huna en Inde et les Huns en Europe sont liés est débattue par les chercheurs.²"
+            },
+            {
+              "typ": "einfach",
+              "frage": "Quand la domination des Gupta prit-elle fin ?",
+              "antworten": [
+                {
+                  "text": "vers 550 apr. J.-C.",
+                  "richtig": true
+                },
+                {
+                  "text": "476 apr. J.-C.",
+                  "feedback": "C’est la fin de l’Empire romain d’Occident."
+                },
+                {
+                  "text": "vers 320 apr. J.-C.",
+                  "feedback": "C’est là que l’empire commença à peine."
+                },
+                {
+                  "text": "vers 455 apr. J.-C.",
+                  "feedback": "À cette époque, Skandagupta repoussait encore les Huna."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exact ! Tu peux l’écrire dans ta ligne.",
+                "falsch": "Pas encore. Relis la vignette."
+              },
+              "titel": "Pour votre ligne « Fin »"
+            }
+          ],
+          "quellen": [
+            "Vgl. Kulke, Indische Geschichte.",
+            "Vgl. Kim, Huns."
+          ],
+          "source_ids": [
+            "kulke2005",
+            "kim2013"
+          ],
+          "id": "gupta-4",
+          "titel": "Pourquoi et quand l’empire a-t-il disparu ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Croyances :** les rois Gupta vénéraient surtout les dieux **Vishnou** et **Shiva**. Le bouddhisme et le jaïnisme continuaient d’exister.¹\n\nEn 499, le mathématicien Aryabhata travaillait avec la **numération de position** : la valeur d’un chiffre dépend de la place qu’il occupe. Elle arriva en Europe par l’intermédiaire de savants arabes. C’est de là que viennent « nos » chiffres.¹\n\n**Centre du monde ?** Les rois se faisaient célébrer comme souverains de nombreux rois (voir vignette 1). Mais ce sont des historiens des XIXe et XXe siècles qui ont donné à l’époque Gupta le nom d’« âge d’or ». C’est une interprétation postérieure.²"
+            },
+            {
+              "typ": "beschriften",
+              "titel": "Légende la pièce d’or",
+              "frage": "Une pièce d’or (*dinara*) du roi Samudragupta. Fais glisser les étiquettes sur les bons numéros.",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/gupta_vina.jpg",
+              "alt": "Les deux faces d’une pièce d’or : un roi assis avec un instrument à cordes sur les genoux et une déesse assise",
+              "ziele": [
+                {
+                  "x": 23,
+                  "y": 22,
+                  "text": "Le roi Samudragupta"
+                },
+                {
+                  "x": 30,
+                  "y": 50,
+                  "text": "Instrument à cordes (vînâ)"
+                },
+                {
+                  "x": 72,
+                  "y": 35,
+                  "text": "La déesse Lakshmi"
+                },
+                {
+                  "x": 76,
+                  "y": 70,
+                  "text": "Siège de la déesse"
+                }
+              ],
+              "extra": [
+                "Archer"
+              ],
+              "tipp": "Le roi est assis à gauche et tient quelque chose sur ses genoux. La déesse est assise à droite sur un tabouret.",
+              "feedback": {
+                "richtig": "Tout est correctement légendé !",
+                "falsch": "Regarde encore attentivement."
+              },
+              "erklaerung": "À l’avers, le roi est assis et joue de la **vînâ**. Au revers, la déesse Lakshmi est assise sur un tabouret. Un roi qui fait de la musique : c’est ainsi que Samudragupta voulait être vu.",
+              "lizenz": "Foto: Classical Numismatic Group, Wikimedia Commons, CC BY-SA 3.0."
+            },
+            {
+              "typ": "audio",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/gupta_veena.mp3",
+              "titel": "À écouter : la vînâ",
+              "unterschrift": "Voici le son d’une vînâ aujourd’hui. Elle a un autre aspect que l’instrument sur la pièce. L. Ramakrishnan joue un raga (Kiravani). Nous ne savons pas exactement comment sonnait la musique à la cour des Gupta.",
+              "lizenz": "Spiel: L. Ramakrishnan, Wikimedia Commons, CC0 (Ausschnitt)."
+            },
+            {
+              "typ": "merke",
+              "titel": "Qui nous parle de cet empire ?",
+              "text": "Les Gupta eux-mêmes, par exemple avec l’inscription du pilier d’Allahabad, écrite pour faire l’éloge du roi. Et le pèlerin Faxian, qui écrivait en bouddhiste. Tous deux montrent donc un point de vue particulier."
+            }
+          ],
+          "quellen": [
+            "Vgl. Thapar, Early India.",
+            "Vgl. Grewe, Geschichtsdidaktik postkolonial."
+          ],
+          "source_ids": [
+            "thapar2002",
+            "grewe2016"
+          ],
+          "id": "gupta-5",
+          "titel": "Que croyaient-ils ? Centre du monde ?"
+        }
+      ]
+    },
+    "xiong": {
+      "name": "Xiongnu",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "**Pas de villes, pas d’écriture à eux, et pourtant ils ont contraint l’empereur de Chine à signer des traités.** Comment est-ce possible ?\n\n**Répartition du travail :** vignette 2 → ligne « Souverain » · vignette 4 → ligne « Fin » · vignette 5 → lignes « Croyances » et « Centre du monde ? ». Tout le monde lit la vignette 1 : ensuite, vous coloriez votre empire sur la carte. La vignette 3 est la tâche d’expert : votre empire connaissait-il Rome ?\n\nLes petits chiffres dans le texte (¹ ²) renvoient aux références sous chaque vignette.",
+      "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Vers 209 av. J.-C., Modu prit le pouvoir. Il réunit de nombreux groupes de la **steppe**, une vaste prairie, en une confédération. Bientôt, les Xiongnu dominèrent les steppes de l’actuelle Mongolie et bien au-delà.¹\n\nEn 200 av. J.-C., Modu encercla même l’empereur Han Gaozu à Baideng.¹"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_tiger.jpg",
+              "alt": "Tigre couché en or, percé de trous pour être cousu",
+              "titel": "Un tigre en or",
+              "unterschrift": "Ornement de vêtement xiongnu en forme de tigre (200–100 av. J.-C.). Östasiatiska museet, Stockholm.",
+              "lizenz": "Foto: Daderot, Wikimedia Commons, CC0."
+            },
+            {
+              "typ": "merke",
+              "titel": "Vérifier la carte",
+              "text": "Un empire des steppes n’avait pas de frontières fixes comme Rome. La surface sur le globe n’est donc qu’une reconstitution approximative."
+            }
+          ],
+          "quellen": [
+            "Vgl. Di Cosmo, Ancient China."
+          ],
+          "source_ids": [
+            "dicosmo2002"
+          ],
+          "id": "xiong-1",
+          "titel": "Comment l’empire s’est-il agrandi ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "À la tête se trouvait le **Chanyu**, le souverain suprême. La confédération tenait grâce à la fidélité, à la parenté et au partage du butin et des cadeaux.¹\n\nLa plupart des gens vivaient de chevaux, de moutons et de bovins et se déplaçaient avec leurs troupeaux. Mais les fouilles montrent aussi des villages avec de l’agriculture.¹ Aucune écriture propre ne nous est parvenue. Ce que nous lisons a été écrit par leurs voisins, les Han :"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un historien des Han (vers 90 av. J.-C.)",
+              "text": "Ils suivent l’eau et l’herbe. Ils n’ont pas de villes entourées de murs ni de champs fixes. … Ils n’ont pas d’écriture ; ils concluent leurs accords oralement. … Les forts mangent ce qu’il y a de plus gras et de meilleur, les vieux mangent les restes. Ils honorent les forts et méprisent les vieux et les faibles.",
+              "nachweis": "Sima Qian, Shiji 110.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Objection ! Un transfuge répond à un envoyé des Han",
+              "text": "L’envoyé dit : « Chez les Xiongnu, on méprise les vieux. » Zhonghang Yue répondit : « Les Xiongnu vivent de la guerre. Les vieux et les faibles ne peuvent pas combattre. C’est pourquoi ils donnent aux forts la meilleure nourriture. Ainsi les forts protègent tout le monde, et pères et fils vivent longtemps. Comment peux-tu dire que les Xiongnu ne respectent pas les vieux ? »",
+              "nachweis": "Sima Qian, Shiji 110.²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Réfléchis !",
+              "aufgaben": [
+                "Qui a raison ? Justifie à l’aide de la source.",
+                {
+                  "text": "Les deux voix figurent dans le même livre des Han. Qui les a mises par écrit ?",
+                  "hilfe": "Regarde la référence sous les sources : qui est Sima Qian ?"
+                }
+              ],
+              "text": "Deux voix sur la même coutume."
+            },
+            {
+              "typ": "einfach",
+              "frage": "Comment s’appelait le souverain suprême des Xiongnu ?",
+              "antworten": [
+                {
+                  "text": "Chanyu",
+                  "richtig": true
+                },
+                {
+                  "text": "Empereur",
+                  "feedback": "Il y avait des empereurs à Rome et en Chine."
+                },
+                {
+                  "text": "Roi des rois",
+                  "feedback": "C’est ainsi que se nommaient les souverains des Parthes et des Sassanides."
+                },
+                {
+                  "text": "Pharaon",
+                  "feedback": "C’est ainsi qu’on appelait les rois de l’Égypte ancienne."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exact ! Tu peux l’écrire dans ta ligne.",
+                "falsch": "Pas encore. Relis la vignette."
+              },
+              "titel": "Pour votre ligne « Souverain »"
+            }
+          ],
+          "quellen": [
+            "Vgl. Brosseder/Miller, Xiongnu Archaeology.",
+            "Shiji 110 [Übers. d. Verf.]; vgl. Watson, Records of the Grand Historian."
+          ],
+          "source_ids": [
+            "brosseder-miller2011",
+            "watson1993"
+          ],
+          "id": "xiong-2",
+          "titel": "Qui gouvernait ? Comment vivaient les gens ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Après Baideng, l’Empire Han conclut des traités avec les Xiongnu (*heqin*). La Chine livrait de la soie, des céréales et des princesses à marier. En échange, les Xiongnu renonçaient aux razzias.¹ À partir de 133 av. J.-C., l’empereur Wu attaqua les Xiongnu.¹\n\nDans des tombes princières de Noin-Ula (Mongolie), des archéologues trouvèrent de la soie chinoise et des étoffes d’Asie centrale et occidentale. Les Xiongnu faisaient donc eux-mêmes partie de vastes réseaux commerciaux.²"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_noinula.jpg",
+              "alt": "Personnages brodés : deux hommes en longues robes, l’un lève le bras",
+              "titel": "Une étoffe d’une tombe princière",
+              "unterschrift": "Broderie provenant d’une tombe de Noin-Ula (Mongolie). Les hommes portent des vêtements d’Asie centrale. Les chercheurs supposent que l’étoffe vient de Bactriane.³",
+              "lizenz": "Wikimedia Commons, gemeinfrei."
+            },
+            {
+              "typ": "wahrfalsch",
+              "titel": "Un lien avec Rome ?",
+              "frage": "Les Xiongnu avaient-ils un contact direct ou indirect avec Rome ? Vérifie les affirmations.",
+              "aussagen": [
+                {
+                  "text": "Xiongnu et Romains se sont rencontrés directement.",
+                  "richtig": false,
+                  "feedback": "Aucune source de ce rouleau ne le rapporte."
+                },
+                {
+                  "text": "Dans des tombes xiongnu se trouvaient des étoffes aux motifs d’Asie occidentale et du monde grec.",
+                  "richtig": true
+                },
+                {
+                  "text": "Les Xiongnu avaient des contacts avec l’Empire Han, par la guerre et par des traités.",
+                  "richtig": true
+                }
+              ],
+              "feedback": {
+                "richtig": "Exact !",
+                "falsch": "Relis le paragraphe sur Noin-Ula."
+              },
+              "erklaerung": "On ne connaît pas de contact direct avec Rome. Mais les découvertes montrent des liens lointains vers l’ouest. Que vous cochiez « indirect » ou « aucun » dans la vignette 3 : l’important est de justifier votre choix."
+            }
+          ],
+          "quellen": [
+            "Vgl. Barfield, Perilous Frontier.",
+            "Vgl. Brosseder/Miller, Xiongnu Archaeology.",
+            "Vgl. Yatsenko, Yuezhi on Bactrian Embroidery."
+          ],
+          "source_ids": [
+            "barfield1989",
+            "brosseder-miller2011"
+          ],
+          "id": "xiong-3",
+          "titel": "Avec qui se battaient-ils et commerçaient-ils ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Des querelles pour le trône divisèrent les Xiongnu. En 48 apr. J.-C., ils se séparèrent définitivement : les Xiongnu du Sud vécurent désormais à l’intérieur des frontières Han, ceux du Nord restèrent dans la steppe.¹\n\nEn 89 apr. J.-C., des troupes Han vainquirent les Xiongnu du Nord. Ensuite, d’autres peuples cavaliers, les Xianbei, prirent la domination de la steppe.¹"
+            },
+            {
+              "typ": "einfach",
+              "frage": "Qu’est-ce qui mit fin à la puissance des Xiongnu ?",
+              "antworten": [
+                {
+                  "text": "Les querelles pour le trône, la division et les défaites face à l’Empire Han (Ier siècle apr. J.-C.)",
+                  "richtig": true
+                },
+                {
+                  "text": "Les grandes migrations en Europe",
+                  "feedback": "Les grandes migrations en Europe ne commencèrent qu’au IVe siècle, très loin à l’ouest."
+                },
+                {
+                  "text": "Une guerre contre Rome",
+                  "feedback": "Les Xiongnu n’avaient aucun contact avec Rome."
+                },
+                {
+                  "text": "Un tremblement de terre",
+                  "feedback": "Les sources n’en disent rien."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exact ! Tu peux l’écrire dans ta ligne.",
+                "falsch": "Pas encore. Relis la vignette."
+              },
+              "titel": "Pour votre ligne « Fin »"
+            }
+          ],
+          "quellen": [
+            "Vgl. Di Cosmo, Ancient China."
+          ],
+          "source_ids": [
+            "dicosmo2002"
+          ],
+          "id": "xiong-4",
+          "titel": "Pourquoi et quand l’empire a-t-il disparu ?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Croyances :** les Xiongnu vénéraient le Ciel, le soleil, la lune et leurs ancêtres. Le Chanyu passait pour être institué par le Ciel.¹\n\n**Centre du monde ?** Lisez vous-mêmes comment l’empereur et le Chanyu s’écrivaient :"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Qui est le plus grand ? Lettres entre l’empereur et le Chanyu",
+              "text": "L’empereur écrivit sur une tablette de bois longue d’un pied et un pouce : « L’empereur demande respectueusement au grand Chanyu des Xiongnu s’il se porte bien. » Le Chanyu répondit sur une tablette plus longue, d’un pied et deux pouces, avec un sceau plus grand : « Le grand Chanyu des Xiongnu, né du Ciel et de la Terre, institué par le soleil et la lune, demande respectueusement à l’empereur des Han s’il se porte bien. » … En 162 av. J.-C., l’empereur Wen écrivit : « Au nord de la Grande Muraille, le pays des archers obéit au Chanyu. À l’intérieur de la Muraille, c’est moi qui règne. »",
+              "nachweis": "Sima Qian, Shiji 110.²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Réfléchis !",
+              "aufgaben": [
+                "Pourquoi la longueur de la tablette de bois était-elle importante ?",
+                "Combien de « centres du monde » y a-t-il dans ces lettres ?"
+              ]
+            },
+            {
+              "typ": "audio",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_kehlgesang.mp3",
+              "titel": "Écoute venue de la steppe : le chant de gorge",
+              "unterschrift": "Chant diphonique de Touva (Sibérie du Sud) : une personne chante deux notes en même temps. Enregistrement moderne. Personne ne sait comment chantaient les Xiongnu.",
+              "lizenz": "Gesang: Giovanni Bortoluzzi, Wikimedia Commons, CC BY-SA 4.0."
+            },
+            {
+              "typ": "details",
+              "titel": "En savoir plus : qu’est-ce qui est débattu ?",
+              "text": "Les Huns, apparus en Europe au IVe siècle, descendent-ils des Xiongnu ? Certains chercheurs le pensent, d’autres en doutent.³ C’est pourquoi ChronoGlobe montre les deux séparément."
+            },
+            {
+              "typ": "merke",
+              "titel": "Qui nous parle de cet empire ?",
+              "text": "Presque uniquement leurs adversaires : des historiens chinois comme Sima Qian. Il n’existe aucun texte des Xiongnu eux-mêmes. C’est pourquoi les fouilles sont si importantes : tombes et habitats racontent leur vie."
+            }
+          ],
+          "quellen": [
+            "Vgl. Di Cosmo, Ancient China.",
+            "Shiji 110 [Übers. d. Verf.]; vgl. Watson, Records of the Grand Historian.",
+            "Vgl. Kim, Huns."
+          ],
+          "source_ids": [
+            "dicosmo2002",
+            "watson1993",
+            "kim2013"
+          ],
+          "id": "xiong-5",
+          "titel": "Que croyaient-ils ? Centre du monde ?"
+        }
+      ]
+    },
+    "karth": {
+      "name": "Carthage",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "",
+      "vignetten": [
+        {
+          "id": "karth-1",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "karth-2",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "karth-3",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "karth-4",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "karth-5",
+          "titel": "",
+          "bloecke": []
+        }
+      ]
+    },
+    "ptol": {
+      "name": "Royaume lagide",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "",
+      "vignetten": [
+        {
+          "id": "ptol-1",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "ptol-2",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "ptol-3",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "ptol-4",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "ptol-5",
+          "titel": "",
+          "bloecke": []
+        }
+      ]
+    },
+    "seleu": {
+      "name": "Empire séleucide",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "",
+      "vignetten": [
+        {
+          "id": "seleu-1",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "seleu-2",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "seleu-3",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "seleu-4",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "seleu-5",
+          "titel": "",
+          "bloecke": []
+        }
+      ]
+    },
+    "maurya": {
+      "name": "Empire Maurya",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "",
+      "vignetten": [
+        {
+          "id": "maurya-1",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "maurya-2",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "maurya-3",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "maurya-4",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "maurya-5",
+          "titel": "",
+          "bloecke": []
+        }
+      ]
+    },
+    "xianb": {
+      "name": "Xianbei",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "",
+      "vignetten": [
+        {
+          "id": "xianb-1",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "xianb-2",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "xianb-3",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "xianb-4",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "xianb-5",
+          "titel": "",
+          "bloecke": []
+        }
+      ]
+    },
+    "hunnen": {
+      "name": "Huns",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "",
+      "vignetten": [
+        {
+          "id": "hunnen-1",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "hunnen-2",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "hunnen-3",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "hunnen-4",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "hunnen-5",
+          "titel": "",
+          "bloecke": []
         }
       ]
     }

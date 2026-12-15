@@ -1,0 +1,11 @@
+{
+  "_hinweis": "Übersetzung (Українська) der Texte dieses Tafelbilds (Titel, Fokuspunkte …); ergänzt data/sprache/uk.json und geht vor.",
+  "sprache": "uk",
+  "texte": {
+    "Rom - Das Zentrum der Welt?": "Рим — центр світу?",
+    "Rom – Zentrum der Welt?": "Рим — центр світу?",
+    "China/Han": "Китай/Хань",
+    "→ Rom": "→ Рим",
+    "→ China": "→ Китай"
+  }
+}

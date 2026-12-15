@@ -4,608 +4,913 @@
   "de",
   "en",
   "fr",
-  "fa"
+  "fa",
+  "es",
+  "uk"
  ],
  "texte": {
   "ui.alleAn": {
    "en": "All empires on",
    "fr": "Tous les empires",
-   "fa": "همهٔ امپراتوری‌ها روشن"
+   "fa": "همهٔ امپراتوری‌ها روشن",
+   "es": "Todos los imperios",
+   "uk": "Усі держави"
   },
   "ui.alleAus": {
    "en": "All empires off",
    "fr": "Aucun empire",
-   "fa": "همهٔ امپراتوری‌ها خاموش"
+   "fa": "همهٔ امپراتوری‌ها خاموش",
+   "es": "Ningún imperio",
+   "uk": "Жодної держави"
   },
   "ui.ansicht": {
    "en": "View",
    "fr": "Affichage",
-   "fa": "نما"
+   "fa": "نما",
+   "es": "Vista",
+   "uk": "Вигляд"
   },
   "ui.ersteSchritte": {
    "en": "Getting started",
    "fr": "Premiers pas",
-   "fa": "شروع کار"
+   "fa": "شروع کار",
+   "es": "Primeros pasos",
+   "uk": "Перші кроки"
   },
   "ui.ersteSchritteT": {
    "en": "How to use it, notes on data and licences",
    "fr": "Utilisation, données et licences",
-   "fa": "راهنمای استفاده، داده‌ها و مجوزها"
+   "fa": "راهنمای استفاده، داده‌ها و مجوزها",
+   "es": "Manejo, información sobre datos y licencias",
+   "uk": "Як користуватися, відомості про дані та ліцензії"
   },
   "ui.freiEbenen": {
    "en": "layers in the menu",
    "fr": "calques dans le menu",
-   "fa": "لایه‌ها در منو"
+   "fa": "لایه‌ها در منو",
+   "es": "capas en el menú",
+   "uk": "шари в меню"
   },
   "ui.freiRouten": {
    "en": "routes, places and texts (menu ☰)",
    "fr": "routes, lieux et textes (menu ☰)",
-   "fa": "مسیرها، مکان‌ها و متن‌ها (منو ☰)"
+   "fa": "مسیرها، مکان‌ها و متن‌ها (منو ☰)",
+   "es": "rutas, lugares y textos (menú ☰)",
+   "uk": "шляхи, місця й тексти (меню ☰)"
   },
   "ui.freiGlobus": {
    "en": "rotate and zoom the globe yourself",
    "fr": "tourner et zoomer le globe vous-même",
-   "fa": "چرخاندن و بزرگ‌نمایی کره توسط خودتان"
+   "fa": "چرخاندن و بزرگ‌نمایی کره توسط خودتان",
+   "es": "girar y ampliar el globo tú mismo",
+   "uk": "самостійно обертати й наближати глобус"
   },
   "ui.freiReiche": {
    "en": "list of empires in the menu",
    "fr": "liste des empires dans le menu",
-   "fa": "فهرست امپراتوری‌ها در منو"
+   "fa": "فهرست امپراتوری‌ها در منو",
+   "es": "lista de imperios en el menú",
+   "uk": "список держав у меню"
   },
   "ui.freiSprache": {
    "en": "choose your language (top right)",
    "fr": "choisir la langue (en haut à droite)",
-   "fa": "انتخاب زبان (بالا سمت راست)"
+   "fa": "انتخاب زبان (بالا سمت راست)",
+   "es": "elegir el idioma (arriba a la derecha)",
+   "uk": "вибирати мову (вгорі праворуч)"
   },
   "ui.freiSuche": {
    "en": "search (top)",
    "fr": "recherche (en haut)",
-   "fa": "جستجو (بالا)"
+   "fa": "جستجو (بالا)",
+   "es": "buscar (arriba)",
+   "uk": "пошук (угорі)"
   },
   "ui.freiZeit": {
    "en": "use the timeline yourself",
    "fr": "utiliser la frise vous-même",
-   "fa": "استفادهٔ خودتان از خط زمان"
+   "fa": "استفادهٔ خودتان از خط زمان",
+   "es": "usar tú mismo la línea del tiempo",
+   "uk": "самостійно користуватися стрічкою часу"
   },
   "ui.freigegeben": {
    "en": "Now allowed",
    "fr": "Désormais autorisé",
-   "fa": "اکنون مجاز است"
+   "fa": "اکنون مجاز است",
+   "es": "Ahora permitido",
+   "uk": "Тепер дозволено"
   },
   "ui.globus": {
    "en": "Globe",
    "fr": "Globe",
-   "fa": "کرهٔ زمین"
+   "fa": "کرهٔ زمین",
+   "es": "Globo",
+   "uk": "Глобус"
   },
   "ui.grenzanlagen": {
    "en": "Frontier walls (limes)",
    "fr": "Frontières (limes)",
-   "fa": "استحکامات مرزی (لیمس)"
+   "fa": "استحکامات مرزی (لیمس)",
+   "es": "Fortificaciones fronterizas (limes)",
+   "uk": "Прикордонні укріплення (лімес)"
   },
   "ui.handel": {
    "en": "Trade & exchange",
    "fr": "Commerce et échanges",
-   "fa": "تجارت و مبادله"
+   "fa": "تجارت و مبادله",
+   "es": "Comercio e intercambio",
+   "uk": "Торгівля та обмін"
   },
   "ui.karte": {
    "en": "Map",
    "fr": "Carte",
-   "fa": "نقشه"
+   "fa": "نقشه",
+   "es": "Mapa",
+   "uk": "Карта"
   },
   "ui.kartenHinweis": {
    "en": "Schematic map (draft), borders approximate",
    "fr": "Carte schématique (ébauche), frontières approximatives",
-   "fa": "نقشهٔ طرح‌وار (پیش‌نویس)، مرزها تقریبی"
+   "fa": "نقشهٔ طرح‌وار (پیش‌نویس)، مرزها تقریبی",
+   "es": "Mapa esquemático (borrador), fronteras aproximadas",
+   "uk": "Схематичне зображення (чернетка), кордони приблизні"
   },
   "ui.lehrerhinweise": {
    "en": "Teacher notes",
    "fr": "Notes pour l’enseignant",
-   "fa": "راهنمای معلم"
+   "fa": "راهنمای معلم",
+   "es": "Notas para el profesorado",
+   "uk": "Нотатки для вчителя"
   },
   "ui.lehrerhinweiseT": {
    "en": "Unit plan, aims, background, didactics and lesson plan",
    "fr": "Séquence, objectifs, analyse, didactique et déroulement",
-   "fa": "برنامهٔ درسی، اهداف، تحلیل محتوا و روند درس"
+   "fa": "برنامهٔ درسی، اهداف، تحلیل محتوا و روند درس",
+   "es": "Planificación de la unidad, objetivos, contexto, didáctica y plan de clase",
+   "uk": "Планування теми, цілі, довідка, дидактика та план уроку"
   },
   "ui.limesOeffnen": {
    "en": "Open the scroll “On the Limes”",
    "fr": "Ouvrir le rouleau « Au limes »",
-   "fa": "باز کردن طومار «در کنار لیمس»"
+   "fa": "باز کردن طومار «در کنار لیمس»",
+   "es": "Abrir el pergamino «En el limes»",
+   "uk": "Відкрити сувій «На лімесі»"
   },
   "ui.menue": {
    "en": "Menu",
    "fr": "Menu",
-   "fa": "منو"
+   "fa": "منو",
+   "es": "Menú",
+   "uk": "Меню"
   },
   "ui.nachbarreiche": {
    "en": "Neighbouring empires",
    "fr": "Empires voisins",
-   "fa": "امپراتوری‌های همسایه"
+   "fa": "امپراتوری‌های همسایه",
+   "es": "Imperios vecinos",
+   "uk": "Сусідні держави"
   },
   "ui.orte": {
    "en": "Places",
    "fr": "Lieux",
-   "fa": "مکان‌ها"
+   "fa": "مکان‌ها",
+   "es": "Lugares",
+   "uk": "Місця"
   },
   "ui.querHalten": {
    "en": "Tip: turn your device sideways to make the map bigger.",
    "fr": "Astuce : tourne ton appareil pour agrandir la carte.",
-   "fa": "نکته: دستگاه را افقی بگیر تا نقشه بزرگ‌تر شود."
+   "fa": "نکته: دستگاه را افقی بگیر تا نقشه بزرگ‌تر شود.",
+   "es": "Consejo: gira el dispositivo en horizontal para ver el mapa más grande.",
+   "uk": "Порада: поверніть пристрій горизонтально, тоді карта буде більшою."
   },
   "ui.reiche": {
    "en": "Empires",
    "fr": "Empires",
-   "fa": "امپراتوری‌ها"
+   "fa": "امپراتوری‌ها",
+   "es": "Imperios",
+   "uk": "Держави"
   },
   "ui.reicheKulturen": {
    "en": "Empires and cultures",
    "fr": "Empires et cultures",
-   "fa": "امپراتوری‌ها و فرهنگ‌ها"
+   "fa": "امپراتوری‌ها و فرهنگ‌ها",
+   "es": "Imperios y culturas",
+   "uk": "Держави та культури"
   },
   "ui.rolleOeffnen": {
    "en": "Open scroll",
    "fr": "Ouvrir le rouleau",
-   "fa": "باز کردن طومار"
+   "fa": "باز کردن طومار",
+   "es": "Abrir pergamino",
+   "uk": "Відкрити сувій"
   },
   "ui.satellit": {
    "en": "Satellite",
    "fr": "Satellite",
-   "fa": "ماهواره‌ای"
+   "fa": "ماهواره‌ای",
+   "es": "Satélite",
+   "uk": "Супутник"
   },
   "ui.schematisch": {
    "en": "Schematic",
    "fr": "Schématique",
-   "fa": "طرح‌وار"
+   "fa": "طرح‌وار",
+   "es": "Esquemático",
+   "uk": "Схема"
   },
   "ui.schlachten": {
    "en": "Battles",
    "fr": "Batailles",
-   "fa": "نبردها"
+   "fa": "نبردها",
+   "es": "Batallas",
+   "uk": "Битви"
   },
   "ui.suchen": {
    "en": "Search …",
    "fr": "Rechercher …",
-   "fa": "جستجو …"
+   "fa": "جستجو …",
+   "es": "Buscar …",
+   "uk": "Пошук …"
   },
   "ui.vignetten": {
    "en": "Vignettes",
    "fr": "Vignettes",
-   "fa": "برگه‌ها"
+   "fa": "برگه‌ها",
+   "es": "Viñetas",
+   "uk": "Віньєтки"
   },
   "ui.zurueckGlobus": {
    "en": "Back to the globe",
    "fr": "Retour au globe",
-   "fa": "بازگشت به کرهٔ زمین"
+   "fa": "بازگشت به کرهٔ زمین",
+   "es": "Volver al globo",
+   "uk": "Назад до глобуса"
   },
   "vg.arbeitsauftrag": {
    "en": "Task",
    "fr": "Consigne",
-   "fa": "تکلیف"
+   "fa": "تکلیف",
+   "es": "Tarea",
+   "uk": "Завдання"
   },
   "vg.aufgabe": {
    "en": "Task",
    "fr": "Exercice",
-   "fa": "تمرین"
+   "fa": "تمرین",
+   "es": "Tarea",
+   "uk": "Завдання"
   },
   "vg.beschrAnw": {
    "en": "Drag each card to the matching box next to the picture. Or: tap a card, then tap a box.",
    "fr": "Fais glisser chaque étiquette dans la bonne case à côté de l’image. Ou : touche une étiquette, puis une case.",
-   "fa": "هر کارت را به خانهٔ درست کنار تصویر بکش. یا: اول کارت را لمس کن، بعد خانه را."
+   "fa": "هر کارت را به خانهٔ درست کنار تصویر بکش. یا: اول کارت را لمس کن، بعد خانه را.",
+   "es": "Arrastra cada tarjeta a la casilla que corresponde junto a la imagen. O toca una tarjeta y luego una casilla.",
+   "uk": "Перетягни кожну картку у відповідне поле біля зображення. Або торкнися картки, а потім поля."
   },
   "vg.beschrAus": {
    "en": "Hide labels",
    "fr": "Masquer les légendes",
-   "fa": "پنهان کردن برچسب‌ها"
+   "fa": "پنهان کردن برچسب‌ها",
+   "es": "Ocultar rótulos",
+   "uk": "Сховати підписи"
   },
   "vg.beschrEin": {
    "en": "Show labels",
    "fr": "Afficher les légendes",
-   "fa": "نمایش برچسب‌ها"
+   "fa": "نمایش برچسب‌ها",
+   "es": "Mostrar rótulos",
+   "uk": "Показати підписи"
   },
   "vg.beschrLeer": {
    "en": "First put a card in every box.",
    "fr": "Place d’abord une étiquette dans chaque case.",
-   "fa": "اول در هر خانه یک کارت بگذار."
+   "fa": "اول در هر خانه یک کارت بگذار.",
+   "es": "Primero pon una tarjeta en cada casilla.",
+   "uk": "Спочатку поклади картку в кожне поле."
   },
   "vg.beschrStand": {
    "en": "{n} of {m} cards are right (green). Tap the red ones to put them back.",
    "fr": "{n} étiquettes sur {m} sont justes (en vert). Touche les rouges pour les reprendre.",
-   "fa": "{n} از {m} کارت درست است (سبز). کارت‌های قرمز را لمس کن تا برگردند."
+   "fa": "{n} از {m} کارت درست است (سبز). کارت‌های قرمز را لمس کن تا برگردند.",
+   "es": "{n} de {m} tarjetas están bien (verde). Toca las rojas para devolverlas.",
+   "uk": "{n} з {m} карток на своєму місці (зелені). Торкнися червоних, щоб повернути їх."
   },
   "vg.bild": {
    "en": "Picture",
    "fr": "Image",
-   "fa": "تصویر"
+   "fa": "تصویر",
+   "es": "Imagen",
+   "uk": "Зображення"
   },
   "vg.bitteWaehlen": {
    "en": "please choose …",
    "fr": "choisis …",
-   "fa": "انتخاب کن …"
+   "fa": "انتخاب کن …",
+   "es": "elige …",
+   "uk": "вибери …"
   },
   "vg.deineAntwort": {
    "en": "Your answer",
    "fr": "Ta réponse",
-   "fa": "پاسخ تو"
+   "fa": "پاسخ تو",
+   "es": "Tu respuesta",
+   "uk": "Твоя відповідь"
   },
   "vg.ersteAntwort": {
    "en": "First choose an answer.",
    "fr": "Choisis d’abord une réponse.",
-   "fa": "اول یک پاسخ انتخاب کن."
+   "fa": "اول یک پاسخ انتخاب کن.",
+   "es": "Primero elige una respuesta.",
+   "uk": "Спочатку вибери відповідь."
   },
   "vg.erzaehlung": {
    "en": "Story",
    "fr": "Récit",
-   "fa": "داستان"
+   "fa": "داستان",
+   "es": "Relato",
+   "uk": "Оповідання"
   },
   "vg.fehltDatei": {
    "en": "{art} is still missing",
    "fr": "{art} manque encore",
-   "fa": "{art} هنوز موجود نیست"
+   "fa": "{art} هنوز موجود نیست",
+   "es": "{art} todavía falta",
+   "uk": "{art}: ще бракує"
   },
   "vg.fehltNoch": {
    "en": "At least one correct answer is still missing.",
    "fr": "Il manque encore au moins une bonne réponse.",
-   "fa": "هنوز دست‌کم یک پاسخ درست جا مانده است."
+   "fa": "هنوز دست‌کم یک پاسخ درست جا مانده است.",
+   "es": "Todavía falta al menos una respuesta correcta.",
+   "uk": "Бракує щонайменше однієї правильної відповіді."
   },
   "vg.fiktion": {
    "en": "This story is made up. But what it tells about the time is based on evidence.",
    "fr": "Cette histoire est inventée. Mais ce qu’elle raconte sur l’époque est attesté.",
-   "fa": "این داستان ساختگی است. اما آنچه دربارهٔ آن دوران می‌گوید، مستند است."
+   "fa": "این داستان ساختگی است. اما آنچه دربارهٔ آن دوران می‌گوید، مستند است.",
+   "es": "Este relato es inventado. Pero lo que cuenta sobre la época está documentado.",
+   "uk": "Це оповідання вигадане. Але те, що воно розповідає про той час, підтверджене джерелами."
   },
   "vg.hierAblegen": {
    "en": "drop here",
    "fr": "dépose ici",
-   "fa": "اینجا بگذار"
+   "fa": "اینجا بگذار",
+   "es": "suelta aquí",
+   "uk": "поклади сюди"
   },
   "vg.hilfe": {
    "en": "Help",
    "fr": "Aide",
-   "fa": "کمک"
+   "fa": "کمک",
+   "es": "Ayuda",
+   "uk": "Допомога"
   },
   "vg.inhaltFolgt": {
    "en": "Coming soon",
    "fr": "Bientôt",
-   "fa": "به‌زودی"
+   "fa": "به‌زودی",
+   "es": "Pronto habrá contenido",
+   "uk": "Зміст з’явиться згодом"
   },
   "vg.korb": {
    "en": "Basket",
    "fr": "Panier",
-   "fa": "سبد"
+   "fa": "سبد",
+   "es": "Cesta",
+   "uk": "Кошик"
   },
   "vg.leiderNicht": {
    "en": "Sorry, not right yet.",
    "fr": "Ce n’est pas encore juste.",
-   "fa": "متأسفانه هنوز درست نیست."
+   "fa": "متأسفانه هنوز درست نیست.",
+   "es": "Lo siento, todavía no está bien.",
+   "uk": "На жаль, ще не правильно."
   },
   "vg.loesungZeigen": {
    "en": "Show solution",
    "fr": "Voir la solution",
-   "fa": "نمایش پاسخ"
+   "fa": "نمایش پاسخ",
+   "es": "Mostrar solución",
+   "uk": "Показати розв’язок"
   },
   "vg.luecke": {
    "en": "Gap",
    "fr": "Trou",
-   "fa": "جای خالی"
+   "fa": "جای خالی",
+   "es": "Hueco",
+   "uk": "Пропуск"
   },
   "vg.lueckeLeer": {
    "en": "First fill in all the gaps.",
    "fr": "Remplis d’abord tous les trous.",
-   "fa": "اول همهٔ جاهای خالی را پر کن."
+   "fa": "اول همهٔ جاهای خالی را پر کن.",
+   "es": "Primero rellena todos los huecos.",
+   "uk": "Спочатку заповни всі пропуски."
   },
   "vg.markiert": {
    "en": "The correct answers are now marked.",
    "fr": "Les bonnes réponses sont maintenant marquées.",
-   "fa": "پاسخ‌های درست اکنون علامت خورده‌اند."
+   "fa": "پاسخ‌های درست اکنون علامت خورده‌اند.",
+   "es": "Las respuestas correctas ya están marcadas.",
+   "uk": "Правильні відповіді тепер позначені."
   },
   "vg.markierung": {
    "en": "Marker",
    "fr": "Repère",
-   "fa": "نشانه"
+   "fa": "نشانه",
+   "es": "Marca",
+   "uk": "Позначка"
   },
   "vg.mehrWissen": {
    "en": "Find out more",
    "fr": "Pour aller plus loin",
-   "fa": "بیشتر بدان"
+   "fa": "بیشتر بدان",
+   "es": "Saber más",
+   "uk": "Дізнатися більше"
   },
   "vg.mehrereRichtig": {
    "en": "More than one answer can be right.",
    "fr": "Plusieurs réponses peuvent être justes.",
-   "fa": "ممکن است چند پاسخ درست باشد."
+   "fa": "ممکن است چند پاسخ درست باشد.",
+   "es": "Puede haber varias respuestas correctas.",
+   "uk": "Правильних відповідей може бути кілька."
   },
   "vg.merke": {
    "en": "Remember",
    "fr": "À retenir",
-   "fa": "به یاد بسپار"
+   "fa": "به یاد بسپار",
+   "es": "Recuerda",
+   "uk": "Запам’ятай"
   },
   "vg.naechste": {
    "en": "Next",
    "fr": "Suivante",
-   "fa": "بعدی"
+   "fa": "بعدی",
+   "es": "Siguiente",
+   "uk": "Далі"
   },
   "vg.nichtFertig": {
    "en": "Not finished yet.",
    "fr": "Pas encore fini.",
-   "fa": "هنوز تمام نشده."
+   "fa": "هنوز تمام نشده.",
+   "es": "Aún no has terminado.",
+   "uk": "Ще не готово."
   },
   "vg.nichtGanz": {
    "en": "Not quite.",
    "fr": "Pas tout à fait.",
-   "fa": "نه کاملاً."
+   "fa": "نه کاملاً.",
+   "es": "Todavía no del todo.",
+   "uk": "Ще не зовсім так."
   },
   "vg.nichtUebersetzt": {
    "en": "This content is not available in your language yet. You are seeing the German version.",
    "fr": "Ce contenu n’existe pas encore dans ta langue. Tu vois la version allemande.",
-   "fa": "این محتوا هنوز به زبان تو موجود نیست. نسخهٔ آلمانی را می‌بینی."
+   "fa": "این محتوا هنوز به زبان تو موجود نیست. نسخهٔ آلمانی را می‌بینی.",
+   "es": "Este contenido aún no está disponible en tu idioma. Estás viendo la versión en alemán.",
+   "uk": "Цей вміст ще не перекладено твоєю мовою. Ти бачиш німецьку версію."
   },
   "vg.nochmal": {
    "en": "Try again",
    "fr": "Recommencer",
-   "fa": "دوباره"
+   "fa": "دوباره",
+   "es": "Otra vez",
+   "uk": "Ще раз"
   },
   "vg.nochmalVersuchen": {
    "en": "Look at the marked places again and try once more.",
    "fr": "Regarde encore les endroits marqués et réessaie.",
-   "fa": "جاهای علامت‌خورده را دوباره ببین و باز امتحان کن."
+   "fa": "جاهای علامت‌خورده را دوباره ببین و باز امتحان کن.",
+   "es": "Mira otra vez los puntos marcados e inténtalo de nuevo.",
+   "uk": "Переглянь позначені місця ще раз і спробуй знову."
   },
   "vg.nummer": {
    "en": "Number",
    "fr": "Numéro",
-   "fa": "شماره"
+   "fa": "شماره",
+   "es": "Número",
+   "uk": "Число"
   },
   "vg.passendZu": {
    "en": "Match for",
    "fr": "Ce qui va avec",
-   "fa": "مناسب برای"
+   "fa": "مناسب برای",
+   "es": "Corresponde a",
+   "uk": "Відповідність для"
   },
   "vg.pruefen": {
    "en": "Check",
    "fr": "Vérifier",
-   "fa": "بررسی"
+   "fa": "بررسی",
+   "es": "Comprobar",
+   "uk": "Перевірити"
   },
   "vg.q.beschriften": {
    "en": "Label the picture",
    "fr": "Légende l’image",
-   "fa": "برای تصویر برچسب بگذار"
+   "fa": "برای تصویر برچسب بگذار",
+   "es": "Rotula la imagen",
+   "uk": "Підпиши зображення"
   },
   "vg.q.einfach": {
    "en": "Choose the right answer",
    "fr": "Choisis la bonne réponse",
-   "fa": "پاسخ درست را انتخاب کن"
+   "fa": "پاسخ درست را انتخاب کن",
+   "es": "Elige la respuesta correcta",
+   "uk": "Вибери правильну відповідь"
   },
   "vg.q.luecke": {
    "en": "Fill in the gaps",
    "fr": "Complète le texte",
-   "fa": "جاهای خالی را پر کن"
+   "fa": "جاهای خالی را پر کن",
+   "es": "Completa los huecos",
+   "uk": "Заповни пропуски"
   },
   "vg.q.mehrfach": {
    "en": "Tick all correct answers",
    "fr": "Coche toutes les bonnes réponses",
-   "fa": "همهٔ پاسخ‌های درست را علامت بزن"
+   "fa": "همهٔ پاسخ‌های درست را علامت بزن",
+   "es": "Marca todas las respuestas correctas",
+   "uk": "Познач усі правильні відповіді"
   },
   "vg.q.reihenfolge": {
    "en": "Put in the right order",
    "fr": "Remets dans le bon ordre",
-   "fa": "به ترتیب درست بچین"
+   "fa": "به ترتیب درست بچین",
+   "es": "Ordena correctamente",
+   "uk": "Розстав у правильному порядку"
   },
   "vg.q.sortieren": {
    "en": "Sort the cards",
    "fr": "Trie les étiquettes",
-   "fa": "کارت‌ها را دسته‌بندی کن"
+   "fa": "کارت‌ها را دسته‌بندی کن",
+   "es": "Clasifica las tarjetas",
+   "uk": "Розсортуй картки"
   },
   "vg.q.wahrfalsch": {
    "en": "True or false?",
    "fr": "Vrai ou faux ?",
-   "fa": "درست یا نادرست؟"
+   "fa": "درست یا نادرست؟",
+   "es": "¿Verdadero o falso?",
+   "uk": "Правда чи ні?"
   },
   "vg.q.zahl": {
    "en": "Estimate",
    "fr": "Estime",
-   "fa": "تخمین بزن"
+   "fa": "تخمین بزن",
+   "es": "Calcula a ojo",
+   "uk": "Оціни приблизно"
   },
   "vg.q.zuordnen": {
    "en": "Match up",
    "fr": "Relie correctement",
-   "fa": "درست جفت کن"
+   "fa": "درست جفت کن",
+   "es": "Relaciona",
+   "uk": "З’єднай пари"
   },
   "vg.quelle": {
    "en": "Source",
    "fr": "Source",
-   "fa": "منبع"
+   "fa": "منبع",
+   "es": "Fuente",
+   "uk": "Джерело"
   },
   "vg.quellen": {
    "en": "Sources",
    "fr": "Sources",
-   "fa": "منابع"
+   "fa": "منابع",
+   "es": "Fuentes",
+   "uk": "Джерела"
   },
   "vg.rfAnw": {
    "en": "Drag the cards to the right place with your finger or the mouse.",
    "fr": "Fais glisser les cartes au bon endroit avec le doigt ou la souris.",
-   "fa": "کارت‌ها را با انگشت یا موس به جای درست بکش."
+   "fa": "کارت‌ها را با انگشت یا موس به جای درست بکش.",
+   "es": "Arrastra las tarjetas a su lugar con el dedo o el ratón.",
+   "uk": "Перетягни картки на потрібне місце пальцем або мишею."
   },
   "vg.rfStand": {
    "en": "{n} of {m} cards are already in the right place (green).",
    "fr": "{n} cartes sur {m} sont déjà à la bonne place (en vert).",
-   "fa": "{n} از {m} کارت در جای درست است (سبز)."
+   "fa": "{n} از {m} کارت در جای درست است (سبز).",
+   "es": "{n} de {m} tarjetas ya están en su sitio (verde).",
+   "uk": "{n} з {m} карток уже на своєму місці (зелені)."
   },
   "vg.rfTastatur": {
    "en": "Keyboard: select a card with Tab, then move it with the arrow keys.",
    "fr": "Clavier : sélectionne une carte avec Tab, puis déplace-la avec les flèches.",
-   "fa": "صفحه‌کلید: کارت را با Tab انتخاب کن و با کلیدهای جهت جابه‌جا کن."
+   "fa": "صفحه‌کلید: کارت را با Tab انتخاب کن و با کلیدهای جهت جابه‌جا کن.",
+   "es": "Teclado: elige una tarjeta con Tab y muévela con las flechas.",
+   "uk": "Клавіатура: вибери картку клавішею Tab і перемісти стрілками."
   },
   "vg.richtig": {
    "en": "Correct!",
    "fr": "Bravo, c’est juste !",
-   "fa": "درست است!"
+   "fa": "درست است!",
+   "es": "¡Correcto!",
+   "uk": "Правильно!"
   },
   "vg.sGeschichte": {
    "en": "Story",
    "fr": "Récit",
-   "fa": "داستان"
+   "fa": "داستان",
+   "es": "Relato",
+   "uk": "Оповідання"
   },
   "vg.sMusik": {
    "en": "Music",
    "fr": "Musique",
-   "fa": "موسیقی"
+   "fa": "موسیقی",
+   "es": "Música",
+   "uk": "Музика"
   },
   "vg.sQuiz": {
    "en": "Quiz",
    "fr": "Quiz",
-   "fa": "آزمونک"
+   "fa": "آزمونک",
+   "es": "Cuestionario",
+   "uk": "Вікторина"
   },
   "vg.sText": {
    "en": "Text",
    "fr": "Texte",
-   "fa": "متن"
+   "fa": "متن",
+   "es": "Texto",
+   "uk": "Текст"
   },
   "vg.soRichtig": {
    "en": "This is the correct answer:",
    "fr": "Voici la bonne réponse :",
-   "fa": "پاسخ درست این است:"
+   "fa": "پاسخ درست این است:",
+   "es": "Así es correcto:",
+   "uk": "Правильно так:"
   },
   "vg.sortAnw": {
    "en": "Drag each card into the right basket. Or: tap a card, then tap a basket.",
    "fr": "Fais glisser chaque étiquette dans le bon panier. Ou : touche une étiquette, puis un panier.",
-   "fa": "هر کارت را در سبد درست بکش. یا: اول کارت را لمس کن، بعد سبد را."
+   "fa": "هر کارت را در سبد درست بکش. یا: اول کارت را لمس کن، بعد سبد را.",
+   "es": "Arrastra cada tarjeta a la cesta que corresponde. O toca una tarjeta y luego una cesta.",
+   "uk": "Перетягни кожну картку у відповідний кошик. Або торкнися картки, а потім кошика."
   },
   "vg.sortLeer": {
    "en": "First put all cards into a basket.",
    "fr": "Place d’abord toutes les étiquettes dans un panier.",
-   "fa": "اول همهٔ کارت‌ها را در سبدها بگذار."
+   "fa": "اول همهٔ کارت‌ها را در سبدها بگذار.",
+   "es": "Primero pon todas las tarjetas en una cesta.",
+   "uk": "Спочатку розклади всі картки по кошиках."
   },
   "vg.sortStand": {
    "en": "{n} of {m} cards are right (green). Drag the red ones into the other basket.",
    "fr": "{n} étiquettes sur {m} sont justes (en vert). Mets les rouges dans l’autre panier.",
-   "fa": "{n} از {m} کارت درست است (سبز). کارت‌های قرمز را به سبد دیگر ببر."
+   "fa": "{n} از {m} کارت درست است (سبز). کارت‌های قرمز را به سبد دیگر ببر.",
+   "es": "{n} de {m} tarjetas están bien (verde). Arrastra las rojas a la otra cesta.",
+   "uk": "{n} з {m} карток лежать правильно (зелені). Перетягни червоні в інший кошик."
   },
   "vg.spaeterVig": {
    "en": "Texts, pictures, music, short videos and quizzes will appear here later.",
    "fr": "Des textes, images, musiques, vidéos courtes et quiz arriveront ici plus tard.",
-   "fa": "بعداً متن، تصویر، موسیقی، ویدیوی کوتاه و آزمونک اینجا می‌آید."
+   "fa": "بعداً متن، تصویر، موسیقی، ویدیوی کوتاه و آزمونک اینجا می‌آید.",
+   "es": "Aquí aparecerán más adelante textos, imágenes, música, vídeos cortos y cuestionarios.",
+   "uk": "Тут згодом з’являться тексти, зображення, музика, короткі відео та вікторини."
   },
   "vg.spaeterWdh": {
    "en": "Revision tasks with feedback will appear here later.",
    "fr": "Des exercices de révision avec correction arriveront ici plus tard.",
-   "fa": "بعداً تمرین‌های مرور با بازخورد اینجا می‌آید."
+   "fa": "بعداً تمرین‌های مرور با بازخورد اینجا می‌آید.",
+   "es": "Aquí aparecerán más adelante tareas de repaso con comentarios.",
+   "uk": "Тут згодом з’являться завдання на повторення зі зворотним зв’язком."
   },
   "vg.stimmt": {
    "en": "true",
    "fr": "vrai",
-   "fa": "درست"
+   "fa": "درست",
+   "es": "verdadero",
+   "uk": "правда"
   },
   "vg.stimmtNicht": {
    "en": "false",
    "fr": "faux",
-   "fa": "نادرست"
+   "fa": "نادرست",
+   "es": "falso",
+   "uk": "неправда"
   },
   "vg.subVig": {
    "en": "Choose a vignette.",
    "fr": "Choisis une vignette.",
-   "fa": "یک برگه انتخاب کن."
+   "fa": "یک برگه انتخاب کن.",
+   "es": "Elige una viñeta.",
+   "uk": "Вибери віньєтку."
   },
   "vg.subWdh": {
    "en": "What do you remember? Solve the tasks. You get feedback straight away.",
    "fr": "Que te rappelles-tu ? Fais les exercices. Tu as tout de suite une réponse.",
-   "fa": "چه چیزهایی یادت هست؟ تمرین‌ها را حل کن. فوراً بازخورد می‌گیری."
+   "fa": "چه چیزهایی یادت هست؟ تمرین‌ها را حل کن. فوراً بازخورد می‌گیری.",
+   "es": "¿Qué recuerdas todavía? Resuelve las tareas. Recibirás respuesta enseguida.",
+   "uk": "Що ти ще пам’ятаєш? Виконай завдання. Ти одразу отримаєш відгук."
   },
   "vg.tipp": {
    "en": "Hint",
    "fr": "Indice",
-   "fa": "راهنمایی"
+   "fa": "راهنمایی",
+   "es": "Pista",
+   "uk": "Підказка"
   },
   "vg.ton": {
    "en": "Audio recording",
    "fr": "Enregistrement audio",
-   "fa": "فایل صوتی"
+   "fa": "فایل صوتی",
+   "es": "Grabación de sonido",
+   "uk": "Аудіозапис"
   },
   "vg.uebersicht": {
    "en": "← Overview",
    "fr": "← Sommaire",
-   "fa": "→ فهرست"
+   "fa": "→ فهرست",
+   "es": "← Vista general",
+   "uk": "← Огляд"
   },
   "vg.verschiebbar": {
    "en": "movable card",
    "fr": "carte déplaçable",
-   "fa": "کارت جابه‌جاشدنی"
+   "fa": "کارت جابه‌جاشدنی",
+   "es": "tarjeta móvil",
+   "uk": "рухома картка"
   },
   "vg.video": {
    "en": "Video",
    "fr": "Vidéo",
-   "fa": "ویدیو"
+   "fa": "ویدیو",
+   "es": "Vídeo",
+   "uk": "Відео"
   },
   "vg.vignette": {
    "en": "Vignette",
    "fr": "Vignette",
-   "fa": "برگه"
+   "fa": "برگه",
+   "es": "Viñeta",
+   "uk": "Віньєтка"
   },
   "vg.vonN": {
    "en": "{i} of {n}",
    "fr": "{i} sur {n}",
-   "fa": "{i} از {n}"
+   "fa": "{i} از {n}",
+   "es": "{i} de {n}",
+   "uk": "{i} з {n}"
   },
   "vg.vorbereitet": {
    "en": "This section is being prepared.",
    "fr": "Cette partie est en préparation.",
-   "fa": "این بخش در حال آماده‌سازی است."
+   "fa": "این بخش در حال آماده‌سازی است.",
+   "es": "Esta sección se está preparando.",
+   "uk": "Цей розділ готується."
   },
   "vg.vorherige": {
    "en": "Previous",
    "fr": "Précédente",
-   "fa": "قبلی"
+   "fa": "قبلی",
+   "es": "Anterior",
+   "uk": "Назад"
   },
   "vg.weiterZu": {
    "en": "On to",
    "fr": "Passer à",
-   "fa": "برو به"
+   "fa": "برو به",
+   "es": "Continuar con",
+   "uk": "Далі:"
   },
   "vg.werSchreibt": {
    "en": "Who is writing?",
    "fr": "Qui écrit ?",
-   "fa": "نویسنده کیست؟"
+   "fa": "نویسنده کیست؟",
+   "es": "¿Quién escribe?",
+   "uk": "Хто це пише?"
   },
   "vg.wfLeer": {
    "en": "Decide for every statement: true or false?",
    "fr": "Pour chaque phrase, décide : vrai ou faux ?",
-   "fa": "برای هر جمله تصمیم بگیر: درست یا نادرست؟"
+   "fa": "برای هر جمله تصمیم بگیر: درست یا نادرست؟",
+   "es": "Decide en cada afirmación: ¿verdadera o falsa?",
+   "uk": "Виріши щодо кожного твердження: правда чи ні?"
   },
   "vg.wichtigste": {
    "en": "The key points",
    "fr": "L’essentiel",
-   "fa": "نکته‌های اصلی"
+   "fa": "نکته‌های اصلی",
+   "es": "Lo más importante",
+   "uk": "Найважливіше"
   },
   "vg.wiederholung": {
    "en": "Revision",
    "fr": "Révision",
-   "fa": "مرور"
+   "fa": "مرور",
+   "es": "Repaso",
+   "uk": "Повторення"
   },
   "vg.woerterkasten": {
    "en": "Word box:",
    "fr": "Mots à utiliser :",
-   "fa": "جعبهٔ واژه‌ها:"
+   "fa": "جعبهٔ واژه‌ها:",
+   "es": "Banco de palabras:",
+   "uk": "Слова на вибір:"
   },
   "vg.zahlLeer": {
    "en": "First enter a number.",
    "fr": "Écris d’abord un nombre.",
-   "fa": "اول یک عدد بنویس."
+   "fa": "اول یک عدد بنویس.",
+   "es": "Primero escribe un número.",
+   "uk": "Спочатку введи число."
   },
   "vg.zuGross": {
    "en": "Your number is too big.",
    "fr": "Ton nombre est trop grand.",
-   "fa": "عدد تو خیلی بزرگ است."
+   "fa": "عدد تو خیلی بزرگ است.",
+   "es": "Tu número es demasiado grande.",
+   "uk": "Твоє число завелике."
   },
   "vg.zuKlein": {
    "en": "Your number is too small.",
    "fr": "Ton nombre est trop petit.",
-   "fa": "عدد تو خیلی کوچک است."
+   "fa": "عدد تو خیلی کوچک است.",
+   "es": "Tu número es demasiado pequeño.",
+   "uk": "Твоє число замале."
   },
   "vg.zuLeer": {
    "en": "First match something to every term.",
    "fr": "Associe d’abord quelque chose à chaque mot.",
-   "fa": "اول برای هر واژه چیزی را جفت کن."
+   "fa": "اول برای هر واژه چیزی را جفت کن.",
+   "es": "Primero relaciona cada término con algo.",
+   "uk": "Спочатку добери пару до кожного поняття."
   },
   "vg.zuruecklegen": {
    "en": "Tap to put the card back",
    "fr": "Touche pour reprendre l’étiquette",
-   "fa": "لمس کن تا کارت برگردد"
+   "fa": "لمس کن تا کارت برگردد",
+   "es": "Toca para devolver la tarjeta",
+   "uk": "Торкнися, щоб повернути картку"
+  },
+  "meld.option": {
+   "en": "Request a language …",
+   "fr": "Demander une langue …",
+   "fa": "درخواست زبان …",
+   "es": "Pedir un idioma …",
+   "uk": "Попросити мову …"
+  },
+  "meld.knopf": {
+   "en": "Report an error or comment",
+   "fr": "Signaler une erreur ou une remarque",
+   "fa": "گزارش خطا یا نظر",
+   "es": "Informar de un error o comentario",
+   "uk": "Повідомити про помилку чи зауваження"
+  },
+  "meld.sprachTitel": {
+   "en": "Request another language",
+   "fr": "Demander une autre langue",
+   "fa": "درخواست زبانی دیگر",
+   "es": "Pedir otro idioma",
+   "uk": "Попросити ще одну мову"
+  },
+  "meld.fehlerTitel": {
+   "en": "Report an error or comment",
+   "fr": "Signaler une erreur ou une remarque",
+   "fa": "گزارش خطا یا نظر",
+   "es": "Informar de un error o comentario",
+   "uk": "Повідомити про помилку чи зауваження"
+  },
+  "meld.sprachFrage": {
+   "en": "Which language would you like?",
+   "fr": "Quelle langue souhaitez-vous ?",
+   "fa": "کدام زبان را می‌خواهید؟",
+   "es": "¿Qué idioma te gustaría?",
+   "uk": "Яку мову ти хотів би бачити?"
+  },
+  "meld.fehlerFrage": {
+   "en": "What did you notice?",
+   "fr": "Qu’avez-vous remarqué ?",
+   "fa": "چه چیزی توجه شما را جلب کرد؟",
+   "es": "¿Qué has notado?",
+   "uk": "Що ти помітив?"
+  },
+  "meld.hinweis": {
+   "en": "GitHub opens in a new tab. You need a GitHub account. Entries are public: please do not include names or personal details.",
+   "fr": "GitHub s’ouvre dans un nouvel onglet. Un compte GitHub est nécessaire. Les messages sont publics : pas de noms ni de données personnelles, s’il vous plaît.",
+   "fa": "گیت‌هاب در زبانهٔ تازه‌ای باز می‌شود. برای این کار حساب گیت‌هاب لازم است. نوشته‌ها عمومی‌اند: لطفاً نام یا اطلاعات شخصی ننویسید.",
+   "es": "GitHub se abre en una pestaña nueva. Se necesita una cuenta de GitHub. Las entradas son públicas: no incluyas nombres ni datos personales.",
+   "uk": "GitHub відкриється в новій вкладці. Потрібен обліковий запис GitHub. Записи є публічними: не вказуй імен та особистих даних."
+  },
+  "meld.senden": {
+   "en": "Create on GitHub ↗",
+   "fr": "Créer sur GitHub ↗",
+   "fa": "ساختن در گیت‌هاب ↗",
+   "es": "Crear en GitHub ↗",
+   "uk": "Створити на GitHub ↗"
+  },
+  "meld.abbrechen": {
+   "en": "Close",
+   "fr": "Fermer",
+   "fa": "بستن",
+   "es": "Cerrar",
+   "uk": "Закрити"
   }
  }
 }

@@ -147,13 +147,17 @@
       "sprachen": {
         "en": "vignetten.en.json",
         "fr": "vignetten.fr.json",
-        "fa": "vignetten.fa.json"
+        "fa": "vignetten.fa.json",
+        "es": "vignetten.es.json",
+        "uk": "vignetten.uk.json"
       }
     }
   },
   "uebersetzung": {
     "en": "sprache.en.json",
     "fr": "sprache.fr.json",
-    "fa": "sprache.fa.json"
+    "fa": "sprache.fa.json",
+    "es": "sprache.es.json",
+    "uk": "sprache.uk.json"
   }
 }

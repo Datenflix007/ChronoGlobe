@@ -1,0 +1,2762 @@
+{
+  "_hinweis": "Traducción (es) de todos los pergaminos de esta pizarra (Imperio romano, En el limes y todos los demás imperios), hecha con IA y sin revisión por hablantes nativos. Base: vignetten.json. Las referencias bibliográficas siguen en alemán.",
+  "sprache": "es",
+  "reiche": {
+    "rom": {
+      "name": "Imperio romano",
+      "schriftrolle": true,
+      "modus": "wiederholung",
+      "titel": "",
+      "einleitung": "**Ronda rápida: Roma en cinco estaciones.** En las últimas clases habéis recorrido la historia de Roma, desde su fundación hasta el fin del Imperio de Occidente. Ahora repasáis el camino a toda velocidad: cada estación corresponde a una clase de nuestra unidad.\n\nResolved las tareas por parejas. ¿Cuántas estaciones conseguís en tres minutos?\n\nPista: primero mirad bien la imagen o la fuente. Podéis pulsar los números rojos de la imagen.",
+      "vignetten": [
+        {
+          "id": "rom-1",
+          "titel": "Estación 1 · Cómo empezó todo",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Estación 1: Cómo empezó todo.** ¿Os acordáis de nuestra primera clase? Los romanos contaban una historia sobre el comienzo de su ciudad: la **leyenda de Rómulo y Remo**.\n\nUna leyenda es un relato muy antiguo. A veces tiene un fondo de verdad, pero mucho es inventado. Nadie sabe si Rómulo y Remo existieron de verdad."
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_woelfin.jpg",
+              "alt": "Figura de bronce de una loba con dos niños pequeños sentados debajo",
+              "titel": "La loba con los gemelos",
+              "markierungen": [
+                {
+                  "x": 13,
+                  "y": 26,
+                  "kurz": "Loba",
+                  "text": "La **loba**: encontró a los gemelos en la orilla del Tíber y los alimentó con su leche."
+                },
+                {
+                  "x": 58,
+                  "y": 62,
+                  "kurz": "Rómulo y Remo",
+                  "text": "Los gemelos **Rómulo y Remo**. De bebés debían morir en el río. Se dice que Rómulo fundó más tarde la ciudad de Roma."
+                }
+              ],
+              "unterschrift": "Figura de bronce en los Museos Capitolinos, Roma.",
+              "lizenz": "Foto: Wilfredo Rodríguez, Wikimedia Commons, CC0."
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "¡Mirad bien!",
+              "aufgaben": [
+                {
+                  "text": "Los romanos contaban que a su fundador lo había criado una loba. ¿Por qué precisamente una loba? ¿Qué querían decir sobre sí mismos?",
+                  "hilfe": "Una loba es fuerte y salvaje y protege a sus crías. ¿Cómo les gustaba probablemente verse a los romanos?"
+                }
+              ]
+            },
+            {
+              "typ": "text",
+              "text": "Lo seguro es esto: a lo largo de muchos siglos, un pequeño poblado junto al Tíber se convirtió en un imperio mundial. ¿Cómo ocurrió, paso a paso?"
+            },
+            {
+              "typ": "reihenfolge",
+              "frage": "Ordenad los pasos desde la aldea hasta el imperio mundial.",
+              "oben": "antes",
+              "unten": "después",
+              "elemente": [
+                {
+                  "text": "Rómulo funda la ciudad de Roma. Eso cuenta la leyenda.",
+                  "zusatz": "753 a. C."
+                },
+                {
+                  "text": "Roma lucha contra Cartago. Aníbal cruza los Alpes con elefantes, pero al final gana Roma.",
+                  "zusatz": "218–146 a. C."
+                },
+                {
+                  "text": "Augusto se convierte en el primer emperador.",
+                  "zusatz": "27 a. C."
+                },
+                {
+                  "text": "El imperio es más grande que nunca: del Atlántico al Éufrates.",
+                  "zusatz": "117 d. C."
+                }
+              ],
+              "tipp": "Aquí están los años, pero desordenados: **27 a. C. · 117 d. C. · 753 a. C. · 218 a. C.** Ordenad primero los números. Para «a. C.» vale: cuanto mayor es el número, más antiguo es.",
+              "feedback": {
+                "richtig": "¡Exactamente así creció Roma!",
+                "falsch": "Fijaos en a. C. y d. C."
+              },
+              "erklaerung": "La pequeña ciudad llegó primero a ser la potencia más fuerte de Italia. Tras las guerras contra Cartago, Roma dominó el Mediterráneo. Con el emperador Trajano el imperio alcanzó su máxima extensión en 117 d. C.¹",
+              "zusatz_verdeckt": true
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿cuántos años tiene la loba?",
+              "text": "Durante mucho tiempo se creyó que la loba era una obra etrusca de hacia 500 a. C. Las investigaciones lo han puesto en duda: quizá se fundió en la Edad Media. Esto está **discutido**.²\n\nLo seguro es que los dos niños se añadieron hacia 1500 d. C. La imagen muestra, pues, cómo se imaginaban la leyenda mucho después."
+            },
+            {
+              "typ": "text",
+              "text": "*Roma se ha hecho enorme. Pero ¿quién vivía en realidad en este imperio, y tenían todos los mismos derechos? A la estación 2.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Christ, Kaiserzeit.",
+            "Vgl. Kapitolinische Museen, Lupa Capitolina (Objektbeschreibung); zur Datierung umstritten."
+          ],
+          "source_ids": [
+            "christ2009"
+          ]
+        },
+        {
+          "id": "rom-2",
+          "titel": "Estación 2 · ¿Quién vivía en el imperio?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Estación 2: ¿Quién vivía en el imperio?** En la tercera clase visteis que la sociedad romana era como una escalera. Arriba del todo estaban los senadores y los caballeros; abajo del todo, las personas esclavizadas. Un objeto hallado en Roma muestra cómo era su vida."
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_halsband.jpg",
+              "alt": "Aro de metal con una placa cuadrada con letras latinas",
+              "titel": "Un collar de bronce",
+              "unterschrift": "Una persona esclavizada tenía que llevar un collar así. Es de la época romana tardía (siglos IV/V d. C.). Museo Nazionale Romano, Roma.",
+              "lizenz": "Foto: Mark Landon, Wikimedia Commons, CC BY 4.0.",
+              "markierungen": [
+                {
+                  "x": 50,
+                  "y": 10,
+                  "kurz": "Aro alrededor del cuello",
+                  "text": "Un **aro de metal**. Se ponía alrededor del cuello y no se podía quitar fácilmente.",
+                  "seite": "l"
+                },
+                {
+                  "x": 50,
+                  "y": 80,
+                  "kurz": "Placa con texto",
+                  "text": "Una **placa** con una inscripción en latín. Traducida: «Me he escapado. ¡Detenme! Si me devuelves a mi amo Zonino, recibirás una moneda de oro».¹",
+                  "seite": "r"
+                }
+              ]
+            },
+            {
+              "typ": "wahrfalsch",
+              "frage": "¿Quién llevaba un collar así? ¿Verdadero o falso?",
+              "aussagen": [
+                {
+                  "text": "Todas las personas del Imperio romano tenían los mismos derechos.",
+                  "richtig": false,
+                  "feedback": "La sociedad estaba escalonada como una escalera. No todos tenían los mismos derechos."
+                },
+                {
+                  "text": "Los senadores y los caballeros estaban en lo alto de la sociedad.",
+                  "richtig": true
+                },
+                {
+                  "text": "Las personas esclavizadas podían ir adonde quisieran en cualquier momento.",
+                  "richtig": false,
+                  "feedback": "El collar muestra lo contrario: quien se escapaba debía ser devuelto."
+                },
+                {
+                  "text": "En Italia, las personas esclavizadas eran una gran parte de la población.",
+                  "richtig": true,
+                  "feedback": "Es verdad: en Italia vivían muchísimas personas esclavizadas."
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Todo correcto!",
+                "falsch": "Pensad en los escalones de la sociedad romana."
+              },
+              "erklaerung": "Arriba estaban los senadores y los caballeros, después los ciudadanos romanos. Abajo del todo estaban las personas esclavizadas. Pertenecían a sus amos como un objeto. A quien huía se le perseguía y castigaba.²"
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: la inscripción en latín",
+              "text": "*Fugi. Tene me. Cum revocaveris me domino meo Zonino, accipis solidum.*\n\nEl *solidus* era una moneda de oro de la época imperial tardía. El collar muestra que la esclavitud seguía existiendo cuando el imperio ya era cristiano.²"
+            },
+            {
+              "typ": "text",
+              "text": "*Muchas personas esclavizadas eran prisioneros de guerra de más allá de las fronteras. ¿Quién vivía allí? A la estación 3.*"
+            }
+          ],
+          "quellen": [
+            "CIL XV 7194 [Übers. d. Verf.]; vgl. Trimble, Zoninus Collar.",
+            "Vgl. Woolf, Rome."
+          ],
+          "source_ids": [
+            "woolf2012"
+          ]
+        },
+        {
+          "id": "rom-3",
+          "titel": "Estación 3 · ¿Muro o mercado?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Estación 3: ¿Quién vivía en las fronteras?** La cuarta clase trataba del **limes**, la frontera romana que atravesaba el territorio de la actual Alemania. Al otro lado vivía gente a la que los romanos llamaban «germanos». ¿Era el limes más un muro o más un mercado?"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_saalburg.jpg",
+              "alt": "Puerta de piedra con dos torres y un puente de madera delante",
+              "titel": "Una puerta en el limes",
+              "unterschrift": "La puerta principal del fuerte romano de Saalburg, en los montes Taunus. El fuerte estaba en el limes.",
+              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0.",
+              "markierungen": [
+                {
+                  "x": 22,
+                  "y": 24,
+                  "kurz": "Torre",
+                  "text": "Dos **torres**: desde arriba los guardias veían muy lejos."
+                },
+                {
+                  "x": 52,
+                  "y": 36,
+                  "kurz": "Almenas",
+                  "text": "**Almenas** en la muralla: tras ellas los soldados podían cubrirse."
+                },
+                {
+                  "x": 41,
+                  "y": 62,
+                  "kurz": "Puerta",
+                  "text": "La **puerta**: por aquí entraban en el fuerte comerciantes y viajeros, pero solo bajo control."
+                },
+                {
+                  "x": 54,
+                  "y": 54,
+                  "kurz": "Estatua del emperador",
+                  "text": "Una **estatua** del emperador Antonino Pío. No se colocó hasta hacia 1900."
+                },
+                {
+                  "x": 72,
+                  "y": 76,
+                  "kurz": "Puente sobre el foso",
+                  "text": "Un **puente** sobre el foso delante de la muralla."
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿es auténtica la puerta?",
+              "text": "No del todo. De Saalburg solo quedaban los cimientos. El emperador Guillermo II mandó reconstruir el fuerte hacia 1900 tal como se lo imaginaban entonces. La foto muestra, pues, una **reconstrucción**.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un romano escribe sobre los hermunduros (hacia 98 d. C.)",
+              "autor": "Tácito, un senador romano. En Roma escribió un libro sobre las tierras al otro lado del Rin y del Danubio.",
+              "text": "Los hermunduros son leales a los romanos. Por eso son los únicos que comercian no solo en la orilla [del Danubio], sino en el interior del país, en la espléndida ciudad de la provincia de Recia [probablemente Augsburgo]. Cruzan por todas partes y sin guardia.",
+              "nachweis": "Tácito, Germania 41,1.¹",
+              "woerter": [
+                {
+                  "wort": "hermunduros",
+                  "erklaerung": "un grupo que vivía al norte del Danubio, más o menos en las actuales Franconia y Turingia"
+                },
+                {
+                  "wort": "provincia de Recia",
+                  "erklaerung": "territorio romano en las actuales Alemania meridional y Suiza"
+                }
+              ]
+            },
+            {
+              "typ": "mehrfach",
+              "frage": "¿Muro o mercado? ¿Cómo convivían los romanos y la gente de más allá del limes? Elegid todas las respuestas correctas.",
+              "antworten": [
+                {
+                  "text": "Hacían guerras entre sí.",
+                  "richtig": true
+                },
+                {
+                  "text": "Comerciaban entre sí.",
+                  "richtig": true
+                },
+                {
+                  "text": "Tomaban cosas e ideas unos de otros.",
+                  "richtig": true
+                },
+                {
+                  "text": "No tenían ningún contacto. El limes los separaba por completo.",
+                  "feedback": "Mirad la puerta y leed la fuente: había comercio a través de la frontera."
+                }
+              ],
+              "tipp": "Hay más de una respuesta correcta. Mirad la puerta: ¿para qué necesita una puerta una frontera?",
+              "feedback": {
+                "richtig": "Correcto: la guerra, el comercio y el intercambio existieron a la vez.",
+                "falsch": "Pensad en la clase sobre el limes."
+              },
+              "erklaerung": "Los romanos combatieron a sus vecinos. Pero también comerciaban y aprendían unos de otros. El limes era una frontera, pero no el fin de todo contacto."
+            },
+            {
+              "typ": "merke",
+              "titel": "Más sobre el limes",
+              "text": "En el globo, activad «Murallas fronterizas» y pulsad sobre el limes. Allí os espera un pergamino propio: **«En el limes»**."
+            },
+            {
+              "typ": "text",
+              "text": "*Durante siglos Roma mantuvo sus fronteras. Pero después el imperio entró en apuros. A la estación 4.*"
+            }
+          ],
+          "quellen": [
+            "Tac. Germ. 41,1 [Übers. d. Verf.].",
+            "Vgl. Schallmayer, Limes."
+          ],
+          "source_ids": [
+            "tacitus-germania",
+            "schallmayer2011"
+          ]
+        },
+        {
+          "id": "rom-4",
+          "titel": "Estación 4 · Cómo acabó",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Estación 4: Cómo acabó.** En la quinta clase visteis que las disputas internas y las migraciones de pueblos debilitaron el imperio. Entonces, en el año 410, ocurrió algo que conmocionó a mucha gente: la propia ciudad de Roma fue tomada y saqueada. Un hombre que vivía muy lejos escribió sobre ello:"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Una noticia terrible llega a Jerónimo en Belén (carta del año 412 d. C.)",
+              "text": "Se me ahoga la voz en la garganta y los sollozos interrumpen mis palabras: ha sido tomada la ciudad que tomó el mundo entero.",
+              "nachweis": "Jerónimo, Carta 127,12.¹",
+              "autor": "Jerónimo, un erudito cristiano. Vivía entonces en Belén, lejos de Roma, y supo de la conquista por una carta.",
+              "woerter": [
+                {
+                  "wort": "sollozos",
+                  "erklaerung": "llanto fuerte y entrecortado"
+                }
+              ]
+            },
+            {
+              "typ": "einfach",
+              "frage": "¿En qué año terminó la línea de emperadores de Occidente?",
+              "antworten": [
+                {
+                  "text": "476 d. C.",
+                  "richtig": true
+                },
+                {
+                  "text": "410 d. C.",
+                  "feedback": "En 410 los visigodos tomaron la ciudad de Roma (véase la fuente). Pero en Occidente hubo emperadores hasta 476."
+                },
+                {
+                  "text": "395 d. C.",
+                  "feedback": "En 395 el imperio se dividió en Imperio de Occidente y de Oriente. El fin del de Occidente llegó después."
+                },
+                {
+                  "text": "117 d. C.",
+                  "feedback": "En 117 d. C. el imperio estaba en su máxima extensión, no en su final."
+                }
+              ],
+              "tipp": "Primero se dividió el imperio, luego Roma fue saqueada y al final terminó la línea de emperadores de Occidente.",
+              "feedback": {
+                "richtig": "¡Correcto!",
+                "falsch": "Todavía no."
+              },
+              "erklaerung": "Las crisis internas y las migraciones de pueblos lo debilitaron. En 395 fue dividido. En 410 los visigodos saquearon la ciudad de Roma. En 476 d. C. terminó la línea de emperadores de Occidente. El Imperio de Oriente continuó.²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "¡Pensadlo!",
+              "aufgaben": [
+                {
+                  "text": "Jerónimo no estaba allí. Aun así, está profundamente conmocionado. ¿Por qué era tan terrible para él la noticia?",
+                  "hilfe": "Volved a leer la última parte de la frase: ¿qué había hecho antes la propia Roma?"
+                }
+              ]
+            },
+            {
+              "typ": "text",
+              "text": "*El Imperio de Occidente cayó. Pero ¿no quedó nada de Roma? A la estación 5.*"
+            }
+          ],
+          "quellen": [
+            "Hier. epist. 127,12 [Übers. d. Verf.].",
+            "Vgl. Demandt, Spätantike."
+          ],
+          "source_ids": [
+            "demandt2007"
+          ]
+        },
+        {
+          "id": "rom-5",
+          "titel": "Estación 5 · ¿Qué quedó de Roma?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Estación 5: ¿Qué quedó de Roma?** La sexta clase trataba de la herencia de Roma. Una religión que al principio estaba prohibida llegó a ser la de todo el imperio y sigue viva hoy: el **cristianismo**."
+            },
+            {
+              "typ": "reihenfolge",
+              "frage": "De la prohibición a la religión del Estado: ordenad las tarjetas.",
+              "oben": "antes",
+              "unten": "después",
+              "elemente": [
+                {
+                  "text": "Se persigue a los cristianos porque no ofrecen sacrificios al emperador.",
+                  "zusatz": "antes de 313 d. C."
+                },
+                {
+                  "text": "Los cristianos pueden practicar su fe abiertamente.",
+                  "zusatz": "313 d. C."
+                },
+                {
+                  "text": "El cristianismo se convierte en la religión del Estado.",
+                  "zusatz": "380 d. C."
+                },
+                {
+                  "text": "El imperio se divide en Imperio de Occidente y de Oriente.",
+                  "zusatz": "395 d. C."
+                }
+              ],
+              "tipp": "Los años, desordenados: **380 · 313 · 395 d. C.** Primero vino la persecución. Primero prohibido, luego permitido, después la religión de todo el Estado.",
+              "feedback": {
+                "richtig": "¡Todo en el orden correcto!",
+                "falsch": "Mirad otra vez los años."
+              },
+              "erklaerung": "En el siglo IV el cristianismo primero fue permitido y luego se convirtió en la religión del Estado. El cristianismo y muchas huellas romanas siguen siendo hoy una base de la cultura europea.¹",
+              "zusatz_verdeckt": true
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿cómo se llaman las decisiones?",
+              "text": "En 313 los emperadores Constantino y Licinio acordaron en Milán tolerar todas las religiones (**Edicto de Milán**). En 380 el emperador Teodosio promulgó la ley *Cunctos populos*: todas las personas del imperio debían adoptar la fe cristiana.¹"
+            },
+            {
+              "typ": "audio",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_seikilos.mp3",
+              "titel": "Extra para equipos rápidos: ¡escuchad!",
+              "unterschrift": "La canción de Seikilos es una de las canciones más antiguas cuya letra y melodía se conservan completas. Está grabada en una lápida de Asia Menor, que entonces pertenecía al Imperio romano. El texto griego dice: «¡Mientras vivas, brilla! ¡No te aflijas por nada! La vida dura poco, y el tiempo exige su final».² Grabación moderna: así pudo haber sonado la canción.",
+              "lizenz": "Gesang: Marcus Harvey, Wikimedia Commons, CC BY-SA 2.5 (Ausschnitt)."
+            },
+            {
+              "typ": "merke",
+              "titel": "¡Conseguido!",
+              "text": "Habéis recorrido una vez la historia de Roma. Los propios romanos creían que su imperio era el mundo entero. Pero ¿era Roma de verdad el **centro del mundo**? Eso lo averiguaréis ahora: al mismo tiempo había otros grandes imperios."
+            }
+          ],
+          "quellen": [
+            "Vgl. Demandt, Spätantike.",
+            "Seikilos-Inschrift (Grabstele, Nationalmuseum Kopenhagen) [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "demandt2007"
+          ]
+        }
+      ]
+    },
+    "limes": {
+      "name": "En el limes",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "En el limes: una frontera entre los romanos y… ¿quién, en realidad?",
+      "einleitung": "**Una frontera que atraviesa la actual Alemania, de más de 500 kilómetros.** A un lado, el Imperio romano. Al otro, gente a la que los romanos llamaban «germanos». Pero ¿quiénes eran en realidad? ¿Y quién nos habla de ellos?\n\nSeguid la pista en cinco pasos: primero miráis la frontera (1) y lo que se comerciaba a través de ella (2). Luego os convertís en detectives de fuentes: ¿qué escribe un romano sobre «los germanos» (3) y existieron siquiera (4)? Al final se trata de guerra y paz (5).\n\nLos números pequeños del texto (¹ ²) remiten a las referencias debajo de cada viñeta. Los recuadros «Para saber más» son para quien quiera saber más.",
+      "vignetten": [
+        {
+          "id": "limes-1",
+          "titel": "Una frontera a través del país",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Hacia 100 d. C. los romanos empezaron a fortificar su frontera en Germania. Iba del Rin, cerca de Coblenza, al Danubio, cerca de Ratisbona, atravesando la actual Alemania: unos **550 kilómetros**. Hoy llamamos a esta frontera el **limes**.¹\n\nA lo largo del limes había casi **900 torres de vigilancia** y unos **60 fuertes**, es decir, campamentos para soldados, además de muchos puestos pequeños. Delante, los romanos levantaron una empalizada de madera, más tarde en muchos lugares un terraplén y un foso, y en Recia incluso un muro de piedra.¹"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/rom_saalburg.jpg",
+              "alt": "Puerta de piedra con dos torres y un puente de madera delante",
+              "titel": "La puerta de Saalburg",
+              "markierungen": [
+                {
+                  "x": 22,
+                  "y": 24,
+                  "kurz": "Torre",
+                  "text": "**Torres**: desde arriba los guardias veían muy lejos."
+                },
+                {
+                  "x": 52,
+                  "y": 36,
+                  "kurz": "Almenas",
+                  "text": "**Almenas** en la muralla: tras ellas los soldados podían cubrirse."
+                },
+                {
+                  "x": 41,
+                  "y": 62,
+                  "kurz": "Puerta",
+                  "text": "La **puerta**: por aquí se entraba, pero solo bajo control."
+                },
+                {
+                  "x": 72,
+                  "y": 76,
+                  "kurz": "Puente sobre el foso",
+                  "text": "Un **puente** sobre el foso."
+                }
+              ],
+              "unterschrift": "El fuerte romano de Saalburg, en los montes Taunus. Aquí vivían unos 500 soldados.²",
+              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0."
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿es auténtica la puerta?",
+              "text": "No del todo. De Saalburg solo quedaban los cimientos. El emperador Guillermo II mandó reconstruir el fuerte entre 1897 y 1907 tal como se lo imaginaban entonces. La estatua del emperador ante la puerta también es nueva. La foto muestra una **reconstrucción**: una idea de cómo pudo haber sido.²"
+            },
+            {
+              "typ": "einfach",
+              "frage": "¿Para qué servía sobre todo el limes?",
+              "antworten": [
+                {
+                  "text": "Los romanos controlaban quién y qué cruzaba la frontera.",
+                  "richtig": true
+                },
+                {
+                  "text": "Debía detener grandes ejércitos, como la muralla de un castillo.",
+                  "feedback": "Para eso una empalizada de madera era demasiado débil. Contra grandes ataques solo ayudaban los soldados de los fuertes."
+                },
+                {
+                  "text": "Nadie podía cruzarlo jamás.",
+                  "feedback": "¡Falso! Había puertas. Los comerciantes pasaban si pagaban aduana."
+                },
+                {
+                  "text": "Separaba dos países que todavía existen.",
+                  "feedback": "Alemania no existía entonces, ni existiría hasta mucho después."
+                }
+              ],
+              "tipp": "Mirad la imagen: ¿para qué necesita una puerta una frontera?",
+              "feedback": {
+                "richtig": "¡Exacto!",
+                "falsch": "Todavía no."
+              },
+              "erklaerung": "El limes no era una muralla de fortaleza. Era una **frontera vigilada**: quien quería cruzar tenía que pasar por una puerta, era controlado y pagaba aduana.¹"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "En el globo",
+              "aufgaben": [
+                "Poned la línea del tiempo en 150 d. C. y activad «Murallas fronterizas». Seguid el limes del Rin al Danubio.",
+                {
+                  "text": "¿La ciudad de vuestra escuela está dentro o fuera del Imperio romano?",
+                  "hilfe": "Turingia quedaba fuera, muy al norte de la frontera."
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: Patrimonio Mundial",
+              "text": "El limes germano-rético es **Patrimonio Mundial de la UNESCO** desde 2005, junto con el muro de Adriano en Britania. Hoy a menudo solo se ven montículos en el bosque, fosos y cimientos.³"
+            },
+            {
+              "typ": "text",
+              "text": "*¿Una frontera con puertas? Entonces algo tuvo que pasar de un lado a otro. ¿Qué? A la viñeta 2.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schallmayer, Limes.",
+            "Vgl. Schallmayer, Limes; Saalburgmuseum.",
+            "Vgl. UNESCO, Frontiers of the Roman Empire."
+          ],
+          "source_ids": [
+            "schallmayer2011",
+            "unesco-roemergrenzen"
+          ]
+        },
+        {
+          "id": "limes-2",
+          "titel": "¿Qué cruzaba la frontera?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "El limes no era el fin del mundo. Los comerciantes cruzaban la frontera con sus mercancías. En la puerta pagaban **aduana**.¹\n\nEn los poblados más allá de la frontera, los arqueólogos aún encuentran hoy objetos romanos: vajilla roja, vasos de vidrio, calderos de bronce y monedas. A cambio, los romanos compraban lo que apenas tenían.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un romano escribe sobre los hermunduros (hacia 98 d. C.)",
+              "autor": "Tácito, un senador romano. En Roma escribió un libro sobre las tierras al otro lado del Rin y del Danubio. Más sobre él en la viñeta 3.",
+              "text": "Los hermunduros son leales a los romanos. Por eso son los únicos que comercian no solo en la orilla [del Danubio], sino en el interior del país, en la espléndida ciudad de la provincia de Recia [probablemente Augsburgo]. Cruzan por todas partes y sin guardia.",
+              "nachweis": "Tácito, Germania 41,1.³",
+              "woerter": [
+                {
+                  "wort": "hermunduros",
+                  "erklaerung": "un grupo al norte del Danubio, más o menos en las actuales Franconia y Turingia"
+                },
+                {
+                  "wort": "sin guardia",
+                  "erklaerung": "Los demás solo podían venir bajo control y solo hasta ciertos mercados."
+                }
+              ]
+            },
+            {
+              "typ": "sortieren",
+              "titel": "Comerciantes en la puerta",
+              "frage": "¿Qué traían los comerciantes del Imperio romano? ¿Qué compraban los romanos en Germania, es decir, en la actual Alemania? Clasificad.",
+              "kategorien": [
+                {
+                  "name": "del Imperio romano",
+                  "elemente": [
+                    "Vino",
+                    "vajilla roja",
+                    "Vasos de vidrio",
+                    "Monedas",
+                    "Joyas de bronce"
+                  ]
+                },
+                {
+                  "name": "de Germania",
+                  "elemente": [
+                    "Ámbar",
+                    "Pieles y cuero",
+                    "Ganado",
+                    "Plumas de ganso",
+                    "cabello rubio para pelucas"
+                  ]
+                }
+              ],
+              "tipp": "¿Qué crece en Italia y qué se encuentra más bien en los bosques y costas del norte? El ámbar se halla en el mar Báltico.",
+              "feedback": {
+                "richtig": "¡Estupendo, un auténtico comercio fronterizo!",
+                "falsch": "Casi. Pensad: ¿qué sabían fabricar bien los romanos?"
+              },
+              "erklaerung": "Del imperio llegaban productos de los talleres romanos: vajilla, vidrio, bronce y monedas, además de vino. Del norte llegaban materias primas y animales. Los poetas romanos cuentan incluso que las romanas encargaban pelucas de cabello rubio de Germania.⁴"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "¡Pensadlo!",
+              "aufgaben": [
+                {
+                  "text": "Tácito dice que los hermunduros son «leales». ¿Por qué precisamente ellos pueden entrar en el imperio sin guardia?",
+                  "hilfe": "Quien es leal no causa problemas. ¿Qué ganan las dos partes con el comercio?"
+                },
+                {
+                  "text": "«¿Muro o mercado?» Decidid y argumentad con la imagen y la fuente.",
+                  "stern": true
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: personas como mercancía",
+              "text": "También se vendían personas a través de la frontera: los prisioneros de las guerras entre grupos de más allá del limes llegaban al imperio como esclavizados. Recordad la clase sobre la esclavitud.²"
+            },
+            {
+              "typ": "text",
+              "text": "*Casi todo lo que podemos leer sobre la gente de más allá del limes lo escribieron los romanos. ¿Podemos creerles? A la viñeta 3.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schallmayer, Limes.",
+            "Vgl. Wolters, Die Römer in Germanien.",
+            "Tac. Germ. 41,1 [Übers. d. Verf.].",
+            "Ov. am. 1,14,45–46 (Haar aus Germanien); Plin. nat. 10,53–54 (Gänsefedern); vgl. Wolters, Die Römer in Germanien."
+          ],
+          "source_ids": [
+            "schallmayer2011",
+            "wolters-germanien",
+            "tacitus-germania",
+            "plinius"
+          ]
+        },
+        {
+          "id": "limes-3",
+          "titel": "Un romano escribe sobre «los germanos»",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Casi todo lo que podemos **leer** sobre la gente de la actual Alemania en época romana lo escribieron **romanos**. La gente de allí no escribió (casi) nada.¹\n\nEl libro más conocido se llama **«Germania»**. El romano Tácito lo escribió hacia 98 d. C. Leed tres fragmentos breves y examinadlos como detectives: ¿quién escribe? ¿Qué sabe de verdad? ¿Y qué pretende?"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Cómo es la gente en Germania",
+              "einleitung": "Los romanos llamaban Germania a las tierras al este del Rin y al norte del Danubio, más o menos la actual Alemania.",
+              "autor": "Tácito (hacia 58–120 d. C.), senador en Roma. No se sabe si estuvo alguna vez en Germania. Leyó libros más antiguos y escuchó informes de soldados y comerciantes.²",
+              "text": "Yo mismo creo que los pueblos de Germania nunca se han mezclado con otros. Por eso todos tienen el mismo aspecto, a pesar de ser tantos: fieros ojos azules, cabello rubio rojizo, cuerpos grandes. Pero solo son fuertes para atacar.",
+              "nachweis": "Tácito, Germania 4.³",
+              "woerter": [
+                {
+                  "wort": "mezclado",
+                  "erklaerung": "aquí: haber tenido hijos con personas de otros pueblos"
+                }
+              ]
+            },
+            {
+              "typ": "quelle",
+              "titel": "Cómo vive la gente en Germania",
+              "text": "Es bien sabido que los pueblos germanos no viven en ciudades. … Viven separados y dispersos, allí donde les place una fuente, un campo o un bosque.",
+              "nachweis": "Tácito, Germania 16.³"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Elogio con segundas intenciones",
+              "text": "Allí las buenas costumbres valen más que en otra parte las buenas leyes.",
+              "nachweis": "Tácito, Germania 19.³",
+              "woerter": [
+                {
+                  "wort": "costumbres",
+                  "erklaerung": "reglas de buen comportamiento que no están escritas en ninguna parte"
+                },
+                {
+                  "wort": "en otra parte",
+                  "erklaerung": "aquí Tácito se refiere sobre todo a Roma"
+                }
+              ]
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Detectives de fuentes",
+              "aufgaben": [
+                {
+                  "text": "¿**Quién** escribe, **cuándo** y **dónde**?",
+                  "hilfe": "Leed el recuadro «¿Quién escribe?»."
+                },
+                {
+                  "text": "Tácito afirma que todos tienen el mismo aspecto. ¿Puede ser verdad si hay «tanta gente»? ¿Qué pensáis?"
+                },
+                {
+                  "text": "Con «en otra parte» Tácito se refiere a Roma. ¿Qué quiere decir a sus lectores romanos?",
+                  "hilfe": "Elogia a los extranjeros para criticar a los romanos: en Roma hay muchas leyes, pero ¿se comportan bien los romanos?"
+                },
+                {
+                  "text": "¿Os acordáis de los xiongnu? Un historiador de los Han escribió sobre ellos: «No tienen ciudades con murallas». ¿Qué os llama la atención?",
+                  "stern": true,
+                  "hilfe": "Las dos veces un extranjero describe lo que les falta a los otros. ¿Quién escribe aquí sobre quién?"
+                }
+              ]
+            },
+            {
+              "typ": "wahrfalsch",
+              "titel": "¿Podemos creer a Tácito?",
+              "frage": "Comprobad las afirmaciones sobre la «Germania».",
+              "aussagen": [
+                {
+                  "text": "Seguro que Tácito vivió él mismo en Germania.",
+                  "richtig": false,
+                  "feedback": "De eso no sabemos nada. Obtuvo sus conocimientos sobre todo de libros e informes."
+                },
+                {
+                  "text": "Tácito escribió para los romanos, no para la gente de Germania.",
+                  "richtig": true
+                },
+                {
+                  "text": "Cuando Tácito elogia a los extranjeros, a veces quiere poner un espejo ante los romanos.",
+                  "richtig": true
+                },
+                {
+                  "text": "Como Tácito fue un romano famoso, todo lo que escribe es verdad.",
+                  "richtig": false,
+                  "feedback": "Los autores famosos también escriben desde su punto de vista. Toda fuente debe comprobarse."
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Sois auténticos detectives de fuentes!",
+                "falsch": "Volved a leer el recuadro «¿Quién escribe?»."
+              },
+              "erklaerung": "La «Germania» es una fuente importante. Pero muestra **la mirada de un romano** sobre extranjeros: una **visión desde fuera**. Apenas sabemos cómo se veía a sí misma la gente de Germania."
+            },
+            {
+              "typ": "merke",
+              "titel": "¿Qué voz falta?",
+              "text": "Sobre la gente de más allá del limes informan casi solo romanos. Ellos mismos no nos dejaron libros. Las excavaciones cuentan más: casas, tumbas, herramientas y joyas."
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿de dónde sacó Tácito sus conocimientos?",
+              "text": "Tácito usó sobre todo libros más antiguos, por ejemplo una obra hoy perdida de Plinio el Viejo sobre las guerras de Germania. A ello se sumaban informes de oficiales y comerciantes. Muchos investigadores piensan que la «Germania» quería además mostrar a los romanos lo que ellos habían perdido, como la sencillez y la lealtad.²"
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: un libro mal utilizado",
+              "text": "La «Germania» se redescubrió en el siglo XV. Más tarde muchos la leyeron como si describiera a los «antepasados de los alemanes». En el nacionalsocialismo se usó sobre todo el pasaje de los «pueblos sin mezcla» para dividir a las personas en «razas» y excluirlas. Eso no tiene nada que ver con lo que pretendía Tácito. Precisamente por eso es importante examinar las fuentes con cuidado.⁴"
+            },
+            {
+              "typ": "text",
+              "text": "*Tácito siempre escribe sobre «los germanos» como si fueran un solo pueblo. ¿Es cierto? A la viñeta 4.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Steuer, „Germanen“ aus Sicht der Archäologie.",
+            "Vgl. Pohl, Die Germanen.",
+            "Tac. Germ. 4; 16; 19 [Übers. d. Verf.].",
+            "Vgl. Krebs, Ein gefährliches Buch."
+          ],
+          "source_ids": [
+            "steuer2021",
+            "pohl2004",
+            "tacitus-germania",
+            "krebs2012"
+          ]
+        },
+        {
+          "id": "limes-4",
+          "titel": "¿Existieron siquiera «los germanos»?",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "En la actual Alemania vivían entonces **muchos grupos distintos**: los catos en el actual Hesse, los queruscos junto al Weser, los hermunduros más o menos en las actuales Turingia y Franconia, los frisones en la costa del mar del Norte y muchos más. Hablaban lenguas parecidas. Pero no tenían un rey común, ni un Estado común y a menudo tampoco objetivos comunes. A veces incluso luchaban entre sí.¹\n\nEl nombre **«germanos»** es un **nombre colectivo que pusieron los romanos**. Lo dio a conocer sobre todo Julio César: llamó así a la gente al este del Rin. No sabemos si la gente de allí se llamaba a sí misma «germanos». No hay testimonios suyos.¹ Incluso Tácito sabía que el nombre era nuevo:"
+            },
+            {
+              "typ": "quelle",
+              "titel": "¿De dónde viene el nombre?",
+              "autor": "Otra vez Tácito, en la misma «Germania» (hacia 98 d. C.).",
+              "text": "Por cierto, el nombre «Germania» es nuevo y ha surgido hace poco. Los primeros que cruzaron el Rin y expulsaron a los galos se llaman hoy tungros. Entonces se llamaban germanos. Así, el nombre de una sola tribu pasó poco a poco a ser el de todos.",
+              "nachweis": "Tácito, Germania 2,3.²",
+              "woerter": [
+                {
+                  "wort": "galos",
+                  "erklaerung": "la gente de la actual Francia, conquistada entonces por los romanos"
+                },
+                {
+                  "wort": "tungros",
+                  "erklaerung": "un grupo junto al Rin, en la actual Bélgica"
+                }
+              ]
+            },
+            {
+              "typ": "wahrfalsch",
+              "titel": "«Los germanos»: ¿es correcto?",
+              "frage": "¿Verdadero o falso?",
+              "aussagen": [
+                {
+                  "text": "Los germanos eran un solo pueblo con un rey común.",
+                  "richtig": false,
+                  "feedback": "Había muchos grupos con sus propios jefes."
+                },
+                {
+                  "text": "Los romanos dieron a muchos grupos distintos un nombre común.",
+                  "richtig": true
+                },
+                {
+                  "text": "Los grupos de más allá del limes a veces también luchaban entre sí.",
+                  "richtig": true
+                },
+                {
+                  "text": "Algunos hombres de más allá de la frontera sirvieron como soldados en el ejército romano.",
+                  "richtig": true,
+                  "feedback": "¡Sí, así fue! Un ejemplo es Arminio, más sobre él en la viñeta 5."
+                },
+                {
+                  "text": "«Los germanos» son lo mismo que los alemanes de hoy.",
+                  "richtig": false,
+                  "feedback": "Alemania no surgió hasta muchos cientos de años después. Entonces vivían aquí muchos grupos distintos, y la gente iba y venía."
+                }
+              ],
+              "feedback": {
+                "richtig": "Exacto. «Los germanos» como un solo pueblo no existieron.",
+                "falsch": "Volved a leer el texto."
+              },
+              "erklaerung": "«Germanos» es un nombre que los romanos dieron a muchos grupos distintos. Por eso hoy los especialistas prefieren decir: **la gente de Germania** (en la actual Alemania) o **grupos germánicos**, y cuando es posible nombran al grupo, por ejemplo los catos."
+            },
+            {
+              "typ": "merke",
+              "titel": "Recordad",
+              "text": "Los romanos llamaban **«germanos»** a la gente de más allá del Rin y del Danubio, es decir, en la actual Alemania. Era un **nombre colectivo puesto desde fuera**. En realidad había muchos grupos distintos. Es mejor decir: la gente de la actual Alemania o, con más precisión: los catos, los queruscos, los hermunduros. Pero cuidado: no fueron «los primeros alemanes». Alemania no surgió hasta muchos cientos de años después."
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "¡Aplicadlo!",
+              "aufgaben": [
+                {
+                  "text": "¿Conocéis hoy nombres colectivos que otros usan para un grupo, aunque el grupo no se llame así a sí mismo?",
+                  "hilfe": "Pensad en nombres para gente de otro país, otra ciudad u otra escuela."
+                },
+                {
+                  "text": "Los Han también dieron un nombre a sus vecinos del norte: xiongnu. ¿Quién puso el nombre en los dos casos?",
+                  "stern": true
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿por qué precisamente el Rin?",
+              "text": "César conquistó la Galia hasta el Rin (58–51 a. C.). En su relato describe como galos a la gente a la izquierda del Rin y como germanos a la de la derecha, como si el río fuera una frontera entre dos pueblos. Pero los hallazgos arqueológicos muestran que a ambos lados se vivía a menudo de forma parecida. La frontera del Rin le convenía a César, porque así podía explicar por qué no hacía falta seguir conquistando.¹\n\nTácito escribe además que la gente usó después el nombre también para sí misma. No podemos comprobarlo: no hay textos suyos al respecto.²"
+            },
+            {
+              "typ": "text",
+              "text": "*Estos grupos a veces se unían, por ejemplo contra Roma. A la viñeta 5.*"
+            }
+          ],
+          "quellen": [
+            "Vgl. Pohl, Die Germanen; Steuer, „Germanen“ aus Sicht der Archäologie.",
+            "Tac. Germ. 2,3 [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "pohl2004",
+            "steuer2021",
+            "tacitus-germania"
+          ]
+        },
+        {
+          "id": "limes-5",
+          "titel": "Guerra y paz",
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Arminio** era hijo de un jefe de los **queruscos**. De joven sirvió en el ejército romano y llegó a ser ciudadano romano e incluso caballero.¹\n\nEn **9 d. C.** dirigió una alianza de varios grupos contra los romanos. En una zona boscosa, probablemente en la actual Baja Sajonia, atrajo al general romano Varo a una emboscada. Tres legiones romanas fueron aniquiladas. Tras esta **batalla del bosque de Teutoburgo** (batalla de Varo), los romanos abandonaron el plan de conquistar el territorio hasta el Elba.¹\n\nPero no todos estaban del lado de Arminio: su propio suegro Segestes había advertido a Varo. Más tarde Arminio luchó contra Maroboduo, rey de los marcomanos. Al final lo mataron miembros de su propia familia.²"
+            },
+            {
+              "typ": "reihenfolge",
+              "titel": "Línea del tiempo en el limes",
+              "frage": "Ordenad los acontecimientos.",
+              "oben": "antes",
+              "unten": "después",
+              "elemente": [
+                {
+                  "text": "César conquista la Galia hasta el Rin.",
+                  "zusatz": "58–51 a. C."
+                },
+                {
+                  "text": "Arminio vence a Varo en la batalla de Varo.",
+                  "zusatz": "9 d. C."
+                },
+                {
+                  "text": "Los romanos fortifican el limes.",
+                  "zusatz": "desde hacia 100 d. C."
+                },
+                {
+                  "text": "Los romanos abandonan el limes y se retiran al Rin y al Danubio.",
+                  "zusatz": "hacia 260 d. C."
+                },
+                {
+                  "text": "Termina el Imperio romano de Occidente.",
+                  "zusatz": "476 d. C."
+                }
+              ],
+              "tipp": "Los años, desordenados: **hacia 260 d. C. · 9 d. C. · 476 d. C. · 58–51 a. C. · desde hacia 100 d. C.** Primero a. C., luego d. C. En d. C.: número menor = antes.",
+              "feedback": {
+                "richtig": "¡Correcto!",
+                "falsch": "Mirad los años."
+              },
+              "erklaerung": "Tras la batalla de Varo, el Rin y el Danubio fueron mucho tiempo la frontera. Hacia 100 d. C. los romanos fortificaron el limes. Hacia 260 lo abandonaron: el imperio estaba en crisis y grupos como los alamanes atacaban.³",
+              "zusatz_verdeckt": true
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿dónde fue la batalla?",
+              "text": "Tácito escribe sobre el «bosque de Teutoburgo». El lugar exacto de la batalla está **discutido**. Muchos investigadores piensan en Kalkriese, cerca de Osnabrück: allí los arqueólogos hallaron miles de objetos romanos, entre ellos la máscara facial de un jinete. Otros consideran posibles otros lugares.⁴"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "¡Pensadlo!",
+              "aufgaben": [
+                {
+                  "text": "Arminio fue primero soldado romano y después enemigo de Roma. ¿Qué muestra eso sobre la frontera entre «romanos» y «germanos»?",
+                  "hilfe": "¿Era la frontera entre las personas tan clara como una línea en el mapa?"
+                },
+                {
+                  "text": "En el siglo XIX Arminio fue convertido en Alemania en el héroe «Hermann». Su monumento está cerca de Detmold. ¿Por qué es problemático si pensáis en la viñeta 4?",
+                  "stern": true,
+                  "hilfe": "¿Por quién luchó Arminio: por «los alemanes» o por sí mismo y sus aliados?"
+                }
+              ]
+            },
+            {
+              "typ": "merke",
+              "titel": "De vuelta a la gran pregunta",
+              "text": "Para los romanos, Roma era el centro del mundo, y más allá del limes vivían «bárbaros». La gente de Germania, en la actual Alemania, quizá lo veía de forma muy distinta. El único problema: no lo escribieron para nosotros."
+            }
+          ],
+          "quellen": [
+            "Vell. 2,118; Tac. ann. 1,55–60; vgl. Wolters, Die Römer in Germanien.",
+            "Tac. ann. 2,44–46; 2,88; vgl. Wolters, Die Römer in Germanien.",
+            "Vgl. Schallmayer, Limes.",
+            "Tac. ann. 1,60; vgl. Wolters, Die Schlacht im Teutoburger Wald."
+          ],
+          "source_ids": [
+            "wolters-germanien",
+            "wolters2008",
+            "schallmayer2011",
+            "tacitus-germania"
+          ]
+        }
+      ]
+    },
+    "han": {
+      "name": "Imperio Han",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "**Casi tan grande como Roma y casi tan poblado.** Sin embargo, los dos imperios apenas sabían nada el uno del otro. ¡Descubrid por qué!\n\n**Reparto del trabajo:** viñeta 2 → fila «Gobernante» · viñeta 4 → fila «Fin» · viñeta 5 → filas «Creencias» y «¿Centro del mundo?». Todos leéis la viñeta 1: después coloreáis vuestro imperio en el mapa. La viñeta 3 es la tarea de expertos: ¿conocía vuestro imperio a Roma?\n\nLos números pequeños del texto (¹ ²) remiten a las referencias que hay debajo de cada viñeta.",
+      "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Antes de los Han, la **dinastía** (familia gobernante) Qin había unificado China por primera vez. Pero su imperio se desintegró pronto. En el 206 a. C. Liu Bang fundó la dinastía Han.¹\n\nEl emperador Wu (141–87 a. C.) agrandó mucho el imperio: al sur hasta el actual Vietnam, al nordeste hasta Corea, al oeste hasta la **cuenca del Tarim**, una gran región desértica de Asia Central.¹ La capital fue primero Chang’an y, desde el 25 d. C., Luoyang."
+            },
+            {
+              "typ": "merke",
+              "titel": "Casi tan grande como Roma",
+              "text": "En el año 2 d. C. los funcionarios del Imperio Han contaron casi 58 millones de personas. Para el Imperio romano los investigadores calculan unos 60 millones.²"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/han_pferd.jpg",
+              "alt": "Caballo al galope de bronce verde",
+              "titel": "Un caballo que vuela",
+              "unterschrift": "Caballo de bronce de la época de los Han orientales (25–220 d. C.), hallado cerca de Wuwei, en la provincia de Gansu. Gansu estaba en el camino hacia el oeste. Museo Provincial de Gansu, Lanzhou.",
+              "lizenz": "Foto: Gary Todd, Wikimedia Commons, CC0.",
+              "markierungen": [
+                {
+                  "x": 40,
+                  "y": 22,
+                  "kurz": "Boca abierta",
+                  "text": "Cabeza alta, **boca abierta**: el caballo relincha mientras galopa."
+                },
+                {
+                  "x": 80,
+                  "y": 40,
+                  "kurz": "Cola levantada",
+                  "text": "La **cola** vuela hacia arriba."
+                },
+                {
+                  "x": 22,
+                  "y": 74,
+                  "kurz": "tres cascos en el aire",
+                  "text": "**Tres cascos** están en el aire."
+                },
+                {
+                  "x": 52,
+                  "y": 92,
+                  "kurz": "Pájaro",
+                  "text": "Un solo casco se apoya en algo: en un **pájaro** en pleno vuelo. El caballo es tan rápido que casi vuela."
+                }
+              ]
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "¡Mira con atención!",
+              "aufgaben": [
+                "¿En qué notas que el caballo es muy rápido? Nombra dos rasgos.",
+                {
+                  "text": "Para el emperador Wu, los caballos rápidos del oeste eran muy valiosos. ¿Para qué crees que los necesitaba?",
+                  "stern": true,
+                  "hilfe": "Piensa en los jinetes xiongnu del norte (viñeta 3)."
+                }
+              ]
+            }
+          ],
+          "quellen": [
+            "Vgl. Lewis, Early Chinese Empires.",
+            "Vgl. Scheidel, Rome and China."
+          ],
+          "source_ids": [
+            "lewis2007",
+            "scheidel2009"
+          ],
+          "id": "han-1",
+          "titel": "¿Cómo creció el imperio?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "En la cúspide estaba el emperador. Se le consideraba el **«Hijo del Cielo»**. Se creía que el Cielo da a un buen gobernante el encargo de gobernar. Si un emperador gobernaba mal, otra familia podía tomar el poder.¹\n\nEl imperio estaba dividido en distritos. Allí trabajaban **funcionarios** pagados por el Estado. Muchos estudiaban las enseñanzas de Confucio, un maestro chino.¹\n\nLa mayoría de la gente eran familias campesinas. Pagaban impuestos, trabajaban para el Estado y servían como soldados. También había personas no libres. Pero eran mucho menos importantes para la economía que las personas esclavizadas en la Italia romana.²"
+            },
+            {
+              "typ": "einfach",
+              "frage": "¿Cómo se llamaba al emperador Han?",
+              "antworten": [
+                {
+                  "text": "«Hijo del Cielo»",
+                  "richtig": true
+                },
+                {
+                  "text": "«Rey de reyes»",
+                  "feedback": "Así se llamaban los gobernantes de los partos y de los sasánidas."
+                },
+                {
+                  "text": "«Chanyu»",
+                  "feedback": "Era el título del gobernante de los xiongnu, los vecinos de los Han."
+                },
+                {
+                  "text": "«Faraón»",
+                  "feedback": "Así se llamaba a los reyes del antiguo Egipto."
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Correcto! Puedes escribirlo en tu fila.",
+                "falsch": "Todavía no. Vuelve a leer la viñeta."
+              },
+              "titel": "Para vuestra fila «Gobernante»"
+            }
+          ],
+          "quellen": [
+            "Vgl. Loewe, Government.",
+            "Vgl. Scheidel, Rome and China."
+          ],
+          "source_ids": [
+            "loewe2006",
+            "scheidel2009"
+          ],
+          "id": "han-2",
+          "titel": "¿Quién gobernaba? ¿Cómo vivía la gente?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Los vecinos más importantes eran los xiongnu, pueblos jinetes de la estepa del norte. El emperador buscaba aliados contra ellos. Por eso el **enviado** Zhang Qian viajó muy lejos hacia el oeste a partir del 138 a. C. Más tarde surgieron allí rutas comerciales que hoy llamamos «rutas de la seda».¹\n\nLa seda de China llegaba hasta Roma. Pero pasaba de mano en mano, a través de **intermediarios** entre los partos, los kushanes y en la India.¹ En el 97 d. C. un mensajero del general Han Ban Chao debía incluso viajar hasta «Daqin», que era el nombre chino del Imperio romano.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un mensajero debe ir a Daqin (97 d. C.)",
+              "text": "El gobernador general Ban Chao envió a Gan Ying como embajador a Daqin. Llegó hasta Tiaozhi. Junto al gran mar quiso cruzar. Entonces unos marineros de la frontera occidental de Anxi [Partia] le dijeron: «El mar es inmenso. Con buen viento se tarda tres meses en cruzarlo; con mal viento pueden ser dos años. Por eso todo el que sale al mar lleva provisiones para tres años. En el mar la gente siente una gran nostalgia de su tierra, y muchos mueren». Al oír esto, Gan Ying desistió.",
+              "nachweis": "Hou Hanshu 88 (Bericht über die Westgebiete, Abschnitt Anxi)²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "¡Piensa!",
+              "aufgaben": [
+                "Los marineros venían del Imperio parto. Los partos ganaban dinero con el comercio de la seda.³ ¿Por qué podrían haber asustado a Gan Ying?"
+              ]
+            },
+            {
+              "typ": "einfach",
+              "titel": "¿Relación con Roma?",
+              "frage": "¿Tenía el Imperio Han contacto directo o indirecto con Roma?",
+              "antworten": [
+                {
+                  "text": "Directo: hubo guerras, tratados o embajadores entre los dos imperios.",
+                  "feedback": "Gan Ying nunca llegó a Roma. Un contacto directo no está documentado con seguridad."
+                },
+                {
+                  "text": "Indirecto: las mercancías y las noticias llegaban a través de otros pueblos y comerciantes.",
+                  "richtig": true
+                },
+                {
+                  "text": "Ninguna relación.",
+                  "feedback": "Sí que había relación: la seda china llegaba hasta Roma."
+                }
+              ],
+              "mischen": false,
+              "tipp": "Vuelve a leer la viñeta: ¿se encontraron personas de los dos imperios o solo llegaban mercancías?",
+              "feedback": {
+                "richtig": "¡Correcto! Anótalo en tu viñeta 3.",
+                "falsch": "Todavía no. Mira en el globo las rutas comerciales y las embajadas."
+              },
+              "erklaerung": "Entre el Imperio Han y Roma no hubo relaciones directas duraderas. Gan Ying se dio la vuelta, y los «embajadores» del año 166 probablemente eran comerciantes. La seda llegaba al oeste a través de intermediarios. Los Han solo conocían Roma de oídas."
+            }
+          ],
+          "quellen": [
+            "Vgl. Hansen, Silk Road.",
+            "Hou Hanshu 88 [Übers. d. Verf.]; vgl. Hill, Jade Gate.",
+            "Vgl. Leslie/Gardiner, Roman Empire."
+          ],
+          "source_ids": [
+            "hansen2012",
+            "hill2009",
+            "leslie-gardiner1996"
+          ],
+          "id": "han-3",
+          "titel": "¿Con quién luchaban y comerciaban?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "En el siglo II d. C. varios grupos se disputaban el poder en la corte imperial: las familias de las emperatrices, los **eunucos** (servidores influyentes de la corte) y los funcionarios. Los grandes terratenientes ricos se hicieron más poderosos y muchos campesinos se empobrecieron.¹\n\nEn el 184 d. C. comenzó la rebelión de los «Turbantes Amarillos». Para vencerla, los jefes militares recibieron mucho poder. En el 220 d. C. abdicó el último emperador Han. Después China quedó dividida (época de los Tres Reinos).¹"
+            },
+            {
+              "typ": "merke",
+              "titel": "Comparación con Roma",
+              "text": "El Imperio Han terminó en el 220 d. C., más de 250 años antes que el Imperio romano de Occidente (476 d. C.)."
+            },
+            {
+              "typ": "einfach",
+              "frage": "¿Cuándo terminó el Imperio Han?",
+              "antworten": [
+                {
+                  "text": "220 d. C.",
+                  "richtig": true
+                },
+                {
+                  "text": "476 d. C.",
+                  "feedback": "Es el fin del Imperio romano de Occidente."
+                },
+                {
+                  "text": "184 d. C.",
+                  "feedback": "Ese año comenzó la rebelión de los Turbantes Amarillos. El imperio duró todavía algunas décadas."
+                },
+                {
+                  "text": "9 d. C.",
+                  "feedback": "Entonces llegó al poder Wang Mang. Pero los Han volvieron en el 23 d. C."
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Correcto! Puedes escribirlo en tu fila.",
+                "falsch": "Todavía no. Vuelve a leer la viñeta."
+              },
+              "titel": "Para vuestra fila «Fin»"
+            }
+          ],
+          "quellen": [
+            "Vgl. Twitchett/Loewe, Cambridge History of China 1."
+          ],
+          "source_ids": [
+            "twitchett-loewe1986"
+          ],
+          "id": "han-4",
+          "titel": "¿Por qué y cuándo terminó el imperio?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Creencias:** convivían muchas formas de creencia: el culto a los **antepasados** (los antecesores fallecidos), las enseñanzas de Confucio e ideas taoístas. En el siglo I d. C. el **budismo** llegó a China a través de Asia Central.¹\n\n**¿Centro del mundo?** ¡Sí! China se llamaba a sí misma *Zhongguo*, el «Reino del Medio». Se refería al centro de todo lo que está «bajo el Cielo». Los demás pueblos debían llevar regalos al emperador como **tributo**. Esa era la visión de la corte imperial; los vecinos se veían a sí mismos de otra manera.¹"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Así describe a los romanos un libro de historia chino",
+              "text": "Las personas de allí son todas altas y rectas. Se parecen a las personas del Reino del Medio. Por eso el país se llama Daqin [«Gran Qin»].",
+              "nachweis": "Hou Hanshu 88 (Abschnitt Daqin)²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "¡Piensa!",
+              "aufgaben": [
+                "¿Con quién compara el autor a los romanos?",
+                "¿Qué revela eso sobre su visión del mundo?"
+              ]
+            },
+            {
+              "typ": "audio",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/han_guqin.mp3",
+              "titel": "Para escuchar: el guqin",
+              "unterschrift": "El guqin es una cítara de siete cuerdas y uno de los instrumentos más antiguos de China.³ La pieza «Yangguan Sandie» es mucho más reciente que la época Han. Grabación moderna.",
+              "lizenz": "Spiel: CharlieHuang, Wikimedia Commons, CC BY-SA 3.0 (Ausschnitt)."
+            },
+            {
+              "typ": "merke",
+              "titel": "¿Quién nos habla de este imperio?",
+              "text": "Sobre todo historiadores chinos: Sima Qian escribió el *Shiji* hacia el 90 a. C.; el *Hou Hanshu* narra la época de los Han posteriores. El romano Plinio solo conocía China como el lejano país de los «seres», de donde venía la seda.⁴"
+            }
+          ],
+          "quellen": [
+            "Vgl. Lewis, Early Chinese Empires.",
+            "Hou Hanshu 88 [Übers. d. Verf.]; vgl. Hill, Jade Gate.",
+            "Vgl. UNESCO, Guqin and its Music.",
+            "Plin. nat. 12,84."
+          ],
+          "source_ids": [
+            "lewis2007",
+            "hill2009",
+            "plinius"
+          ],
+          "id": "han-5",
+          "titel": "¿En qué creían? ¿Centro del mundo?"
+        }
+      ]
+    },
+    "parth": {
+      "name": "Imperio parto",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "**Derrotaron a un ejército romano y no dejaron ni un solo libro de historia propio.** ¿Quién cuenta entonces su historia?\n\n**Reparto del trabajo:** viñeta 2 → fila «Gobernante» · viñeta 4 → fila «Fin» · viñeta 5 → filas «Creencias» y «¿Centro del mundo?». Todos leéis la viñeta 1: después coloreáis vuestro imperio en el mapa. La viñeta 3 es la tarea de expertos: ¿conocía vuestro imperio a Roma?\n\nLos números pequeños del texto (¹ ²) remiten a las referencias que hay debajo de cada viñeta.",
+      "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Al principio los partos eran un grupo de jinetes iranios. Bajo su jefe Arsaces I se apoderaron de la provincia de Partia, al sudeste del mar Caspio.¹\n\nEl rey Mitrídates I (h. 171–132 a. C.) conquistó Mesopotamia, la tierra del Éufrates y el Tigris. Allí surgió Ctesifonte, que más tarde se convirtió en la ciudad de los reyes.¹\n\nEn su mayor extensión, el imperio llegaba desde el Éufrates hasta los límites de la India. Estaba justo entre Roma y el Imperio Han."
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/parth_reiter.jpg",
+              "alt": "Relieve de arcilla: un jinete sobre un caballo que salta se gira y tensa el arco",
+              "titel": "El «disparo parto»",
+              "unterschrift": "Un jinete se gira a pleno galope y dispara su arco hacia atrás. La caballería de los partos era temida.² Relieve de arcilla, Palazzo Madama, Turín.",
+              "lizenz": "Foto: Jean Chardin, Wikimedia Commons, CC BY-SA 3.0."
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿por qué es incierto?",
+              "text": "No sabemos con seguridad cuándo se apoderaron los partos de Partia: hacia el 247 o hacia el 238 a. C.¹"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schippmann, Parthische Geschichte.",
+            "Vgl. Wiesehöfer, Persien."
+          ],
+          "source_ids": [
+            "schippmann1980",
+            "wiesehoefer1993"
+          ],
+          "id": "parth-1",
+          "titel": "¿Cómo creció el imperio?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "El gobernante se llamaba **«Rey de reyes»**. Bajo él, **reyes vasallos** y poderosas familias nobles participaban en el gobierno. Así, el imperio se dirigía menos desde un centro que Roma o el Imperio Han.¹\n\nEn el imperio vivían personas muy distintas: griegos en sus ciudades, babilonios, comunidades judías y la nobleza irania.¹"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/parth_muenze.jpg",
+              "alt": "Las dos caras de una moneda de plata: un rey con barba y gorro, y un arquero sentado con letras griegas",
+              "titel": "¿Qué se ve en la moneda?",
+              "unterschrift": "Moneda de plata del rey Mitrídates II (h. 120–91 a. C.). Los partos escribían en griego en sus monedas.",
+              "lizenz": "Foto: Classical Numismatic Group, Wikimedia Commons, CC BY-SA 3.0.",
+              "markierungen": [
+                {
+                  "x": 22,
+                  "y": 46,
+                  "kurz": "Anverso: el rey",
+                  "text": "**Anverso:** el rey Mitrídates II con una larga barba."
+                },
+                {
+                  "x": 27,
+                  "y": 20,
+                  "kurz": "gorro alto",
+                  "text": "Un **gorro alto** con perlas y una estrella: signo del rey."
+                },
+                {
+                  "x": 72,
+                  "y": 50,
+                  "kurz": "Reverso: el arquero",
+                  "text": "**Reverso:** un arquero sentado sostiene un arco. Probablemente representa a Arsaces, el fundador de la familia real."
+                },
+                {
+                  "x": 74,
+                  "y": 13,
+                  "kurz": "«del rey»",
+                  "text": "Letras griegas arriba: ΒΑΣΙΛΕΩΣ, «del rey»."
+                },
+                {
+                  "x": 90,
+                  "y": 58,
+                  "kurz": "«de los reyes»",
+                  "text": "Letras griegas a la derecha: ΒΑΣΙΛΕΩΝ, «de los reyes». Juntas: «(moneda) **del Rey de reyes**»."
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿por qué en griego?",
+              "text": "Desde que Alejandro Magno conquistó la región, vivían griegos en muchas ciudades del Imperio parto. Los comerciantes de todo Oriente entendían el griego. Quien escribe en monedas quiere que mucha gente pueda leerlo."
+            },
+            {
+              "typ": "einfach",
+              "frage": "¿Qué título llevaba el gobernante de los partos?",
+              "antworten": [
+                {
+                  "text": "«Rey de reyes»",
+                  "richtig": true
+                },
+                {
+                  "text": "«Hijo del Cielo»",
+                  "feedback": "Era el título del emperador Han en China."
+                },
+                {
+                  "text": "«Emperador» (Augusto)",
+                  "feedback": "Era el título del gobernante en Roma."
+                },
+                {
+                  "text": "«Chanyu»",
+                  "feedback": "Era el título del gobernante de los xiongnu."
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Correcto! Puedes escribirlo en tu fila.",
+                "falsch": "Todavía no. Vuelve a leer la viñeta."
+              },
+              "titel": "Para vuestra fila «Gobernante»"
+            }
+          ],
+          "quellen": [
+            "Vgl. Wiesehöfer, Persien."
+          ],
+          "source_ids": [
+            "wiesehoefer1993"
+          ],
+          "id": "parth-2",
+          "titel": "¿Quién gobernaba? ¿Cómo vivía la gente?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Para Roma, los partos eran el único rival de igual fuerza. En el 53 a. C. el general Surena derrotó al ejército romano de Craso en Carras. Los partos se apoderaron de las **insignias**, los emblemas de las tropas romanas. Augusto las recuperó mediante negociaciones en el 20 a. C.¹\n\nLos partos también ganaban dinero con el comercio lejano como **intermediarios**. Un libro de historia chino cuenta que Partia quería impedir que China y Roma comerciaran directamente.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Augusto lo cuenta en sus Res Gestae (h. 14 d. C.)",
+              "text": "Obligué a los partos a devolverme los despojos y las insignias de tres ejércitos romanos y a pedir humildemente la amistad del pueblo romano.",
+              "nachweis": "Augustus, Res gestae 29,2.³"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "¡Piensa!",
+              "aufgaben": [
+                "Augusto recuperó las insignias mediante negociaciones, no con una guerra. ¿Cómo habría contado la misma historia un rey parto?"
+              ]
+            },
+            {
+              "typ": "einfach",
+              "titel": "¿Relación con Roma?",
+              "frage": "¿Tenía el Imperio parto contacto directo o indirecto con Roma?",
+              "antworten": [
+                {
+                  "text": "Directo: hubo guerras, tratados o embajadores entre los dos imperios.",
+                  "richtig": true
+                },
+                {
+                  "text": "Indirecto: las mercancías y las noticias llegaban a través de otros pueblos y comerciantes.",
+                  "feedback": "Los partos eran ellos mismos intermediarios. Pero con Roma hubo más que comercio: piensa en Carras."
+                },
+                {
+                  "text": "Ninguna relación.",
+                  "feedback": "Piensa en la batalla de Carras."
+                }
+              ],
+              "mischen": false,
+              "tipp": "Vuelve a leer la viñeta: ¿se encontraron personas de los dos imperios o solo llegaban mercancías?",
+              "feedback": {
+                "richtig": "¡Correcto! Anótalo en tu viñeta 3.",
+                "falsch": "Todavía no. Mira en el globo las rutas comerciales y las embajadas."
+              },
+              "erklaerung": "Los partos tuvieron contacto directo con Roma: mediante guerras (Carras, la campaña de Trajano), negociaciones (las insignias) y la disputa por Armenia. Al mismo tiempo estaban entre Roma y China como intermediarios."
+            }
+          ],
+          "quellen": [
+            "Vgl. Winter/Dignas, Rom und das Perserreich.",
+            "Hou Hanshu 88, vgl. Hill, Jade Gate.",
+            "R. Gest. div. Aug. 29,2 [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "winter-dignas2001",
+            "hill2009"
+          ],
+          "id": "parth-3",
+          "titel": "¿Con quién luchaban y comerciaban?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Varias veces los ejércitos romanos llegaron hasta Ctesifonte y saquearon la ciudad: en los años 116, 165 y 198 d. C. A eso se sumaban las disputas por el trono dentro de la familia real. Y los reyes vasallos se volvían cada vez más independientes.¹\n\nEn el 224 d. C. Ardacher, un rey vasallo de la Pérside, derrotó al último rey parto. Fundó un nuevo imperio: el Imperio sasánida.¹"
+            },
+            {
+              "typ": "einfach",
+              "frage": "¿Quién puso fin al dominio de los partos en el 224 d. C.?",
+              "antworten": [
+                {
+                  "text": "Ardacher, un rey vasallo de la Pérside",
+                  "richtig": true
+                },
+                {
+                  "text": "El emperador romano Trajano",
+                  "feedback": "Trajano conquistó Ctesifonte en el 116. Pero su sucesor renunció de nuevo a las conquistas."
+                },
+                {
+                  "text": "El Imperio Han",
+                  "feedback": "El Imperio Han estaba muy lejos, al este, y terminó él mismo en el 220 d. C."
+                },
+                {
+                  "text": "Los hunos",
+                  "feedback": "Los hunos no aparecieron hasta el siglo IV."
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Correcto! Puedes escribirlo en tu fila.",
+                "falsch": "Todavía no. Vuelve a leer la viñeta."
+              },
+              "titel": "Para vuestra fila «Fin»"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schippmann, Parthische Geschichte."
+          ],
+          "source_ids": [
+            "schippmann1980"
+          ],
+          "id": "parth-4",
+          "titel": "¿Por qué y cuándo terminó el imperio?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Creencias:** en el Imperio parto convivían muchas religiones: dioses iranios y costumbres zoroástricas, cultos griegos y babilonios, y el judaísmo. Los reyes los toleraban.¹\n\n**¿Centro del mundo?** No lo sabemos con exactitud, porque faltan los textos de los propios partos. Pero el título «Rey de reyes» muestra una gran ambición. E incluso un historiador romano admitió que Roma tenía que compartir el mundo con los partos:"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un historiador romano de la época de Augusto",
+              "text": "Los partos, que ahora tienen el dominio de Oriente, como si se hubieran repartido el mundo con los romanos … Los romanos los atacaron tres veces, con sus mejores generales y en la época de su mayor poder. Sin embargo, de todos los pueblos, solo los partos no solo estuvieron a su altura, sino que incluso fueron superiores.",
+              "nachweis": "Pompeius Trogus, überliefert im Auszug des Justin, 41,1,1 und 41,1,7.²"
+            },
+            {
+              "typ": "merke",
+              "titel": "¿Quién nos habla de este imperio?",
+              "text": "No se ha conservado ninguna obra histórica de los propios partos. Los conocemos por textos griegos, romanos y chinos, es decir, desde el punto de vista de enemigos y de personas que vivían lejos. A esto se suman las monedas.¹ Pensad: ¿qué voz falta aquí?"
+            }
+          ],
+          "quellen": [
+            "Vgl. Wiesehöfer, Persien.",
+            "Iust. 41,1,1; 41,1,7 [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "wiesehoefer1993"
+          ],
+          "id": "parth-5",
+          "titel": "¿En qué creían? ¿Centro del mundo?"
+        }
+      ]
+    },
+    "sasan": {
+      "name": "Imperio sasánida",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "**Un gran rey persa hizo prisionero a un emperador romano y lo mandó tallar en la roca.** ¿Quién era este rey?\n\n**Reparto del trabajo:** viñeta 2 → fila «Gobernante» · viñeta 4 → fila «Fin» · viñeta 5 → filas «Creencias» y «¿Centro del mundo?». Todos leéis la viñeta 1: después coloreáis vuestro imperio en el mapa. La viñeta 3 es la tarea de expertos: ¿conocía vuestro imperio a Roma?\n\nLos números pequeños del texto (¹ ²) remiten a las referencias que hay debajo de cada viñeta.",
+      "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Ardacher I procedía de la Pérside, el corazón del antiguo Imperio persa. En el 224 d. C. derrotó a los partos y fundó el Imperio sasánida.¹\n\nSu hijo Sapor I amplió el imperio: hacia el este hasta Bactriana, donde tomó territorios de los kushanes, y hacia el oeste a costa de Roma.¹ El imperio abarcaba Mesopotamia y la meseta iraní. La capital era Ctesifonte, junto al Tigris."
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿por qué es incierto?",
+              "text": "Ardacher gobernó del 224 al 240 o 242, Sapor I hasta el 270 o 272. Los años exactos no son seguros. Por eso los libros suelen dar dos números (p. ej., 240/42).¹"
+            }
+          ],
+          "quellen": [
+            "Vgl. Schippmann, Sasanidisches Reich."
+          ],
+          "source_ids": [
+            "schippmann1990"
+          ],
+          "id": "sasan-1",
+          "titel": "¿Cómo creció el imperio?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "El gobernante se llamaba **«Rey de reyes de Irán y No-Irán»**. Los sasánidas gobernaban más desde el centro que los partos. El gran rey se apoyaba en la alta nobleza, en funcionarios y en los sacerdotes zoroástricos.¹\n\nSe imaginaba la sociedad dividida en **estamentos** fijos: sacerdotes, guerreros, escribas, y campesinos y artesanos.¹"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Sapor I se presenta (inscripción, h. 262 d. C.)",
+              "text": "Yo, el señor Sapor, adorador de Mazda, Rey de reyes de Irán y No-Irán, cuyo linaje procede de los dioses …",
+              "nachweis": "Inschrift Schapurs I. an der „Kaaba des Zarathustra“, § 1.²",
+              "autor": "El propio rey Sapor I. Mandó tallar este texto en piedra, en tres lenguas.",
+              "woerter": [
+                {
+                  "wort": "Mazda",
+                  "erklaerung": "Ahura Mazda, el dios supremo de los zoroastrianos"
+                },
+                {
+                  "wort": "No-Irán",
+                  "erklaerung": "los países fuera de Irán que el rey también quería dominar"
+                }
+              ]
+            },
+            {
+              "typ": "einfach",
+              "frage": "¿Cómo se llamaba el gobernante de los sasánidas?",
+              "antworten": [
+                {
+                  "text": "«Rey de reyes de Irán y No-Irán»",
+                  "richtig": true
+                },
+                {
+                  "text": "«Hijo del Cielo»",
+                  "feedback": "Era el título del emperador Han en China."
+                },
+                {
+                  "text": "«Chanyu»",
+                  "feedback": "Era el título del gobernante de los xiongnu."
+                },
+                {
+                  "text": "«Rey supremo de los grandes reyes»",
+                  "feedback": "Así se llamaban los reyes Gupta en la India."
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Correcto! Puedes escribirlo en tu fila.",
+                "falsch": "Todavía no. Vuelve a leer la viñeta."
+              },
+              "titel": "Para vuestra fila «Gobernante»"
+            }
+          ],
+          "quellen": [
+            "Vgl. Daryaee, Sasanian Persia.",
+            "ŠKZ § 1, nach der englischen Übersetzung bei Sasanika (Daryaee) [Übers. d. Verf.]; vgl. Huyse, Inschrift Šābuhrs I."
+          ],
+          "source_ids": [
+            "daryaee2009",
+            "huyse1999"
+          ],
+          "id": "sasan-2",
+          "titel": "¿Quién gobernaba? ¿Cómo vivía la gente?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Roma y el Imperio sasánida fueron vecinos durante más de 400 años: a veces enemigos, a veces socios en tratados.¹\n\nSapor I hizo inmortalizar sus victorias sobre tres emperadores romanos en relieves rupestres y en una inscripción en tres lenguas: el emperador Gordiano III murió en el 244, Filipo el Árabe tuvo que pagar por la paz y en el 260 Valeriano fue hecho prisionero.² La inscripción muestra los hechos desde el punto de vista del vencedor, igual que las Res Gestae de Augusto los muestran desde el romano."
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/sasan_relief.jpg",
+              "alt": "Gran relieve rupestre: un rey a caballo y, delante de él, un hombre arrodillado y otro de pie con ropa romana",
+              "titel": "Triunfo en piedra",
+              "unterschrift": "Relieve rupestre de Naqsh-e Rostam (Irán). Aquí el vencedor se hizo representar a sí mismo.",
+              "lizenz": "Foto: Carole Raddato, Wikimedia Commons, CC BY-SA 2.0.",
+              "markierungen": [
+                {
+                  "x": 57,
+                  "y": 30,
+                  "kurz": "Sapor I",
+                  "text": "**Sapor I**, el Rey de reyes, sobre su caballo. Es más grande que todos los demás."
+                },
+                {
+                  "x": 57,
+                  "y": 17,
+                  "kurz": "Corona con una esfera",
+                  "text": "Una **corona con una gran esfera**: así se reconoce al rey."
+                },
+                {
+                  "x": 25,
+                  "y": 62,
+                  "kurz": "romano arrodillado",
+                  "text": "Un **emperador romano se arrodilla** ante el rey y pide clemencia."
+                },
+                {
+                  "x": 33,
+                  "y": 38,
+                  "kurz": "romano sujeto por la muñeca",
+                  "text": "Un segundo **romano**: Sapor lo sujeta con fuerza por la muñeca, así que es un prisionero."
+                }
+              ]
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "¡Mira con atención!",
+              "aufgaben": [
+                "¿Cómo muestra el relieve quién ha ganado? Fíjate en el tamaño, la postura y el caballo.",
+                {
+                  "text": "Un artista romano habría representado el suceso seguramente de otra manera. ¿Cómo?",
+                  "stern": true
+                }
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿qué emperador es cuál?",
+              "text": "Los investigadores interpretan la imagen de distintas formas. A menudo se ve en el prisionero sujeto por la muñeca a Valeriano (capturado en el 260) y en el hombre arrodillado a Filipo el Árabe, que tuvo que pagar por la paz. Algunos ven también a Gordiano III en una de las figuras.³"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un gran rey persa escribe al emperador de Constantinopla (590 d. C.)",
+              "text": "Dios ha dispuesto que el mundo entero sea iluminado por dos ojos: por el imperio de los romanos y por el imperio de los persas.",
+              "nachweis": "Sinngemäß nach Theophylaktos Simokates, Historien 4,11,2. Der Brief ist viel später geschrieben, zur Zeit Ostroms.⁴"
+            },
+            {
+              "typ": "einfach",
+              "titel": "¿Relación con Roma?",
+              "frage": "¿Tenía el Imperio sasánida contacto directo o indirecto con Roma?",
+              "antworten": [
+                {
+                  "text": "Directo: hubo guerras, tratados o embajadores entre los dos imperios.",
+                  "richtig": true
+                },
+                {
+                  "text": "Indirecto: las mercancías y las noticias llegaban a través de otros pueblos y comerciantes.",
+                  "feedback": "Hubo mucho más que comercio a través de otros: piensa en el emperador Valeriano."
+                },
+                {
+                  "text": "Ninguna relación.",
+                  "feedback": "Piensa en los tres emperadores romanos a los que derrotó Sapor."
+                }
+              ],
+              "mischen": false,
+              "tipp": "Vuelve a leer la viñeta: ¿se encontraron personas de los dos imperios o solo llegaban mercancías?",
+              "feedback": {
+                "richtig": "¡Correcto! Anótalo en tu viñeta 3.",
+                "falsch": "Todavía no. Mira en el globo las rutas comerciales y las embajadas."
+              },
+              "erklaerung": "Los sasánidas tuvieron contacto directo con Roma: guerras, tratados, embajadas y comercio en la frontera. Una carta llega a hablar de Roma y Persia como los «dos ojos» del mundo."
+            }
+          ],
+          "quellen": [
+            "Vgl. Winter/Dignas, Rom und das Perserreich.",
+            "Vgl. Huyse, Inschrift Šābuhrs I.",
+            "Vgl. Canepa, Two Eyes.",
+            "Theophyl. Sim. 4,11,2, nach Whitby/Whitby, Theophylact Simocatta."
+          ],
+          "source_ids": [
+            "winter-dignas2001",
+            "huyse1999",
+            "canepa2009",
+            "whitby1986"
+          ],
+          "id": "sasan-3",
+          "titel": "¿Con quién luchaban y comerciaban?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Del 602 al 628 los sasánidas libraron una larga guerra contra el Imperio romano de Oriente. Después, ambos imperios quedaron agotados. Siguieron disputas por el trono y muchos cambios rápidos de gobernante.¹\n\nLuego llegaron los ejércitos árabes musulmanes. Derrotaron a los sasánidas en Qadisiya (636/37) y en Nahavand (642). Con la muerte del último rey, Yazdegerd III, el imperio terminó en el 651.¹"
+            },
+            {
+              "typ": "merke",
+              "titel": "Atención a las fechas",
+              "text": "El fin de los sasánidas llegó mucho después del fin del Imperio romano de Occidente (476). La línea del tiempo de esta pizarra digital termina ya en el 480. Los sasánidas se enfrentaron sobre todo a la Roma tardía y al Imperio romano de Oriente."
+            },
+            {
+              "typ": "einfach",
+              "frage": "¿Quién conquistó finalmente el Imperio sasánida?",
+              "antworten": [
+                {
+                  "text": "Los ejércitos árabes musulmanes (hasta el 651)",
+                  "richtig": true
+                },
+                {
+                  "text": "El Imperio romano de Oriente",
+                  "feedback": "Los sasánidas lucharon mucho tiempo contra el Imperio romano de Oriente. Pero fueron otros quienes los conquistaron."
+                },
+                {
+                  "text": "Los partos",
+                  "feedback": "Los partos hacía tiempo que no existían. Los sasánidas los habían derrotado en el 224."
+                },
+                {
+                  "text": "El Imperio Han",
+                  "feedback": "El Imperio Han ya había terminado en el 220 d. C."
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Correcto! Puedes escribirlo en tu fila.",
+                "falsch": "Todavía no. Vuelve a leer la viñeta."
+              },
+              "titel": "Para vuestra fila «Fin»"
+            }
+          ],
+          "quellen": [
+            "Vgl. Daryaee, Sasanian Persia."
+          ],
+          "source_ids": [
+            "daryaee2009"
+          ],
+          "id": "sasan-4",
+          "titel": "¿Por qué y cuándo terminó el imperio?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Creencias:** los sasánidas fomentaron el **zoroastrismo**, una antigua religión persa con **templos del fuego**. En el imperio también vivían cristianos, judíos, maniqueos y budistas. Pero a veces fueron perseguidos.¹\n\n**¿Centro del mundo?** Una carta de un gran rey habla de los «dos ojos» del mundo: Roma y Persia (ver viñeta 3).² Aquí es una fuente la que describe un mundo con dos centros.\n\nMás tarde, los califas árabes tomaron como modelo la cultura cortesana y la administración de los sasánidas. El recuerdo de los reyes persas sigue vivo hoy en el *Shahnameh* («Libro de los reyes», h. 1000).¹"
+            },
+            {
+              "typ": "beschriften",
+              "titel": "Rotula la moneda de oro",
+              "frage": "Una moneda de oro de Sapor I: en el anverso el rey, en el reverso un fuego sagrado. Arrastra las tarjetas a los números correctos.",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/sasan_muenze.jpg",
+              "alt": "Las dos caras de una moneda de oro: un rey con una corona alta y un altar con llamas entre dos figuras",
+              "ziele": [
+                {
+                  "x": 31,
+                  "y": 52,
+                  "text": "El rey Sapor I"
+                },
+                {
+                  "x": 22,
+                  "y": 24,
+                  "text": "Corona como una muralla"
+                },
+                {
+                  "x": 74,
+                  "y": 20,
+                  "text": "fuego sagrado"
+                },
+                {
+                  "x": 74,
+                  "y": 58,
+                  "text": "Altar del fuego"
+                },
+                {
+                  "x": 86,
+                  "y": 48,
+                  "text": "Guardianes"
+                }
+              ],
+              "extra": [
+                "Arquero"
+              ],
+              "tipp": "El fuego arde en lo alto del altar. Los guardianes están a izquierda y derecha.",
+              "feedback": {
+                "richtig": "¡Todo rotulado correctamente!",
+                "falsch": "Vuelve a mirar con atención los números marcados en rojo."
+              },
+              "erklaerung": "En el anverso, el rey con una corona que parece una muralla. En el reverso, un altar del fuego con dos guardianes. El fuego era sagrado en el zoroastrismo.",
+              "lizenz": "Foto: Classical Numismatic Group, Wikimedia Commons, CC BY-SA 2.5."
+            },
+            {
+              "typ": "merke",
+              "titel": "¿Quién nos habla de este imperio?",
+              "text": "Los propios sasánidas, en relieves rupestres e inscripciones. Además, historiadores romanos y bizantinos. Mucho más tarde, el *Shahnameh* persa reunió relatos sobre los reyes.¹"
+            }
+          ],
+          "quellen": [
+            "Vgl. Daryaee, Sasanian Persia.",
+            "Theophyl. Sim. 4,11,2, nach Whitby/Whitby, Theophylact Simocatta."
+          ],
+          "source_ids": [
+            "daryaee2009",
+            "whitby1986"
+          ],
+          "id": "sasan-5",
+          "titel": "¿En qué creían? ¿Centro del mundo?"
+        }
+      ]
+    },
+    "kusch": {
+      "name": "Imperio kushán",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "**Un rey que se llamaba a sí mismo «Kaisar», como el emperador de Roma.** ¡Bienvenidos a una encrucijada del mundo antiguo!\n\n**Reparto del trabajo:** viñeta 2 → fila «Gobernante» · viñeta 4 → fila «Fin» · viñeta 5 → filas «Creencias» y «¿Centro del mundo?». Todos leéis la viñeta 1: después coloreáis vuestro imperio en el mapa. La viñeta 3 es la tarea de expertos: ¿conocía vuestro imperio a Roma?\n\nLos números pequeños del texto (¹ ²) remiten a las referencias que hay debajo de cada viñeta.",
+      "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Los kushanes descendían de los **yuezhi**, un grupo de jinetes de lo que hoy es el oeste de China. Los xiongnu los expulsaron. Hacia el 130 a. C. se asentaron en Bactriana, en el actual Afganistán.¹\n\nEn el siglo I d. C. Kujula Kadfises unificó los grupos. Sus sucesores gobernaron desde Afganistán y Pakistán hasta el norte de la India.¹ El gobernante más conocido es Kanishka I."
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿por qué es incierto?",
+              "text": "Durante mucho tiempo se discutió cuándo empezó a gobernar Kanishka. Hoy muchos investigadores siguen la propuesta del indólogo Harry Falk: hacia el 127 d. C.²"
+            }
+          ],
+          "quellen": [
+            "Vgl. Mukherjee, Kuṣāṇa Empire.",
+            "Vgl. Falk, Era of the Kuṣāṇas."
+          ],
+          "source_ids": [
+            "mukherjee1988",
+            "falk2001"
+          ],
+          "id": "kusch-1",
+          "titel": "¿Cómo creció el imperio?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "En el Imperio kushán vivían personas con muchas lenguas, religiones y escrituras. Kanishka hizo usar la lengua **bactriana** en monedas e inscripciones. Se escribía con letras griegas.¹\n\nLos gobernantes llevaban títulos de muchas procedencias. Una inscripción da a un gobernante kushán cuatro títulos a la vez: **Gran Rey**, **Rey de reyes**, **Hijo de los dioses** y **Kaisar**.² Los textos dicen poco sobre la vida cotidiana de la gente corriente. Sabemos más por las excavaciones y las obras de arte.¹"
+            },
+            {
+              "typ": "zuordnen",
+              "titel": "Cuatro títulos para un gobernante",
+              "frage": "¿De dónde viene cada título? Relaciónalos.",
+              "paare": [
+                {
+                  "links": "maharaja («Gran Rey»)",
+                  "rechts": "de la India"
+                },
+                {
+                  "links": "rajatiraja («Rey de reyes»)",
+                  "rechts": "según el modelo iraní"
+                },
+                {
+                  "links": "devaputra («Hijo de los dioses»)",
+                  "rechts": "parecido al «Hijo del Cielo» chino"
+                },
+                {
+                  "links": "kaisara",
+                  "rechts": "de la palabra latina Caesar (Roma)"
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Exacto! Los kushanes adoptaron ideas de poder de todas las direcciones.",
+                "falsch": "Mira las palabras: ¿cuál te recuerda a Roma?"
+              },
+              "erklaerung": "Los kushanes adoptaron ideas sobre el poder de la India, Irán, China y Roma. El título *kaisara* muestra que en el Imperio kushán se conocía el nombre del emperador romano."
+            }
+          ],
+          "quellen": [
+            "Vgl. Mukherjee, Kuṣāṇa Empire.",
+            "Ara-Inschrift, vgl. Lüders, Inscription of Ara."
+          ],
+          "source_ids": [
+            "mukherjee1988"
+          ],
+          "id": "kusch-2",
+          "titel": "¿Quién gobernaba? ¿Cómo vivía la gente?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "El Imperio kushán estaba en rutas importantes entre China, Irán y la India.¹\n\nEn Begram los arqueólogos encontraron un gran tesoro: vidrio romano, tallas indias de marfil y lacas chinas, todo en un mismo lugar.² El hallazgo muestra cómo el comercio conectaba el mundo. Pero no demuestra que romanos y chinos se encontraran directamente.\n\nEl oro romano llegaba al país a través del comercio con la India.³"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un manual griego para navegantes (siglo I d. C.)",
+              "text": "Muy al norte hay una ciudad del interior muy grande llamada Thinai [en China]. Desde allí se lleva seda cruda, hilo de seda y tejidos de seda por tierra, a través de Bactriana, hasta Barygaza [un puerto del oeste de la India] … Pero el país no es fácil de alcanzar. De allí vienen pocas personas, y raramente.",
+              "nachweis": "Periplus Maris Erythraei 64.⁴"
+            },
+            {
+              "typ": "merke",
+              "titel": "En el globo",
+              "text": "Bactriana era el corazón del territorio kushán. Buscad en el globo el camino de la seda: activad las rutas comerciales y seguidlo desde China, a través de Bactriana, hasta la costa de la India."
+            },
+            {
+              "typ": "einfach",
+              "titel": "¿Relación con Roma?",
+              "frage": "¿Tenía el Imperio kushán contacto directo o indirecto con Roma?",
+              "antworten": [
+                {
+                  "text": "Directo: hubo guerras, tratados o embajadores entre los dos imperios.",
+                  "feedback": "Al país llegaban mercancías romanas. Pero encuentros directos, guerras o embajadores no están documentados con seguridad."
+                },
+                {
+                  "text": "Indirecto: las mercancías y las noticias llegaban a través de otros pueblos y comerciantes.",
+                  "richtig": true
+                },
+                {
+                  "text": "Ninguna relación.",
+                  "feedback": "Piensa en el tesoro de Begram con su vidrio romano."
+                }
+              ],
+              "mischen": false,
+              "tipp": "Vuelve a leer la viñeta: ¿se encontraron personas de los dos imperios o solo llegaban mercancías?",
+              "feedback": {
+                "richtig": "¡Correcto! Anótalo en tu viñeta 3.",
+                "falsch": "Todavía no. Mira en el globo las rutas comerciales y las embajadas."
+              },
+              "erklaerung": "El Imperio kushán estaba conectado con Roma a través del comercio: vidrio, bronce y oro romanos llegaban al país. No está documentado con seguridad que personas de ambos imperios se encontraran directamente."
+            }
+          ],
+          "quellen": [
+            "Vgl. Liu, Silk Road.",
+            "Vgl. Morris, Begram Hoard.",
+            "Vgl. McLaughlin, Distant East.",
+            "Peripl. M. Rubr. 64, nach Schoff, Periplus [Übers. d. Verf.]; vgl. Casson, Periplus."
+          ],
+          "source_ids": [
+            "liu2010",
+            "mclaughlin2010",
+            "schoff1912",
+            "casson1989"
+          ],
+          "id": "kusch-3",
+          "titel": "¿Con quién luchaban y comerciaban?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "En el siglo III los sasánidas conquistaron Bactriana. Allí pusieron a sus propios gobernantes, los «kushanshahs». Las partes indias del imperio se dividieron en pequeños reinos. En el siglo IV algunos de ellos pasaron a formar parte del Imperio gupta.¹"
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿por qué es incierto?",
+              "text": "El Imperio kushán no terminó en un solo día, sino que se desintegró poco a poco: como gran imperio hacia el 240 d. C., en restos hasta el siglo IV.¹"
+            },
+            {
+              "typ": "einfach",
+              "frage": "¿Quién conquistó el oeste del Imperio kushán en el siglo III?",
+              "antworten": [
+                {
+                  "text": "Los sasánidas de Persia",
+                  "richtig": true
+                },
+                {
+                  "text": "Los romanos",
+                  "feedback": "Los romanos nunca llegaron hasta Bactriana."
+                },
+                {
+                  "text": "Los Han",
+                  "feedback": "El propio Imperio Han se había derrumbado en el 220 d. C."
+                },
+                {
+                  "text": "Los gupta",
+                  "feedback": "Los gupta solo tomaron más tarde algunas partes indias."
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Correcto! Puedes escribirlo en tu fila.",
+                "falsch": "Todavía no. Vuelve a leer la viñeta."
+              },
+              "titel": "Para vuestra fila «Fin»"
+            }
+          ],
+          "quellen": [
+            "Vgl. Kulke, Indische Geschichte."
+          ],
+          "source_ids": [
+            "kulke2005"
+          ],
+          "id": "kusch-4",
+          "titel": "¿Por qué y cuándo terminó el imperio?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Creencias:** en las monedas kushanes aparecen juntos dioses de Grecia, Irán y la India: Helios, Mitra, Nana, Shiva e incluso Buda.¹ En la región de **Gandhara** surgieron algunas de las primeras imágenes de Buda con forma humana. Monjes kushanes llevaron textos budistas a China.¹\n\n**¿Centro del mundo?** No lo sabemos. Pero los muchos títulos de gobernante de todas las procedencias muestran una gran ambición. El imperio era importante sobre todo porque aquí se encontraban mercancías, dioses e ideas de muchas direcciones."
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/kusch_buddha.jpg",
+              "alt": "Dibujo de las dos caras de una moneda: un rey de pie y una figura de pie con aureola",
+              "titel": "Buda en una moneda",
+              "unterschrift": "Moneda de Kanishka (dibujo de 1914). Un rey con letras griegas y Buda en la misma moneda.",
+              "lizenz": "Zeichnung aus: R. B. Whitehead, Indo-Greek Coins (1914), Wikimedia Commons, gemeinfrei.",
+              "markierungen": [
+                {
+                  "x": 25,
+                  "y": 45,
+                  "kurz": "El rey Kanishka",
+                  "text": "**Anverso:** el rey Kanishka, de pie con un abrigo largo, hace una ofrenda en un pequeño altar."
+                },
+                {
+                  "x": 68,
+                  "y": 45,
+                  "kurz": "Buda",
+                  "text": "**Reverso:** Buda está de pie con hábito de monje."
+                },
+                {
+                  "x": 67,
+                  "y": 12,
+                  "kurz": "Aureola",
+                  "text": "Una **aureola** alrededor de la cabeza y un halo de luz alrededor del cuerpo."
+                },
+                {
+                  "x": 59,
+                  "y": 52,
+                  "kurz": "ΒΟΔΔΟ",
+                  "text": "La inscripción **ΒΟΔΔΟ** («Boddo») en letras griegas significa «Buda»."
+                }
+              ]
+            },
+            {
+              "typ": "merke",
+              "titel": "¿Quién nos habla de este imperio?",
+              "text": "Los propios kushanes, con monedas e inscripciones. Además, informes chinos y textos griegos como el *Periplo*. Mucho de lo que sabemos procede solo de excavaciones y del arte. Por eso muchas fechas son inciertas.¹"
+            }
+          ],
+          "quellen": [
+            "Vgl. Mukherjee, Kuṣāṇa Empire."
+          ],
+          "source_ids": [
+            "mukherjee1988"
+          ],
+          "id": "kusch-5",
+          "titel": "¿En qué creían? ¿Centro del mundo?"
+        }
+      ]
+    },
+    "gupta": {
+      "name": "Imperio gupta",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "**Un rey que toca música en sus monedas de oro y unos sabios cuya forma de calcular llega hasta tu cuaderno de matemáticas.** Así es el Imperio gupta.\n\n**Reparto del trabajo:** viñeta 2 → fila «Gobernante» · viñeta 4 → fila «Fin» · viñeta 5 → filas «Creencias» y «¿Centro del mundo?». Todos leéis la viñeta 1: después coloreáis vuestro imperio en el mapa. La viñeta 3 es la tarea de expertos: ¿conocía vuestro imperio a Roma?\n\nLos números pequeños del texto (¹ ²) remiten a las referencias que hay debajo de cada viñeta.",
+      "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Hacia el 320 d. C. el rey Chandragupta I inició su propio cómputo del tiempo. Su hijo Samudragupta (h. 335–375) libró muchas guerras. Después, la familia Gupta fue la mayor potencia del norte de la India.¹\n\nUn poeta de la corte escribió un canto de alabanza a Samudragupta. Se grabó en una columna de piedra mucho más antigua que hoy se alza en Allahabad (Prayagraj). En ella se enumeran reyes vencidos y gobernantes que tenían que pagar **tributo**.²\n\nBajo Chandragupta II (h. 375–415) el imperio alcanzó su mayor extensión. Su centro era la llanura del río Ganges.¹"
+            }
+          ],
+          "quellen": [
+            "Vgl. Kulke/Rothermund, Geschichte Indiens.",
+            "Allahabad-Säuleninschrift, vgl. Fleet, Inscriptions of the Early Gupta Kings."
+          ],
+          "source_ids": [
+            "kulke-rothermund2006",
+            "fleet1888"
+          ],
+          "id": "gupta-1",
+          "titel": "¿Cómo creció el imperio?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "El gobernante se llamaba *maharajadhiraja*, **«Rey supremo de los grandes reyes»**. Solo gobernaba directamente el núcleo del país junto al Ganges. En otras regiones gobernaban príncipes dependientes. Pagaban tributo y ayudaban en la guerra.¹\n\nLa sociedad estaba dividida en grupos fijos en los que se nacía (*varna* y *jati*, más tarde llamados «castas»).¹ El monje chino Faxian viajó por el país hacia el 400 d. C. y anotó lo que vio:"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un peregrino de China cuenta (h. 400 d. C.)",
+              "text": "La gente es numerosa y feliz. No tienen que inscribir sus hogares en listas. Solo quienes cultivan la tierra del rey entregan una parte de la cosecha. … El rey gobierna sin ejecuciones; los delincuentes solo pagan una multa. … Los chandalas son considerados «gente malvada» y viven separados de los demás. Cuando cruzan la puerta de una ciudad o van a un mercado, golpean un trozo de madera. Así la gente los reconoce y se aparta de su camino.",
+              "nachweis": "Faxian, Bericht über die buddhistischen Reiche, Kap. 16.²",
+              "autor": "Faxian, un monje budista de China. Viajó por la India como invitado para reunir escrituras sagradas.",
+              "woerter": [
+                {
+                  "wort": "Chandalas",
+                  "erklaerung": "un grupo que estaba en lo más bajo de la sociedad y era excluido"
+                }
+              ]
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "¡Piensa!",
+              "aufgaben": [
+                "Faxian era un monje budista y un invitado. ¿A quién le iba bien en su relato y a quién no?"
+              ]
+            },
+            {
+              "typ": "einfach",
+              "frage": "¿Cómo se llamaba el gobernante gupta?",
+              "antworten": [
+                {
+                  "text": "«Rey supremo de los grandes reyes» (maharajadhiraja)",
+                  "richtig": true
+                },
+                {
+                  "text": "«Rey de reyes de Irán y No-Irán»",
+                  "feedback": "Así se llamaban los sasánidas."
+                },
+                {
+                  "text": "«Hijo del Cielo»",
+                  "feedback": "Era el título del emperador Han en China."
+                },
+                {
+                  "text": "«Chanyu»",
+                  "feedback": "Era el título del gobernante de los xiongnu."
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Correcto! Puedes escribirlo en tu fila.",
+                "falsch": "Todavía no. Vuelve a leer la viñeta."
+              },
+              "titel": "Para vuestra fila «Gobernante»"
+            }
+          ],
+          "quellen": [
+            "Vgl. Kulke, Indische Geschichte.",
+            "Faxian, Kap. 16, nach Legge, Faxian [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "kulke2005",
+            "legge1886"
+          ],
+          "id": "gupta-2",
+          "titel": "¿Quién gobernaba? ¿Cómo vivía la gente?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "El Imperio gupta formaba parte de una gran red comercial en el océano Índico. Por mar, las mercancías iban al Sudeste Asiático, a China, a Persia y al mundo romano de Oriente.¹\n\nUn detalle emocionante: en las inscripciones, la moneda de oro gupta se llama *dinara*. La palabra viene del latín *denarius*, una moneda romana.¹"
+            },
+            {
+              "typ": "merke",
+              "text": "El comercio directo entre Roma y la India fue más intenso en los siglos I y II. Eso fue antes de que existiera el Imperio gupta. Los gupta vivieron en la época de la Roma tardía. ¡Comprobadlo en la línea del tiempo!",
+              "titel": "Atención a las fechas"
+            },
+            {
+              "typ": "einfach",
+              "titel": "¿Relación con Roma?",
+              "frage": "¿Tenía el Imperio gupta contacto directo o indirecto con Roma?",
+              "antworten": [
+                {
+                  "text": "Directo: hubo guerras, tratados o embajadores entre los dos imperios.",
+                  "feedback": "Este pergamino no habla de guerras ni de embajadores entre los gupta y Roma. La relación pasaba por el comercio."
+                },
+                {
+                  "text": "Indirecto: las mercancías y las noticias llegaban a través de otros pueblos y comerciantes.",
+                  "richtig": true
+                },
+                {
+                  "text": "Ninguna relación.",
+                  "feedback": "Piensa en la palabra *dinara*."
+                }
+              ],
+              "mischen": false,
+              "tipp": "Vuelve a leer la viñeta: ¿se encontraron personas de los dos imperios o solo llegaban mercancías?",
+              "feedback": {
+                "richtig": "¡Correcto! Anótalo en tu viñeta 3.",
+                "falsch": "Todavía no. Mira en el globo las rutas comerciales y las embajadas."
+              },
+              "erklaerung": "El Imperio gupta estaba conectado con el mundo romano de Oriente a través del comercio marítimo en el océano Índico. La palabra *dinara* recuerda al dinero romano. La relación pasaba por comerciantes y mercancías."
+            }
+          ],
+          "quellen": [
+            "Vgl. Thapar, Early India."
+          ],
+          "source_ids": [
+            "thapar2002"
+          ],
+          "id": "gupta-3",
+          "titel": "¿Con quién luchaban y comerciaban?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Desde mediados del siglo V avanzaron desde el noroeste guerreros a caballo a los que en la India llamaban «huna». Skandagupta aún pudo rechazarlos hacia el 455. Pero a comienzos del siglo VI sus jefes conquistaron partes del norte de la India. Al mismo tiempo, muchos príncipes se independizaron. Hacia el 550 terminó el dominio de los gupta.¹"
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿qué se discute?",
+              "text": "Esto recuerda a Roma y a las grandes migraciones. Pero cuidado: si los huna de la India y los hunos de Europa están relacionados es algo que discuten los investigadores.²"
+            },
+            {
+              "typ": "einfach",
+              "frage": "¿Cuándo terminó el dominio de los gupta?",
+              "antworten": [
+                {
+                  "text": "hacia el 550 d. C.",
+                  "richtig": true
+                },
+                {
+                  "text": "476 d. C.",
+                  "feedback": "Es el fin del Imperio romano de Occidente."
+                },
+                {
+                  "text": "hacia el 320 d. C.",
+                  "feedback": "Entonces el imperio apenas empezaba."
+                },
+                {
+                  "text": "hacia el 455 d. C.",
+                  "feedback": "Entonces Skandagupta aún rechazaba a los huna."
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Correcto! Puedes escribirlo en tu fila.",
+                "falsch": "Todavía no. Vuelve a leer la viñeta."
+              },
+              "titel": "Para vuestra fila «Fin»"
+            }
+          ],
+          "quellen": [
+            "Vgl. Kulke, Indische Geschichte.",
+            "Vgl. Kim, Huns."
+          ],
+          "source_ids": [
+            "kulke2005",
+            "kim2013"
+          ],
+          "id": "gupta-4",
+          "titel": "¿Por qué y cuándo terminó el imperio?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Creencias:** los reyes gupta veneraban sobre todo a los dioses **Visnú** y **Shiva**. El budismo y el jainismo seguían existiendo.¹\n\nEn el 499 el matemático Aryabhata trabajaba con el **sistema posicional**: el valor de una cifra depende del lugar en que está. Llegó a Europa a través de sabios árabes. De ahí surgieron «nuestras» cifras.¹\n\n**¿Centro del mundo?** Los reyes se hacían celebrar como señores de muchos reyes (ver viñeta 1). Pero el nombre de «edad de oro» se lo dieron a la época gupta los historiadores de los siglos XIX y XX. Es una interpretación posterior.²"
+            },
+            {
+              "typ": "beschriften",
+              "titel": "Rotula la moneda de oro",
+              "frage": "Una moneda de oro (*dinara*) del rey Samudragupta. Arrastra las tarjetas a los números correctos.",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/gupta_vina.jpg",
+              "alt": "Las dos caras de una moneda de oro: un rey sentado con un instrumento de cuerda en las rodillas y una diosa sentada",
+              "ziele": [
+                {
+                  "x": 23,
+                  "y": 22,
+                  "text": "El rey Samudragupta"
+                },
+                {
+                  "x": 30,
+                  "y": 50,
+                  "text": "Instrumento de cuerda (vina)"
+                },
+                {
+                  "x": 72,
+                  "y": 35,
+                  "text": "La diosa Lakshmi"
+                },
+                {
+                  "x": 76,
+                  "y": 70,
+                  "text": "Asiento de la diosa"
+                }
+              ],
+              "extra": [
+                "Arquero"
+              ],
+              "tipp": "El rey está sentado a la izquierda y tiene algo en las rodillas. La diosa está sentada a la derecha en un taburete.",
+              "feedback": {
+                "richtig": "¡Todo rotulado correctamente!",
+                "falsch": "Vuelve a mirar con atención."
+              },
+              "erklaerung": "En el anverso el rey está sentado y toca una **vina**. En el reverso la diosa Lakshmi está sentada en un taburete. Un rey que toca música: así quería Samudragupta que lo vieran.",
+              "lizenz": "Foto: Classical Numismatic Group, Wikimedia Commons, CC BY-SA 3.0."
+            },
+            {
+              "typ": "audio",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/gupta_veena.mp3",
+              "titel": "Para escuchar: la veena",
+              "unterschrift": "Así suena hoy una veena. Tiene un aspecto distinto del instrumento de la moneda. L. Ramakrishnan toca un raga (Kiravani). No sabemos exactamente cómo sonaba la música en la corte gupta.",
+              "lizenz": "Spiel: L. Ramakrishnan, Wikimedia Commons, CC0 (Ausschnitt)."
+            },
+            {
+              "typ": "merke",
+              "titel": "¿Quién nos habla de este imperio?",
+              "text": "Los propios gupta, por ejemplo con la inscripción de la columna de Allahabad, escrita para alabar al rey. Y el peregrino Faxian, que escribía como budista. Así que ambos muestran un punto de vista particular."
+            }
+          ],
+          "quellen": [
+            "Vgl. Thapar, Early India.",
+            "Vgl. Grewe, Geschichtsdidaktik postkolonial."
+          ],
+          "source_ids": [
+            "thapar2002",
+            "grewe2016"
+          ],
+          "id": "gupta-5",
+          "titel": "¿En qué creían? ¿Centro del mundo?"
+        }
+      ]
+    },
+    "xiong": {
+      "name": "Xiongnu",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "**Sin ciudades, sin escritura propia y, aun así, obligaron al emperador de China a firmar tratados.** ¿Cómo lo lograron?\n\n**Reparto del trabajo:** viñeta 2 → fila «Gobernante» · viñeta 4 → fila «Fin» · viñeta 5 → filas «Creencias» y «¿Centro del mundo?». Todos leéis la viñeta 1: después coloreáis vuestro imperio en el mapa. La viñeta 3 es la tarea de expertos: ¿conocía vuestro imperio a Roma?\n\nLos números pequeños del texto (¹ ²) remiten a las referencias que hay debajo de cada viñeta.",
+      "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Hacia el 209 a. C. Modu tomó el poder. Unió a muchos grupos de la **estepa**, una inmensa pradera, en una confederación. Pronto los xiongnu dominaron las estepas de la actual Mongolia y mucho más allá.¹\n\nEn el 200 a. C. Modu llegó incluso a cercar al emperador Han Gaozu en Baideng.¹"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_tiger.jpg",
+              "alt": "Tigre tumbado de oro con agujeros para coserlo",
+              "titel": "Un tigre de oro",
+              "unterschrift": "Adorno de ropa xiongnu en forma de tigre (200–100 a. C.). Östasiatiska museet, Estocolmo.",
+              "lizenz": "Foto: Daderot, Wikimedia Commons, CC0."
+            },
+            {
+              "typ": "merke",
+              "titel": "Comprobar el mapa",
+              "text": "Un imperio de la estepa no tenía fronteras fijas como Roma. Por eso la superficie del globo es solo una reconstrucción aproximada."
+            }
+          ],
+          "quellen": [
+            "Vgl. Di Cosmo, Ancient China."
+          ],
+          "source_ids": [
+            "dicosmo2002"
+          ],
+          "id": "xiong-1",
+          "titel": "¿Cómo creció el imperio?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "En la cúspide estaba el **chanyu**, el gobernante supremo. La confederación se mantenía unida por la lealtad, el parentesco y el reparto de botín y regalos.¹\n\nLa mayoría de la gente vivía de caballos, ovejas y vacas y se desplazaba con sus rebaños. Pero las excavaciones muestran también asentamientos con agricultura.¹ No nos ha llegado ninguna escritura propia. Lo que leemos lo escribieron sus vecinos, los Han:"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Un historiador Han (h. 90 a. C.)",
+              "text": "Siguen al agua y a la hierba. No tienen ciudades amuralladas ni campos fijos. … No tienen escritura; hacen sus acuerdos de palabra. … Los fuertes comen lo más graso y lo mejor; los viejos comen lo que sobra. Honran a los fuertes y desprecian a los viejos y débiles.",
+              "nachweis": "Sima Qian, Shiji 110.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "¡Objeción! Un desertor responde a un enviado Han",
+              "text": "El enviado dijo: «Entre los xiongnu se desprecia a los viejos». Zhonghang Yue respondió: «Los xiongnu viven de la guerra. Los viejos y débiles no pueden luchar. Por eso dan a los fuertes la mejor comida. Así los fuertes protegen a todos, y padres e hijos viven mucho tiempo. ¿Cómo puedes decir que los xiongnu no respetan a los viejos?».",
+              "nachweis": "Sima Qian, Shiji 110.²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "¡Piensa!",
+              "aufgaben": [
+                "¿Quién tiene razón? Justifícalo con la fuente.",
+                {
+                  "text": "Las dos voces aparecen en el mismo libro Han. ¿Quién las escribió?",
+                  "hilfe": "Mira la referencia debajo de las fuentes: ¿quién es Sima Qian?"
+                }
+              ],
+              "text": "Dos voces sobre la misma costumbre."
+            },
+            {
+              "typ": "einfach",
+              "frage": "¿Cómo se llamaba el gobernante supremo de los xiongnu?",
+              "antworten": [
+                {
+                  "text": "Chanyu",
+                  "richtig": true
+                },
+                {
+                  "text": "Emperador",
+                  "feedback": "Había emperadores en Roma y en China."
+                },
+                {
+                  "text": "Rey de reyes",
+                  "feedback": "Así se llamaban los gobernantes de los partos y de los sasánidas."
+                },
+                {
+                  "text": "Faraón",
+                  "feedback": "Así se llamaba a los reyes del antiguo Egipto."
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Correcto! Puedes escribirlo en tu fila.",
+                "falsch": "Todavía no. Vuelve a leer la viñeta."
+              },
+              "titel": "Para vuestra fila «Gobernante»"
+            }
+          ],
+          "quellen": [
+            "Vgl. Brosseder/Miller, Xiongnu Archaeology.",
+            "Shiji 110 [Übers. d. Verf.]; vgl. Watson, Records of the Grand Historian."
+          ],
+          "source_ids": [
+            "brosseder-miller2011",
+            "watson1993"
+          ],
+          "id": "xiong-2",
+          "titel": "¿Quién gobernaba? ¿Cómo vivía la gente?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Después de Baideng, el Imperio Han firmó tratados con los xiongnu (*heqin*). China entregaba seda, grano y princesas para casarse. A cambio, los xiongnu renunciaban a los saqueos.¹ A partir del 133 a. C. el emperador Wu atacó a los xiongnu.¹\n\nEn tumbas principescas de Noin-Ula (Mongolia) los arqueólogos encontraron seda china y tejidos de Asia Central y Occidental. Así pues, los xiongnu formaban parte ellos mismos de amplias redes comerciales.²"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_noinula.jpg",
+              "alt": "Figuras bordadas: dos hombres con túnicas largas; uno levanta el brazo",
+              "titel": "Un tejido de una tumba principesca",
+              "unterschrift": "Bordado de una tumba de Noin-Ula (Mongolia). Los hombres llevan ropa de Asia Central. Los investigadores creen que el tejido procede de Bactriana.³",
+              "lizenz": "Wikimedia Commons, gemeinfrei."
+            },
+            {
+              "typ": "wahrfalsch",
+              "titel": "¿Relación con Roma?",
+              "frage": "¿Tenían los xiongnu contacto directo o indirecto con Roma? Comprueba las afirmaciones.",
+              "aussagen": [
+                {
+                  "text": "Xiongnu y romanos se encontraron directamente.",
+                  "richtig": false,
+                  "feedback": "Ninguna fuente de este pergamino lo cuenta."
+                },
+                {
+                  "text": "En tumbas xiongnu había tejidos con motivos de Asia Occidental y del mundo griego.",
+                  "richtig": true
+                },
+                {
+                  "text": "Los xiongnu tenían contacto con el Imperio Han, mediante la guerra y mediante tratados.",
+                  "richtig": true
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Correcto!",
+                "falsch": "Vuelve a leer el párrafo sobre Noin-Ula."
+              },
+              "erklaerung": "No se conoce ningún contacto directo con Roma. Pero los hallazgos muestran conexiones lejanas hacia el oeste. Tanto si marcáis «indirecto» como «ninguno» en la viñeta 3: lo importante es que lo justifiquéis."
+            }
+          ],
+          "quellen": [
+            "Vgl. Barfield, Perilous Frontier.",
+            "Vgl. Brosseder/Miller, Xiongnu Archaeology.",
+            "Vgl. Yatsenko, Yuezhi on Bactrian Embroidery."
+          ],
+          "source_ids": [
+            "barfield1989",
+            "brosseder-miller2011"
+          ],
+          "id": "xiong-3",
+          "titel": "¿Con quién luchaban y comerciaban?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Las disputas por el trono dividieron a los xiongnu. En el 48 d. C. se separaron definitivamente: desde entonces los xiongnu del sur vivieron dentro de las fronteras Han y los del norte se quedaron en la estepa.¹\n\nEn el 89 d. C. las tropas Han derrotaron a los xiongnu del norte. Después, otros pueblos jinetes, los xianbei, asumieron el dominio de la estepa.¹"
+            },
+            {
+              "typ": "einfach",
+              "frage": "¿Qué acabó con el poder de los xiongnu?",
+              "antworten": [
+                {
+                  "text": "Las disputas por el trono, la división y las derrotas frente al Imperio Han (siglo I d. C.)",
+                  "richtig": true
+                },
+                {
+                  "text": "Las grandes migraciones en Europa",
+                  "feedback": "Las grandes migraciones en Europa no comenzaron hasta el siglo IV, muy lejos, en el oeste."
+                },
+                {
+                  "text": "Una guerra contra Roma",
+                  "feedback": "Los xiongnu no tuvieron contacto con Roma."
+                },
+                {
+                  "text": "Un terremoto",
+                  "feedback": "Las fuentes no dicen nada al respecto."
+                }
+              ],
+              "feedback": {
+                "richtig": "¡Correcto! Puedes escribirlo en tu fila.",
+                "falsch": "Todavía no. Vuelve a leer la viñeta."
+              },
+              "titel": "Para vuestra fila «Fin»"
+            }
+          ],
+          "quellen": [
+            "Vgl. Di Cosmo, Ancient China."
+          ],
+          "source_ids": [
+            "dicosmo2002"
+          ],
+          "id": "xiong-4",
+          "titel": "¿Por qué y cuándo terminó el imperio?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "**Creencias:** los xiongnu veneraban al Cielo, al sol, a la luna y a sus antepasados. Se consideraba que el chanyu había sido designado por el Cielo.¹\n\n**¿Centro del mundo?** Leed vosotros mismos cómo se escribían el emperador y el chanyu:"
+            },
+            {
+              "typ": "quelle",
+              "titel": "¿Quién es el más grande? Cartas entre el emperador y el chanyu",
+              "text": "El emperador escribió en una tablilla de madera de un pie y una pulgada de largo: «El emperador pregunta respetuosamente al gran chanyu de los xiongnu si se encuentra bien». El chanyu respondió en una tablilla más larga, de un pie y dos pulgadas, con un sello más grande: «El gran chanyu de los xiongnu, nacido del Cielo y de la Tierra y designado por el sol y la luna, pregunta respetuosamente al emperador de los Han si se encuentra bien». … En el 162 a. C. escribió el emperador Wen: «Al norte de la Gran Muralla, el país de los arqueros obedece al chanyu. Dentro de la Muralla, gobierno yo».",
+              "nachweis": "Sima Qian, Shiji 110.²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "¡Piensa!",
+              "aufgaben": [
+                "¿Por qué era importante la longitud de la tablilla de madera?",
+                "¿Cuántos «centros del mundo» hay en estas cartas?"
+              ]
+            },
+            {
+              "typ": "audio",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_kehlgesang.mp3",
+              "titel": "Escucha la estepa: canto de garganta",
+              "unterschrift": "Canto difónico de Tuvá (sur de Siberia): una persona canta dos notas a la vez. Grabación moderna. Nadie sabe cómo cantaban los xiongnu.",
+              "lizenz": "Gesang: Giovanni Bortoluzzi, Wikimedia Commons, CC BY-SA 4.0."
+            },
+            {
+              "typ": "details",
+              "titel": "Para saber más: ¿qué se discute?",
+              "text": "¿Descienden de los xiongnu los hunos, que aparecieron en Europa en el siglo IV? Algunos investigadores lo creen y otros lo dudan.³ Por eso ChronoGlobe los muestra por separado."
+            },
+            {
+              "typ": "merke",
+              "titel": "¿Quién nos habla de este imperio?",
+              "text": "Casi solo sus enemigos: historiadores chinos como Sima Qian. No hay textos de los propios xiongnu. Por eso las excavaciones son tan importantes: las tumbas y los asentamientos hablan de su vida."
+            }
+          ],
+          "quellen": [
+            "Vgl. Di Cosmo, Ancient China.",
+            "Shiji 110 [Übers. d. Verf.]; vgl. Watson, Records of the Grand Historian.",
+            "Vgl. Kim, Huns."
+          ],
+          "source_ids": [
+            "dicosmo2002",
+            "watson1993",
+            "kim2013"
+          ],
+          "id": "xiong-5",
+          "titel": "¿En qué creían? ¿Centro del mundo?"
+        }
+      ]
+    },
+    "karth": {
+      "name": "Cartago",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "",
+      "vignetten": [
+        {
+          "id": "karth-1",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "karth-2",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "karth-3",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "karth-4",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "karth-5",
+          "titel": "",
+          "bloecke": []
+        }
+      ]
+    },
+    "ptol": {
+      "name": "Reino ptolemaico",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "",
+      "vignetten": [
+        {
+          "id": "ptol-1",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "ptol-2",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "ptol-3",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "ptol-4",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "ptol-5",
+          "titel": "",
+          "bloecke": []
+        }
+      ]
+    },
+    "seleu": {
+      "name": "Imperio seléucida",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "",
+      "vignetten": [
+        {
+          "id": "seleu-1",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "seleu-2",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "seleu-3",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "seleu-4",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "seleu-5",
+          "titel": "",
+          "bloecke": []
+        }
+      ]
+    },
+    "maurya": {
+      "name": "Imperio maurya",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "",
+      "vignetten": [
+        {
+          "id": "maurya-1",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "maurya-2",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "maurya-3",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "maurya-4",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "maurya-5",
+          "titel": "",
+          "bloecke": []
+        }
+      ]
+    },
+    "xianb": {
+      "name": "Xianbei",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "",
+      "vignetten": [
+        {
+          "id": "xianb-1",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "xianb-2",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "xianb-3",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "xianb-4",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "xianb-5",
+          "titel": "",
+          "bloecke": []
+        }
+      ]
+    },
+    "hunnen": {
+      "name": "Hunos",
+      "schriftrolle": true,
+      "modus": "vignetten",
+      "titel": "",
+      "einleitung": "",
+      "vignetten": [
+        {
+          "id": "hunnen-1",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "hunnen-2",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "hunnen-3",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "hunnen-4",
+          "titel": "",
+          "bloecke": []
+        },
+        {
+          "id": "hunnen-5",
+          "titel": "",
+          "bloecke": []
+        }
+      ]
+    }
+  }
+}

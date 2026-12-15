@@ -38,7 +38,7 @@ texte = json.load(open(os.path.join(ROOT, 'data', 'sprache.json'), encoding='utf
 quelltext = ''.join(open(os.path.join(ROOT, f), encoding='utf-8').read() for f in ('js/vignetten.js', 'js/app.js', 'app.html'))
 schluessel = set(re.findall(r"\b(?:T|tx)\('([a-zA-Z.]+)'", quelltext)) | set(re.findall(r'data-i18n(?:-ph|-title)?="([^"]+)"', quelltext))
 schluessel.discard('vg.q.')
-fehlt = sorted(k for k in schluessel if k not in texte or any(not texte[k].get(s) for s in ('en', 'fr', 'fa')))
+fehlt = sorted(k for k in schluessel if k not in texte or any(not texte[k].get(s) for s in ('en', 'fr', 'fa', 'es', 'uk')))
 check('Sprachdatei: alle Schlüssel in en, fr, fa', not fehlt, ', '.join(fehlt[:5]))
 
 ST = 'ChronoGlobe.getState()'
@@ -62,11 +62,15 @@ with sync_playwright() as p:
     A.select_option('#sprachOrt select', 'fa')
     check('Farsi: Schriftrolle rechts nach links', warte(A, "document.querySelector('#vigView').dir === 'rtl' && /رومولوس/.test(document.querySelector('#vigView').textContent)"))
     A.evaluate("ChronoGlobe.setState({ fenster: { rolle: { reich: 'parth', reiter: 'vig', vignette: 0 } } })")
-    check('Ohne Übersetzung: deutsche Fassung mit Hinweis', warte(A, "!!document.querySelector('#vigView .vg-sprhinweis')"))
+    check('Schriftrolle Parther übersetzt (alle Rollen des Tafelbilds), ohne Hinweis', warte(A, "/اشکانی/.test(document.querySelector('#vigView').textContent) && !document.querySelector('#vigView .vg-sprhinweis')"))
+    A.evaluate("ChronoGlobe.setState({ fenster: { rolle: { reich: 'xiong', reiter: 'vig', vignette: 0 } } })")
+    check('Schriftrolle Xiongnu übersetzt', warte(A, "/شیونگنو/.test(document.querySelector('#vigView').textContent) && !document.querySelector('#vigView .vg-sprhinweis')"))
+    A.select_option('#sprachOrt select', 'uk')
+    check('Ukrainisch: Schriftrolle Xiongnu übersetzt', warte(A, "/сюнну/i.test(document.querySelector('#vigView').textContent) && !document.querySelector('#vigView .vg-sprhinweis')"))
     A.select_option('#sprachOrt select', 'de'); A.close()
 
     # --- Wörterbuch (data/sprache/<sp>.json, tafelbilder/<id>/sprache.<sp>.json): Inhalte, nicht nur Bedienung ---
-    for sp in ('en', 'fr', 'fa'):
+    for sp in ('en', 'fr', 'fa', 'es', 'uk'):
         wb = json.load(open(os.path.join(ROOT, 'data', 'sprache', sp + '.json'), encoding='utf-8'))
         check('Wörterbuch %s: Muster und Texte' % sp, isinstance(wb.get('muster'), dict) and len(wb.get('texte', {})) > 500)
     W = neu(); W.goto(URL + 'app.html?tafelbild=rom-zentrum-der-welt&sprache=fr'); warte(W, 'window.ChronoGlobe && window.CGSprache', 15000); W.wait_for_timeout(1500)
