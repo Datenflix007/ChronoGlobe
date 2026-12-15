@@ -132,7 +132,7 @@ for tid in ids:
         if not isinstance(ub, dict): F(tid, 'uebersetzung: {sprache: datei}')
         else:
             for code, datei in ub.items():
-                if code not in ('en', 'fr', 'fa', 'es', 'uk'): F(tid, 'uebersetzung: unbekannte Sprache „%s“ (erlaubt: en, fr, fa, es, uk)' % code); continue
+                if code not in ('en', 'fr', 'fa', 'es', 'uk', 'ar'): F(tid, 'uebersetzung: unbekannte Sprache „%s“ (erlaubt: en, fr, fa, es, uk, ar)' % code); continue
                 up = os.path.join(ordner, datei or '')
                 if not datei or not os.path.isfile(up): F(tid, 'Übersetzung fehlt: %s' % datei); continue
                 try:
@@ -164,7 +164,7 @@ for tid in ids:
         if sp is not None:
             if key != 'vignetten' or not isinstance(sp, dict): F(tid, 'daten.%s.sprachen: nur bei vignetten, als {sprache: datei}' % key); continue
             for code, datei in sp.items():
-                if code not in ('en', 'fr', 'fa', 'es', 'uk'): F(tid, 'daten.vignetten.sprachen: unbekannte Sprache „%s“ (erlaubt: en, fr, fa, es, uk)' % code); continue
+                if code not in ('en', 'fr', 'fa', 'es', 'uk', 'ar'): F(tid, 'daten.vignetten.sprachen: unbekannte Sprache „%s“ (erlaubt: en, fr, fa, es, uk, ar)' % code); continue
                 up = os.path.join(ordner, datei or '')
                 if not datei or not os.path.isfile(up): F(tid, 'Übersetzung fehlt: %s' % datei); continue
                 try:

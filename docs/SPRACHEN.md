@@ -1,6 +1,6 @@
 # Sprachen: Oberfläche und Inhalte übersetzen
 
-ChronoGlobe kann komplett in Englisch, Französisch, Farsi, Spanisch und Ukrainisch erscheinen, nicht nur die Bedienung. Deutsch ist die
+ChronoGlobe kann komplett in Englisch, Französisch, Farsi, Spanisch, Ukrainisch und Arabisch erscheinen, nicht nur die Bedienung. Deutsch ist die
 Ausgangssprache; was nicht übersetzt ist, bleibt deutsch. Zuständig ist `js/sprache.js`.
 
 ## Drei Wege
@@ -19,7 +19,7 @@ Ausgenommen sind Bereiche mit `data-i18n-aus` oder `translate="no"`: die Schrift
 und die Lehrerhinweise (bleiben deutsch, die Lehrkraft arbeitet mit dem deutschen Material).
 
 Beschriftungen, die globe.gl in WebGL zeichnet (Handelsorte auf dem Globus), werden nur übersetzt, wenn die
-Übersetzung mit einfachen lateinischen Buchstaben auskommt; die Schrift dort kennt keine Akzente und kein Farsi.
+Übersetzung mit einfachen lateinischen Buchstaben auskommt; die Schrift dort kennt keine Akzente und kein Farsi oder Arabisch.
 
 ## Aufbau des Wörterbuchs
 
@@ -43,7 +43,9 @@ Beschriftungen, die globe.gl in WebGL zeichnet (Handelsorte auf dem Globus), wer
   In der Übersetzung steht jeweils nur `{0}` bzw. `{#0}`. Muster werden der Reihe nach geprüft, das erste passende
   gilt; spezielle Muster gehören daher vor allgemeine.
 - **bleibt**: Namen und Belege, die in dieser Sprache genauso lauten. Sie gelten nicht als fehlend.
-- **ziffern** (nur Farsi): Zahlen in Mustern werden in persischen Ziffern gesetzt.
+- **ziffern**: `"persisch"` (Farsi) oder `"arabisch"` (Arabisch, ٠١٢٣…): Zahlen in Mustern werden in diesen Ziffern gesetzt.
+- Farsi und Arabisch laufen von rechts nach links (`rtl: true` in der Sprachliste von `js/sprache.js`); Pfeile wie
+  „→ Rom“ sind dort gespiegelt („← روما“).
 
 Das Wörterbuch eines Tafelbilds wird in `tafelbild.json` eingetragen und geht dem Kern vor:
 
@@ -72,7 +74,7 @@ Browser liefert `CGSprache.fehlend()` dieselbe Liste für das, was bisher angeze
 
 ## Stand (Dezember 2026)
 
-- Bedienung, Menü, Hilfe „Erste Schritte“, Zeitleiste, Jahreszahlen: vollständig in allen drei Sprachen.
+- Bedienung, Menü, Hilfe „Erste Schritte“, Zeitleiste, Jahreszahlen: vollständig in allen Sprachen (Arabisch mit KI übersetzt, nicht von Muttersprachlern geprüft).
 - Tafelbild „Rom – Zentrum der Welt?“: vollständig (Werkzeug meldet 0 fehlende Texte). Auch alle Schriftrollen sind
   in allen Sprachen übersetzt: Römisches Reich, Am Limes und sämtliche übrigen Reiche (Han, Parther, Sasaniden,
   Kuschan, Gupta, Xiongnu sowie die Platzhalter-Rollen Karthago, Ptolemäer, Seleukiden, Maurya, Xianbei, Hunnen).

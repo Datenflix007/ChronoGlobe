@@ -149,7 +149,8 @@
         "fr": "vignetten.fr.json",
         "fa": "vignetten.fa.json",
         "es": "vignetten.es.json",
-        "uk": "vignetten.uk.json"
+        "uk": "vignetten.uk.json",
+        "ar": "vignetten.ar.json"
       }
     }
   },
@@ -158,6 +159,7 @@
     "fr": "sprache.fr.json",
     "fa": "sprache.fa.json",
     "es": "sprache.es.json",
-    "uk": "sprache.uk.json"
+    "uk": "sprache.uk.json",
+    "ar": "sprache.ar.json"
   }
 }

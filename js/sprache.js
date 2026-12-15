@@ -2,7 +2,7 @@
    Spanisch, Ukrainisch).
 
    Zwei Wege, die sich ergänzen:
-   1. Schlüssel: data/sprache.json { "texte": { "schlüssel": { "en": …, "fr": …, "fa": … } } }.
+   1. Schlüssel: data/sprache.json { "texte": { "schlüssel": { "en": …, "fr": …, "fa": …, "es": …, "uk": …, "ar": … } } }.
       Deutsch steht im Code (T(schlüssel, deutscher Text)) bzw. im HTML (data-i18n, data-i18n-title, data-i18n-ph).
    2. Wörterbuch für alle übrigen Texte, auch Inhalte aus data/*.json und dem Tafelbild:
       data/sprache/<sprache>.json und tafelbilder/<id>/sprache.<sprache>.json (tafelbild.json → "uebersetzung").
@@ -28,7 +28,8 @@
     { code: 'fr', name: 'Français', kurz: 'FR' },
     { code: 'fa', name: 'فارسی', kurz: 'FA', rtl: true },
     { code: 'es', name: 'Español', kurz: 'ES' },
-    { code: 'uk', name: 'Українська', kurz: 'UA' }
+    { code: 'uk', name: 'Українська', kurz: 'UA' },
+    { code: 'ar', name: 'العربية', kurz: 'AR', rtl: true }
   ];
   var CODES = LISTE.map(function (x) { return x.code; });
   var LS = 'chronoglobe.sprache';
@@ -47,14 +48,14 @@
     var e = TEXTE[k];
     return (e && e[aktuell]) || de;
   }
-  function rtl(c) { return (c || aktuell) === 'fa'; }
+  function rtl(c) { c = c || aktuell; return LISTE.some(function (x) { return x.code === c && x.rtl; }); }
 
   /* ---------- Wörterbuch ---------- */
   var WB = {};          // sprache → { texte: Map, muster: [{ re, ziel, zahlen }], ziffern }
   var WB_LADEN = {};    // sprache → Promise
   var FEHLT = new Map();   // deutscher Text → Anzahl (nur für die gerade gewählte Sprache)
   var CACHE = new Map();
-  var PERS = '۰۱۲۳۴۵۶۷۸۹';
+  var PERS = '۰۱۲۳۴۵۶۷۸۹', ARAB = '٠١٢٣٤٥٦٧٨٩';
 
   function norm(s) { return s.replace(/\u00ad/g, '').replace(/[\s\u00a0]+/g, ' ').trim(); }
   function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -83,7 +84,10 @@
     if (sp === aktuell) FEHLT.clear();
     return w;
   }
-  function ziffern(s, w) { return w && w.ziffern === 'persisch' ? String(s).replace(/\d/g, function (d) { return PERS[+d]; }) : String(s); }
+  function ziffern(s, w) {
+    var z = w && (w.ziffern === 'persisch' ? PERS : w.ziffern === 'arabisch' ? ARAB : null);
+    return z ? String(s).replace(/\d/g, function (d) { return z[+d]; }) : String(s);
+  }
 
   /* Einen Text in die gewählte Sprache bringen; ohne Treffer bleibt er, wie er ist (null = kein Treffer) */
   function suchen(k, w, tiefe) {
@@ -280,7 +284,7 @@
   /* Hinweis im Auswahlfeld über den übersetzten Sprachen: Sie sind mit KI übersetzt (Original: Deutsch).
      Steht jeweils in der gewählten Sprache. Bewusst eine gesperrte Zeile statt <optgroup>: Eine Gruppe rückt die
      Einträge ein und übernimmt in manchen Browsern den dunklen Hintergrund des Feldes; die Zeile lässt sich gestalten. */
-  var KI_HINWEIS = { de: 'KI-übersetzt', en: 'AI-translated', fr: 'Traduit par IA', fa: 'ترجمه‌شده با هوش مصنوعی', es: 'Traducido con IA', uk: 'Перекладено ШІ' };
+  var KI_HINWEIS = { de: 'KI-übersetzt', en: 'AI-translated', fr: 'Traduit par IA', fa: 'ترجمه‌شده با هوش مصنوعی', es: 'Traducido con IA', uk: 'Перекладено ШІ', ar: 'مترجم بالذكاء الاصطناعي' };
   function kiHinweis() { return '— ' + (KI_HINWEIS[aktuell] || KI_HINWEIS.de) + ' —'; }
   function wunschText() { return '➕ ' + t('meld.option', 'Sprache wünschen …'); }
   function wunschZeigen(s) {
@@ -294,7 +298,7 @@
     s.className = 'cg-sprachwahl' + (cls ? ' ' + cls : '');
     s.setAttribute('translate', 'no');
     s.setAttribute('aria-label', 'Sprache / Language');
-    s.title = 'Sprache / Language / Langue / زبان / Idioma / Мова';
+    s.title = 'Sprache / Language / Langue / زبان / Idioma / Мова / اللغة';
     LISTE.forEach(function (x) {
       if (x.code !== 'de' && !s.querySelector('option.ki-hinweis')) {
         var h = document.createElement('option'); h.className = 'ki-hinweis'; h.disabled = true; h.value = ''; h.textContent = kiHinweis();
