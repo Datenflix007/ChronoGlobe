@@ -634,7 +634,7 @@
     // Schreibrichtung der gewählten Sprache (Farsi: rechts nach links). Inhalte ohne Übersetzung bleiben deutsch (ltr).
     var spr = window.CGSprache ? CGSprache.aktuell() : 'de';
     box.lang = ctx.inhaltSprache || spr;
-    box.dir = (ctx.inhaltSprache || spr) === 'fa' ? 'rtl' : 'ltr';
+    box.dir = (window.CGSprache && CGSprache.rtl(ctx.inhaltSprache || spr)) ? 'rtl' : 'ltr';
     if (ctx.inhaltSprache && ctx.inhaltSprache !== spr) add(box, el('p', 'vg-sprhinweis', T('vg.nichtUebersetzt', 'Diese Inhalte gibt es noch nicht in deiner Sprache. Du siehst die deutsche Fassung.')));
     if (typeof wo === 'number' && cfg.vignetten[wo]) detail(box, daten, cfg, ctx, wo); else liste(box, daten, cfg, ctx);
   }
