@@ -62,7 +62,11 @@ with sync_playwright() as p:
     A.select_option('#sprachOrt select', 'fa')
     check('Farsi: Schriftrolle rechts nach links', warte(A, "document.querySelector('#vigView').dir === 'rtl' && /رومولوس/.test(document.querySelector('#vigView').textContent)"))
     A.evaluate("ChronoGlobe.setState({ fenster: { rolle: { reich: 'parth', reiter: 'vig', vignette: 0 } } })")
-    check('Ohne Übersetzung: deutsche Fassung mit Hinweis', warte(A, "!!document.querySelector('#vigView .vg-sprhinweis')"))
+    check('Schriftrolle Parther übersetzt (alle Rollen des Tafelbilds), ohne Hinweis', warte(A, "/اشکانی/.test(document.querySelector('#vigView').textContent) && !document.querySelector('#vigView .vg-sprhinweis')"))
+    A.evaluate("ChronoGlobe.setState({ fenster: { rolle: { reich: 'xiong', reiter: 'vig', vignette: 0 } } })")
+    check('Schriftrolle Xiongnu übersetzt', warte(A, "/شیونگنو/.test(document.querySelector('#vigView').textContent) && !document.querySelector('#vigView .vg-sprhinweis')"))
+    A.select_option('#sprachOrt select', 'uk')
+    check('Ukrainisch: Schriftrolle Xiongnu übersetzt', warte(A, "/сюнну/i.test(document.querySelector('#vigView').textContent) && !document.querySelector('#vigView .vg-sprhinweis')"))
     A.select_option('#sprachOrt select', 'de'); A.close()
 
     # --- Wörterbuch (data/sprache/<sp>.json, tafelbilder/<id>/sprache.<sp>.json): Inhalte, nicht nur Bedienung ---

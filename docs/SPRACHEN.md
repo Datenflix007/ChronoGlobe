@@ -73,7 +73,9 @@ Browser liefert `CGSprache.fehlend()` dieselbe Liste für das, was bisher angeze
 ## Stand (Dezember 2026)
 
 - Bedienung, Menü, Hilfe „Erste Schritte“, Zeitleiste, Jahreszahlen: vollständig in allen drei Sprachen.
-- Tafelbild „Rom – Zentrum der Welt?“: vollständig (Werkzeug meldet 0 fehlende Texte).
+- Tafelbild „Rom – Zentrum der Welt?“: vollständig (Werkzeug meldet 0 fehlende Texte). Auch alle Schriftrollen sind
+  in allen Sprachen übersetzt: Römisches Reich, Am Limes und sämtliche übrigen Reiche (Han, Parther, Sasaniden,
+  Kuschan, Gupta, Xiongnu sowie die Platzhalter-Rollen Karthago, Ptolemäer, Seleukiden, Maurya, Xianbei, Hunnen).
 - Freier Modus und die übrigen Tafelbilder: Reichsnamen, Abschnitte der Zeitleiste und Bedienung übersetzt; viele
   Ereignistexte, Orts- und Geographie-Einträge der übrigen Epochen fehlen noch (Werkzeug zeigt sie).
 
