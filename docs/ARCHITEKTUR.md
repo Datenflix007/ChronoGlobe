@@ -423,11 +423,13 @@ Die Lehrkraft lässt Gruppen wählen und verteilt Reiche an die Gruppen; der Glo
 | `student_beitreten(code, geheim, name)` | Gerät | anmelden (nur bei laufender Gruppenphase und offener Session, höchstens 100) |
 | `student_gruppe_waehlen(code, geheim, gruppe)` | Gerät | wählen oder wechseln; prüft Phase, Freigabe und Maximalgröße unter Zeilensperre |
 | `teacher_gruppen_setzen(code, token, patch)` | Lehrkraft | Gruppen, Pool, Phase, Verankerung, Wechselfreigabe |
-| `teacher_teilnehmer(code, token)` | Lehrkraft | Namen und Gruppen |
+| `teacher_teilnehmer(code, token)` | Lehrkraft | Namen (Chiffrat) und Gruppen |
 | `teacher_umsetzen(code, token, id, gruppe)` | Lehrkraft | eine Person umsetzen |
 | `teacher_zuweisen(code, token, zuweisung, bestaetigen)` | Lehrkraft | Entwurf speichern oder verbindlich machen |
 
 **Übertragung.** Aktionen der Lehrkraft senden das Ereignis `gruppen` (ohne Namen). Schreibzugriffe der Schülergeräte senden **nichts**: Eine Klasse, die gleichzeitig wählt, läge sonst weit über 100 Realtime-Nachrichten/s. Die Lehreransicht fragt `teacher_teilnehmer` alle 2–4 s ab, Schülergeräte `student_stand` alle 3–6 s.
+
+**Namen.** Ende-zu-Ende verschlüsselt. Beim ersten Start der Gruppenwahl erzeugt die Lehreransicht ein ECDH-Paar (P-256): Der öffentliche Schlüssel steht in `gruppen.schluessel`, der private nur im `localStorage` (`cg.schluessel.<code>`). Schülergeräte senden `e1.<Einmalschlüssel>.<iv>.<Chiffrat>` (ECDH, HKDF, AES-GCM, gebunden an den Code, auf 128 Byte aufgefüllt); `student_beitreten` nimmt nichts anderes an. Ohne privaten Schlüssel zeigt die Lehreransicht „Gerät n“. Nicht abgedeckt: ein aktiv manipulierter Server, der den öffentlichen Schlüssel oder die ausgelieferte App austauscht.
 
 **Zuweisung.** Gewürfelt wird in der Lehreransicht (`wuerfeln`, getestet in `tests/gruppen.test.js`), die Datenbank prüft und speichert. Das Karussell zeigt nur den bestätigten Stand. Das Präsentationsfenster bekommt ihn über seinen `BroadcastChannel` (Ereignis `gruppen`) und sieht nie Namen.
 

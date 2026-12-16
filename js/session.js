@@ -487,7 +487,7 @@
     r2.appendChild(bOffen);
     r2.appendChild(knopf('Session beenden', function () {
       if (!window.confirm('Session ' + SITZ.code + ' beenden? Sie wird sofort gelöscht; alle Geräte werden getrennt.')) return;
-      WEG.beenden(SITZ.code, SITZ.token).then(function () { S.vergessen(SITZ.code); location.href = 'index.html'; });
+      WEG.beenden(SITZ.code, SITZ.token).then(function () { S.vergessen(SITZ.code); if (window.CGGruppen) CGGruppen.schluesselVergessen(SITZ.code); location.href = 'index.html'; });
     }, 'warn'));
     sec.appendChild(r2);
     var gruppenOrt = el('div', 'cg-gr-menue'); gruppenOrt.id = 'cgGruppenOrt'; sec.appendChild(gruppenOrt);

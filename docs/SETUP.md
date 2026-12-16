@@ -120,6 +120,6 @@ anschließend beendeten Test-Session prüfen.
   - Zeitstempel.
 - Keine Konten, keine IP-Adressen in eigenen Tabellen.
 - Ohne Gruppenphase schreiben Schüler-Geräte nichts in die Datenbank. Die Anwesenheit ist eine leere Meldung; die Lehrkraft sieht nur die Zahl.
-- **Gruppenphase** (nur wenn die Lehrkraft sie startet): In `cg_teilnehmer` stehen je Gerät ein selbst eingegebener Vorname oder ein Kürzel, die gewählte Gruppe und der Hash eines zufälligen Geräteschlüssels. Lesbar sind die Namen nur mit dem Lehrer-Token; sie stehen nie in Realtime-Nachrichten und werden mit der Session gelöscht. Im Datenschutzhinweis der Schule erwähnen.
+- **Gruppenphase** (nur wenn die Lehrkraft sie startet): In `cg_teilnehmer` stehen je Gerät ein selbst eingegebener Vorname oder ein Kürzel, die gewählte Gruppe und der Hash eines zufälligen Geräteschlüssels. Die Namen sind Ende-zu-Ende verschlüsselt: In der Datenbank steht nur Chiffrat, der Schlüssel liegt im Browser, in dem die Lehrkraft die Gruppenwahl gestartet hat. Werden dort die Browserdaten gelöscht, sind die Namen nicht mehr lesbar. Sie stehen nie in Realtime-Nachrichten und werden mit der Session gelöscht (bei nie beendeten Sessions nur, wenn `sql/cron.sql` eingerichtet ist). Im Datenschutzhinweis der Schule erwähnen.
 - „Session beenden“ löscht sofort, sonst löscht die Bereinigung nach 30 Tagen.
 - Supabase verarbeitet technisch Verbindungsdaten. Die Region des Projekts (z. B. Frankfurt, `eu-central-1`) beim Anlegen wählen und im Datenschutzhinweis der Schule erwähnen.

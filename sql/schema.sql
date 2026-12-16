@@ -9,8 +9,9 @@
 --     Kanal 'cg:<kanal>'. Schüler-Geräte dürfen diesen Kanal nur LESEN (Richtlinie unten). Eine Senderichtlinie für
 --     Broadcast gibt es nicht: Weder Schüler noch der Browser der Lehrkraft können direkt in den Kanal schreiben.
 --   * Anwesenheit (Teilnehmerzahl): Clients dürfen eine leere Presence-Meldung senden, ohne Namen.
---   * Keine Konten. Namen gibt es nur in der Gruppenphase (Vorname oder Kürzel, Tabelle cg_teilnehmer): Sie sind nur mit
---     dem Lehrer-Token lesbar, stehen nie in einer Realtime-Nachricht und werden mit der Session gelöscht.
+--   * Keine Konten. Namen gibt es nur in der Gruppenphase (Vorname oder Kürzel, Tabelle cg_teilnehmer): Sie kommen
+--     Ende-zu-Ende verschlüsselt an (Schlüssel nur im Browser der Lehrkraft, js/gruppen.js), die Datenbank nimmt keinen
+--     Klartext an. Sie stehen nie in einer Realtime-Nachricht und werden mit der Session gelöscht.
 --   * Sessions werden beim Beenden sofort und sonst nach 30 Tagen gelöscht (sql/cron.sql).
 
 create extension if not exists pgcrypto with schema extensions;
@@ -50,11 +51,14 @@ create table if not exists public.cg_teilnehmer (
   id uuid primary key default extensions.gen_random_uuid(),
   session_id uuid not null references public.cg_sessions(id) on delete cascade,
   geheim_hash text not null,
-  name text not null check (char_length(name) between 1 and 30),
+  name text not null,   -- Chiffrat (e1.…); das Format prüft student_beitreten
   gruppe_id text,
   created_at timestamptz not null default now(),
   unique (session_id, geheim_hash)
 );
+-- Die erste Fassung erlaubte nur 30 Zeichen; ein Chiffrat ist länger
+alter table public.cg_teilnehmer drop constraint if exists cg_teilnehmer_name_check;
+alter table public.cg_teilnehmer add constraint cg_teilnehmer_name_check check (char_length(name) between 1 and 512);
 alter table public.cg_teilnehmer enable row level security;
 revoke all on public.cg_teilnehmer from anon, authenticated;
 
@@ -234,6 +238,7 @@ begin
   if jsonb_typeof(p->'gruppen') is distinct from 'array' or jsonb_array_length(p->'gruppen') > 40 then return false; end if;
   if jsonb_typeof(p->'pool') is distinct from 'array' or jsonb_array_length(p->'pool') > 60 then return false; end if;
   if jsonb_typeof(p->'zuweisung') is distinct from 'object' then return false; end if;
+  if p ? 'schluessel' and (jsonb_typeof(p->'schluessel') <> 'string' or (p->>'schluessel') !~ '^[A-Za-z0-9_-]{87}$') then return false; end if;
   if jsonb_typeof(p->'verankert') is distinct from 'boolean' or jsonb_typeof(p->'wechselFrei') is distinct from 'boolean' then return false; end if;
   for g in select value from jsonb_array_elements(p->'gruppen') loop
     if jsonb_typeof(g) <> 'object' or coalesce(g->>'id', '') !~ '^[a-z0-9]{1,16}$' or (g->>'id') = any(ids) then return false; end if;
@@ -284,19 +289,22 @@ end $$;
 
 create or replace function public.student_beitreten(p_code text, p_geheim text, p_name text)
 returns jsonb language plpgsql security definer set search_path = public, extensions as $$
-declare s public.cg_sessions; t public.cg_teilnehmer; n text;
+declare s public.cg_sessions; t public.cg_teilnehmer;
 begin
   if coalesce(p_geheim, '') !~ '^[0-9a-f]{32,64}$' then raise exception 'Ungültiger Geräteschlüssel'; end if;
-  n := btrim(regexp_replace(coalesce(p_name, ''), '[[:cntrl:]<>]', '', 'g'));
-  if char_length(n) not between 1 and 30 then raise exception 'Bitte einen Vornamen oder ein Kürzel eingeben (höchstens 30 Zeichen).'; end if;
   select * into s from public.cg_sessions where code = upper(btrim(p_code)) for update;
   if not found then raise exception 'Session nicht gefunden'; end if;
   select * into t from public.cg_teilnehmer where session_id = s.id and geheim_hash = public.cg_hash(p_geheim);
   if t.id is null then
     if not s.is_open then raise exception 'Die Session ist gesperrt.'; end if;
     if s.gruppen is null or s.gruppen->>'phase' = 'aus' then raise exception 'Gerade läuft keine Gruppenphase.'; end if;
+    -- Nur Chiffrat: Ein Klartextname (auch von einer älteren Fassung der App) wird nie gespeichert
+    if not s.gruppen ? 'schluessel'
+       or coalesce(p_name, '') !~ '^e1\.[A-Za-z0-9_-]{87}\.[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{192}$' then
+      raise exception 'Der Name kam nicht verschlüsselt an. Bitte die Seite neu laden.';
+    end if;
     if (select count(*) from public.cg_teilnehmer where session_id = s.id) >= 100 then raise exception 'Die Session ist voll.'; end if;
-    insert into public.cg_teilnehmer (session_id, geheim_hash, name) values (s.id, public.cg_hash(p_geheim), n) returning * into t;
+    insert into public.cg_teilnehmer (session_id, geheim_hash, name) values (s.id, public.cg_hash(p_geheim), p_name) returning * into t;
   end if;
   return public.cg_student_antwort(s, t);
 end $$;
@@ -332,7 +340,7 @@ begin
   s := public.cg_lehrer(p_code, p_token);
   select * into s from public.cg_sessions where id = s.id for update;
   if p_patch is null or jsonb_typeof(p_patch) <> 'object'
-     or exists (select 1 from jsonb_object_keys(p_patch) k where k not in ('phase', 'gruppen', 'pool', 'verankert', 'wechselFrei')) then
+     or exists (select 1 from jsonb_object_keys(p_patch) k where k not in ('phase', 'gruppen', 'pool', 'verankert', 'wechselFrei', 'schluessel')) then
     raise exception 'Ungültige Gruppeneinstellung';
   end if;
   alt := coalesce(s.gruppen, public.cg_gruppen_leer());

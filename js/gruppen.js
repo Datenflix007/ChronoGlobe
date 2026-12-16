@@ -78,6 +78,80 @@
     return g;
   }
 
+  /* ---------- Namen Ende-zu-Ende verschlüsseln ----------
+     Die Lehrkraft erzeugt je Session ein Schlüsselpaar (ECDH P-256). Öffentlich ist gruppen.schluessel, der private
+     Schlüssel bleibt im localStorage ihres Browsers. Ein Schülergerät verschlüsselt den Namen mit einem Einmalschlüssel
+     (ECDH → HKDF → AES-GCM, gebunden an den Session-Code), bevor er das Gerät verlässt. Format: e1.<Einmalschlüssel>.<iv>.<Chiffrat>.
+     Der Klartext wird auf 128 Byte aufgefüllt, damit die Länge nichts verrät. Es gibt keinen Rückfall auf Klartext. */
+  var K = (function () {
+    var KURVE = { name: 'ECDH', namedCurve: 'P-256' };
+    function sub() {
+      var s = global.crypto && global.crypto.subtle;
+      if (!s) throw new Error('Dieser Browser kann hier nicht verschlüsseln. Bitte die Seite über https öffnen.');
+      return s;
+    }
+    function zu64(a) { return btoa(String.fromCharCode.apply(null, new Uint8Array(a))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+    function von64(t) { return Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); }); }
+    function txt(t) { return new TextEncoder().encode(t); }
+    function aes(privat, oeffentlich, code) {
+      var s = sub();
+      return s.deriveBits({ name: 'ECDH', public: oeffentlich }, privat, 256).then(function (bits) {
+        return s.importKey('raw', bits, 'HKDF', false, ['deriveKey']);
+      }).then(function (k) {
+        return s.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(0), info: txt('chronoglobe-name-v1|' + code) }, k,
+          { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      });
+    }
+    function punkt(t) { return sub().importKey('raw', von64(t), KURVE, false, []); }
+    function ablage(code) { return 'cg.schluessel.' + code; }
+    function lesen(code) { try { return JSON.parse(global.localStorage.getItem(ablage(code))) || {}; } catch (e) { return {}; } }
+    return {
+      hat: function (code, pub) { return !!pub && !!lesen(code)[pub]; },
+      vergessen: function (code) { try { global.localStorage.removeItem(ablage(code)); } catch (e) {} },
+      // Neues Paar; der private Teil wird gespeichert, bevor der öffentliche herausgegeben wird
+      erzeugen: function (code) {
+        return new Promise(function (ok) { ok(sub().generateKey(KURVE, true, ['deriveBits'])); }).then(function (p) {
+          return Promise.all([sub().exportKey('raw', p.publicKey), sub().exportKey('jwk', p.privateKey)]);
+        }).then(function (x) {
+          var pub = zu64(x[0]), alle = lesen(code); alle[pub] = x[1];
+          try { global.localStorage.setItem(ablage(code), JSON.stringify(alle)); }
+          catch (e) { throw new Error('Dieser Browser kann den Schlüssel für die Namen nicht speichern (privates Fenster?).'); }
+          return pub;
+        });
+      },
+      verschluesseln: function (code, pub, name) {
+        return new Promise(function (ok) {
+          var b = txt(name);
+          if (!b.length || name.length > 30 || b.length > 128) throw new Error('Bitte einen Vornamen oder ein Kürzel eingeben (höchstens 30 Zeichen).');
+          var klar = new Uint8Array(128), iv = new Uint8Array(12); klar.set(b); global.crypto.getRandomValues(iv);
+          ok(Promise.all([sub().generateKey(KURVE, false, ['deriveBits']), punkt(pub)]).then(function (x) {
+            return Promise.all([sub().exportKey('raw', x[0].publicKey), aes(x[0].privateKey, x[1], code).then(function (k) {
+              return sub().encrypt({ name: 'AES-GCM', iv: iv }, k, klar);
+            })]);
+          }).then(function (y) { return 'e1.' + zu64(y[0]) + '.' + zu64(iv) + '.' + zu64(y[1]); }));
+        });
+      },
+      // null = auf diesem Gerät nicht lesbar. Namen aus der Zeit vor der Verschlüsselung kommen unverändert zurück.
+      entschluesseln: function (code, wert) {
+        if (String(wert).indexOf('e1.') !== 0 || String(wert).length < 100) return Promise.resolve(wert);
+        var t = String(wert).split('.'), alle = lesen(code);
+        return Object.keys(alle).reduce(function (kette, pub) {
+          return kette.then(function (klar) {
+            if (klar != null) return klar;
+            return Promise.all([sub().importKey('jwk', alle[pub], KURVE, false, ['deriveBits']), punkt(t[1])]).then(function (x) {
+              return aes(x[0], x[1], code);
+            }).then(function (k) {
+              return sub().decrypt({ name: 'AES-GCM', iv: von64(t[2]) }, k, von64(t[3]));
+            }).then(function (p) {
+              return new TextDecoder().decode(p).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 30) || null;
+            }, function () { return null; });
+          });
+        }, Promise.resolve(null));
+      }
+    };
+  })();
+  G.schluesselVergessen = K.vergessen;
+
   /* ---------- Testweg: dieselben RPCs über localStorage (?sync=lokal) ----------
      Jede:r Teilnehmer:in hat einen eigenen Schlüssel, damit sich Tabs nicht gegenseitig überschreiben. */
   function leer() { return { phase: 'aus', rev: 0, lauf: 0, gruppen: [], pool: [], zuweisung: {}, verankert: true, wechselFrei: false }; }
@@ -111,8 +185,8 @@
         if (!t) {
           if (s.is_open === false) throw new Error('Die Session ist gesperrt.');
           if (g.phase === 'aus') throw new Error('Gerade läuft keine Gruppenphase.');
-          var n = String(a.p_name || '').replace(/[\u0000-\u001f<>]/g, '').trim();
-          if (!n || n.length > 30) throw new Error('Bitte einen Vornamen oder ein Kürzel eingeben (höchstens 30 Zeichen).');
+          var n = String(a.p_name || '');
+          if (!g.schluessel || !/^e1\.[\w-]{87}\.[\w-]{16}\.[\w-]{192}$/.test(n)) throw new Error('Der Name kam nicht verschlüsselt an. Bitte die Seite neu laden.');
           t = { id: zufallHex(8), geheim: a.p_geheim, name: n, gruppe: null, t: Date.now() };
           LS.setItem(basis + '.tn.' + t.id, JSON.stringify(t));
         }
@@ -294,7 +368,7 @@
         f.addEventListener('submit', function (e) {
           e.preventDefault();
           if (!inp.value.trim() || laeuft) { inp.focus(); return; }
-          senden('student_beitreten', { p_name: inp.value.trim() });
+          anmelden(inp.value.trim());
         });
         box.appendChild(f);
         setTimeout(function () { inp.focus(); }, 0);
@@ -315,6 +389,15 @@
       }
       if (meldung) { var m = el('p', 'cg-gr-fehler', meldung); m.setAttribute('role', 'alert'); box.appendChild(m); }
       modal.appendChild(box);
+    }
+    function anmelden(name) {
+      laeuft = true; meldung = ''; zeichnen();
+      new Promise(function (ok) {
+        if (!g.schluessel) throw new Error('Die Gruppenarbeit ist noch nicht bereit. Sag bitte deiner Lehrkraft Bescheid.');
+        ok(K.verschluesseln(opt.code, g.schluessel, name));
+      }).then(function (geheimtext) {
+        senden('student_beitreten', { p_name: geheimtext });
+      }, function (e) { laeuft = false; meldung = fehlertext(e); zeichnen(); });
     }
     function senden(name, args) {
       laeuft = true; meldung = ''; zeichnen();
@@ -361,6 +444,7 @@
     css();
     var g = opt.start.gruppen || leer(), entwurf = opt.start.gruppen_entwurf || null, leute = [], verlauf = [], bekannt = null;
     var dash = null, geraete = 0, reiter = 'gruppen', tot = false, timer = null, kette = Promise.resolve();
+    var klarnamen = {}, unlesbar = 0;
     var API = { verankert: function () { return !tot && g.phase === 'zugewiesen' && g.verankert; }, rechteEntzogen: function () { if (!tot && g.wechselFrei) setzen({ wechselFrei: false }); } };
     var LS_VORLAGEN = 'chronoglobe.gruppenvorlagen';
     function rpc(name, args) { return opt.rpc(name, Object.assign({ p_code: opt.code, p_token: opt.token }, args || {})); }
@@ -403,7 +487,15 @@
     }
     function holen() {
       if (tot) return Promise.resolve();
-      return rpc('teacher_teilnehmer').then(function (l) {
+      return rpc('teacher_teilnehmer').then(function (roh) {
+        return Promise.all(roh.map(function (x) {
+          if (klarnamen[x.name] != null) return klarnamen[x.name];
+          return K.entschluesseln(opt.code, x.name).then(function (n) { if (n != null) klarnamen[x.name] = n; return n; });
+        })).then(function (namen) {
+          unlesbar = namen.filter(function (n) { return n == null; }).length;
+          return roh.map(function (x, i) { return { id: x.id, gruppe: x.gruppe, name: namen[i] == null ? 'Gerät ' + (i + 1) : namen[i] }; });
+        });
+      }).then(function (l) {
         var jetzt = {}; l.forEach(function (x) { jetzt[x.id] = x.gruppe; });
         if (bekannt) l.forEach(function (x) {
           if (x.id in bekannt && bekannt[x.id] === x.gruppe) return;
@@ -429,7 +521,18 @@
     function starten() {
       if (!g.gruppen.length) { reiter = 'gruppen'; oeffnen(); toast('Lege zuerst die Gruppen an.'); return; }
       if (g.phase === 'zugewiesen' && !global.confirm('Gruppenwahl neu öffnen? Die bisherige Zuweisung der Reiche wird aufgehoben. Die Gruppen bleiben besetzt.')) return;
-      reiter = 'wahl'; setzen({ phase: 'wahl' }); oeffnen();
+      reiter = 'wahl';
+      // Der öffentliche Schlüssel muss mit dem Öffnen der Wahl bei den Geräten sein
+      if (g.schluessel) setzen({ phase: 'wahl' }); else mitNeuemSchluessel({ phase: 'wahl' });
+      oeffnen();
+    }
+    function mitNeuemSchluessel(patch) {
+      return K.erzeugen(opt.code).then(function (pub) {
+        setzen(Object.assign({}, patch, { schluessel: pub }));
+        return kette.then(function () {
+          if (!tot && g.schluessel !== pub) opt.warnung('Die verschlüsselten Namen sind noch nicht verfügbar: Die Datenbank dieser Installation ist älter als die App. sql/schema.sql im SQL-Editor von Supabase erneut ausführen (Anleitung: docs/SETUP.md, Abschnitt 2).');
+        });
+      }, function (e) { toast(fehlertext(e)); });
     }
 
     /* Abschnitt im Lehrermenü */
@@ -655,6 +758,14 @@
       if (g.phase === 'geschlossen' || g.phase === 'zugewiesen') box.appendChild(schalter('Schüler:innen dürfen die Gruppe wechseln', g.wechselFrei, 'cg-gr-wechselfrei', function (v) { setzen({ wechselFrei: v }); }));
       var offen = leute.filter(function (x) { return !x.gruppe; }).length;
       box.appendChild(el('p', 'cg-gr-stand', (geraete === 1 ? '1 Gerät verbunden' : geraete + ' Geräte verbunden') + ' · ' + (leute.length === 1 ? '1 Person angemeldet' : leute.length + ' Personen angemeldet') + ' · ' + (offen ? offen + ' ohne Gruppe' : 'alle haben eine Gruppe')));
+      if (g.phase !== 'aus' && !K.hat(opt.code, g.schluessel)) {
+        var ks = el('div', 'cg-gr-warn cg-gr-ohneschluessel'); ks.setAttribute('role', 'alert');
+        ks.appendChild(el('p', null, g.schluessel
+          ? 'Die Namen sind Ende-zu-Ende verschlüsselt, und der Schlüssel liegt in dem Browser, in dem die Gruppenwahl gestartet wurde. Öffne die Session dort, um die Namen zu sehen. Mit einem neuen Schlüssel siehst du nur die Namen von Geräten, die sich danach anmelden.'
+          : 'Diese Gruppenphase hat noch keinen Schlüssel für die Namen. Solange kann sich niemand neu anmelden.'));
+        ks.appendChild(knopf('Neuen Schlüssel in diesem Browser erzeugen', 'cg-gr-neuerschluessel', function () { mitNeuemSchluessel({}); }));
+        box.appendChild(ks);
+      } else if (unlesbar) box.appendChild(el('p', 'cg-gr-hinweis', 'Namen, die mit einem anderen Schlüssel verschlüsselt wurden, erscheinen als „Gerät …“.'));
       var spalten = el('div', 'cg-gr-spalten');
       [{ id: null, name: 'Noch nicht gewählt' }].concat(g.gruppen).forEach(function (gr) {
         var s = el('div', 'cg-gr-spalte' + (gr.id ? '' : ' offen')); s.dataset.gruppe = gr.id || '';
