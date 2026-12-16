@@ -59,6 +59,9 @@ create table if not exists public.cg_teilnehmer (
 -- Die erste Fassung erlaubte nur 30 Zeichen; ein Chiffrat ist länger
 alter table public.cg_teilnehmer drop constraint if exists cg_teilnehmer_name_check;
 alter table public.cg_teilnehmer add constraint cg_teilnehmer_name_check check (char_length(name) between 1 and 512);
+-- Namen, die vor der Ende-zu-Ende-Verschlüsselung im Klartext gespeichert wurden, werden gelöscht (Datenschutz).
+-- Betroffene Geräte fragen in der nächsten Gruppenphase einfach neu nach dem Namen.
+delete from public.cg_teilnehmer where name !~ '^e1\.';
 alter table public.cg_teilnehmer enable row level security;
 revoke all on public.cg_teilnehmer from anon, authenticated;
 
@@ -140,6 +143,8 @@ returns jsonb language plpgsql security definer set search_path = public, extens
 declare s public.cg_sessions; tok text;
 begin
   if p_tafelbild_id is null or p_tafelbild_id !~ '^[a-z0-9][a-z0-9-]{0,59}$' then raise exception 'Ungültige Tafelbild-ID'; end if;
+  -- Löschfrist auch ohne Supabase Cron (sql/cron.sql): vergessene Sessions samt Namen verschwinden spätestens hier
+  delete from public.cg_sessions where created_at < now() - interval '30 days';
   tok := encode(extensions.gen_random_bytes(24), 'hex');
   insert into public.cg_sessions (code, tafelbild_id, lehrer_token_hash)
   values (public.cg_make_code(), p_tafelbild_id, public.cg_hash(tok))
@@ -349,6 +354,11 @@ begin
   if p_patch->>'phase' = 'zugewiesen' and alt->>'phase' <> 'zugewiesen' then raise exception 'Zuweisen geht nur über teacher_zuweisen'; end if;
   if p_patch->>'phase' in ('aus', 'wahl') then
     neu := jsonb_set(neu, '{zuweisung}', '{}'::jsonb);
+  end if;
+  -- Ende der Gruppenphase: Namen werden nicht mehr gebraucht. Die nächste Gruppenphase bekommt einen neuen Schlüssel.
+  if p_patch->>'phase' = 'aus' then
+    neu := neu - 'schluessel';
+    delete from public.cg_teilnehmer where session_id = s.id;
   end if;
   select coalesce(array_agg(value->>'id'), '{}') into ids from jsonb_array_elements(neu->'gruppen');
   select coalesce(array_agg(value->>'reich'), '{}') into reiche from jsonb_array_elements(neu->'pool');

@@ -2,10 +2,10 @@
    Inhalts-Hashes der per fetch geladenen Dateien: cgUrl(u) hängt ?v=<hash> an, damit nach einem Deploy
    keine veralteten Dateien aus dem Browser-Cache kommen. sw.js nutzt dieselbe Liste. */
 self.CG_VERSION = {
-  stand: "4c53931d98",
+  stand: "c2183e83e5",
   dateien: {
     "css/editor.css": "feb00bdf56",
-    "css/gruppen.css": "d37a0453d5",
+    "css/gruppen.css": "16f4593662",
     "css/landing.css": "17e27805f8",
     "css/quellen.css": "c09d90a377",
     "css/style.css": "800e60276d",
@@ -150,7 +150,7 @@ self.CG_VERSION = {
     "data/weltbilder/index.json": "0d98506165",
     "data/weltbilder/plinius.json": "007a101c16",
     "data/zhenghe.json": "d16102ad2a",
-    "docs/ARCHITEKTUR.md": "cdf4a0b52d",
+    "docs/ARCHITEKTUR.md": "22a3b68924",
     "docs/DATENQUELLEN.md": "ed686fb218",
     "docs/EDITOR.md": "8633f952bf",
     "docs/GRUNDREGELN.md": "15199b54bd",
@@ -158,7 +158,7 @@ self.CG_VERSION = {
     "docs/KABEL.md": "2acf642dfb",
     "docs/REGELN.md": "ace2d6c8cb",
     "docs/REICHSGRENZEN.md": "24c957e714",
-    "docs/SETUP.md": "4ddbc829d2",
+    "docs/SETUP.md": "bf4e3c98af",
     "docs/SPRACHEN.md": "8707160298",
     "docs/STRASSEN_ZEITMODELL.md": "22173f0995",
     "docs/TAFELBILD_ERSTELLEN.md": "637dc62a63",
@@ -182,7 +182,7 @@ self.CG_VERSION = {
     "js/config.js": "181d2e3b45",
     "js/csp.js": "ba8567e0f9",
     "js/editor.js": "f7b6044f33",
-    "js/gruppen.js": "871f11b950",
+    "js/gruppen.js": "450318d32a",
     "js/ki.js": "ffa9e0abb1",
     "js/landing-globus.js": "2856a2def0",
     "js/landing.js": "d78b978a5d",

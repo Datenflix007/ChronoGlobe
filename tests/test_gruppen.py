@@ -107,6 +107,7 @@ with sync_playwright() as p:
     T.click('[data-reiter="wahl"]'); T.click('.cg-gr-starten')
     check('„Gruppenwahl starten“: Pop-up bei Schüler 1 sofort', warte(S1, "!!document.querySelector('.cg-gr-modal input')", 5000))
     check('„Gruppenwahl starten“: Pop-up bei Schüler 2 sofort', warte(S2, "!!document.querySelector('.cg-gr-modal input')", 5000))
+    check('Nach dem Start: Laufzeitansicht statt Einrichtungs-Reitern', warte(T, "!!document.querySelector('.cg-gr-schritte') && !document.querySelector('.cg-gr-tabs') && document.querySelector('.cg-gr-schritte li.jetzt').textContent === 'Gruppenwahl'"))
     S1.bring_to_front(); S1.keyboard.press('Escape'); S1.mouse.click(20, 400); S1.wait_for_timeout(400)
     check('Pop-up lässt sich nicht wegklicken (Esc, Klick daneben)', S1.locator('.cg-gr-modal').count() == 1)
     S1.reload(); warte(S1, 'window.ChronoGlobe', 60000)
@@ -131,12 +132,13 @@ with sync_playwright() as p:
     check('Klartext wird abgelehnt', T.evaluate("CGGruppen.lokalRpc('student_beitreten', { p_code: 'GRTEST', p_geheim: 'x', p_name: 'Tom' }).then(() => 'angenommen', e => e.message)").startswith('Der Name kam nicht verschlüsselt'))
     schluessel = T.evaluate("localStorage.getItem('cg.schluessel.GRTEST')")
     T.evaluate("localStorage.removeItem('cg.schluessel.GRTEST')"); T.reload(); warte(T, 'window.ChronoGlobe', 60000)
-    T.click('.cg-gr-oeffnen'); T.click('[data-reiter="wahl"]')
+    T.click('.cg-gr-oeffnen')
+    check('Reload mitten in der Wahl: wieder die Laufzeitansicht', warte(T, "!!document.querySelector('.cg-gr-schritte')"))
     check('Ohne privaten Schlüssel: keine Namen, nur „Gerät 1, 2“', warte(T, spalten + " === '|Gerät 1|Gerät 2|'"), T.evaluate(spalten))
     check('Ohne privaten Schlüssel: Hinweis für die Lehrkraft', T.locator('.cg-gr-ohneschluessel').count() == 1)
     T.evaluate("k => localStorage.setItem('cg.schluessel.GRTEST', k)", schluessel); T.reload(); warte(T, 'window.ChronoGlobe', 60000)
     T.evaluate("ChronoGlobe.setState({ drehen: false })")
-    T.click('.cg-gr-oeffnen'); T.click('[data-reiter="wahl"]')
+    T.click('.cg-gr-oeffnen')
     check('Mit dem Schlüssel: Namen wieder lesbar, auch nach Reload', warte(T, spalten + " === '|Mia|Ben|'"), T.evaluate(spalten))
     check('Lehrkraft sieht verbundene Geräte neben den Anmeldungen', warte(T, "/2 Geräte verbunden · 2 Personen angemeldet/.test(document.querySelector('.cg-gr-stand').textContent)"))
 
@@ -146,6 +148,9 @@ with sync_playwright() as p:
     warte(S3, "document.querySelectorAll('.cg-gr-wahl button').length === 3")
     T.bring_to_front()
     check('Lehrkraft sieht, wer noch nicht gewählt hat', warte(T, spalten + " === 'Lea|Mia|Ben|'"), T.evaluate(spalten))
+    balken = "(() => { const f = document.querySelector('%s .cg-gr-fortschritt'); return f ? f.querySelector('.cg-gr-ftext').textContent + ' / ' + f.querySelector('.cg-gr-balken i').style.width : ''; })()"
+    check('Fortschritt: 2 von 3', warte(T, balken % '.cg-gr-dash' + " === '2 von 3 haben eine Gruppe / 67%'"), T.evaluate(balken % '.cg-gr-dash'))
+    check('Fortschritt auch im Lehrermenü', warte(T, balken % '.cg-gr-menue' + " === '2 von 3 haben eine Gruppe / 67%'"), T.evaluate(balken % '.cg-gr-menue'))
     T.select_option('.cg-gr-spalte.offen .cg-gr-person select', label='Gruppe 3')
     check('Umsetzen per Auswahl', warte(T, spalten + " === '|Mia|Ben|Lea'"), T.evaluate(spalten))
     check('Umgesetzte Schülerin: Pop-up zu, Kopfzeile Gruppe 3', warte(S3, "!document.querySelector('.cg-gr-modal') && " + kopf('Gruppe 3')))
@@ -157,7 +162,8 @@ with sync_playwright() as p:
     # --- 3. Zuweisung ---
     T.click('.cg-gr-beenden')
     check('Wahl beendet: kein Wechselknopf bei Schüler:innen', warte(S1, kopf('Gleich bekommt ihr euer Reich') + " && !document.querySelector('.cg-gr-wechsel')"))
-    T.click('[data-reiter="zuweisung"]'); T.click('.cg-gr-wuerfeln')
+    check('Nach der Wahl: Schritt „Reiche zuweisen“', warte(T, "document.querySelector('.cg-gr-schritte li.jetzt').textContent === 'Reiche zuweisen'"))
+    T.click('.cg-gr-wuerfeln')
     check('Würfeln: Entwurf mit drei verschiedenen Reichen', warte(T, "(() => { const e = JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')).entwurf; return e && new Set(Object.values(e)).size === 3; })()"))
     T.wait_for_timeout(1500)
     check('Entwurf erreicht die Schüler:innen nicht', not S1.locator('.cg-gr-karussell').count() and S1.evaluate("JSON.stringify(JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')).gruppen.zuweisung)") == '{}')
@@ -170,7 +176,7 @@ with sync_playwright() as p:
     with ctx.expect_page() as info: T.click('.cg-gr-zu'); T.click('#btnPraes')
     P = info.value; P.on('pageerror', lambda e: errs.append(str(e)))
     warte(P, 'window.ChronoGlobe', 60000); P.wait_for_timeout(2500)
-    T.bring_to_front(); T.click('.cg-gr-oeffnen'); T.click('[data-reiter="zuweisung"]')
+    T.bring_to_front(); T.click('.cg-gr-oeffnen')
     # Das Karussell schließt sich von selbst: in jedem Fenster mitschreiben, statt auf den richtigen Moment zu warten
     for pg in (T, P, S1, S2):
         pg.evaluate("""() => { window.__kar = null; new MutationObserver(() => {
@@ -238,7 +244,9 @@ with sync_playwright() as p:
     check('Wieder verankert: zurück bei Han', warte(S1, nahe(98) + ' && ' + ST + '.jahr === 100'), S1.evaluate(ST + '.kamera'))
 
     # --- 5. Gruppenwechsel ---
-    T.bring_to_front(); T.click('.cg-gr-oeffnen'); T.click('[data-reiter="wahl"]')
+    T.bring_to_front(); T.click('.cg-gr-oeffnen')
+    check('Arbeitsphase: letzter Schritt, Reich steht bei jeder Gruppe', warte(T, "document.querySelector('.cg-gr-schritte li.jetzt').textContent === 'Arbeitsphase' && document.querySelectorAll('.cg-gr-sreich').length === 3"))
+    bild(T, '08-laufzeit')
     T.click('.cg-gr-wechselfrei')
     S2.bring_to_front()
     check('Wechsel freigegeben: Knopf „Gruppe wechseln“', warte(S2, "!!document.querySelector('.cg-gr-wechsel')"))
@@ -257,7 +265,8 @@ with sync_playwright() as p:
     check('Lehrkraft setzt direkt um: Globus springt zu den Parthern', warte(S1, nahe(53) + ' && ' + kopf('Gruppe 2')), S1.evaluate(ST + '.kamera'))
 
     # --- 6. Differenzierung ---
-    T.bring_to_front(); T.click('[data-reiter="gruppen"]')
+    T.bring_to_front(); T.click('.cg-gr-einstellungen')
+    check('Einstellungen bleiben während der Gruppenphase erreichbar', warte(T, "!!document.querySelector('.cg-gr-name') && !!document.querySelector('[data-reiter=\"lauf\"]')"))
     T.select_option('.cg-gr-liste .cg-gr-eintrag >> nth=1 >> select', 'C')
     S1.bring_to_front()
     check('Niveau „Experte“ der Gruppe stellt die Schülertexte auf C', warte(S1, ST + ".niveau === 'C'"))
@@ -271,7 +280,9 @@ with sync_playwright() as p:
     S3.set_viewport_size({'width': 1024, 'height': 768})
 
     # --- Ende und Vorlage ---
-    T.bring_to_front(); T.click('.cg-gr-oeffnen'); T.click('[data-reiter="zuweisung"]'); T.click('.cg-gr-aus')
+    T.bring_to_front(); T.click('.cg-gr-oeffnen'); T.click('.cg-gr-aus')
+    check('Gruppenphase beendet: Namen gelöscht', warte(T, "!Object.keys(localStorage).some(k => k.startsWith('cg.lokal.GRTEST.tn.'))"))
+    check('Gruppenphase beendet: öffentlicher und privater Schlüssel weg', warte(T, "!localStorage.getItem('cg.schluessel.GRTEST') && !('schluessel' in JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')).gruppen)"))
     S1.bring_to_front()
     check('Gruppenphase beendet: Kopfzeile weg, Schüler folgen wieder', warte(S1, "!document.querySelector('.cg-gr-kopf') && " + nahe(-60) + ' && ' + ST + '.jahr === 250'), S1.evaluate(ST + '.kamera'))
     check('Gruppenphase beendet: keine Hervorhebung mehr', warte(S1, "!ChronoGlobe.globe.pathsData().some(d => d.gf)"))

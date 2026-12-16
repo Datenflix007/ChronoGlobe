@@ -42,7 +42,7 @@
 .cg-schueler.cg-verankert #suche{display:none!important}
 
 /* Dashboard der Lehrkraft */
-.cg-gr-dash{position:fixed;inset:0;z-index:75;display:grid;place-items:center;background:rgba(6,11,18,.7);padding:12px}
+.cg-gr-dash{position:fixed;inset:0;z-index:75;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;background:rgba(6,11,18,.7);padding:12px}
 .cg-gr-dbox{width:min(1180px,100%);height:min(860px,100%);display:flex;flex-direction:column;background:#162233;border:1px solid var(--line);border-radius:18px;color:var(--txt);font:500 16px var(--ui)}
 .cg-gr-dkopf{display:flex;align-items:center;gap:12px;padding:14px 18px 8px}
 .cg-gr-dkopf h2{margin:0;font-size:22px}
@@ -77,6 +77,28 @@
 .cg-gr-person span{flex:1;min-width:0;overflow-wrap:anywhere}
 .cg-gr-person .cg-gr-feld{width:118px;font-size:14px}
 .cg-gr-verlauf{margin:0;padding-left:20px;line-height:1.7;color:#dbe5ef}
+
+/* Laufende Gruppenphase: Schritte und Fortschritt */
+.cg-gr-schritte{list-style:none;margin:0 0 18px;padding:0;display:flex;gap:6px;flex-wrap:wrap;counter-reset:cg-gr-schritt}
+.cg-gr-schritte li{flex:1 1 150px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);color:#9fb0c2;font-weight:600;counter-increment:cg-gr-schritt}
+.cg-gr-schritte li::before{content:counter(cg-gr-schritt);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.cg-gr-schritte li.fertig{color:#dbe5ef}
+.cg-gr-schritte li.fertig::before{content:"✓";background:#2f9e68;color:#fff}
+.cg-gr-schritte li.jetzt{color:var(--txt);border-color:var(--acc);background:rgba(92,194,255,.16)}
+.cg-gr-schritte li.jetzt::before{background:var(--acc);color:#05213a}
+.cg-gr-fortschritt{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.cg-gr-ftext{font-size:20px;font-weight:600}
+.cg-gr-balken{height:16px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.cg-gr-balken i{display:block;height:100%;border-radius:999px;background:var(--acc);transition:width .4s}
+.cg-gr-fortschritt.klein{gap:5px;margin:0 0 8px}
+.cg-gr-fortschritt.klein .cg-gr-ftext{font-size:13px;font-weight:500;color:#dbe5ef}
+.cg-gr-fortschritt.klein .cg-gr-balken{height:8px}
+.cg-gr-sreich{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.cg-gr-sreich::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--reich);border:2px solid #fff}
+.cg-gr-neuzuweisen{margin-top:18px}
+.cg-gr-neuzuweisen summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.cg-gr-fuss{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.cg-gr-balken i{transition:none}}
 
 /* Karussell (Lehrkraft, Schüler:innen, Präsentationsfenster am Beamer) */
 .cg-gr-karussell{position:fixed;inset:0;z-index:85;display:grid;place-items:center;background:rgba(6,11,18,.9);padding:16px;overflow:auto}

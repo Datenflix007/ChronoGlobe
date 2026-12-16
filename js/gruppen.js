@@ -213,6 +213,7 @@
         var ids = neu.gruppen.map(function (x) { return x.id; }), reiche = neu.pool.map(function (x) { return x.reich; }), z = {};
         if (p.phase !== 'aus' && p.phase !== 'wahl') Object.keys(neu.zuweisung).forEach(function (k) { if (ids.indexOf(k) >= 0 && reiche.indexOf(neu.zuweisung[k]) >= 0) z[k] = neu.zuweisung[k]; });
         neu.zuweisung = z; neu.rev = (g.rev || 0) + 1;
+        if (p.phase === 'aus') { delete neu.schluessel; alle().forEach(function (x) { LS.removeItem(basis + '.tn.' + x.id); }); }
         alle().forEach(function (x) { if (x.gruppe && ids.indexOf(x.gruppe) < 0) { x.gruppe = null; LS.setItem(basis + '.tn.' + x.id, JSON.stringify(x)); } });
         d.gruppen = neu; if (p.gruppen || p.pool || p.phase === 'aus' || p.phase === 'wahl') d.entwurf = null;
         speichern(); senden({ gruppen: neu }); return ok(neu);
@@ -307,7 +308,7 @@
       if (neu === undefined) return;
       if (g && neu && (neu.rev || 0) < (g.rev || 0)) return;   // verspätete Antwort
       g = neu;
-      if (!aktiv()) wechselOffen = false;
+      if (!aktiv()) { wechselOffen = false; ich = null; }
       if (g && g.lauf > gezeigterLauf && g.phase === 'zugewiesen') {
         gezeigterLauf = g.lauf; imKarussell = true; wechselOffen = false;
         G.karussell(g, ich && ich.gruppe, function () { imKarussell = false; zeichnen(); melden(); });
@@ -444,7 +445,7 @@
     css();
     var g = opt.start.gruppen || leer(), entwurf = opt.start.gruppen_entwurf || null, leute = [], verlauf = [], bekannt = null;
     var dash = null, geraete = 0, reiter = 'gruppen', tot = false, timer = null, kette = Promise.resolve();
-    var klarnamen = {}, unlesbar = 0;
+    var klarnamen = {}, unlesbar = 0, zuweisungOffen = false;
     var API = { verankert: function () { return !tot && g.phase === 'zugewiesen' && g.verankert; }, rechteEntzogen: function () { if (!tot && g.wechselFrei) setzen({ wechselFrei: false }); } };
     var LS_VORLAGEN = 'chronoglobe.gruppenvorlagen';
     function rpc(name, args) { return opt.rpc(name, Object.assign({ p_code: opt.code, p_token: opt.token }, args || {})); }
@@ -459,7 +460,9 @@
       g = Object.assign({}, g, patch);   // sofort anzeigen; die Antwort der Datenbank ersetzt den Stand
       if (patch.gruppen || patch.pool || patch.phase === 'aus' || patch.phase === 'wahl') entwurf = null;
       kette = kette.then(function () { return rpc('teacher_gruppen_setzen', { p_patch: patch }); }).then(function (r) {
-        g = r; zeigen(); holen();
+        g = r;
+        if (patch.phase === 'aus') { K.vergessen(opt.code); klarnamen = {}; leute = []; verlauf = []; bekannt = null; unlesbar = 0; }
+        zeigen(); holen();
       }, function (e) { fehler(e); return neuLaden(); });
       zeigen();
       return kette;
@@ -545,12 +548,25 @@
       else if (g.phase !== 'zugewiesen') s.appendChild(knopf('Gruppenwahl starten', 'prim voll', starten));
       if (g.phase === 'geschlossen') s.appendChild(knopf('Reiche zuweisen', 'prim voll', function () { reiter = 'zuweisung'; oeffnen(); }));
       if (g.phase === 'zugewiesen') s.appendChild(knopf(g.verankert ? 'Verankerung aufheben' : 'Globus wieder verankern', 'voll', function () { setzen({ verankert: !g.verankert }); }));
-      s.appendChild(knopf('Gruppen-Dashboard', 'voll cg-gr-oeffnen', oeffnen));
+      if (g.phase !== 'aus') s.appendChild(fortschritt(true));
+      s.appendChild(knopf(g.phase === 'aus' ? 'Gruppen-Dashboard' : 'Laufende Gruppenphase', 'voll cg-gr-oeffnen', oeffnen));
+    }
+    function fortschritt(klein) {
+      var alle = Math.max(leute.length, geraete), fertig = leute.filter(function (x) { return x.gruppe; }).length;
+      var f = el('div', 'cg-gr-fortschritt' + (klein ? ' klein' : ''));
+      f.appendChild(el('span', 'cg-gr-ftext', alle ? fertig + ' von ' + alle + ' haben eine Gruppe' : 'Noch ist niemand da'));
+      var b = el('div', 'cg-gr-balken'), i = el('i');
+      b.setAttribute('role', 'progressbar'); b.setAttribute('aria-label', 'Schüler:innen mit Gruppe');
+      b.setAttribute('aria-valuemin', 0); b.setAttribute('aria-valuemax', alle); b.setAttribute('aria-valuenow', fertig);
+      i.style.width = (alle ? Math.round(100 * fertig / alle) : 0) + '%';
+      b.appendChild(i); f.appendChild(b);
+      return f;
     }
 
     /* Dashboard */
     function oeffnen() {
       if (!dash) {
+        if (g.phase !== 'aus') { reiter = 'lauf'; zuweisungOffen = false; }
         dash = el('div', 'cg-gr-dash'); dash.setAttribute('role', 'dialog'); dash.setAttribute('aria-modal', 'true'); dash.setAttribute('aria-label', 'Gruppen-Dashboard');
         ['keydown', 'keyup'].forEach(function (ev) { dash.addEventListener(ev, function (e) { e.stopPropagation(); if (ev === 'keydown' && e.key === 'Escape') schliessen(); }); });
         document.body.appendChild(dash);
@@ -570,17 +586,22 @@
       var alt = dash.querySelector('.cg-gr-inhalt'), oben = alt ? alt.scrollTop : 0;
       dash.textContent = '';
       var box = el('div', 'cg-gr-dbox'), kopf = el('div', 'cg-gr-dkopf');
-      kopf.appendChild(el('h2', null, 'Gruppen-Dashboard'));
+      var imGang = g.phase !== 'aus';
+      if (imGang && (reiter === 'wahl' || reiter === 'zuweisung')) reiter = 'lauf';
+      if (!imGang && reiter === 'lauf') reiter = 'wahl';
+      kopf.appendChild(el('h2', null, imGang && reiter === 'lauf' ? 'Gruppenphase läuft' : 'Gruppen-Dashboard'));
       kopf.appendChild(el('span', 'cg-gr-phase', PHASE_TXT[g.phase]));
       kopf.appendChild(knopf('Schließen', 'cg-gr-zu', schliessen));
       box.appendChild(kopf);
       var tabs = el('div', 'cg-gr-tabs');
-      [['gruppen', '1 · Gruppen'], ['reiche', '2 · Reiche'], ['wahl', '3 · Wahl'], ['zuweisung', '4 · Zuweisung']].forEach(function (t) {
+      var eintraege = !imGang ? [['gruppen', '1 · Gruppen'], ['reiche', '2 · Reiche'], ['wahl', '3 · Wahl'], ['zuweisung', '4 · Zuweisung']]
+        : reiter === 'lauf' ? [] : [['lauf', '← Zurück zur Gruppenphase'], ['gruppen', 'Gruppen bearbeiten'], ['reiche', 'Reiche bearbeiten']];
+      eintraege.forEach(function (t) {
         var b = knopf(t[1], reiter === t[0] ? 'aktiv' : '', function () { reiter = t[0]; zeigen(); }); b.dataset.reiter = t[0]; tabs.appendChild(b);
       });
-      box.appendChild(tabs);
+      if (eintraege.length) box.appendChild(tabs);
       var inhalt = el('div', 'cg-gr-inhalt');
-      ({ gruppen: tabGruppen, reiche: tabReiche, wahl: tabWahl, zuweisung: tabZuweisung })[reiter](inhalt);
+      ({ gruppen: tabGruppen, reiche: tabReiche, wahl: tabWahl, zuweisung: tabZuweisung, lauf: tabLauf })[reiter](inhalt);
       box.appendChild(inhalt); dash.appendChild(box); inhalt.scrollTop = oben;
     }
     function niveauWahl(wert, fn) {
@@ -750,12 +771,50 @@
       l.appendChild(c); l.appendChild(el('span', null, text)); return l;
     }
     function tabWahl(box) {
+      box.appendChild(el('p', 'cg-gr-hinweis', 'Sobald du startest, werden deine Schüler:innen nach Namen und Gruppe gefragt. Das Dashboard wechselt dann in die Ansicht für die laufende Gruppenphase.'));
       var r = el('div', 'cg-gr-zeile');
-      if (g.phase === 'wahl') r.appendChild(knopf('Wahl beenden', 'prim cg-gr-beenden', function () { setzen({ phase: 'geschlossen' }); }));
-      else r.appendChild(knopf(g.phase === 'aus' ? 'Gruppenwahl starten' : 'Gruppenwahl erneut öffnen', 'prim cg-gr-starten', starten));
-      if (g.phase === 'geschlossen') r.appendChild(knopf('Weiter: Reiche zuweisen', 'prim', function () { reiter = 'zuweisung'; zeigen(); }));
+      r.appendChild(knopf('Gruppenwahl starten', 'prim cg-gr-starten', starten));
       box.appendChild(r);
-      if (g.phase === 'geschlossen' || g.phase === 'zugewiesen') box.appendChild(schalter('Schüler:innen dürfen die Gruppe wechseln', g.wechselFrei, 'cg-gr-wechselfrei', function (v) { setzen({ wechselFrei: v }); }));
+    }
+    function tabLauf(box) {
+      var jetzt = { wahl: 1, geschlossen: 2, zugewiesen: 3 }[g.phase];
+      var weg = el('ol', 'cg-gr-schritte');
+      ['Eingerichtet', 'Gruppenwahl', 'Reiche zuweisen', 'Arbeitsphase'].forEach(function (t, i) {
+        var li = el('li', i < jetzt ? 'fertig' : i === jetzt ? 'jetzt' : '', t);
+        if (i === jetzt) li.setAttribute('aria-current', 'step');
+        weg.appendChild(li);
+      });
+      box.appendChild(weg);
+      box.appendChild(fortschritt(false));
+      if (g.phase === 'wahl') {
+        box.appendChild(el('p', 'cg-gr-hinweis', 'Deine Schüler:innen wählen gerade. Wenn alle da sind, beende die Wahl.'));
+        var r = el('div', 'cg-gr-zeile');
+        r.appendChild(knopf('Wahl beenden', 'prim cg-gr-beenden', function () { setzen({ phase: 'geschlossen' }); }));
+        box.appendChild(r);
+      } else if (g.phase === 'geschlossen') {
+        tabZuweisung(box);
+      } else {
+        box.appendChild(el('p', 'cg-gr-hinweis', 'Alle Gruppen haben ihr Reich und arbeiten.'));
+        box.appendChild(schalter('Globus der Schüler:innen ist verankert', g.verankert, 'cg-gr-verankert', function (v) { setzen({ verankert: v }); }));
+      }
+      if (g.phase !== 'wahl') box.appendChild(schalter('Schüler:innen dürfen die Gruppe wechseln', g.wechselFrei, 'cg-gr-wechselfrei', function (v) { setzen({ wechselFrei: v }); }));
+      box.appendChild(el('h3', null, 'Gruppen'));
+      personen(box);
+      if (g.phase === 'zugewiesen') {
+        var d = el('details', 'cg-gr-neuzuweisen'); d.open = zuweisungOffen || !!entwurf;
+        d.appendChild(el('summary', null, 'Reiche ändern oder neu würfeln'));
+        d.addEventListener('toggle', function () { zuweisungOffen = d.open; });
+        tabZuweisung(d); box.appendChild(d);
+      }
+      var u = el('div', 'cg-gr-zeile cg-gr-fuss');
+      if (g.phase !== 'wahl') u.appendChild(knopf('Gruppenwahl erneut öffnen', 'leise cg-gr-starten', starten));
+      u.appendChild(knopf('Einstellungen', 'leise cg-gr-einstellungen', function () { reiter = 'gruppen'; zeigen(); }));
+      u.appendChild(knopf('Gruppenphase beenden', 'leise cg-gr-aus', function () {
+        if (global.confirm('Gruppenphase beenden? Die Zuweisung wird aufgehoben, die Namen der Schüler:innen werden gelöscht und alle sehen wieder deine Ansicht.')) { schliessen(); setzen({ phase: 'aus' }); }
+      }));
+      box.appendChild(u);
+    }
+    function personen(box) {
       var offen = leute.filter(function (x) { return !x.gruppe; }).length;
       box.appendChild(el('p', 'cg-gr-stand', (geraete === 1 ? '1 Gerät verbunden' : geraete + ' Geräte verbunden') + ' · ' + (leute.length === 1 ? '1 Person angemeldet' : leute.length + ' Personen angemeldet') + ' · ' + (offen ? offen + ' ohne Gruppe' : 'alle haben eine Gruppe')));
       if (g.phase !== 'aus' && !K.hat(opt.code, g.schluessel)) {
@@ -771,6 +830,8 @@
         var s = el('div', 'cg-gr-spalte' + (gr.id ? '' : ' offen')); s.dataset.gruppe = gr.id || '';
         var drin = leute.filter(function (x) { return (x.gruppe || null) === gr.id; });
         s.appendChild(el('h4', null, gr.name + ' (' + drin.length + (gr.max ? ' von ' + gr.max : '') + ')'));
+        var e = gr.id && eintragVon(g, gr.id);
+        if (e) { var info = reichInfo(e.reich), rz = el('div', 'cg-gr-sreich', info.name); rz.style.setProperty('--reich', info.farbe); s.appendChild(rz); }
         drin.forEach(function (p) {
           var c = el('div', 'cg-gr-person'); c.draggable = true; c.dataset.id = p.id;
           c.appendChild(el('span', null, p.name));
@@ -803,10 +864,6 @@
       }
       if (g.phase === 'aus') { box.appendChild(el('p', 'cg-gr-hinweis', 'Starte zuerst unter „3 · Wahl“ die Gruppenwahl.')); return; }
       var fest = g.phase === 'zugewiesen', z = entwurf || (fest ? g.zuweisung : null);
-      if (fest) {
-        box.appendChild(schalter('Globus der Schüler:innen ist verankert', g.verankert, 'cg-gr-verankert', function (v) { setzen({ verankert: v }); }));
-        box.appendChild(schalter('Schüler:innen dürfen die Gruppe wechseln', g.wechselFrei, 'cg-gr-wechselfrei', function (v) { setzen({ wechselFrei: v }); }));
-      }
       if (!z) {
         box.appendChild(el('p', 'cg-gr-hinweis', 'Du siehst das Ergebnis zuerst allein und kannst neu würfeln oder ändern. Erst beim Bestätigen läuft das Karussell bei allen.'));
         box.appendChild(knopf('Reiche zuweisen', 'prim cg-gr-wuerfeln', function () { zuweisen(wuerfeln(g.gruppen, g.pool), false); }));
@@ -840,9 +897,6 @@
         if (fest) r.appendChild(knopf('Entwurf verwerfen', 'leise', function () { zuweisen(null, false); }));
       }
       box.appendChild(r);
-      if (fest) box.appendChild(knopf('Gruppenphase beenden', 'leise cg-gr-aus', function () {
-        if (global.confirm('Gruppenphase beenden? Die Zuweisung wird aufgehoben und alle sehen wieder deine Ansicht.')) { schliessen(); setzen({ phase: 'aus' }); }
-      }));
     }
 
     menue(); takt();
