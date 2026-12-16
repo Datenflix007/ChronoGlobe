@@ -322,6 +322,7 @@
     var c = regionColor(f, state.year), a = p.art === 'einfluss' ? 0.3 : M(p.reich).haupt ? 0.62 : M(p.reich).kontext ? 0.4 : 0.55;
     if (p.glied) c = mischHex(c, p.nr % 2 ? '#ffffff' : '#000000', [0.06, 0.22, 0.14][p.nr % 3]);   // Glieder: Töne der Bundesfarbe
     if (p.ton != null) c = mischHex(c, p.ton % 2 ? '#ffffff' : '#000000', [0.02, 0.14, 0.26, 0.2, 0.1, 0.32][p.ton % 6]);   // weitere Reiche: Töne je Gebilde
+    if (GF) a = p.reich === GF.reich ? 0.82 : a * 0.55;   // Gruppenphase: eigenes Reich kräftig, die anderen zurückgenommen
     if (f.__flash && Date.now() - f.__flash < 1300) return rgba(c, Math.min(0.9, a + 0.25));
     return rgba(c, a);
   }
@@ -3190,7 +3191,25 @@
     });
   }
   /* alle Pfade bzw. Punkte des antiken Abschnitts (eine Stelle für refreshGlobe, Straßen-Feder und Kolonisation) */
-  function antikePfade(tv) { return geoPaths().concat(ehemaligePaths(tv), limesPaths(), tradeGlobePaths(tv), vwPaths(), netzePaths(), themenPaths(), kolPaths()); }
+  function antikePfade(tv) { return geoPaths().concat(ehemaligePaths(tv), limesPaths(), tradeGlobePaths(tv), vwPaths(), netzePaths(), themenPaths(), kolPaths(), gruppenPfade()); }
+  /* ---------- Gruppenphase (js/gruppen.js): eigenes Reich und seine Handelsrouten hervorheben ----------
+     Gehört zum Gerät (die Gruppe), deshalb nicht in getState. Die Abschnitte sind Punktbereiche der Verbindungen aus
+     data/handel.json und unabhängig davon sichtbar, ob die Handelsebene eingeschaltet ist. */
+  var GF = null;
+  function gruppenFokus(f) {
+    GF = null;
+    if (f) {
+      var pfade = [];
+      (f.routen || []).forEach(function (a, i) {
+        var v = HANDEL && routeById(a.id); if (!v) return;
+        var pts = v.pfad.slice(a.von, a.bis + 1); if (pts.length < 2) return;
+        ['band', 'kern'].forEach(function (t) { pfade.push({ id: 'gf' + i + t, gf: t, name: v.name, pts: pts }); });
+      });
+      GF = { reich: f.reich, pfade: pfade };
+    }
+    if (DATA && globe && state.epoche !== 'ming') { refreshGlobe(); globe.polygonCapColor(capColor); }
+  }
+  function gruppenPfade() { return GF ? GF.pfade : []; }
   function antikePunkte() { return hanStationen(state.year).concat(netzeOrte(), themenOrte(), kolOrte()); }
 
   /* ---------- Themenebenen (data/ebenen/, js/themen.js; Format und Editor: docs/EDITOR.md) ----------
@@ -3566,6 +3585,7 @@
     x.addEventListener('click', function () { openText(id); }); b.appendChild(x);
   }
   function pathColor(d) {
+    if (d.gf) return d.gf === 'band' ? 'rgba(255,214,90,0.32)' : (state.mode === 'schem' ? '#a35b00' : '#ffd65a');
     if (d.wbLinie) return 'rgba(255,226,160,0.9)';
     if (d.wbRoute) return 'rgba(255,196,92,0.95)';
     if (d.geo) return d.geoArt === 'fluss' ? (state.mode === 'schem' ? 'rgba(46,110,170,0.85)' : 'rgba(150,210,255,0.85)')
@@ -3601,6 +3621,7 @@
     return tradeCol(d.route.art);
   }
   function pathDash(d, i) {
+    if (d.gf) return [1, 0][i];
     if (d.__pen != null) return [d.__pen, 3][i];
     if (d.wbLinie || d.wbRoute) return d.__dash[i];
     if (d.geo) return d.geoTeil === 'kamm' ? d.__dash[i] : [1, 0][i];
@@ -3625,6 +3646,7 @@
     return DASH_GLOBE[d.belegt][i];
   }
   function pathStroke(d) {
+    if (d.gf) return d.gf === 'band' ? 13 : 4.5;
     if (d.wbLinie) return 1.6;
     if (d.wbRoute) return 2.6;
     if (d.geo) return d.geoArt === 'fluss' ? (GEO_HAUPTFLUSS[d.geo.id] ? 2.2 : 1.6) : d.geoTeil === 'band' ? 10 : 1.8;
@@ -3659,6 +3681,7 @@
       .pathTransitionDuration(0)   // keine Übergänge: neue Linien würden sonst aus ihrem ersten Punkt heraus „fliegen“; gezeichnet wird mit der Feder
       .pathLabel(function (d) {
         var t = el('div', 'gtip');
+        if (d.gf) { t.appendChild(el('b', null, d.name)); t.appendChild(el('br')); t.appendChild(document.createTextNode('Handelsroute zu deinem Reich · Weg schematisch')); return t.outerHTML; }
         if (d.kol) {
           t.appendChild(el('b', null, d.kol.mutter + ' → ' + d.kol.kolonie)); t.appendChild(el('br'));
           t.appendChild(document.createTextNode('Griechische Kolonisation · gegründet ' + kolJahrText(d.kol) + ' · Weg schematisch · Klick für Infos'));
@@ -3719,6 +3742,7 @@
         return t.outerHTML;
       })
       .onPathClick(function (d) {
+        if (d.gf) return;
         if (d.wbRoute) { openWbRoute(wbAktuell()); return; }
         if (d.wbLinie) { openWbEintrag(d.wbLinie.wb, d.wbLinie); return; }
         if (d.geo) { toast(geoText(d)); return; }
@@ -5575,7 +5599,13 @@
       getState: getState, applyState: applyState, setState: setState, geraet: GERAET, ebeneLaden: ebeneLaden, netze: NETZE, themen: THEMEN, netzePaths: netzePaths, netzeOrte: netzeOrte, segs: SEGS };
     window.ChronoGlobe = { getState: getState, applyState: applyState, setState: setState, abonnieren: abonnieren,
       setzeRechte: function (fn) { DARF = typeof fn === 'function' ? fn : function () { return true; }; }, globe: globe, homeAlt: homeAlt,
-      stift: stiftLeiste, stiftModus: stiftModus };
+      stift: stiftLeiste, stiftModus: stiftModus, gruppenFokus: gruppenFokus,
+      reicheListe: function () {
+        return DATA.reihen.filter(function (r) { return r !== 'weitere' && DATA.meta[r]; }).map(function (r) {
+          var m = M(r); return { id: r, name: m.name, von: m.von, bis: m.bis, farbe: m.farbe, zentrum: DATA.meta[r].zentrum || null };
+        });
+      },
+      routenListe: function () { return (HANDEL ? HANDEL.verbindungen : []).map(function (v) { return { id: v.id, name: v.name, punkte: v.pfad.length }; }); } };
     document.dispatchEvent(new CustomEvent('chronoglobe:bereit'));
     startBeenden();
   }).catch(function (err) {

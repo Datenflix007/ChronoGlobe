@@ -1,0 +1,107 @@
+/* ChronoGlobe · Gruppenphase (js/gruppen.js): Pop-up und Kopfzeile der Schüler:innen, Dashboard der Lehrkraft, Karussell.
+   Touch: Bedienelemente mindestens 44 px hoch. Beamer: große Schrift, helle Schrift auf dunklem Grund. */
+.cg-gr-knopf{min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--txt);font:600 15px var(--ui);cursor:pointer;touch-action:manipulation}
+.cg-gr-knopf:hover:not(:disabled){background:rgba(255,255,255,.15)}
+.cg-gr-knopf.prim{background:var(--acc);color:#05213a;border-color:var(--acc)}
+.cg-gr-knopf.prim:hover:not(:disabled){filter:brightness(1.1);background:var(--acc)}
+.cg-gr-knopf.leise{background:transparent}
+.cg-gr-knopf.aktiv{border-color:var(--acc);background:rgba(92,194,255,.22)}
+.cg-gr-knopf:disabled{opacity:.4;cursor:not-allowed}
+.cg-gr-feld{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0e1826;color:var(--txt);font:500 16px var(--ui);min-width:0}
+.cg-gr-feld option{background:#0e1826;color:var(--txt)}
+
+/* Abschnitt im Lehrermenü */
+.cg-gr-menue .cg-gr-knopf{font-size:13.5px;min-height:40px;padding:7px 10px}
+.cg-gr-menue .cg-gr-knopf.voll{display:block;width:100%;margin:0 0 6px}
+.cg-gr-status{margin:0 0 8px;font-size:13.5px;color:#dbe5ef}
+
+/* Pop-up bei den Schüler:innen */
+.cg-gr-modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(6,11,18,.78);padding:16px;overflow:auto}
+.cg-gr-box{width:min(620px,100%);background:#162233;border:1px solid var(--line);border-radius:18px;padding:24px;color:var(--txt);font-family:var(--ui)}
+.cg-gr-box h2{margin:0 0 10px;font-size:26px}
+.cg-gr-box p{margin:0 0 16px;color:#dbe5ef;font-size:17px;line-height:1.5}
+.cg-gr-box form{display:flex;gap:10px;flex-wrap:wrap}
+.cg-gr-box form .cg-gr-feld{flex:1 1 220px;font-size:19px;min-height:52px}
+.cg-gr-box form .cg-gr-knopf{min-height:52px;font-size:18px}
+.cg-gr-wahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.cg-gr-wahl .cg-gr-knopf{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;min-height:84px}
+.cg-gr-wname{font-size:20px}
+.cg-gr-wzahl{font-size:14px;font-weight:500;opacity:.8}
+.cg-gr-wahl + .cg-gr-knopf{margin-top:14px}
+.cg-gr-box p.cg-gr-fehler{margin:14px 0 0;color:#ffb3a8;font-weight:600}
+
+/* Kopfzeile der Schüler:innen: eigene Gruppe, eigenes Reich */
+.cg-gr-kopf{position:fixed;left:50%;transform:translateX(-50%);top:58px;z-index:44;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:max-content;max-width:calc(100vw - 20px);padding:6px 8px 6px 16px;border-radius:18px;background:rgba(15,25,38,.94);border:1px solid var(--line);color:var(--txt);font:600 16px var(--ui);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.cg-gr-kname{font-size:18px}
+.cg-gr-kr{display:inline-flex;align-items:center;gap:8px;font-size:18px}
+.cg-gr-kr::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--reich);border:2px solid #fff}
+.cg-gr-khinweis{font-weight:500;color:#dbe5ef}
+.cg-gr-khinweis:empty{display:none}
+.cg-gr-kopf .cg-gr-knopf{font-size:14.5px}
+/* Verankert: keine Suche, keine Sprünge zu anderen Reichen */
+.cg-schueler.cg-verankert #suche{display:none!important}
+
+/* Dashboard der Lehrkraft */
+.cg-gr-dash{position:fixed;inset:0;z-index:75;display:grid;place-items:center;background:rgba(6,11,18,.7);padding:12px}
+.cg-gr-dbox{width:min(1180px,100%);height:min(860px,100%);display:flex;flex-direction:column;background:#162233;border:1px solid var(--line);border-radius:18px;color:var(--txt);font:500 16px var(--ui)}
+.cg-gr-dkopf{display:flex;align-items:center;gap:12px;padding:14px 18px 8px}
+.cg-gr-dkopf h2{margin:0;font-size:22px}
+.cg-gr-phase{padding:5px 12px;border-radius:999px;background:rgba(92,194,255,.16);font-size:14px}
+.cg-gr-dkopf .cg-gr-zu{margin-left:auto}
+.cg-gr-tabs{display:flex;gap:6px;padding:0 18px 10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.cg-gr-inhalt{flex:1;overflow:auto;padding:16px 18px 24px;-webkit-overflow-scrolling:touch}
+.cg-gr-inhalt h3{margin:26px 0 8px;font-size:17px}
+.cg-gr-zeile{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.cg-gr-anzahl,.cg-gr-max,.cg-gr-jahr{width:96px}
+.cg-gr-liste{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.cg-gr-eintrag{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cg-gr-eintrag .cg-gr-name,.cg-gr-eintrag .cg-gr-rname,.cg-gr-eintrag .cg-gr-vname{flex:1 1 180px}
+.cg-gr-rname{font-weight:600}
+.cg-gr-poolkarte{border:1px solid var(--line);border-left:6px solid var(--reich);border-radius:12px;padding:10px 12px}
+.cg-gr-poolkarte details{margin-top:6px}
+.cg-gr-poolkarte summary{cursor:pointer;min-height:36px;display:flex;align-items:center;color:#dbe5ef;font-size:14.5px}
+.cg-gr-route{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14.5px}
+.cg-gr-route>span{flex:1 1 220px}
+.cg-gr-route .cg-gr-feld{width:78px}
+.cg-gr-hinweis{color:#c4d2e1;line-height:1.5;font-size:15px}
+.cg-gr-warn{padding:10px 14px;border-radius:12px;background:rgba(224,164,12,.16);border:1px solid rgba(224,164,12,.6);color:#ffe2a0}
+.cg-gr-schalter{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer}
+.cg-gr-schalter input{width:26px;height:26px;accent-color:#5cc2ff}
+.cg-gr-stand{margin:12px 0;font-size:18px;font-weight:600}
+.cg-gr-spalten{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;align-items:start}
+.cg-gr-spalte{border:1px solid var(--line);border-radius:14px;padding:10px;min-height:110px;display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.03)}
+.cg-gr-spalte.offen{border-style:dashed;border-color:rgba(224,164,12,.6)}
+.cg-gr-spalte.ziel{background:rgba(92,194,255,.14);border-color:var(--acc)}
+.cg-gr-spalte h4{margin:0;font-size:16px}
+.cg-gr-person{display:flex;gap:6px;align-items:center;padding:4px 4px 4px 10px;border-radius:10px;background:rgba(255,255,255,.08);cursor:grab}
+.cg-gr-person span{flex:1;min-width:0;overflow-wrap:anywhere}
+.cg-gr-person .cg-gr-feld{width:118px;font-size:14px}
+.cg-gr-verlauf{margin:0;padding-left:20px;line-height:1.7;color:#dbe5ef}
+
+/* Karussell (Lehrkraft, Schüler:innen, Präsentationsfenster am Beamer) */
+.cg-gr-karussell{position:fixed;inset:0;z-index:85;display:grid;place-items:center;background:rgba(6,11,18,.9);padding:16px;overflow:auto}
+.cg-gr-kbox{width:min(1400px,100%);text-align:center;color:#fff;font-family:var(--ui)}
+.cg-gr-kbox h2{margin:0 0 20px;font-size:clamp(26px,3.6vw,48px)}
+.cg-gr-kgitter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin-bottom:20px}
+.cg-gr-kkarte{border-radius:18px;padding:16px 12px 20px;background:#162233;border:3px solid rgba(255,255,255,.18);overflow:hidden;transition:border-color .3s,box-shadow .3s,transform .3s}
+.cg-gr-kkarte.gelandet{border-color:var(--reich);box-shadow:0 0 26px var(--reich);transform:scale(1.03)}
+.cg-gr-kkarte.meine{background:#1d3550}
+.cg-gr-kkarte.meine.gelandet{outline:4px solid #fff;outline-offset:2px}
+.cg-gr-kgruppe{font-size:clamp(17px,1.6vw,24px);color:#c4d2e1;font-weight:600}
+.cg-gr-kreich{margin-top:8px;min-height:1.3em;font-size:clamp(24px,2.6vw,40px);font-weight:800;line-height:1.2}
+.cg-gr-kreich.dreht{animation:cg-gr-dreht .14s ease-out}
+.cg-gr-kreich.da{animation:cg-gr-da .5s ease-out}
+@keyframes cg-gr-dreht{from{transform:translateY(-70%) rotateX(60deg);opacity:.2}to{transform:none;opacity:1}}
+@keyframes cg-gr-da{0%{transform:scale(.8)}60%{transform:scale(1.14)}100%{transform:none}}
+.cg-gr-karussell .cg-gr-knopf{font-size:19px;min-height:50px;padding:10px 28px}
+@media (prefers-reduced-motion:reduce){.cg-gr-kreich{animation:none!important}.cg-gr-kkarte{transition:none}}
+
+@media (max-width:760px),(max-height:520px){
+  .cg-gr-kopf{top:auto;bottom:calc(var(--tlh,90px) + 58px);font-size:14px;gap:6px;padding:6px 8px 6px 12px}
+  .cg-gr-kname,.cg-gr-kr{font-size:15px}
+  .cg-gr-kopf .cg-gr-knopf{font-size:13px;padding:7px 10px}
+  .cg-gr-box{padding:18px}
+  .cg-gr-dash{padding:4px}
+  .cg-gr-dkopf h2{font-size:18px}
+  .cg-gr-phase{display:none}
+}

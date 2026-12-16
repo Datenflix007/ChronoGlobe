@@ -30,6 +30,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
      - `python tests/test_netze_browser.py`
      - `node tests/suche.test.js` und `python tests/test_suche_browser.py` (Suche)
      - `python tests/test_praesentation.py` (Präsentationsfenster)
+     - `python tests/test_gruppen.py` und `node tests/gruppen.test.js` (Gruppenphase in Live-Sessions)
      - `python tests/test_sprache_browser.py` (Sprachen, `data/sprache.json`, Wörterbücher `data/sprache/`, Schülerrecht „Sprache“, übersetzte Schriftrollen)
      - `python tools/sprache_fehlend.py <en|fr|fa|es|uk> --seite "app.html?tafelbild=<id>"` (fehlende Übersetzungen, `docs/SPRACHEN.md`)
      - `python tests/test_kabel_browser.py` (Unterseekabel, Tafelbild „Kommunikations-Entwicklung“; Daten: `docs/KABEL.md`)
@@ -53,7 +54,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
    - Supabase (`vendor/supabase.min.js`, `js/config.js`) wird nur in Session-Seiten nachgeladen.
    - Im Frontend steht nur der Publishable Key, nie ein Secret Key.
    - Die Content-Security-Policy (`js/csp.js`) erzwingt das. Keine Inline-Skripte, keine fremden Server.
-   - Keine Namen, Konten oder personenbezogenen Daten.
+   - Keine Namen, Konten oder personenbezogenen Daten. Einzige Ausnahme: Vorname oder Kürzel in der Gruppenphase einer Live-Session (nur für die Lehrkraft lesbar, nie in Realtime-Nachrichten, mit der Session gelöscht).
 7. **Sprache:** Oberfläche, Kommentare und Dokumentation auf Deutsch.
 8. **Git:** Nicht pushen und nicht nach `main` mergen ohne Rückfrage.
 

@@ -56,6 +56,11 @@ jobs:
       - name: Live-Session (lokaler Übertragungsweg)
         run: python tests/test_session.py
 
+      - name: Gruppenphase (Zuweisung und Ablauf)
+        run: |
+          node tests/gruppen.test.js
+          python tests/test_gruppen.py
+
       - name: Content-Security-Policy
         run: python tests/test_csp.py
 
