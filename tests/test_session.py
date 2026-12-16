@@ -271,6 +271,7 @@ with sync_playwright() as p:
     U = neu(); U.goto(URL + 'app.html?session=' + code + '&rolle=schueler&sync=lokal')
     check('Beendete Session: Code ungültig', warte(U, "document.querySelector('.cg-sperre') && /keine Session/.test(document.querySelector('.cg-sperre').textContent)", 15000))
     # --- Voreinstellung der Schüleransicht aus tafelbild.json (schueler_ui) ---
+    ctx.close()   # fertige Fenster schließen: jeder offene Globus bremst die folgenden (SwiftShader in der CI)
     ctx2 = b.new_context(viewport={'width': 1400, 'height': 900}, bypass_csp=True); ctx2.route(URL + '**', serve)
     def mit_ui(route):
         u = urllib.parse.urlparse(route.request.url); fp = os.path.join(ROOT, urllib.parse.unquote(u.path.lstrip('/')))
@@ -287,6 +288,7 @@ with sync_playwright() as p:
           warte(S2, "document.documentElement.classList.contains('cg-ui-ebenen') && document.documentElement.classList.contains('cg-ui-ohne-infokarten')", 6000))
 
     # --- Tafelbild ohne Infoband (Standard): kein Schalter „Infokarten“ in „Schüleransicht anpassen“ ---
+    ctx2.close()   # fertige Fenster schließen: jeder offene Globus bremst die folgenden (SwiftShader in der CI)
     ctx3 = b.new_context(viewport={'width': 1400, 'height': 900}, bypass_csp=True); ctx3.route(URL + '**', serve)
     L3 = ctx3.new_page(); L3.on('pageerror', lambda e: errs.append(str(e))); L3.goto(URL + 'index.html?sync=lokal'); L3.wait_for_timeout(800)
     L3.click('#btnStarten'); warte(L3, "document.querySelector('#nsCode').textContent.length >= 4")
