@@ -8,9 +8,10 @@
 --   * Live-Updates: Die RPC der Lehrkraft speichert den Zustand und sendet ihn per realtime.send an den privaten
 --     Kanal 'cg:<kanal>'. Schüler-Geräte dürfen diesen Kanal nur LESEN (Richtlinie unten). Eine Senderichtlinie für
 --     Broadcast gibt es nicht: Weder Schüler noch der Browser der Lehrkraft können direkt in den Kanal schreiben.
---   * Anwesenheit (Teilnehmerzahl): Clients dürfen eine leere Presence-Meldung senden. Es werden keine Namen und
---     keine personenbezogenen Daten übertragen oder gespeichert.
---   * Keine Konten, keine Namen. Sessions werden beim Beenden sofort und sonst nach 30 Tagen gelöscht (sql/cron.sql).
+--   * Anwesenheit (Teilnehmerzahl): Clients dürfen eine leere Presence-Meldung senden, ohne Namen.
+--   * Keine Konten. Namen gibt es nur in der Gruppenphase (Vorname oder Kürzel, Tabelle cg_teilnehmer): Sie sind nur mit
+--     dem Lehrer-Token lesbar, stehen nie in einer Realtime-Nachricht und werden mit der Session gelöscht.
+--   * Sessions werden beim Beenden sofort und sonst nach 30 Tagen gelöscht (sql/cron.sql).
 
 create extension if not exists pgcrypto with schema extensions;
 
@@ -33,11 +34,29 @@ alter table public.cg_sessions add column if not exists kanal uuid not null defa
 alter table public.cg_sessions add column if not exists seq bigint not null default 0;
 -- Schüleransicht (welche Bedienelemente die Schüler:innen sehen); null = Standard bzw. Voreinstellung des Tafelbilds
 alter table public.cg_sessions add column if not exists schueler_ui jsonb;
+-- Gruppenphase: öffentlicher Teil (Phase, Gruppen, Reich-Pool, bestätigte Zuweisung) und Entwurf der Zuweisung (nur Lehrkraft);
+-- null = in dieser Session nie benutzt
+alter table public.cg_sessions add column if not exists gruppen jsonb;
+alter table public.cg_sessions add column if not exists gruppen_entwurf jsonb;
 create index if not exists cg_sessions_created_idx on public.cg_sessions(created_at);
 create unique index if not exists cg_sessions_kanal_idx on public.cg_sessions(kanal);
 
 alter table public.cg_sessions enable row level security;
 revoke all on public.cg_sessions from anon, authenticated;
+
+-- Teilnehmer:innen der Gruppenphase. Das Gerät kennt ein Geheimnis, in der DB steht nur dessen Hash.
+-- on delete cascade: „Session beenden“ und die 30-Tage-Bereinigung löschen die Namen mit.
+create table if not exists public.cg_teilnehmer (
+  id uuid primary key default extensions.gen_random_uuid(),
+  session_id uuid not null references public.cg_sessions(id) on delete cascade,
+  geheim_hash text not null,
+  name text not null check (char_length(name) between 1 and 30),
+  gruppe_id text,
+  created_at timestamptz not null default now(),
+  unique (session_id, geheim_hash)
+);
+alter table public.cg_teilnehmer enable row level security;
+revoke all on public.cg_teilnehmer from anon, authenticated;
 
 -- ---------- Hilfsfunktionen (nicht aus dem Browser aufrufbar) ----------
 create or replace function public.cg_make_code()
@@ -135,7 +154,8 @@ begin
     return jsonb_build_object('code', s.code, 'tafelbild_id', s.tafelbild_id, 'is_open', false);
   end if;
   return jsonb_build_object('code', s.code, 'tafelbild_id', s.tafelbild_id, 'kanal', s.kanal, 'state', s.state,
-    'rechte', s.rechte, 'fenster_mitsenden', s.fenster_mitsenden, 'schueler_ui', s.schueler_ui, 'is_open', s.is_open, 'seq', s.seq);
+    'rechte', s.rechte, 'fenster_mitsenden', s.fenster_mitsenden, 'schueler_ui', s.schueler_ui, 'is_open', s.is_open, 'seq', s.seq,
+    'gruppen', s.gruppen);
 end $$;
 
 create or replace function public.teacher_snapshot(p_code text, p_token text)
@@ -145,7 +165,7 @@ begin
   s := public.cg_lehrer(p_code, p_token);
   return jsonb_build_object('code', s.code, 'tafelbild_id', s.tafelbild_id, 'kanal', s.kanal, 'state', s.state,
     'rechte', s.rechte, 'fenster_mitsenden', s.fenster_mitsenden, 'schueler_ui', s.schueler_ui, 'is_open', s.is_open, 'seq', s.seq,
-    'created_at', s.created_at);
+    'gruppen', s.gruppen, 'gruppen_entwurf', s.gruppen_entwurf, 'created_at', s.created_at);
 end $$;
 
 -- Zustand der Lehrkraft speichern und an alle senden.
@@ -200,6 +220,200 @@ begin
   delete from public.cg_sessions where id = s.id;
 end $$;
 
+-- ---------- Gruppenphase ----------
+-- Schüler-Geräte schreiben ausschließlich über student_beitreten und student_gruppe_waehlen. Diese Schreibzugriffe lösen
+-- keine Realtime-Nachricht aus (sonst sprengt eine Klasse, die gleichzeitig wählt, die 100 Nachrichten/s); die
+-- Lehreransicht fragt den Stand per teacher_teilnehmer ab. Gesendet wird nur bei Aktionen der Lehrkraft (Ereignis 'gruppen').
+
+create or replace function public.cg_gruppen_ok(p jsonb)
+returns boolean language plpgsql immutable as $$
+declare g jsonb; ids text[] := '{}';
+begin
+  if p is null or jsonb_typeof(p) <> 'object' or pg_column_size(p) > 65536 then return false; end if;
+  if coalesce(p->>'phase', '') not in ('aus', 'wahl', 'geschlossen', 'zugewiesen') then return false; end if;
+  if jsonb_typeof(p->'gruppen') is distinct from 'array' or jsonb_array_length(p->'gruppen') > 40 then return false; end if;
+  if jsonb_typeof(p->'pool') is distinct from 'array' or jsonb_array_length(p->'pool') > 60 then return false; end if;
+  if jsonb_typeof(p->'zuweisung') is distinct from 'object' then return false; end if;
+  if jsonb_typeof(p->'verankert') is distinct from 'boolean' or jsonb_typeof(p->'wechselFrei') is distinct from 'boolean' then return false; end if;
+  for g in select value from jsonb_array_elements(p->'gruppen') loop
+    if jsonb_typeof(g) <> 'object' or coalesce(g->>'id', '') !~ '^[a-z0-9]{1,16}$' or (g->>'id') = any(ids) then return false; end if;
+    if char_length(btrim(coalesce(g->>'name', ''))) not between 1 and 40 then return false; end if;
+    if coalesce(g->>'niveau', 'A') not in ('A', 'B', 'C') then return false; end if;
+    if coalesce(g->>'max', '1') !~ '^[1-9][0-9]?$' then return false; end if;
+    ids := ids || (g->>'id');
+  end loop;
+  for g in select value from jsonb_array_elements(p->'pool') loop
+    if jsonb_typeof(g) <> 'object' or coalesce(g->>'reich', '') !~ '^[a-z0-9_]{1,40}$' then return false; end if;
+    if jsonb_typeof(g->'jahr') is distinct from 'number' then return false; end if;
+    if coalesce(g->>'niveau', 'A') not in ('A', 'B', 'C') then return false; end if;
+  end loop;
+  return true;
+end $$;
+
+create or replace function public.cg_gruppen_leer()
+returns jsonb language sql immutable as $$
+  select '{"phase":"aus","rev":0,"lauf":0,"gruppen":[],"pool":[],"zuweisung":{},"verankert":true,"wechselFrei":false}'::jsonb;
+$$;
+
+-- Antwort an ein Schüler-Gerät: Session, eigener Eintrag, Belegung der Gruppen (nur Zahlen, keine Namen)
+create or replace function public.cg_student_antwort(s public.cg_sessions, t public.cg_teilnehmer)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+begin
+  if t.id is null and not s.is_open then
+    return jsonb_build_object('session', jsonb_build_object('code', s.code, 'tafelbild_id', s.tafelbild_id, 'is_open', false), 'ich', null);
+  end if;
+  return jsonb_build_object(
+    'session', jsonb_build_object('code', s.code, 'tafelbild_id', s.tafelbild_id, 'kanal', s.kanal, 'state', s.state,
+      'rechte', s.rechte, 'fenster_mitsenden', s.fenster_mitsenden, 'schueler_ui', s.schueler_ui, 'is_open', s.is_open, 'seq', s.seq,
+      'gruppen', s.gruppen),
+    'ich', case when t.id is null then null else jsonb_build_object('id', t.id, 'name', t.name, 'gruppe', t.gruppe_id) end,
+    'belegung', coalesce((select jsonb_object_agg(x.gruppe_id, x.n) from
+      (select gruppe_id, count(*) as n from public.cg_teilnehmer where session_id = s.id and gruppe_id is not null group by gruppe_id) x), '{}'::jsonb));
+end $$;
+
+-- Eigener Stand. Wer schon angemeldet ist, bekommt ihn auch bei gesperrter Session (Reload, Verbindungsabbruch).
+create or replace function public.student_stand(p_code text, p_geheim text)
+returns jsonb language plpgsql stable security definer set search_path = public, extensions as $$
+declare s public.cg_sessions; t public.cg_teilnehmer;
+begin
+  select * into s from public.cg_sessions where code = upper(btrim(p_code));
+  if not found then return null; end if;
+  select * into t from public.cg_teilnehmer where session_id = s.id and geheim_hash = public.cg_hash(p_geheim);
+  return public.cg_student_antwort(s, t);
+end $$;
+
+create or replace function public.student_beitreten(p_code text, p_geheim text, p_name text)
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+declare s public.cg_sessions; t public.cg_teilnehmer; n text;
+begin
+  if coalesce(p_geheim, '') !~ '^[0-9a-f]{32,64}$' then raise exception 'Ungültiger Geräteschlüssel'; end if;
+  n := btrim(regexp_replace(coalesce(p_name, ''), '[[:cntrl:]<>]', '', 'g'));
+  if char_length(n) not between 1 and 30 then raise exception 'Bitte einen Vornamen oder ein Kürzel eingeben (höchstens 30 Zeichen).'; end if;
+  select * into s from public.cg_sessions where code = upper(btrim(p_code)) for update;
+  if not found then raise exception 'Session nicht gefunden'; end if;
+  select * into t from public.cg_teilnehmer where session_id = s.id and geheim_hash = public.cg_hash(p_geheim);
+  if t.id is null then
+    if not s.is_open then raise exception 'Die Session ist gesperrt.'; end if;
+    if s.gruppen is null or s.gruppen->>'phase' = 'aus' then raise exception 'Gerade läuft keine Gruppenphase.'; end if;
+    if (select count(*) from public.cg_teilnehmer where session_id = s.id) >= 100 then raise exception 'Die Session ist voll.'; end if;
+    insert into public.cg_teilnehmer (session_id, geheim_hash, name) values (s.id, public.cg_hash(p_geheim), n) returning * into t;
+  end if;
+  return public.cg_student_antwort(s, t);
+end $$;
+
+-- Gruppe wählen oder wechseln. Die Zeilensperre auf der Session macht die Prüfung der Maximalgröße atomar.
+create or replace function public.student_gruppe_waehlen(p_code text, p_geheim text, p_gruppe text)
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+declare s public.cg_sessions; t public.cg_teilnehmer; g jsonb;
+begin
+  select * into s from public.cg_sessions where code = upper(btrim(p_code)) for update;
+  if not found then raise exception 'Session nicht gefunden'; end if;
+  select * into t from public.cg_teilnehmer where session_id = s.id and geheim_hash = public.cg_hash(p_geheim);
+  if t.id is null then raise exception 'Bitte zuerst anmelden.'; end if;
+  if not coalesce(s.gruppen->>'phase' = 'wahl'
+     or ((s.gruppen->>'wechselFrei')::boolean and s.gruppen->>'phase' in ('geschlossen', 'zugewiesen')), false) then
+    raise exception 'Die Gruppenwahl ist gerade geschlossen.';
+  end if;
+  select value into g from jsonb_array_elements(s.gruppen->'gruppen') where value->>'id' = p_gruppe;
+  if g is null then raise exception 'Diese Gruppe gibt es nicht mehr.'; end if;
+  if t.gruppe_id is distinct from p_gruppe and g->>'max' is not null and
+     (select count(*) from public.cg_teilnehmer where session_id = s.id and gruppe_id = p_gruppe) >= (g->>'max')::int then
+    raise exception 'Diese Gruppe ist schon voll.';
+  end if;
+  update public.cg_teilnehmer set gruppe_id = p_gruppe where id = t.id returning * into t;
+  return public.cg_student_antwort(s, t);
+end $$;
+
+-- Konfiguration, Phase, Verankerung, Wechselfreigabe. p_patch enthält nur die Schlüssel, die sich ändern.
+create or replace function public.teacher_gruppen_setzen(p_code text, p_token text, p_patch jsonb)
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+declare s public.cg_sessions; alt jsonb; neu jsonb; ids text[]; reiche text[];
+begin
+  s := public.cg_lehrer(p_code, p_token);
+  select * into s from public.cg_sessions where id = s.id for update;
+  if p_patch is null or jsonb_typeof(p_patch) <> 'object'
+     or exists (select 1 from jsonb_object_keys(p_patch) k where k not in ('phase', 'gruppen', 'pool', 'verankert', 'wechselFrei')) then
+    raise exception 'Ungültige Gruppeneinstellung';
+  end if;
+  alt := coalesce(s.gruppen, public.cg_gruppen_leer());
+  neu := alt || p_patch;
+  if not public.cg_gruppen_ok(neu) then raise exception 'Ungültige Gruppeneinstellung'; end if;
+  if p_patch->>'phase' = 'zugewiesen' and alt->>'phase' <> 'zugewiesen' then raise exception 'Zuweisen geht nur über teacher_zuweisen'; end if;
+  if p_patch->>'phase' in ('aus', 'wahl') then
+    neu := jsonb_set(neu, '{zuweisung}', '{}'::jsonb);
+  end if;
+  select coalesce(array_agg(value->>'id'), '{}') into ids from jsonb_array_elements(neu->'gruppen');
+  select coalesce(array_agg(value->>'reich'), '{}') into reiche from jsonb_array_elements(neu->'pool');
+  neu := jsonb_set(neu, '{zuweisung}', coalesce((select jsonb_object_agg(key, value) from jsonb_each_text(neu->'zuweisung')
+    where key = any(ids) and value = any(reiche)), '{}'::jsonb));
+  neu := jsonb_set(neu, '{rev}', to_jsonb(coalesce((alt->>'rev')::int, 0) + 1));
+  update public.cg_teilnehmer set gruppe_id = null where session_id = s.id and gruppe_id is not null and not (gruppe_id = any(ids));
+  update public.cg_sessions set gruppen = neu,
+    gruppen_entwurf = case when p_patch ?| array['gruppen', 'pool'] or p_patch->>'phase' in ('aus', 'wahl') then null else gruppen_entwurf end,
+    updated_at = now() where id = s.id returning * into s;
+  -- Einrichten vor dem Start geht niemanden etwas an und kostet so keine Realtime-Nachrichten
+  if alt->>'phase' <> 'aus' or neu->>'phase' <> 'aus' then
+    perform public.cg_senden(s, 'gruppen', jsonb_build_object('gruppen', s.gruppen));
+  end if;
+  return s.gruppen;
+end $$;
+
+create or replace function public.teacher_teilnehmer(p_code text, p_token text)
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+declare s public.cg_sessions;
+begin
+  s := public.cg_lehrer(p_code, p_token);
+  return coalesce((select jsonb_agg(jsonb_build_object('id', id, 'name', name, 'gruppe', gruppe_id) order by created_at, id)
+    from public.cg_teilnehmer where session_id = s.id), '[]'::jsonb);
+end $$;
+
+-- Einzelne umsetzen (p_gruppe null = ohne Gruppe). Die Lehrkraft ist nicht an die Maximalgröße gebunden.
+create or replace function public.teacher_umsetzen(p_code text, p_token text, p_id uuid, p_gruppe text)
+returns void language plpgsql security definer set search_path = public, extensions as $$
+declare s public.cg_sessions;
+begin
+  s := public.cg_lehrer(p_code, p_token);
+  if p_gruppe is not null and not exists (select 1 from jsonb_array_elements(s.gruppen->'gruppen') where value->>'id' = p_gruppe) then
+    raise exception 'Diese Gruppe gibt es nicht.';
+  end if;
+  update public.cg_teilnehmer set gruppe_id = p_gruppe where id = p_id and session_id = s.id;
+  if not found then raise exception 'Dieses Gerät ist nicht angemeldet.'; end if;
+  perform public.cg_senden(s, 'gruppen', jsonb_build_object('gruppen', s.gruppen, 'umgesetzt', p_id));
+end $$;
+
+-- Zuweisung der Reiche. Gewürfelt wird in der Lehreransicht (js/gruppen.js); gespeichert und verbindlich ist sie hier.
+-- p_bestaetigen false: Entwurf, nur für die Lehrkraft sichtbar (null = verwerfen). true: gilt ab sofort für alle.
+create or replace function public.teacher_zuweisen(p_code text, p_token text, p_zuweisung jsonb, p_bestaetigen boolean)
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+declare s public.cg_sessions; g jsonb;
+begin
+  s := public.cg_lehrer(p_code, p_token);
+  select * into s from public.cg_sessions where id = s.id for update;
+  g := coalesce(s.gruppen, public.cg_gruppen_leer());
+  if p_zuweisung is null or jsonb_typeof(p_zuweisung) = 'null' then
+    if p_bestaetigen then raise exception 'Keine Zuweisung'; end if;
+    update public.cg_sessions set gruppen_entwurf = null, updated_at = now() where id = s.id;
+    return g;
+  end if;
+  if jsonb_typeof(p_zuweisung) <> 'object'
+     or jsonb_array_length(g->'gruppen') = 0
+     or exists (select 1 from jsonb_array_elements(g->'gruppen') x where not (p_zuweisung ? (x.value->>'id')))
+     or exists (select 1 from jsonb_each_text(p_zuweisung) z
+                where not exists (select 1 from jsonb_array_elements(g->'gruppen') x where x.value->>'id' = z.key)
+                   or not exists (select 1 from jsonb_array_elements(g->'pool') x where x.value->>'reich' = z.value)) then
+    raise exception 'Ungültige Zuweisung: Jede Gruppe braucht ein Reich aus dem Pool.';
+  end if;
+  if not p_bestaetigen then
+    update public.cg_sessions set gruppen_entwurf = p_zuweisung, updated_at = now() where id = s.id;
+    return g;
+  end if;
+  g := g || jsonb_build_object('phase', 'zugewiesen', 'zuweisung', p_zuweisung, 'verankert', true,
+    'lauf', coalesce((g->>'lauf')::int, 0) + 1, 'rev', coalesce((g->>'rev')::int, 0) + 1);
+  update public.cg_sessions set gruppen = g, gruppen_entwurf = null, updated_at = now() where id = s.id returning * into s;
+  perform public.cg_senden(s, 'gruppen', jsonb_build_object('gruppen', s.gruppen));
+  return s.gruppen;
+end $$;
+
 -- Nur für Supabase Cron (sql/cron.sql), nie für Browserrollen
 create or replace function public.cleanup_old_sessions()
 returns integer language plpgsql security definer set search_path = public as $$
@@ -241,6 +455,9 @@ revoke execute on function public.cg_rechte_ok(jsonb) from public, anon, authent
 revoke execute on function public.cg_schueler_ui_ok(jsonb) from public, anon, authenticated;
 revoke execute on function public.cg_senden(public.cg_sessions, text, jsonb) from public, anon, authenticated;
 revoke execute on function public.cleanup_old_sessions() from public, anon, authenticated;
+revoke execute on function public.cg_gruppen_ok(jsonb) from public, anon, authenticated;
+revoke execute on function public.cg_gruppen_leer() from public, anon, authenticated;
+revoke execute on function public.cg_student_antwort(public.cg_sessions, public.cg_teilnehmer) from public, anon, authenticated;
 -- cg_kanal_offen wird in der Realtime-Richtlinie mit der Rolle des Geräts ausgewertet
 revoke execute on function public.cg_kanal_offen(text) from public;
 grant execute on function public.cg_kanal_offen(text) to anon, authenticated;
@@ -252,5 +469,12 @@ grant execute on function public.teacher_update_state(text, text, jsonb, text) t
 grant execute on function public.teacher_update_rechte(text, text, jsonb, boolean, jsonb) to anon, authenticated;
 grant execute on function public.set_session_open(text, text, boolean) to anon, authenticated;
 grant execute on function public.delete_session(text, text) to anon, authenticated;
+grant execute on function public.student_stand(text, text) to anon, authenticated;
+grant execute on function public.student_beitreten(text, text, text) to anon, authenticated;
+grant execute on function public.student_gruppe_waehlen(text, text, text) to anon, authenticated;
+grant execute on function public.teacher_gruppen_setzen(text, text, jsonb) to anon, authenticated;
+grant execute on function public.teacher_teilnehmer(text, text) to anon, authenticated;
+grant execute on function public.teacher_umsetzen(text, text, uuid, text) to anon, authenticated;
+grant execute on function public.teacher_zuweisen(text, text, jsonb, boolean) to anon, authenticated;
 
 notify pgrst, 'reload schema';
