@@ -1,0 +1,143 @@
+{
+ "auswahl": {
+  "head": {
+   "vars": [
+    "item",
+    "koord",
+    "ortItem",
+    "bekannt"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2487"
+     },
+     "koord": {
+      "type": "literal",
+      "value": "Point(10.0 51.0)",
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral"
+     },
+     "bekannt": {
+      "type": "literal",
+      "value": "133",
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+     },
+     "ortItem": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q27509"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q164432"
+     },
+     "koord": {
+      "type": "literal",
+      "value": "Point(5.0 52.0)",
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral"
+     },
+     "bekannt": {
+      "type": "literal",
+      "value": "76",
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+     },
+     "ortItem": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q476033"
+     }
+    }
+   ]
+  }
+ },
+ "details": [
+  {
+   "head": {
+    "vars": [
+     "item",
+     "name",
+     "beschreibung",
+     "ort",
+     "wp_de",
+     "wp_en",
+     "land",
+     "daten",
+     "typen"
+    ]
+   },
+   "results": {
+    "bindings": [
+     {
+      "item": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q2487"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Dreißigjähriger Krieg",
+       "xml:lang": "de"
+      },
+      "beschreibung": {
+       "type": "literal",
+       "value": "Konflikt in Mitteleuropa von 1618 bis 1648",
+       "xml:lang": "de"
+      },
+      "ort": {
+       "type": "literal",
+       "value": "Heiliges Römisches Reich",
+       "xml:lang": "de"
+      },
+      "wp_de": {
+       "type": "uri",
+       "value": "https://de.wikipedia.org/wiki/Drei%C3%9Figj%C3%A4hriger_Krieg"
+      },
+      "daten": {
+       "type": "literal",
+       "value": "P580|1618-05-23T00:00:00Z|11;P582|1648-10-24T00:00:00Z|11"
+      },
+      "typen": {
+       "type": "literal",
+       "value": "Krieg"
+      }
+     },
+     {
+      "item": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q164432"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Achtzigjähriger Krieg",
+       "xml:lang": "de"
+      },
+      "beschreibung": {
+       "type": "literal",
+       "value": "Unabhängigkeitskrieg der Niederlande",
+       "xml:lang": "de"
+      },
+      "ort": {
+       "type": "literal",
+       "value": "Niederlande",
+       "xml:lang": "de"
+      },
+      "wp_de": {
+       "type": "uri",
+       "value": "https://de.wikipedia.org/wiki/Achtzigj%C3%A4hriger_Krieg"
+      },
+      "daten": {
+       "type": "literal",
+       "value": "P580|1568-01-01T00:00:00Z|9;P582|1648-01-30T00:00:00Z|11"
+      },
+      "typen": {
+       "type": "literal",
+       "value": "Unabhängigkeitskrieg"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

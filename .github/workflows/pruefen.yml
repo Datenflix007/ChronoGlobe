@@ -39,6 +39,9 @@ jobs:
       - name: KI-Assistent und Import
         run: node tests/ki.test.js
 
+      - name: Wissensgraph-Pipeline (ohne Netz)
+        run: node tests/wissensgraph.test.js
+
       - name: Playwright einrichten
         run: |
           pip install playwright
@@ -61,3 +64,6 @@ jobs:
 
       - name: Editor
         run: python tests/test_editor.py
+
+      - name: Wissensgraph-Seite
+        run: python tests/test_wissensgraph_browser.py

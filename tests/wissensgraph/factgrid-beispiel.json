@@ -1,0 +1,128 @@
+{
+ "_hinweis": "Ausgedachte Antwort im Format des FactGrid-Abfragedienstes (nur für den Test; IDs Q9000xx gibt es so nicht).",
+ "auswahl": {
+  "head": {
+   "vars": [
+    "item",
+    "koord"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "item": {
+      "type": "uri",
+      "value": "https://database.factgrid.de/entity/Q900001"
+     },
+     "koord": {
+      "type": "literal",
+      "value": "Point(11.5712 50.9511)",
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "https://database.factgrid.de/entity/Q900002"
+     },
+     "koord": {
+      "type": "literal",
+      "value": "Point(10.7006 50.9475)",
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "https://database.factgrid.de/entity/Q900003"
+     },
+     "koord": {
+      "type": "literal",
+      "value": "Point(11.5866 50.9277)",
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral"
+     }
+    }
+   ]
+  }
+ },
+ "details": [
+  {
+   "head": {
+    "vars": [
+     "item",
+     "name",
+     "beschreibung",
+     "ort",
+     "daten",
+     "typen"
+    ]
+   },
+   "results": {
+    "bindings": [
+     {
+      "item": {
+       "type": "uri",
+       "value": "https://database.factgrid.de/entity/Q900001"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Schlacht bei Jena und Auerstedt",
+       "xml:lang": "de"
+      },
+      "daten": {
+       "type": "literal",
+       "value": "P106|1806-10-14T00:00:00Z|11"
+      },
+      "typen": {
+       "type": "literal",
+       "value": "Schlacht"
+      }
+     },
+     {
+      "item": {
+       "type": "uri",
+       "value": "https://database.factgrid.de/entity/Q900002"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Schloss Friedenstein",
+       "xml:lang": "de"
+      },
+      "beschreibung": {
+       "type": "literal",
+       "value": "Residenzschloss in Gotha",
+       "xml:lang": "de"
+      },
+      "daten": {
+       "type": "literal",
+       "value": "P49|1643-01-01T00:00:00Z|9"
+      },
+      "typen": {
+       "type": "literal",
+       "value": "Schloss;Residenz"
+      }
+     },
+     {
+      "item": {
+       "type": "uri",
+       "value": "https://database.factgrid.de/entity/Q900003"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Ernst Abbe",
+       "xml:lang": "de"
+      },
+      "daten": {
+       "type": "literal",
+       "value": "P77|1840-01-23T00:00:00Z|11"
+      },
+      "typen": {
+       "type": "literal",
+       "value": "Mensch"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

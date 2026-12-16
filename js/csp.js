@@ -4,19 +4,23 @@
 
    Freier Modus, Tafelbilder, Quellen- und Lehrkraftseite: Verbindungen nur zur eigenen Adresse.
    Live-Sessions (app.html?session=…) und Startseite (legt Sessions an, tritt bei): zusätzlich Supabase.
+   Wissensgraph (wissensgraph.html): zusätzlich die Abfragedienste von Wikidata und FactGrid, nur auf dieser Seite und erst
+   auf Knopfdruck (docs/WISSENSGRAPH.md). Der Globus bekommt die Ergebnisse nur über den localStorage dieses Browsers.
    Wer Supabase unter einer eigenen Domain betreibt, trägt sie unten in SUPABASE ein. */
 (function () {
   'use strict';
   var SUPABASE = 'https://*.supabase.co wss://*.supabase.co';
   var seite = location.pathname.split('/').pop() || 'index.html';
+  var WISSENSGRAPH = 'https://query.wikidata.org https://database.factgrid.de';
   var mitSession = /[?&]session=/.test(location.search) || seite === 'index.html';
+  var mitWissensgraph = seite === 'wissensgraph.html';
   var regeln = [
     "default-src 'self'",
     "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",              // style-Attribute in app.html und in erzeugtem HTML
     "img-src 'self' data: blob:",                    // 'data:,' = „keine Kachel“, QR-Code als Bild
     "font-src 'self'",
-    "connect-src 'self' data: blob:" + (mitSession ? ' ' + SUPABASE : ''),
+    "connect-src 'self' data: blob:" + (mitSession ? ' ' + SUPABASE : '') + (mitWissensgraph ? ' ' + WISSENSGRAPH : ''),
     "worker-src 'self' blob:",                       // sw.js; three.js/globe.gl erzeugen Worker aus blob:
     "object-src 'none'",
     "base-uri 'self'",

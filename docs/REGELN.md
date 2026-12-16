@@ -11,6 +11,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
 | Register | `tafelbilder/index.json` | Galerie und Session-Erstellung |
 | Startseite | `index.html`, `js/landing.js`, `css/landing.css` | Moduswahl |
 | Editor | `editor.html`, `js/editor.js`, `js/themen.js`, `js/ki.js`, `css/editor.css`, `beitraege/` | Vorschläge als Pull Request |
+| Wissensgraph | `wissensgraph.html`, `js/wissensgraph.js`, `js/wissensgraph-seite.js`, `css/wissensgraph.css`, `tools/wissensgraph.js` | Themenebenen aus Wikidata und FactGrid |
 
 ## Regeln
 
@@ -37,6 +38,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
      - `python tests/test_csp.py` (bei neuen Skripten, Seiten oder externen Verbindungen)
      - `python tests/test_weltbilder.py` (Weltbilder, Schriftrolle, Hülle auf dem Globus)
      - `python tests/test_editor.py`, `node tests/ki.test.js` und `node tools/check_beitraege.js` (Editor, KI-Assistent, Themenebenen, Beiträge)
+     - `node tests/wissensgraph.test.js` und `python tests/test_wissensgraph_browser.py` (Wissensgraph-Pipeline, `wissensgraph.html`, `tools/wissensgraph.js`)
      - `node tests/kolonialreiche.test.js` (Kolonialreiche und Staaten der Neuzeit, `build_kolonialreiche.py`, `build_neuzeit_staaten.py`)
      - `python tests/test_buende_browser.py` (Bündnisse und ihre Glieder in der Nahansicht, `build_buende.py`; Reiche nach 1453 im freien Modus)
 3. **Neue Tafelbilder:**
@@ -51,6 +53,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
 6. **Datenschutz:**
    - Freier Modus und Tafelbilder laden nichts von fremden Servern.
    - Supabase (`vendor/supabase.min.js`, `js/config.js`) wird nur in Session-Seiten nachgeladen.
+   - Ausnahme Wissensgraph (`wissensgraph.html`): Nur diese Seite darf die Abfragedienste von Wikidata und FactGrid erreichen, erst auf Knopfdruck. Ergebnisse kommen nur über den `localStorage` dieses Browsers auf den Globus (`docs/WISSENSGRAPH.md`).
    - Im Frontend steht nur der Publishable Key, nie ein Secret Key.
    - Die Content-Security-Policy (`js/csp.js`) erzwingt das. Keine Inline-Skripte, keine fremden Server.
    - Keine Namen, Konten oder personenbezogenen Daten.
@@ -63,6 +66,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
 - `TAFELBILD_ERSTELLEN.md`: neues Tafelbild Schritt für Schritt
 - `SETUP.md`: Supabase für Live-Sessions einrichten
 - `EDITOR.md`: Editor, Beiträge als Pull Request, Themenebenen (`data/ebenen/`)
+- `WISSENSGRAPH.md`: Themenebenen aus Wikidata und FactGrid (live und als lokale Kopie)
 - `HANDELSNETZE.md`: Handels- und Verkehrsnetze (Datenmodell, Zeitfilter, Quellen, Download)
 - `SPRACHEN.md`: Oberfläche und Inhalte übersetzen (Wörterbuch, Muster, fehlende Texte)
 - `VIGNETTEN.md`, `STRASSEN_ZEITMODELL.md`, `DATENQUELLEN.md`, `GRUNDREGELN.md`

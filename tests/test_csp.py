@@ -47,6 +47,7 @@ SEITEN = [  # Seite, warten auf, Supabase erlaubt?
     ('quellen.html', None, False),
     ('lehrkraft.html', None, False),
     ('editor.html', None, False),
+    ('wissensgraph.html', None, False),   # darf zusätzlich Wikidata und FactGrid (eigener Test: test_wissensgraph_browser.py)
 ]
 
 print('Content-Security-Policy')

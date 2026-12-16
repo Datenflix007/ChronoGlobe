@@ -1,0 +1,10 @@
+{
+  "format": "chronoglobe-wissensgraph/1",
+  "id": "saale-unstrut-bauwerke",
+  "name": "Burgen, Kirchen und Denkmäler an Saale und Unstrut",
+  "zeit": { "von": 900, "bis": 2026 },
+  "raum": { "art": "kreis", "zentrum": [11.81, 51.153], "radius_km": 40 },
+  "kategorien": ["bauwerke", "denkmaeler"],
+  "quellen": ["wikidata", "factgrid"],
+  "hoechstens": 300
+}

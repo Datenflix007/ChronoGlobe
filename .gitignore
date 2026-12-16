@@ -8,3 +8,6 @@ __pycache__/
 # Rohdaten zum Prüfen und Konvertieren (Lizenz teils ungeklärt, nicht veröffentlichen; siehe docs/KABEL.md)
 rohdaten/
 CLAUDE.md
+
+# Lokale Kopien der Wissensgraph-Pipeline (tools/wissensgraph.js)
+ausgabe/

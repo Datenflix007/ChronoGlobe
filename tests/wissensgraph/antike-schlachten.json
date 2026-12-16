@@ -1,0 +1,196 @@
+{
+ "auswahl": {
+  "head": {
+   "vars": [
+    "item",
+    "koord",
+    "ortItem",
+    "bekannt"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q131969"
+     },
+     "koord": {
+      "type": "literal",
+      "value": "Point(22.536944444 38.795833333)",
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral"
+     },
+     "bekannt": {
+      "type": "literal",
+      "value": "83",
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q31900"
+     },
+     "koord": {
+      "type": "literal",
+      "value": "Point(23.978333333 38.118055555)",
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral"
+     },
+     "bekannt": {
+      "type": "literal",
+      "value": "76",
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q179591"
+     },
+     "koord": {
+      "type": "literal",
+      "value": "Point(16.1325 41.306388888)",
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral"
+     },
+     "bekannt": {
+      "type": "literal",
+      "value": "68",
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+     }
+    }
+   ]
+  }
+ },
+ "details": [
+  {
+   "head": {
+    "vars": [
+     "item",
+     "name",
+     "beschreibung",
+     "ort",
+     "wp_de",
+     "wp_en",
+     "land",
+     "daten",
+     "typen"
+    ]
+   },
+   "results": {
+    "bindings": [
+     {
+      "item": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q179591"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Schlacht von Cannae",
+       "xml:lang": "de"
+      },
+      "beschreibung": {
+       "type": "literal",
+       "value": "Schlacht der Punischen Kriege",
+       "xml:lang": "de"
+      },
+      "land": {
+       "type": "literal",
+       "value": "Italien",
+       "xml:lang": "de"
+      },
+      "wp_de": {
+       "type": "uri",
+       "value": "https://de.wikipedia.org/wiki/Schlacht_von_Cannae"
+      },
+      "wp_en": {
+       "type": "uri",
+       "value": "https://en.wikipedia.org/wiki/Battle_of_Cannae"
+      },
+      "daten": {
+       "type": "literal",
+       "value": "P585|-0215-07-29T00:00:00Z|11"
+      },
+      "typen": {
+       "type": "literal",
+       "value": "Schlacht"
+      }
+     },
+     {
+      "item": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q131969"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Schlacht bei den Thermopylen",
+       "xml:lang": "de"
+      },
+      "beschreibung": {
+       "type": "literal",
+       "value": "letzter Sieg der persischen Invasoren 480 v. Chr. im zweiten Perserkrieg",
+       "xml:lang": "de"
+      },
+      "land": {
+       "type": "literal",
+       "value": "Griechenland",
+       "xml:lang": "de"
+      },
+      "wp_de": {
+       "type": "uri",
+       "value": "https://de.wikipedia.org/wiki/Schlacht_bei_den_Thermopylen_(Perserkriege)"
+      },
+      "wp_en": {
+       "type": "uri",
+       "value": "https://en.wikipedia.org/wiki/Battle_of_Thermopylae"
+      },
+      "daten": {
+       "type": "literal",
+       "value": "P585|-0479-08-06T00:00:00Z|11;P585|-0479-07-01T00:00:00Z|10"
+      },
+      "typen": {
+       "type": "literal",
+       "value": "Schlacht;last stand"
+      }
+     },
+     {
+      "item": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q31900"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Schlacht bei Marathon",
+       "xml:lang": "de"
+      },
+      "beschreibung": {
+       "type": "literal",
+       "value": "erste Niederlage der persischen Invasoren 490 v. Chr. auf der Ebene bei Marathon",
+       "xml:lang": "de"
+      },
+      "land": {
+       "type": "literal",
+       "value": "Griechenland",
+       "xml:lang": "de"
+      },
+      "wp_de": {
+       "type": "uri",
+       "value": "https://de.wikipedia.org/wiki/Schlacht_bei_Marathon"
+      },
+      "wp_en": {
+       "type": "uri",
+       "value": "https://en.wikipedia.org/wiki/Battle_of_Marathon"
+      },
+      "daten": {
+       "type": "literal",
+       "value": "P585|-0489-08-07T00:00:00Z|11;P585|-0489-09-05T00:00:00Z|11;P585|-0489-09-07T00:00:00Z|11"
+      },
+      "typen": {
+       "type": "literal",
+       "value": "Schlacht"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

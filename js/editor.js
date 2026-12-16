@@ -51,7 +51,7 @@
   }
   function objektNormal(o) {
     return { id: o.id || '', typ: SYMBOL[o.typ] ? o.typ : 'punkt', name: o.name || '', von: o.von == null ? null : o.von, bis: o.bis == null ? null : o.bis,
-      beschreibung: o.beschreibung || '', beleg: o.beleg || '', unsicher: !!o.unsicher,
+      beschreibung: o.beschreibung || '', beleg: o.beleg || '', url: o.url || '', link: o.link || '', unsicher: !!o.unsicher,
       koordinaten: o.typ === 'punkt' ? (Array.isArray(o.koordinaten) && typeof o.koordinaten[0] === 'number' ? [o.koordinaten] : (o.koordinaten || []).slice(0, 1)) : (o.koordinaten || []) };
   }
   function normalisieren(x) {   // alte oder fremde Entwürfe auf die aktuelle Form bringen
@@ -87,6 +87,7 @@
         if (o.bis != null) y.bis = o.bis;
         if (o.beschreibung && o.beschreibung.trim()) y.beschreibung = o.beschreibung.trim();
         if (o.beleg && o.beleg.trim()) y.beleg = o.beleg.trim();
+        if (o.url && /^https:\/\//.test(o.url.trim())) { y.url = o.url.trim(); if (o.link && o.link.trim()) y.link = o.link.trim(); }   // z. B. aus wissensgraph.html
         if (o.unsicher) y.unsicher = true;
         y.koordinaten = o.typ === 'punkt' ? (o.koordinaten[0] || null) : o.koordinaten;
         return y;

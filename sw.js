@@ -13,7 +13,7 @@
 importScripts('js/version.js');
 
 var V = self.CG_VERSION, DATEN = 'cg-daten', KACHELN = 'cg-kacheln', KACHEL_MAX = 4000;
-var SEITEN = ['./', 'index.html', 'app.html', 'quellen.html', 'lehrkraft.html', 'editor.html'];
+var SEITEN = ['./', 'index.html', 'app.html', 'quellen.html', 'lehrkraft.html', 'editor.html', 'wissensgraph.html'];
 // Bei Bedarf geladene große Dateien (js/app.js NACHLADEN, Netze, Reichsflächen data/geo/, Quellenseite), die
 // Quelldateien der frühen und mittelalterlichen Reiche (die App lädt data/kern/) und Texturen: nicht beim Installieren
 var NICHT_START = /^(data\/(roemerstrassen|orbis_schiff|han_seidenstrasse|limes|sources|vignetten_demo|fruehe_reiche|mittelalter_reiche|kolonialreiche|neuzeit_reiche)\.json|data\/netze\/(?!index\.json)|data\/geo\/|docs\/|img\/(?!icons\/favicon)|vendor\/supabase|tafelbilder\/.*\.(png|jpg|webp|md)$)/;

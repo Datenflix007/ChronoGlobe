@@ -3196,7 +3196,13 @@
   /* ---------- Themenebenen (data/ebenen/, js/themen.js; Format und Editor: docs/EDITOR.md) ----------
      Register data/ebenen/index.json: { ebenen: [{ id, name, farbe, datei, von, bis, kurz }] }. Eine Ebenendatei wird erst
      geladen, wenn die Ebene eingeschaltet wird. ?vorschau=editor zeigt zusätzlich die Ebene, die gerade im Editor
-     (editor.html) entsteht. Sie kommt aus dem localStorage dieses Browsers, nicht aus dem Netz, und ist nur lokal sichtbar. */
+     (editor.html) entsteht, ?vorschau=wissensgraph die zuletzt in wissensgraph.html erzeugte. Sie kommt aus dem
+     localStorage dieses Browsers, nicht aus dem Netz, und ist nur lokal sichtbar. */
+  var VORSCHAU_QUELLEN = {
+    editor: { speicher: 'cg.editor.vorschau', kurz: 'Entwurf aus dem Editor – nur in diesem Browser sichtbar', hinweis: 'Diese Ebene stammt aus dem Editor und ist noch nicht geprüft.' },
+    wissensgraph: { speicher: 'cg.wissensgraph.vorschau', kurz: 'Automatisch aus Wikidata/FactGrid erzeugt – nur in diesem Browser sichtbar',
+      hinweis: 'Diese Ebene wurde automatisch aus Wikidata bzw. FactGrid zusammengestellt (wissensgraph.html) und ist nicht redaktionell geprüft.' }
+  };
   var THEMEN = { index: null, an: {}, daten: {}, laden: {}, obj: {} };
   function themaVorbereiten(d, m) {
     var obj = { orte: {}, linien: {} };
@@ -3208,8 +3214,9 @@
   }
   function initThemen(ix) {
     THEMEN.index = ix && Array.isArray(ix.ebenen) ? ix.ebenen.slice() : [];
-    if (/[?&]vorschau=editor\b/.test(location.search)) {
-      var v = null; try { v = JSON.parse(localStorage.getItem('cg.editor.vorschau') || 'null'); } catch (e) {}
+    var vq = (/[?&]vorschau=(editor|wissensgraph)\b/.exec(location.search) || [])[1], VQ = vq && VORSCHAU_QUELLEN[vq];
+    if (VQ) {
+      var v = null; try { v = JSON.parse(localStorage.getItem(VQ.speicher) || 'null'); } catch (e) {}
       if (v && Array.isArray(v.objekte)) {
         v.objekte = v.objekte.filter(function (o) {   // unfertige Objekte (ohne Geometrie oder Jahr) auslassen
           return o && Themen.TYPEN[o.typ] && typeof o.von === 'number' && (o.typ === 'punkt' ? Array.isArray(o.koordinaten) && o.koordinaten.length === 2 :
@@ -3218,9 +3225,9 @@
       }
       if (v && v.objekte && v.objekte.length) {
         var fehler = Themen.ebenePruefen(v), sp = Themen.spanne(v);
-        if (fehler.length) console.warn('Vorschau aus dem Editor: ' + fehler.length + ' Hinweise', fehler);
+        if (fehler.length) console.warn('Vorschau (' + vq + '): ' + fehler.length + ' Hinweise', fehler);
         var m = { id: 'vorschau', name: (v.name || 'Entwurf') + ' (Vorschau)', farbe: /^#[0-9a-f]{6}$/i.test(v.farbe || '') ? v.farbe : '#e0b040',
-          von: sp.von, bis: sp.bis, kurz: 'Entwurf aus dem Editor – nur in diesem Browser sichtbar', vorschau: true };
+          von: sp.von, bis: sp.bis, kurz: VQ.kurz, vorschau: true, vorschauHinweis: VQ.hinweis };
         THEMEN.index.unshift(m); themaVorbereiten(v, m);
       }
     }
@@ -3297,7 +3304,7 @@
       if (o.unsicher) row(b, 'Hinweis', 'Lage oder Datierung unsicher.').classList.add('twarn');
       if (d.hinweis) row(b, 'Zur Ebene', d.hinweis).classList.add('twarn');
       row(b, 'Quellen der Ebene', (d.quellen || []).map(function (q) { return q.zitat + (q.lizenz ? ' (' + q.lizenz + ')' : ''); }).join(' · ') || '–');
-      if (m.vorschau) row(b, 'Entwurf', 'Diese Ebene stammt aus dem Editor und ist noch nicht geprüft.').classList.add('twarn');
+      if (m.vorschau) row(b, 'Entwurf', m.vorschauHinweis || 'Diese Ebene ist noch nicht geprüft.').classList.add('twarn');
       else {
         var a = el('a', 'small tmore', 'Korrektur vorschlagen'); a.href = 'editor.html?ziel=' + encodeURIComponent('ebene:' + m.id + ':' + o.id);
         a.target = '_blank'; a.rel = 'noopener'; b.appendChild(a);

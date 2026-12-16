@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script src="js/csp.js?v=b27cda31ec"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b121c">
+<title>ChronoGlobe · Wissensgraph</title>
+<meta name="description" content="Schlachten, Kriege, Ereignisse, Denkmäler und Bauwerke aus Wikidata und FactGrid für einen Zeitraum und einen Raum abfragen, zeitlich und räumlich einordnen und als Themenebene für ChronoGlobe herunterladen.">
+<link rel="icon" href="img/icons/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/editor.css?v=feb00bdf56">
+<link rel="stylesheet" href="css/wissensgraph.css?v=1684809c53">
+</head>
+<body>
+<header class="kopf">
+  <a class="marke" href="index.html" title="Startseite"><img src="img/icons/favicon.png" alt="" width="32" height="32"><span>ChronoGlobe</span></a>
+  <span class="kopf-titel">Wissensgraph</span>
+  <div class="kopf-rechts">
+    <a class="knopf leise" href="editor.html">Editor</a>
+    <a class="knopf leise" href="app.html?modus=frei">Zum Globus</a>
+  </div>
+</header>
+
+<section class="wg-intro">
+  <h1>Geschichte aus dem <span class="verlauf">Wissensgraphen</span></h1>
+  <p>Wähle Zeit, Raum und Themen. Die Seite fragt <b>Wikidata</b> und <b>FactGrid</b> ab, ordnet jeden Treffer zeitlich (Datierung, Genauigkeit, Epoche) und räumlich (Koordinate oder Ort) ein und baut daraus eine Themenebene für den Globus – zum Ansehen, Herunterladen oder als Beitrag.</p>
+</section>
+
+<main class="raster wg-raster">
+  <section class="spalte formular" aria-label="Konfiguration">
+    <div class="karte">
+      <div class="karte-kopf"><h2>1 · Zeit</h2></div>
+      <label class="feld">Vorlage <select id="zVorlage"><option value="">– eigene Angabe –</option></select></label>
+      <div class="zeile">
+        <label class="feld">von <input type="number" id="zVon" step="1" value="1500"></label>
+        <label class="feld">bis <input type="number" id="zBis" step="1" value="1900"></label>
+      </div>
+      <p class="hint" id="zText">v. Chr. als negative Zahl, z. B. -44 für 44 v. Chr.</p>
+    </div>
+
+    <div class="karte">
+      <div class="karte-kopf"><h2>2 · Raum</h2></div>
+      <label class="feld">Vorlage <select id="rVorlage"><option value="">– eigene Angabe –</option></select></label>
+      <div class="segment klein" role="radiogroup" aria-label="Art des Raums">
+        <label><input type="radio" name="rArt" value="kreis" checked><span>◯ Umkreis</span></label>
+        <label><input type="radio" name="rArt" value="rechteck"><span>▭ Rechteck</span></label>
+        <label><input type="radio" name="rArt" value="welt"><span>🌐 Welt</span></label>
+      </div>
+      <div id="rKreis" class="zeile">
+        <label class="feld">Länge <input type="number" id="rLng" step="0.001" value="11.586"></label>
+        <label class="feld">Breite <input type="number" id="rLat" step="0.001" value="50.927"></label>
+        <label class="feld klein">km <input type="number" id="rKm" step="1" min="1" max="5000" value="50"></label>
+      </div>
+      <div id="rRechteck" class="zeile" hidden>
+        <label class="feld">West <input type="number" id="rW" step="0.1"></label>
+        <label class="feld">Süd <input type="number" id="rS" step="0.1"></label>
+        <label class="feld">Ost <input type="number" id="rO" step="0.1"></label>
+        <label class="feld">Nord <input type="number" id="rN" step="0.1"></label>
+      </div>
+      <p class="hint" id="rText">Auf der Karte: Ziehen zeichnet ein Rechteck, ein Klick setzt die Mitte des Umkreises.</p>
+    </div>
+
+    <div class="karte">
+      <div class="karte-kopf"><h2>3 · Themen und Quellen</h2></div>
+      <div id="kKategorien" class="wg-kategorien"></div>
+      <fieldset class="zeile wg-quellen"><legend>Quellen</legend>
+        <label class="haken"><input type="checkbox" id="qWikidata" checked> Wikidata</label>
+        <label class="haken"><input type="checkbox" id="qFactgrid"> FactGrid</label>
+      </fieldset>
+      <p class="hint" id="fgHinweis" hidden>FactGrid steht seit 2026 hinter einer Sicherheitsprüfung der ThULB. Klappt die direkte Abfrage nicht, öffnet der Bericht die Abfrage im FactGrid-Query-Service; das Ergebnis lädst du dort als JSON herunter und liest es hier ein.</p>
+      <details class="wg-mehr">
+        <summary>Weitere Einstellungen</summary>
+        <label class="feld">Höchstens je Thema und Quelle <input type="number" id="oMax" min="1" max="2000" value="300"></label>
+        <label class="haken"><input type="checkbox" id="oOrt" checked> Ereignisse ohne eigene Koordinate über ihren Ort einordnen</label>
+        <label class="haken"><input type="checkbox" id="oArtikel"> nur Objekte mit Wikipedia-Artikel</label>
+        <label class="feld">Suche <select id="oStrategie"><option value="auto">automatisch</option><option value="raum">erst Raum, dann Thema</option><option value="klasse">erst Thema, dann Raum</option></select></label>
+        <label class="feld">Sprache der Namen <select id="oSprache"><option value="de">Deutsch</option><option value="en">Englisch</option><option value="fr">Französisch</option><option value="es">Spanisch</option><option value="uk">Ukrainisch</option><option value="ar">Arabisch</option><option value="fa">Persisch</option></select></label>
+      </details>
+    </div>
+
+    <div class="karte">
+      <div class="karte-kopf"><h2>4 · Ebene</h2></div>
+      <label class="feld">Name <input type="text" id="eName" placeholder="wird automatisch gebildet"></label>
+      <div class="zeile">
+        <label class="feld breit">ID <input type="text" id="eId" placeholder="automatisch" pattern="[a-z0-9][a-z0-9-]{1,59}"></label>
+        <label class="feld klein">Farbe <input type="color" id="eFarbe" value="#d9a441"></label>
+      </div>
+    </div>
+
+    <div class="karte wg-start">
+      <p class="hint">Beim Start fragt dein Browser <b>query.wikidata.org</b><span id="startFg" hidden> und <b>database.factgrid.de</b></span> direkt ab. Gesendet werden nur die Abfragen, keine persönlichen Daten. Der Globus selbst lädt weiterhin nichts von fremden Servern.</p>
+      <div class="knoepfe">
+        <button type="button" id="btnStart" class="prim">▶ Pipeline starten</button>
+        <button type="button" id="btnAbbruch" hidden>Abbrechen</button>
+      </div>
+      <div class="knoepfe eng">
+        <button type="button" id="btnKonfigLaden" class="leise">Konfiguration laden</button>
+        <button type="button" id="btnKonfigSpeichern" class="leise">Konfiguration speichern</button>
+        <button type="button" id="btnRohLaden" class="leise" title="Rohdaten einer früheren Abfrage (roh.json) ohne Netz neu auswerten">Rohdaten laden</button>
+      </div>
+      <p class="hint" id="kFehler" role="alert"></p>
+    </div>
+  </section>
+
+  <section class="spalte rechts" aria-label="Karte und Ergebnis">
+    <div class="karte wg-kartenbox">
+      <div class="karte-kopf"><h2>Karte <small id="kInfo"></small></h2>
+        <div class="knoepfe eng"><button type="button" id="kEinpassen" class="klein-knopf" title="Auf den Raum zoomen">⤢</button><button type="button" id="kWelt" class="klein-knopf" title="Ganze Welt">🌐</button></div>
+      </div>
+      <svg id="karte" role="img" aria-label="Weltkarte mit Suchraum und Treffern"></svg>
+      <div class="wg-tip" id="kTip" hidden></div>
+      <div class="wg-legende" id="kLegende"></div>
+    </div>
+
+    <div class="karte" id="teilVerlauf" hidden>
+      <div class="karte-kopf"><h2>Abfragen <small id="vStatus"></small></h2></div>
+      <ol class="wg-verlauf" id="vListe"></ol>
+    </div>
+
+    <div class="karte" id="teilErgebnis" hidden>
+      <div class="karte-kopf"><h2>Ergebnis <small id="eZahl"></small></h2></div>
+      <div class="wg-kennzahlen" id="eKennzahlen"></div>
+      <h3>Zeitliche Einordnung</h3>
+      <svg id="zeitleiste" class="wg-zeit" role="img" aria-label="Treffer auf der Zeitachse"></svg>
+      <div class="wg-tabelle-kopf">
+        <input type="search" id="eFilter" placeholder="Filtern: Name, Epoche, Land …" aria-label="Ergebnis filtern">
+        <label class="haken"><input type="checkbox" id="eUnsicher"> nur unsichere</label>
+      </div>
+      <div class="wg-tabelle"><table>
+        <thead><tr><th data-sort="name">Name</th><th data-sort="kategorie">Thema</th><th data-sort="von">Zeit</th><th data-sort="epoche">Epoche</th><th data-sort="lage">Lage</th><th>Quelle</th></tr></thead>
+        <tbody id="eTabelle"></tbody>
+      </table></div>
+      <h3>Weiter mit der Ebene</h3>
+      <div class="knoepfe">
+        <button type="button" id="btnGlobus" class="prim">🌍 Auf dem Globus ansehen</button>
+        <button type="button" id="btnEbene">⬇ Ebene (.json)</button>
+        <button type="button" id="btnCsv">⬇ Tabelle (.csv)</button>
+        <button type="button" id="btnBericht">⬇ Bericht</button>
+        <button type="button" id="btnRoh" title="Alle Antworten der Abfragedienste – damit lässt sich die Ebene später ohne Netz neu bauen">⬇ Rohdaten</button>
+        <button type="button" id="btnEditor">✎ Im Editor weiterbearbeiten</button>
+      </div>
+      <h3>Als Code-Version (lokale Kopie)</h3>
+      <p class="hint">Dieselbe Pipeline läuft auch auf deinem Rechner und legt Ebene, Bericht, Tabelle, Abfragen und Rohdaten in <code>ausgabe/wissensgraph/&lt;id&gt;/</code> ab (Node ≥ 18, im Ordner des Repositorys):</p>
+      <pre class="wg-befehl" id="eBefehl"></pre>
+      <div class="knoepfe eng"><button type="button" id="btnBefehl" class="leise">Befehl kopieren</button><button type="button" id="btnKonfig2" class="leise">Konfiguration speichern</button></div>
+    </div>
+  </section>
+</main>
+
+<input type="file" id="datei" accept=".json,application/json" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/version.js?v=44b3cd30f5"></script>
+<script src="vendor/d3.min.js?v=7d28c4f53c"></script>
+<script src="js/themen.js?v=3d94c2e0e3"></script>
+<script src="js/wissensgraph.js?v=66fbd5b740"></script>
+<script src="js/wissensgraph-seite.js?v=a9b9410ae9"></script>
+</body>
+</html>
