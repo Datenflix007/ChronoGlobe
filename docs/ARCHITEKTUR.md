@@ -373,7 +373,7 @@ Im Lehrermenü legt die Lehrkraft fest, welche Bedienelemente die Schüler:innen
   - Damit kann kein Gerät, auch kein manipuliertes, falsche Zustände an die Klasse senden.
 - **Kanalname:** `cg:` plus eine zufällige UUID. Er wird erst nach Eingabe des Codes bekannt.
 - **Rückfall B:** Darf die Rolle `anon` einen privaten Kanal in einem Projekt nicht abonnieren, meldet sich das Gerät einmalig anonym an (Supabase „Anonymous Sign-ins“, ohne Name und E-Mail) und versucht es erneut. Klappt auch das nicht, bleibt die Abfrage per RPC. Siehe `docs/SETUP.md`.
-- **Keine personenbezogenen Daten:** Schüler-Geräte schreiben nichts in die Datenbank. Die Presence-Meldung ist ein leeres Objekt unter einem zufälligen Schlüssel; die Lehrkraft sieht nur die Zahl.
+- **Keine personenbezogenen Daten** außerhalb der Gruppenphase: Schüler-Geräte schreiben dann nichts in die Datenbank. Die Presence-Meldung ist ein leeres Objekt unter einem zufälligen Schlüssel; die Lehrkraft sieht nur die Zahl. Was die Gruppenphase speichert, steht im Abschnitt „Gruppenphase“.
 - **Mengen (Sendetakt, `js/synctakt.js`):**
   - Supabase zählt jede Broadcast-Nachricht einmal beim Senden und einmal je empfangendem Gerät. Der Free-Plan erlaubt 100 Nachrichten/s (`REALTIME_GRENZE` in `js/config.js`), darüber werden Verbindungen getrennt. Ein Beitritt erreicht als Anwesenheitsmeldung ebenfalls alle Geräte.
   - Nachrichten je Update: 1 + Schülergeräte + 2 (Lehreransicht und ein mögliches zweites Lehrergerät).
@@ -393,6 +393,49 @@ Im Lehrermenü legt die Lehrkraft fest, welche Bedienelemente die Schüler:innen
   - Ab etwa 60 Geräten reicht der Free-Plan nicht mehr sicher; dann den Pro-Plan nehmen und `REALTIME_GRENZE` auf 500 setzen.
   - Den aktuellen Takt zeigt die Lehreransicht als Tooltip über „… Geräte verbunden“.
   - Monatskontingent (Free: 2 Mio. Nachrichten): Eine Doppelstunde mit 28 Geräten und viel Kamerabewegung braucht mit dem angepassten Takt grob 30 000–50 000 Nachrichten (vorher mit festen 3 Updates/s etwa doppelt so viel). Das Kontingent gilt für das ganze Supabase-Projekt, also für alle Lehrkräfte, die es nutzen.
+
+### Gruppenphase (`js/gruppen.js`, `css/gruppen.css`)
+
+Die Lehrkraft lässt Gruppen wählen und verteilt Reiche an die Gruppen; der Globus jedes Schülergeräts steht danach beim Reich der eigenen Gruppe.
+
+**Daten.** Nicht Teil von `state` (der gehört der Lehreransicht und wird laufend überschrieben):
+
+```js
+// cg_sessions.gruppen, öffentlich; null = in dieser Session nie benutzt
+{ phase: 'aus' | 'wahl' | 'geschlossen' | 'zugewiesen',
+  rev: 7,   // steigt mit jeder Änderung; ältere Antworten werden verworfen
+  lauf: 1,  // steigt mit jeder Bestätigung; ein neuer Wert startet das Karussell
+  gruppen: [{ id, name, niveau: null | 'A' | 'B' | 'C', max: null | 6 }],
+  pool: [{ reich: 'parth', jahr: 100, niveau, kamera: { lat, lng, alt, ref? }, routen: [{ id: 'mittel', von: 3, bis: 6 }] }],
+  zuweisung: { <gruppen-id>: <reich> },
+  verankert: true, wechselFrei: false }
+// cg_sessions.gruppen_entwurf: gewürfelte, noch nicht bestätigte Zuweisung (nur Lehrkraft)
+// cg_teilnehmer: id, session_id (on delete cascade), geheim_hash, name, gruppe_id
+```
+
+`routen` sind Punktbereiche im `pfad` einer Verbindung aus `data/handel.json`. Der Vorschlag im Dashboard steht in `data/gruppen_vorschlag.json`.
+
+**RPCs.**
+
+| RPC | Wer | Zweck |
+|---|---|---|
+| `student_stand(code, geheim)` | Gerät | eigener Stand und Belegung (nur Zahlen); für Angemeldete auch bei gesperrter Session |
+| `student_beitreten(code, geheim, name)` | Gerät | anmelden (nur bei laufender Gruppenphase und offener Session, höchstens 100) |
+| `student_gruppe_waehlen(code, geheim, gruppe)` | Gerät | wählen oder wechseln; prüft Phase, Freigabe und Maximalgröße unter Zeilensperre |
+| `teacher_gruppen_setzen(code, token, patch)` | Lehrkraft | Gruppen, Pool, Phase, Verankerung, Wechselfreigabe |
+| `teacher_teilnehmer(code, token)` | Lehrkraft | Namen und Gruppen |
+| `teacher_umsetzen(code, token, id, gruppe)` | Lehrkraft | eine Person umsetzen |
+| `teacher_zuweisen(code, token, zuweisung, bestaetigen)` | Lehrkraft | Entwurf speichern oder verbindlich machen |
+
+**Übertragung.** Aktionen der Lehrkraft senden das Ereignis `gruppen` (ohne Namen). Schreibzugriffe der Schülergeräte senden **nichts**: Eine Klasse, die gleichzeitig wählt, läge sonst weit über 100 Realtime-Nachrichten/s. Die Lehreransicht fragt `teacher_teilnehmer` alle 2–4 s ab, Schülergeräte `student_stand` alle 3–6 s.
+
+**Zuweisung.** Gewürfelt wird in der Lehreransicht (`wuerfeln`, getestet in `tests/gruppen.test.js`), die Datenbank prüft und speichert. Das Karussell zeigt nur den bestätigten Stand. Das Präsentationsfenster bekommt ihn über seinen `BroadcastChannel` (Ereignis `gruppen`) und sieht nie Namen.
+
+**Verankerung** (`schuelerStarten` in `js/session.js`): Solange `phase = 'zugewiesen'` und `verankert`, verwirft `anwenden` die Kamera der Lehrkraft (auch bei `fokus` und `zurueck`) und hält das Jahr des Reichs. Drehen und Zoomen ist unabhängig vom Recht `globus` erlaubt, Suche und andere Kamerasprünge sind gesperrt. Die Hervorhebung (`ChronoGlobe.gruppenFokus`) gehört zum Gerät und steht nicht in `getState`.
+
+**Reload und Sperre.** Der Geräteschlüssel liegt je Session-Code im `localStorage` (im Testweg `sessionStorage`). Wer angemeldet ist, kommt auch in eine gesperrte Session zurück; Realtime lehnt dort ein neues Abo ab, das Gerät läuft dann über die Abfrage.
+
+**Vorlagen** (Gruppen und Pool) liegen im Browser der Lehrkraft: `localStorage` `chronoglobe.gruppenvorlagen`.
 
 ## Laden, Geräteprofil und Offline-Betrieb
 

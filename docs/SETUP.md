@@ -18,6 +18,7 @@ Freies Nutzen und Tafelbilder brauchen nichts davon. Supabase ist nur für Live-
    - Die vier Kernrechte (Zeit, Globus, Reiche, Routen) bleiben im aktuellen Browser auch mit einer alten Vier-Parameter-RPC bedienbar. Das ist nur eine Übergangskompatibilität; für die konfigurierbare Schüleransicht muss die Migration trotzdem erfolgt sein.
    - Es legt die Tabelle `cg_sessions` an.
    - Es legt die RPCs an: `create_session`, `get_session_public`, `teacher_snapshot`, `teacher_update_state`, `teacher_update_rechte`, `set_session_open`, `delete_session`, `cleanup_old_sessions`.
+   - Es legt für die Gruppenphase die Tabelle `cg_teilnehmer`, die Spalten `gruppen`/`gruppen_entwurf` und die RPCs `student_*`, `teacher_gruppen_setzen`, `teacher_teilnehmer`, `teacher_umsetzen`, `teacher_zuweisen` an. Ohne diesen Schritt zeigt das Lehrermenü statt der Gruppenphase einen Hinweis; alles andere läuft weiter.
    - Es legt die Realtime-Richtlinien an.
 3. Danach `sql/cron.sql` ausführen. Das richtet die tägliche Löschung von Sessions ein, die älter als 30 Tage sind.
 
@@ -117,7 +118,8 @@ anschließend beendeten Test-Session prüfen.
   - Zustand der Lehreransicht und Schülerrechte,
   - der Hash des Lehrer-Tokens,
   - Zeitstempel.
-- Keine Namen, keine Konten, keine IP-Adressen in eigenen Tabellen.
-- Schüler-Geräte schreiben nichts in die Datenbank. Die Anwesenheit ist eine leere Meldung; die Lehrkraft sieht nur die Zahl.
+- Keine Konten, keine IP-Adressen in eigenen Tabellen.
+- Ohne Gruppenphase schreiben Schüler-Geräte nichts in die Datenbank. Die Anwesenheit ist eine leere Meldung; die Lehrkraft sieht nur die Zahl.
+- **Gruppenphase** (nur wenn die Lehrkraft sie startet): In `cg_teilnehmer` stehen je Gerät ein selbst eingegebener Vorname oder ein Kürzel, die gewählte Gruppe und der Hash eines zufälligen Geräteschlüssels. Lesbar sind die Namen nur mit dem Lehrer-Token; sie stehen nie in Realtime-Nachrichten und werden mit der Session gelöscht. Im Datenschutzhinweis der Schule erwähnen.
 - „Session beenden“ löscht sofort, sonst löscht die Bereinigung nach 30 Tagen.
 - Supabase verarbeitet technisch Verbindungsdaten. Die Region des Projekts (z. B. Frankfurt, `eu-central-1`) beim Anlegen wählen und im Datenschutzhinweis der Schule erwähnen.

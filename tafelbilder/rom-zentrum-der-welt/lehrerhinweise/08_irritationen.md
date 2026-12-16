@@ -7,7 +7,7 @@
 | Nr. | Phase | Mögliche Äußerung oder Irritation | Mögliche Reaktion der Lehrkraft |
 |---|---|---|---|
 | I1 | Anmeldung | „Bei mir passiert nichts, wenn ich scanne.“ | Kamera-App statt Browser öffnen lassen. Sonst den Code unter „Session beitreten“ eintippen oder beim Nachbarn mitschauen. Das Quiz beginnt trotzdem pünktlich. |
-| I2 | Anmeldung | „Muss ich meinen Namen eingeben? Sehen Sie, was ich auf dem Tablet mache?“ | „Nein. Es werden keine Namen gespeichert. Ich sehe nur, wie viele Tablets verbunden sind.“ |
+| I2 | Anmeldung | „Muss ich meinen Namen eingeben? Sehen Sie, was ich auf dem Tablet mache?“ | „Nein. Ich sehe nur, wie viele Tablets verbunden sind. Nur wenn ich eine Gruppenarbeit starte, gibst du deinen Vornamen oder ein Kürzel ein; der wird mit der Session gelöscht.“ |
 | I3 | Anmeldung | „Mein Tablet bewegt sich von selbst!“ oder „Ich kann gar nichts anklicken.“ | „Das ist Absicht. Gerade steuere ich für alle, damit wir alle dasselbe sehen. Später dürft ihr selbst steuern.“ |
 | I4 | Einstieg | „Was heißt denn ‚Zentrum‘?“ | Frage an die Klasse zurückgeben: „Was könnte es bedeuten?“ Antworten stehen lassen: „Genau das klären wir heute.“ Keine Definition vorgeben. |
 | I5 | Einstieg | „Da war doch nichts.“ oder „Da lebten nur Barbaren.“ | Nicht korrigieren, sondern nachfragen: „Wer hat die Menschen dort so genannt?“ Rückbezug auf Std. 4. „Die Karte zeigt nur, was die Römer kannten.“ Die Aussage gehört in die eigene Vermutung. |
