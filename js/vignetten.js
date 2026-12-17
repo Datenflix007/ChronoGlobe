@@ -1,7 +1,9 @@
 /* Vignetten-Engine: Inhalte der Schriftrolle je Reich (Text, Bild, Musik, Video, Quiz mit Rückmeldung).
    Daten: data/vignetten.json (Format: docs/VIGNETTEN.md). Keine Abhängigkeiten.
    Aufruf: Vignetten.render(box, cfg, ctx)  ctx = { reich, name, farbe }
-   Fortschritt (Quiz) wird nur im Speicher der geöffneten Seite gehalten, nichts wird übertragen oder gespeichert. */
+   Fortschritt (Quiz) wird im Speicher der geöffneten Seite gehalten. Nur in der Arbeitsphase einer Live-Session meldet
+   js/unterricht.js über beobachten() Zahlen an die Lehrkraft (Sekunden, gelöste Quizfragen, Fehlversuche je Vignette),
+   nie Antworten. kommentare() liefert Kommentare der Lehrkraft zu einer Vignette. */
 (function () {
   'use strict';
 
@@ -9,6 +11,8 @@
   var FORTSCHRITT = {};                // reich -> vignetten-index -> block-index -> true/false
   var ANSICHT = {};                    // reich -> 'liste' | index der geöffneten Vignette
   var BEI_WECHSEL = null;              // Rückmeldung an den zentralen Zustand (js/app.js)
+  var BEOBACHTER = null;               // Quiz-Ergebnisse für den Lernstand (js/unterricht.js)
+  var KOMMENTARE = null;               // (reich, index) → Kommentare der Lehrkraft (js/unterricht.js)
   function wechsel(r) { if (BEI_WECHSEL) BEI_WECHSEL(r, ANSICHT[r] == null ? 'liste' : ANSICHT[r]); }
   var uid = 0;
 
@@ -658,6 +662,8 @@
       add(b, el('span', 'vg-nr', String(i + 1)));
       var t = add(b, el('span', 'vg-kt'));
       add(t, el('b', null, v.titel || (etikett(cfg) + ' ' + (i + 1))));
+      var km = KOMMENTARE ? KOMMENTARE(ctx.reich, i) : [];
+      if (km.length) { var kb = add(b, el('span', 'vg-kbadge', '💬 ' + km.length)); kb.title = T('vg.kommentarDa', 'Kommentar deiner Lehrkraft'); }
       if (istLeer(v)) add(t, el('small', null, T('vg.inhaltFolgt', 'Inhalt folgt')));
       else {
         var s = stand(ctx.reich, i, v), arten = {};
@@ -685,6 +691,11 @@
 
     var art = add(box, el('article', 'vg-art-body'));
     add(art, el('h3', null, v.titel || (etikett(cfg) + ' ' + (i + 1))));
+    (KOMMENTARE ? KOMMENTARE(ctx.reich, i) : []).forEach(function (k) {
+      var kk = add(art, el('aside', 'vg-kommentar')); kk.setAttribute('role', 'note');
+      add(kk, el('b', null, '💬 ' + T('vg.kommentarDa', 'Kommentar deiner Lehrkraft')));
+      add(kk, el('p', null, k.text));
+    });
     if (istLeer(v)) {
       var p = add(art, el('div', 'vg-leer'));
       add(p, el('b', null, T('vg.vorbereitet', 'Dieser Bereich ist vorbereitet.')));
@@ -698,6 +709,7 @@
       if (istQuiz(b)) node = quizBlock(b, function (ok) {
         var F = FORTSCHRITT[ctx.reich] = FORTSCHRITT[ctx.reich] || {}; F[i] = F[i] || {};
         if (F[i][bi] !== true) F[i][bi] = ok;
+        if (BEOBACHTER) try { BEOBACHTER({ reich: ctx.reich, vignette: i, block: bi, ok: ok }); } catch (e) { console.warn(e); }
       });
       else if (BLOCK[b.typ]) node = BLOCK[b.typ](b);
       else node = el('div', 'vg-fehlt', 'Unbekannter Baustein „' + b.typ + '“ (siehe docs/VIGNETTEN.md).');
@@ -718,6 +730,14 @@
 
   function ansicht(reich) { return ANSICHT[reich] == null ? 'liste' : ANSICHT[reich]; }
   function setzen(reich, wo) { if (reich) ANSICHT[reich] = wo; }
-  window.Vignetten = { render: render, modus: modus, zuruecksetzen: zuruecksetzen, ansicht: ansicht, setzen: setzen,
-    beiWechsel: function (fn) { BEI_WECHSEL = fn; }, typen: { bloecke: Object.keys(BLOCK), quiz: Object.keys(QUIZ) } };
+  // Übersicht für die Lehreransicht: Titel, Zahl der Quizfragen, leer
+  function uebersicht(daten, reich) {
+    var cfg = config(daten, reich);
+    return cfg.vignetten.map(function (v, i) {
+      return { titel: v.titel || (etikett(cfg) + ' ' + (i + 1)), quiz: (v.bloecke || []).filter(istQuiz).length, leer: istLeer(v) };
+    });
+  }
+  window.Vignetten = { render: render, modus: modus, zuruecksetzen: zuruecksetzen, ansicht: ansicht, setzen: setzen, uebersicht: uebersicht,
+    beiWechsel: function (fn) { BEI_WECHSEL = fn; }, beobachten: function (fn) { BEOBACHTER = fn; }, kommentare: function (fn) { KOMMENTARE = fn; },
+    typen: { bloecke: Object.keys(BLOCK), quiz: Object.keys(QUIZ) } };
 })();

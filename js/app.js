@@ -1037,13 +1037,17 @@
     han: []
   };
 
-  var closeTimer = null;
+  var closeTimer = null, closePov = null;
   function finishClose() {
     clearTimeout(closeTimer); closeTimer = null;
     $('#mapOverlay').classList.remove('show'); $('#mapOverlay').setAttribute('aria-hidden', 'true');
     mapOpen = false; mapReich = null; mapPrev = null; FENSTER.rolle = null;
     globe.controls().autoRotate = drehenAn();
-    var pov = globe.pointOfView(); globe.pointOfView({ lat: pov.lat, lng: pov.lng, altitude: 0.9 }, 600);
+    // Heranzoomen nur, wenn in der Schließzeit niemand die Kamera bewegt hat (z. B. ein Flug zum Reich der Gruppe):
+    // sonst bliebe dieser Flug auf halbem Weg stehen
+    var pov = globe.pointOfView(), vorher = closePov; closePov = null;
+    if (!vorher || (Math.abs(pov.lat - vorher.lat) < 0.01 && Math.abs(pov.lng - vorher.lng) < 0.01 && Math.abs(pov.altitude - vorher.altitude) < 0.001))
+      globe.pointOfView({ lat: pov.lat, lng: pov.lng, altitude: 0.9 }, 600);
   }
   /* Schriftrolle eines Reichs: Reiter „Vignetten“ (Rom: „Wiederholung“) und „Karte“ */
   function setRollView(v) {
@@ -1113,6 +1117,7 @@
     if (!mapOpen) return;
     FENSTER.rolle = null; zustandGemeldet();
     var sc = $('#scroll'); sc.classList.remove('open');
+    var p = globe.pointOfView(); closePov = { lat: p.lat, lng: p.lng, altitude: p.altitude };
     closeTimer = setTimeout(finishClose, 1550);
   }
 
@@ -5605,7 +5610,15 @@
           var m = M(r); return { id: r, name: m.name, von: m.von, bis: m.bis, farbe: m.farbe, zentrum: DATA.meta[r].zentrum || null };
         });
       },
-      routenListe: function () { return (HANDEL ? HANDEL.verbindungen : []).map(function (v) { return { id: v.id, name: v.name, punkte: v.pfad.length }; }); } };
+      routenListe: function () { return (HANDEL ? HANDEL.verbindungen : []).map(function (v) { return { id: v.id, name: v.name, punkte: v.pfad.length }; }); },
+      // Gruppenarbeit (js/gruppen.js, js/unterricht.js): Vignetten eines Reichs, Schriftrolle öffnen, Kommentare neu zeigen
+      vignettenListe: function (r) { return VIG && window.Vignetten && Vignetten.uebersicht ? Vignetten.uebersicht(VIG, r) : []; },
+      rolleOeffnen: function (r, vignette) {
+        if (!(mapOpen && FENSTER.rolle && FENSTER.rolle.reich === r)) { if (mapOpen) return; openMap(r); }
+        if (!mapOpen || typeof vignette !== 'number') return;
+        Vignetten.setzen(r, vignette); FENSTER.rolle.vignette = vignette; setRollView('vig'); renderVignetten(r); $('#vigView').scrollTop = 0; zustandGemeldet();
+      },
+      rolleNeu: function () { if (mapOpen && FENSTER.rolle) { var y = $('#vigView').scrollTop; renderVignetten(FENSTER.rolle.reich); $('#vigView').scrollTop = y; } } };
     document.dispatchEvent(new CustomEvent('chronoglobe:bereit'));
     startBeenden();
   }).catch(function (err) {

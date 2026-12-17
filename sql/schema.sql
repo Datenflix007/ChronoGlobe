@@ -39,6 +39,8 @@ alter table public.cg_sessions add column if not exists schueler_ui jsonb;
 -- null = in dieser Session nie benutzt
 alter table public.cg_sessions add column if not exists gruppen jsonb;
 alter table public.cg_sessions add column if not exists gruppen_entwurf jsonb;
+-- Unterrichtssteuerung der Lehrkraft: Pause, Uhr, Nachrichten an Gruppen (teacher_steuerung). Öffentlich wie der Zustand.
+alter table public.cg_sessions add column if not exists steuerung jsonb;
 create index if not exists cg_sessions_created_idx on public.cg_sessions(created_at);
 create unique index if not exists cg_sessions_kanal_idx on public.cg_sessions(kanal);
 
@@ -62,6 +64,10 @@ alter table public.cg_teilnehmer add constraint cg_teilnehmer_name_check check (
 -- Namen, die vor der Ende-zu-Ende-Verschlüsselung im Klartext gespeichert wurden, werden gelöscht (Datenschutz).
 -- Betroffene Geräte fragen in der nächsten Gruppenphase einfach neu nach dem Namen.
 delete from public.cg_teilnehmer where name !~ '^e1\.';
+-- Lernstand des Geräts in der Arbeitsphase (student_fortschritt): nur Zahlen je Vignette, keine Antworten, keine Texte.
+-- Wird mit der Gruppenphase gelöscht.
+alter table public.cg_teilnehmer add column if not exists fortschritt jsonb;
+alter table public.cg_teilnehmer add column if not exists fortschritt_am timestamptz;
 alter table public.cg_teilnehmer enable row level security;
 revoke all on public.cg_teilnehmer from anon, authenticated;
 
@@ -121,6 +127,12 @@ returns boolean language sql immutable as $$
                      where key not in ('reiche', 'ebenen', 'suche', 'spuren', 'infokarten') or jsonb_typeof(value) <> 'boolean');
 $$;
 
+-- Serverzeit in Millisekunden. Uhr und Pause rechnen damit, weil die Uhren der Geräte voneinander abweichen.
+create or replace function public.cg_jetzt()
+returns bigint language sql volatile as $$
+  select floor(extract(epoch from clock_timestamp()) * 1000)::bigint;
+$$;
+
 -- Realtime-Richtlinie: Gehört ein Kanal zu einer bestehenden, offenen Session?
 create or replace function public.cg_kanal_offen(p_topic text)
 returns boolean language sql stable security definer set search_path = public as $$
@@ -164,7 +176,7 @@ begin
   end if;
   return jsonb_build_object('code', s.code, 'tafelbild_id', s.tafelbild_id, 'kanal', s.kanal, 'state', s.state,
     'rechte', s.rechte, 'fenster_mitsenden', s.fenster_mitsenden, 'schueler_ui', s.schueler_ui, 'is_open', s.is_open, 'seq', s.seq,
-    'gruppen', s.gruppen);
+    'gruppen', s.gruppen, 'steuerung', s.steuerung, 'jetzt', public.cg_jetzt());
 end $$;
 
 create or replace function public.teacher_snapshot(p_code text, p_token text)
@@ -174,7 +186,8 @@ begin
   s := public.cg_lehrer(p_code, p_token);
   return jsonb_build_object('code', s.code, 'tafelbild_id', s.tafelbild_id, 'kanal', s.kanal, 'state', s.state,
     'rechte', s.rechte, 'fenster_mitsenden', s.fenster_mitsenden, 'schueler_ui', s.schueler_ui, 'is_open', s.is_open, 'seq', s.seq,
-    'gruppen', s.gruppen, 'gruppen_entwurf', s.gruppen_entwurf, 'created_at', s.created_at);
+    'gruppen', s.gruppen, 'gruppen_entwurf', s.gruppen_entwurf, 'created_at', s.created_at,
+    'steuerung', s.steuerung, 'jetzt', public.cg_jetzt());
 end $$;
 
 -- Zustand der Lehrkraft speichern und an alle senden.
@@ -245,6 +258,8 @@ begin
   if jsonb_typeof(p->'zuweisung') is distinct from 'object' then return false; end if;
   if p ? 'schluessel' and (jsonb_typeof(p->'schluessel') <> 'string' or (p->>'schluessel') !~ '^[A-Za-z0-9_-]{87}$') then return false; end if;
   if jsonb_typeof(p->'verankert') is distinct from 'boolean' or jsonb_typeof(p->'wechselFrei') is distinct from 'boolean' then return false; end if;
+  -- Ablauf der Arbeitsphase (Arbeitszeit, Erwartungshorizont, Ebenen): Objekt, klein
+  if p ? 'plan' and (jsonb_typeof(p->'plan') <> 'object' or pg_column_size(p->'plan') > 8192) then return false; end if;
   for g in select value from jsonb_array_elements(p->'gruppen') loop
     if jsonb_typeof(g) <> 'object' or coalesce(g->>'id', '') !~ '^[a-z0-9]{1,16}$' or (g->>'id') = any(ids) then return false; end if;
     if char_length(btrim(coalesce(g->>'name', ''))) not between 1 and 40 then return false; end if;
@@ -275,7 +290,7 @@ begin
   return jsonb_build_object(
     'session', jsonb_build_object('code', s.code, 'tafelbild_id', s.tafelbild_id, 'kanal', s.kanal, 'state', s.state,
       'rechte', s.rechte, 'fenster_mitsenden', s.fenster_mitsenden, 'schueler_ui', s.schueler_ui, 'is_open', s.is_open, 'seq', s.seq,
-      'gruppen', s.gruppen),
+      'gruppen', s.gruppen, 'steuerung', s.steuerung, 'jetzt', public.cg_jetzt()),
     'ich', case when t.id is null then null else jsonb_build_object('id', t.id, 'name', t.name, 'gruppe', t.gruppe_id) end,
     'belegung', coalesce((select jsonb_object_agg(x.gruppe_id, x.n) from
       (select gruppe_id, count(*) as n from public.cg_teilnehmer where session_id = s.id and gruppe_id is not null group by gruppe_id) x), '{}'::jsonb));
@@ -345,7 +360,7 @@ begin
   s := public.cg_lehrer(p_code, p_token);
   select * into s from public.cg_sessions where id = s.id for update;
   if p_patch is null or jsonb_typeof(p_patch) <> 'object'
-     or exists (select 1 from jsonb_object_keys(p_patch) k where k not in ('phase', 'gruppen', 'pool', 'verankert', 'wechselFrei', 'schluessel')) then
+     or exists (select 1 from jsonb_object_keys(p_patch) k where k not in ('phase', 'gruppen', 'pool', 'verankert', 'wechselFrei', 'schluessel', 'plan')) then
     raise exception 'Ungültige Gruppeneinstellung';
   end if;
   alt := coalesce(s.gruppen, public.cg_gruppen_leer());
@@ -368,7 +383,14 @@ begin
   update public.cg_teilnehmer set gruppe_id = null where session_id = s.id and gruppe_id is not null and not (gruppe_id = any(ids));
   update public.cg_sessions set gruppen = neu,
     gruppen_entwurf = case when p_patch ?| array['gruppen', 'pool'] or p_patch->>'phase' in ('aus', 'wahl') then null else gruppen_entwurf end,
+    -- Ende der Gruppenphase: Nachrichten an einzelne Gruppen haben keine Empfänger mehr
+    steuerung = case when p_patch->>'phase' = 'aus' and jsonb_typeof(steuerung->'nachrichten') = 'array'
+      then jsonb_set(steuerung, '{nachrichten}', coalesce((select jsonb_agg(value) from jsonb_array_elements(steuerung->'nachrichten')
+        where value->>'an' = '*'), '[]'::jsonb)) else steuerung end,
     updated_at = now() where id = s.id returning * into s;
+  if p_patch->>'phase' = 'aus' then
+    perform public.cg_senden(s, 'steuerung', jsonb_build_object('steuerung', s.steuerung, 'jetzt', public.cg_jetzt()));
+  end if;
   -- Einrichten vor dem Start geht niemanden etwas an und kostet so keine Realtime-Nachrichten
   if alt->>'phase' <> 'aus' or neu->>'phase' <> 'aus' then
     perform public.cg_senden(s, 'gruppen', jsonb_build_object('gruppen', s.gruppen));
@@ -381,8 +403,101 @@ returns jsonb language plpgsql security definer set search_path = public, extens
 declare s public.cg_sessions;
 begin
   s := public.cg_lehrer(p_code, p_token);
-  return coalesce((select jsonb_agg(jsonb_build_object('id', id, 'name', name, 'gruppe', gruppe_id) order by created_at, id)
+  return coalesce((select jsonb_agg(jsonb_build_object('id', id, 'name', name, 'gruppe', gruppe_id, 'fortschritt', fortschritt,
+      'still', case when fortschritt_am is null then null else floor(extract(epoch from now() - fortschritt_am))::int end) order by created_at, id)
     from public.cg_teilnehmer where session_id = s.id), '[]'::jsonb);
+end $$;
+
+-- Lernstand eines Geräts in der Arbeitsphase (js/unterricht.js). Nur Zahlen je Vignette: Sekunden, gelöste Quizfragen,
+-- Fehlversuche; dazu die gerade offene Vignette und gelesene Nachrichten. Keine Realtime-Nachricht: Die Lehreransicht
+-- fragt teacher_teilnehmer ab. Höchstens alle 4 Sekunden je Gerät, sonst wird still verworfen.
+create or replace function public.student_fortschritt(p_code text, p_geheim text, p_stand jsonb)
+returns void language plpgsql security definer set search_path = public, extensions as $$
+declare s public.cg_sessions;
+begin
+  select * into s from public.cg_sessions where code = upper(btrim(p_code));
+  if not found then raise exception 'Session nicht gefunden'; end if;
+  if s.gruppen is null or s.gruppen->>'phase' = 'aus' then return; end if;
+  if p_stand is null or jsonb_typeof(p_stand) <> 'object' or pg_column_size(p_stand) > 4096 then raise exception 'Ungültiger Fortschritt'; end if;
+  update public.cg_teilnehmer set fortschritt = p_stand, fortschritt_am = now()
+    where session_id = s.id and geheim_hash = public.cg_hash(p_geheim)
+      and (fortschritt_am is null or fortschritt_am < now() - interval '4 seconds');
+end $$;
+
+-- Pause, Uhr und Nachrichten der Lehrkraft. p_aktion: {art: 'pause', an} · {art: 'uhr', befehl: setzen|start|stopp|plus|aus,
+-- sekunden} · {art: 'nachricht', an: '*'|Gruppen-ID, text, reich, vignette} · {art: 'weg', id} · {art: 'leeren'}.
+-- Die Uhr rechnet in Serverzeit (ende in ms); eine Pause hält sie an und setzt sie danach fort.
+-- Gleiche Regeln im Testweg: steuern in js/unterricht.js.
+create or replace function public.teacher_steuerung(p_code text, p_token text, p_aktion jsonb)
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+declare s public.cg_sessions; st jsonb; u jsonb; n jsonb; j bigint := public.cg_jetzt(); sek int; txt text; an text; laeuft boolean;
+begin
+  s := public.cg_lehrer(p_code, p_token);
+  select * into s from public.cg_sessions where id = s.id for update;
+  if p_aktion is null or jsonb_typeof(p_aktion) <> 'object' then raise exception 'Ungültige Steuerung'; end if;
+  st := coalesce(s.steuerung, '{}'::jsonb);
+  if jsonb_typeof(st->'nachrichten') is distinct from 'array' then st := jsonb_set(st, '{nachrichten}', '[]'::jsonb); end if;
+  if jsonb_typeof(st->'pause') is distinct from 'boolean' then st := jsonb_set(st, '{pause}', 'false'::jsonb); end if;
+  u := case when jsonb_typeof(st->'uhr') = 'object' then st->'uhr' else null end;
+  laeuft := u is not null and jsonb_typeof(u->'ende') = 'number';
+  sek := case when jsonb_typeof(p_aktion->'sekunden') = 'number' then round((p_aktion->>'sekunden')::numeric)::int else null end;
+  if p_aktion->>'art' = 'pause' then
+    if jsonb_typeof(p_aktion->'an') is distinct from 'boolean' then raise exception 'Ungültige Steuerung'; end if;
+    if (p_aktion->>'an')::boolean then
+      if laeuft then
+        u := u || jsonb_build_object('ende', null, 'rest', greatest(0, ceil(((u->>'ende')::bigint - j) / 1000.0))::int, 'angehalten', true);
+      end if;
+    elsif u is not null and coalesce((u->>'angehalten')::boolean, false) then
+      u := (u - 'angehalten') || jsonb_build_object('ende', j + (u->>'rest')::bigint * 1000);
+    end if;
+    st := st || jsonb_build_object('pause', (p_aktion->>'an')::boolean);
+  elsif p_aktion->>'art' = 'uhr' then
+    if p_aktion->>'befehl' = 'setzen' then
+      if sek is null or sek not between 10 and 21600 then raise exception 'Ungültige Zeit'; end if;
+      u := jsonb_build_object('dauer', sek, 'rest', sek, 'ende', null);
+    elsif p_aktion->>'befehl' = 'start' then
+      if u is null then raise exception 'Keine Uhr gestellt'; end if;
+      if not laeuft and coalesce((u->>'rest')::int, 0) > 0 then
+        u := (u - 'angehalten') || jsonb_build_object('ende', j + (u->>'rest')::bigint * 1000);
+      end if;
+    elsif p_aktion->>'befehl' = 'stopp' then
+      if laeuft then
+        u := (u - 'angehalten') || jsonb_build_object('ende', null, 'rest', greatest(0, ceil(((u->>'ende')::bigint - j) / 1000.0))::int);
+      else u := case when u is null then null else u - 'angehalten' end;
+      end if;
+    elsif p_aktion->>'befehl' = 'plus' then
+      if u is null or sek is null or sek not between -21600 and 21600 then raise exception 'Ungültige Zeit'; end if;
+      if laeuft then u := u || jsonb_build_object('ende', greatest(j, (u->>'ende')::bigint + sek::bigint * 1000));
+      else u := u || jsonb_build_object('rest', least(21600, greatest(0, coalesce((u->>'rest')::int, 0) + sek)));
+      end if;
+      u := u || jsonb_build_object('dauer', least(21600, greatest(1, coalesce((u->>'dauer')::int, 0) + sek)));
+    elsif p_aktion->>'befehl' = 'aus' then
+      u := null;
+    else raise exception 'Ungültige Steuerung';
+    end if;
+  elsif p_aktion->>'art' = 'nachricht' then
+    txt := btrim(coalesce(p_aktion->>'text', ''));
+    an := coalesce(p_aktion->>'an', '*');
+    if char_length(txt) not between 1 and 500 or (an <> '*' and an !~ '^[a-z0-9]{1,16}$') then raise exception 'Ungültige Nachricht'; end if;
+    n := jsonb_build_object('id', encode(extensions.gen_random_bytes(6), 'hex'), 'an', an, 'text', txt, 't', j);
+    if jsonb_typeof(p_aktion->'vignette') = 'number' and (p_aktion->>'vignette')::numeric between 0 and 99 then
+      n := n || jsonb_build_object('vignette', round((p_aktion->>'vignette')::numeric)::int);
+    end if;
+    if coalesce(p_aktion->>'reich', '') ~ '^[a-z0-9_]{1,40}$' then n := n || jsonb_build_object('reich', p_aktion->>'reich'); end if;
+    -- höchstens 40 Nachrichten: die ältesten fallen heraus
+    st := jsonb_set(st, '{nachrichten}', coalesce((select jsonb_agg(x.value order by x.o) from jsonb_array_elements(st->'nachrichten') with ordinality x(value, o)
+      where x.o > jsonb_array_length(st->'nachrichten') - 39), '[]'::jsonb) || jsonb_build_array(n));
+  elsif p_aktion->>'art' = 'weg' then
+    st := jsonb_set(st, '{nachrichten}', coalesce((select jsonb_agg(value) from jsonb_array_elements(st->'nachrichten')
+      where value->>'id' is distinct from p_aktion->>'id'), '[]'::jsonb));
+  elsif p_aktion->>'art' = 'leeren' then
+    st := jsonb_set(st, '{nachrichten}', '[]'::jsonb);
+  else raise exception 'Ungültige Steuerung';
+  end if;
+  st := case when u is null then st - 'uhr' else jsonb_set(st, '{uhr}', u) end;
+  update public.cg_sessions set steuerung = st, updated_at = now() where id = s.id returning * into s;
+  perform public.cg_senden(s, 'steuerung', jsonb_build_object('steuerung', st, 'jetzt', j));
+  return jsonb_build_object('steuerung', st, 'jetzt', j);
 end $$;
 
 -- Einzelne umsetzen (p_gruppe null = ohne Gruppe). Die Lehrkraft ist nicht an die Maximalgröße gebunden.
@@ -476,6 +591,7 @@ revoke execute on function public.cleanup_old_sessions() from public, anon, auth
 revoke execute on function public.cg_gruppen_ok(jsonb) from public, anon, authenticated;
 revoke execute on function public.cg_gruppen_leer() from public, anon, authenticated;
 revoke execute on function public.cg_student_antwort(public.cg_sessions, public.cg_teilnehmer) from public, anon, authenticated;
+revoke execute on function public.cg_jetzt() from public, anon, authenticated;
 -- cg_kanal_offen wird in der Realtime-Richtlinie mit der Rolle des Geräts ausgewertet
 revoke execute on function public.cg_kanal_offen(text) from public;
 grant execute on function public.cg_kanal_offen(text) to anon, authenticated;
@@ -494,5 +610,7 @@ grant execute on function public.teacher_gruppen_setzen(text, text, jsonb) to an
 grant execute on function public.teacher_teilnehmer(text, text) to anon, authenticated;
 grant execute on function public.teacher_umsetzen(text, text, uuid, text) to anon, authenticated;
 grant execute on function public.teacher_zuweisen(text, text, jsonb, boolean) to anon, authenticated;
+grant execute on function public.teacher_steuerung(text, text, jsonb) to anon, authenticated;
+grant execute on function public.student_fortschritt(text, text, jsonb) to anon, authenticated;
 
 notify pgrst, 'reload schema';
