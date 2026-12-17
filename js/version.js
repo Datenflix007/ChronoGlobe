@@ -2,10 +2,10 @@
    Inhalts-Hashes der per fetch geladenen Dateien: cgUrl(u) hängt ?v=<hash> an, damit nach einem Deploy
    keine veralteten Dateien aus dem Browser-Cache kommen. sw.js nutzt dieselbe Liste. */
 self.CG_VERSION = {
-  stand: "69e671504d",
+  stand: "240a423cb8",
   dateien: {
     "css/editor.css": "feb00bdf56",
-    "css/gruppen.css": "6e0750dc15",
+    "css/gruppen.css": "eae3b5b724",
     "css/landing.css": "17e27805f8",
     "css/quellen.css": "c09d90a377",
     "css/style.css": "800e60276d",
@@ -150,7 +150,7 @@ self.CG_VERSION = {
     "data/weltbilder/index.json": "0d98506165",
     "data/weltbilder/plinius.json": "007a101c16",
     "data/zhenghe.json": "d16102ad2a",
-    "docs/ARCHITEKTUR.md": "09e0fb14c2",
+    "docs/ARCHITEKTUR.md": "adac4f9c2d",
     "docs/DATENQUELLEN.md": "ed686fb218",
     "docs/EDITOR.md": "8633f952bf",
     "docs/GRUNDREGELN.md": "15199b54bd",
@@ -161,7 +161,7 @@ self.CG_VERSION = {
     "docs/SETUP.md": "702cfe8814",
     "docs/SPRACHEN.md": "8707160298",
     "docs/STRASSEN_ZEITMODELL.md": "22173f0995",
-    "docs/TAFELBILD_ERSTELLEN.md": "637dc62a63",
+    "docs/TAFELBILD_ERSTELLEN.md": "9385969095",
     "docs/VIGNETTEN.md": "4b773d01cd",
     "img/earth-blue-marble-2k.webp": "eab55178f1",
     "img/earth-blue-marble-8k.webp": "c51bc2d65f",
@@ -182,7 +182,7 @@ self.CG_VERSION = {
     "js/config.js": "181d2e3b45",
     "js/csp.js": "ba8567e0f9",
     "js/editor.js": "f7b6044f33",
-    "js/gruppen.js": "aa3b7d182b",
+    "js/gruppen.js": "9cfb3559ba",
     "js/ki.js": "ffa9e0abb1",
     "js/landing-globus.js": "2856a2def0",
     "js/landing.js": "d78b978a5d",
@@ -252,7 +252,7 @@ self.CG_VERSION = {
     "tafelbilder/rom-zentrum-der-welt/sprache.fa.json": "849d9373ae",
     "tafelbilder/rom-zentrum-der-welt/sprache.fr.json": "f1e37f54bb",
     "tafelbilder/rom-zentrum-der-welt/sprache.uk.json": "dd6754f6a1",
-    "tafelbilder/rom-zentrum-der-welt/tafelbild.json": "32c522d6a0",
+    "tafelbilder/rom-zentrum-der-welt/tafelbild.json": "a5bd1be6dd",
     "tafelbilder/rom-zentrum-der-welt/vignetten.ar.json": "0a9ba15556",
     "tafelbilder/rom-zentrum-der-welt/vignetten.en.json": "066b0c0bd4",
     "tafelbilder/rom-zentrum-der-welt/vignetten.es.json": "cbb75c2783",

@@ -2,7 +2,8 @@
 """Gruppenphase in Live-Sessions: ein Lehrkraft-Fenster, drei Schüler-Fenster und das Präsentationsfenster, über den
 lokalen Übertragungsweg (?sync=lokal, ohne Supabase). Spielt eine Stunde durch: Gruppen und Reich-Pool anlegen, Vorlage,
 Gruppenwahl, Umsetzen, Zuweisung mit Karussell, verankerter Globus, Reload, gesperrte Session, Gruppenwechsel, Niveau,
-Pause, Uhr, Nachrichten und Kommentare, Live-Fortschritt, Export und Import, Ende der Gruppenphase, ältere Datenbank.
+Pause, Uhr, Nachrichten und Kommentare, Live-Fortschritt, Export und Import, Startauswahl (Vorschlag des Tafelbilds, Datei
+per Drag and Drop, neu von Hand), Ende der Gruppenphase, ältere Datenbank.
 
     python tests/test_gruppen.py [ordner-fuer-screenshots]
 
@@ -82,6 +83,12 @@ with sync_playwright() as p:
     # --- 1. Konfiguration ---
     T.bring_to_front()
     T.click('.cg-gr-oeffnen')
+    check('Dashboard beginnt mit der Startauswahl: Vorschlag, Datei, selbst erstellen',
+          warte(T, "document.querySelectorAll('.cg-gr-skarte').length === 3 && !document.querySelector('.cg-gr-weg') && /6 Gruppen/.test(document.querySelector('.cg-gr-svorschlag').textContent) && !document.querySelector('.cg-gr-svorschlag').disabled"),
+          T.evaluate("[...document.querySelectorAll('.cg-gr-skarte')].map(x => x.textContent).join(' | ')"))
+    bild(T, '00a-start')
+    T.click('.cg-gr-smanuell')
+    check('„Selbst erstellen“ führt zu Schritt 1', warte(T, "!!document.querySelector('.cg-gr-anzahl') && !!document.querySelector('.cg-gr-weg')"))
     T.fill('.cg-gr-anzahl', '3'); T.click('.cg-gr-nummeriert')
     check('Gruppen als Anzahl: Gruppe 1–3', warte(T, "[...document.querySelectorAll('.cg-gr-name')].map(x => x.value).join() === 'Gruppe 1,Gruppe 2,Gruppe 3'"))
     T.fill('.cg-gr-name >> nth=0', 'Karawane'); T.press('.cg-gr-name >> nth=0', 'Enter')
@@ -370,7 +377,9 @@ with sync_playwright() as p:
     check('Gruppenphase beendet: Kopfzeile weg, Schüler folgen wieder', warte(S1, "!document.querySelector('.cg-gr-kopf') && " + nahe(-60) + ' && ' + ST + '.jahr === 250'), S1.evaluate(ST + '.kamera'))
     check('Gruppenphase beendet: Freigabe „Zeitriegel“ ist wieder weg', warte(S1, "CGSession.schueler.rechte().zeit === 'lehrer'"))
     check('Gruppenphase beendet: keine Hervorhebung mehr', warte(S1, "!ChronoGlobe.globe.pathsData().some(d => d.gf)"))
-    T.bring_to_front(); T.click('.cg-gr-oeffnen'); T.click('[data-reiter="gruppen"]')
+    T.bring_to_front(); T.click('.cg-gr-oeffnen')
+    check('Startauswahl bietet die bisherige Vorbereitung zum Weiterbearbeiten an', warte(T, "document.querySelectorAll('.cg-gr-skarte').length === 4 && /Karawane|3 Gruppen/.test(document.querySelector('.cg-gr-sweiter').textContent)"))
+    T.click('.cg-gr-sweiter'); T.click('.cg-gr-weg [data-reiter="gruppen"]')
     T.click('.cg-gr-vorlage-laden')
     check('Vorlage laden', warte(T, "[...document.querySelectorAll('.cg-gr-name')].map(x => x.value).join() === 'Karawane,Gruppe 2,Gruppe 3'"))
     T.fill('.cg-gr-anzahl', '2'); T.click('.cg-gr-nummeriert')
@@ -391,7 +400,7 @@ with sync_playwright() as p:
       localStorage.setItem('chronoglobe.sessions', JSON.stringify([{ code: c, token: t, lokal: true }].concat(JSON.parse(localStorage.getItem('chronoglobe.sessions') || '[]'))));
     }""", ['ALTDB', TOKEN])
     V.goto(URL + 'app.html?session=ALTDB&rolle=lehrer&sync=lokal&detail=niedrig&db=vorSchluessel'); warte(V, 'window.ChronoGlobe', 60000)
-    V.click('.cg-gr-oeffnen'); V.click('.cg-gr-weg [data-reiter="wahl"]')
+    V.click('.cg-gr-oeffnen'); V.click('.cg-gr-smanuell'); V.click('.cg-gr-weg [data-reiter="wahl"]')
     V.evaluate("() => { window.__lauf = false; new MutationObserver(() => { if (document.querySelector('.cg-gr-schritte')) window.__lauf = true; }).observe(document.body, { subtree: true, childList: true }); }")
     check('Ohne Gruppen: Startknopf legt Standardgruppen an', '6 Gruppen' in V.inner_text('.cg-gr-starten'), V.inner_text('.cg-gr-starten'))
     V.click('.cg-gr-starten')
@@ -400,6 +409,33 @@ with sync_playwright() as p:
     check('Start abgelehnt: Standardgruppen sind trotzdem angelegt', V.evaluate("JSON.parse(localStorage.getItem('cg.lokal.ALTDB.gruppen')).gruppen.gruppen.length") == 6)
     bild(V, '10-startfehler')
     V.close()
+
+    # --- Startauswahl: Vorschlag des Tafelbilds, Datei per Drag and Drop, neu von Hand ---
+    W = neu(); W.goto(URL + 'LIZENZEN.txt')
+    W.evaluate("""([c, t]) => {
+      localStorage.setItem('cg.lokal.' + c, JSON.stringify({ code: c, tafelbild_id: 'rom-zentrum-der-welt', token: t, state: {},
+        rechte: { zeit: 'lehrer', globus: 'lehrer', reiche: 'lehrer', routen: 'lehrer', sprache: 'lehrer' }, fenster_mitsenden: true, is_open: true, seq: 0 }));
+      localStorage.setItem('chronoglobe.sessions', JSON.stringify([{ code: c, token: t, lokal: true }].concat(JSON.parse(localStorage.getItem('chronoglobe.sessions') || '[]'))));
+    }""", ['VORSCH', TOKEN])
+    W.goto(URL + 'app.html?session=VORSCH&rolle=lehrer&sync=lokal&detail=niedrig'); warte(W, 'window.ChronoGlobe', 60000)
+    WG = "JSON.parse(localStorage.getItem('cg.lokal.VORSCH.gruppen') || '{\"gruppen\":{\"gruppen\":[]}}').gruppen"
+    W.click('.cg-gr-oeffnen'); warte(W, "!document.querySelector('.cg-gr-svorschlag').disabled")
+    W.click('.cg-gr-svorschlag')
+    check('Vorschlag: Ladefenster mit Auswahl', warte(W, "/Vorschlag laden/.test((document.querySelector('.cg-gr-import') || {textContent: ''}).textContent)"))
+    W.click('.cg-gr-importladen')
+    check('Vorschlag geladen: sechs Tische, Arbeitszeit 26 min, danach der Überblick',
+          warte(W, WG + ".gruppen.map(x => x.name).join() === 'Tisch 1,Tisch 2,Tisch 3,Tisch 4,Tisch 5,Tisch 6' && " + WG + ".plan.minuten === 26 && document.querySelectorAll('.cg-gr-ppunkt').length === 4"))
+    W.click('.cg-gr-neubeginn')
+    check('„Anders beginnen“ führt zurück zur Startauswahl', warte(W, "document.querySelectorAll('.cg-gr-skarte').length === 4"))
+    W.evaluate("""t => { const dt = new DataTransfer(); dt.items.add(new File([t], 'vorbereitung.json', { type: 'application/json' }));
+      document.querySelector('.cg-gr-simport').dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true })); }""",
+      open(datei, encoding='utf-8').read())
+    check('Datei per Drag and Drop: Importfenster', warte(W, "/Vorbereitung importieren/.test((document.querySelector('.cg-gr-import') || {textContent: ''}).textContent)"))
+    W.click('.cg-gr-importladen')
+    check('Datei per Drag and Drop geladen', warte(W, WG + ".gruppen.map(x => x.name).join() === 'Karawane,Gruppe 2,Gruppe 3' && " + WG + ".plan.minuten === 20"))
+    W.click('.cg-gr-neubeginn'); W.click('.cg-gr-smanuell')
+    check('„Neu von Hand“ verwirft die Vorbereitung und beginnt bei Schritt 1', warte(W, WG + ".gruppen.length === 0 && " + WG + ".pool.length === 0 && !!document.querySelector('.cg-gr-anzahl')"))
+    W.close()
 
     # --- Datenbank ohne Migration ---
     A = neu(); A.goto(lehrer_url + '&db=alt'); warte(A, 'window.ChronoGlobe', 60000)

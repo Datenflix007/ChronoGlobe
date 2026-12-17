@@ -547,7 +547,7 @@
     var g = opt.start.gruppen || leer(), entwurf = opt.start.gruppen_entwurf || null, leute = [], verlauf = [], bekannt = null;
     var dash = null, geraete = 0, reiter = 'gruppen', tot = false, timer = null, kette = Promise.resolve();
     var klarnamen = {}, unlesbar = 0, zuweisungOffen = false, suchtext = { reiche: '', regeln: '' };
-    var meldung = null, startet = false, anzahlWunsch = 6, einteilungOffen = null, importDaten = null;
+    var meldung = null, startet = false, anzahlWunsch = 6, einteilungOffen = null, importDaten = null, vorschlag;   // vorschlag: undefined = noch nicht geladen, null = keiner
     // Unterrichtssteuerung (Pause, Uhr, Nachrichten): nur, wenn die Datenbank sie kennt (teacher_snapshot liefert „steuerung“)
     var stg = opt.start.steuerung || null, stgDa = U && 'steuerung' in opt.start, versatz = 0, zeitUmGemeldet = false;
     if (typeof opt.start.jetzt === 'number') versatz = opt.start.jetzt - Date.now();
@@ -793,8 +793,8 @@
       if (tot) { s.appendChild(el('p', 'hint', 'Nicht verfügbar, bis die Datenbank aktualisiert ist (siehe Hinweis bei den Schülerrechten).')); return; }
       s.appendChild(el('p', 'cg-gr-status', PHASE_TXT[g.phase] + (g.phase === 'zugewiesen' ? (g.verankert ? ' · Globus verankert' : ' · Globus frei') : '')));
       if (g.phase === 'wahl') s.appendChild(knopf('Wahl beenden', 'prim voll', function () { setzen({ phase: 'geschlossen' }); }));
-      else if (g.phase === 'aus') s.appendChild(knopf(startet ? 'Startet …' : 'Gruppenwahl starten', 'prim voll cg-gr-menuestart', function () { reiter = 'wahl'; oeffnen(); starten(); }));
-      if (g.phase === 'geschlossen') s.appendChild(knopf('Reiche zuweisen', 'prim voll', function () { reiter = 'lauf'; oeffnen(); }));
+      else if (g.phase === 'aus') s.appendChild(knopf(startet ? 'Startet …' : 'Gruppenwahl starten', 'prim voll cg-gr-menuestart', function () { oeffnen('wahl'); starten(); }));
+      if (g.phase === 'geschlossen') s.appendChild(knopf('Reiche zuweisen', 'prim voll', function () { oeffnen('lauf'); }));
       if (g.phase === 'zugewiesen') s.appendChild(knopf(g.verankert ? 'Verankerung aufheben' : 'Globus wieder verankern', 'voll', function () { setzen({ verankert: !g.verankert }); }));
       if (g.phase !== 'aus') s.appendChild(fortschritt(true));
       s.appendChild(steuerleiste(true));
@@ -813,9 +813,14 @@
     }
 
     /* ---------- Dashboard ---------- */
-    function oeffnen() {
-      if (!dash) {
+    // ziel: Reiter, mit dem das Dashboard aufgeht. Vor der Gruppenphase beginnt es mit der Startauswahl
+    // (Vorschlag des Tafelbilds, Datei, selbst erstellen).
+    function oeffnen(ziel) {
+      if (typeof ziel !== 'string') ziel = null;
+      if (dash) { if (ziel) reiter = ziel; }
+      else {
         if (g.phase !== 'aus') { reiter = 'lauf'; zuweisungOffen = false; }
+        else reiter = ziel || 'start';
         dash = el('div', 'cg-gr-dash'); dash.setAttribute('role', 'dialog'); dash.setAttribute('aria-modal', 'true'); dash.setAttribute('aria-label', 'Gruppen-Dashboard');
         ['keydown', 'keyup'].forEach(function (ev) { dash.addEventListener(ev, function (e) { e.stopPropagation(); if (ev === 'keydown' && e.key === 'Escape') { if (importDaten) { importDaten = null; zeigen(); } else schliessen(); } }); });
         dash.addEventListener('pointerdown', function () { gedrueckt = Date.now(); }, true);
@@ -843,9 +848,9 @@
       var sucheAktiv = a && dash.contains(a) && a.type === 'search' ? a.selectionStart : null;
       dash.textContent = '';
       var imGang = g.phase !== 'aus';
-      if (imGang && (reiter === 'wahl' || reiter === 'zuweisung')) reiter = 'lauf';
-      if (!imGang && !SCHRITTE.some(function (s) { return s[0] === reiter; })) reiter = 'wahl';
-      var nr = SCHRITTE.map(function (s) { return s[0]; }).indexOf(reiter), lauf = reiter === 'lauf';
+      if (imGang && (reiter === 'wahl' || reiter === 'zuweisung' || reiter === 'start')) reiter = 'lauf';
+      if (!imGang && reiter !== 'start' && !SCHRITTE.some(function (s) { return s[0] === reiter; })) reiter = 'wahl';
+      var nr = SCHRITTE.map(function (s) { return s[0]; }).indexOf(reiter), lauf = reiter === 'lauf', anfang = reiter === 'start';
       var box = el('div', 'cg-gr-dbox' + (lauf ? ' lauf' : ' einrichten'));
 
       // Kopf: Titel, Phase, Pause und Uhr, Datei, Schließen
@@ -863,22 +868,22 @@
       kopf.appendChild(werkzeug);
       box.appendChild(kopf);
 
-      var koerper = el('div', 'cg-gr-koerper');
-      if (!lauf) koerper.appendChild(wegleiste(nr, imGang));
+      var koerper = el('div', 'cg-gr-koerper' + (anfang ? ' ohneweg' : ''));
+      if (!lauf && !anfang) koerper.appendChild(wegleiste(nr, imGang));
       var haupt = el('div', 'cg-gr-haupt');
       var inhalt = el('div', 'cg-gr-inhalt'); inhalt.dataset.reiter = reiter;
       var seite = el('div', 'cg-gr-seite');
       // Erfolgsmeldungen gelten nur für die Phase, in der sie entstanden sind (z. B. „Die Gruppenwahl läuft“)
       if (meldung && meldung.art === 'ok') { if (meldung.phase == null) meldung.phase = g.phase; else if (meldung.phase !== g.phase) meldung = null; }
       if (meldung) seite.appendChild(meldungsZeile());
-      if (!lauf) {
+      if (!lauf && !anfang) {
         seite.appendChild(el('div', 'cg-gr-schrittnr', 'Schritt ' + (nr + 1) + ' von ' + SCHRITTE.length));
         seite.appendChild(el('h3', 'cg-gr-frage', SCHRITTE[nr][2])); seite.appendChild(el('p', 'cg-gr-hinweis cg-gr-unter', SCHRITTE[nr][3]));
       }
       inhalt.appendChild(seite);
-      ({ gruppen: tabGruppen, reiche: tabReiche, regeln: tabRegeln, arbeit: tabArbeit, wahl: tabWahl, lauf: tabLauf })[reiter](seite);
+      ({ start: tabStart, gruppen: tabGruppen, reiche: tabReiche, regeln: tabRegeln, arbeit: tabArbeit, wahl: tabWahl, lauf: tabLauf })[reiter](seite);
       haupt.appendChild(inhalt);
-      if (!lauf) haupt.appendChild(fussleiste(nr, imGang));
+      if (!lauf && !anfang) haupt.appendChild(fussleiste(nr, imGang));
       koerper.appendChild(haupt);
       box.appendChild(koerper);
       if (importDaten) box.appendChild(importFenster());
@@ -906,6 +911,9 @@
       var weg = el('nav', 'cg-gr-weg'); weg.setAttribute('aria-label', 'Schritte');
       if (imGang) {
         var z = knopf('← Zur Live-Ansicht', 'cg-gr-zurlauf', function () { gehe('lauf'); }); weg.appendChild(z);
+      } else {
+        var nb = knopf('↺ Anders beginnen', 'leise cg-gr-neubeginn', function () { gehe('start'); });
+        nb.title = 'Vorschlag laden, Datei importieren oder neu von Hand'; weg.appendChild(nb);
       }
       SCHRITTE.forEach(function (s, i) {
         if (imGang && s[0] === 'wahl') return;
@@ -984,6 +992,70 @@
     }
 
     /* Schritt 1: Gruppen */
+    /* ---------- Startauswahl: Vorschlag des Tafelbilds, Datei, selbst erstellen ---------- */
+    function vorbereitet() { return !!(g.gruppen.length || g.pool.length); }
+    // Vorschlag des Tafelbilds: tafelbild.json → gruppenarbeit (Datei im Tafelbild-Ordner, Format wie „Exportieren“)
+    function vorschlagLaden() {
+      if (vorschlag !== undefined) return;
+      var tb = global.CG && global.CG.tafelbild;
+      if (!tb || !tb.gruppenarbeit || !tb.ordner) { vorschlag = null; return; }
+      vorschlag = 'laedt';
+      var url = tb.ordner + tb.gruppenarbeit, v = global.cgUrl ? global.cgUrl(url) : url;
+      fetch(v).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); })
+        .then(function (d) { vorschlag = d && d.format === 'chronoglobe-unterricht' ? d : null; }, function (e) { console.warn(e); vorschlag = null; })
+        .then(function () { if (reiter === 'start') zeigen(); });
+    }
+    function startKarte(cls, zeichen, titel, text, fn) {
+      var b = el('button', 'cg-gr-skarte ' + cls); b.type = 'button';
+      b.appendChild(el('span', 'cg-gr-szeichen', zeichen));
+      var t = el('span', 'cg-gr-stext'); t.appendChild(el('b', null, titel)); t.appendChild(el('small', null, text)); b.appendChild(t);
+      if (fn) b.addEventListener('click', fn); else b.disabled = true;
+      return b;
+    }
+    function reichNamen(liste) {
+      var namen = {}; CGL.reicheListe().forEach(function (r) { namen[r.id] = r.name; });
+      return liste.map(function (p) { return namen[p.reich] || p.reich; });
+    }
+    function tabStart(box) {
+      vorschlagLaden();
+      box.appendChild(el('h3', 'cg-gr-frage', 'Wie möchtest du die Gruppenarbeit vorbereiten?'));
+      box.appendChild(el('p', 'cg-gr-hinweis cg-gr-unter', 'Alles lässt sich danach in den Schritten noch ändern.'));
+      var raster = el('div', 'cg-gr-startwahl');
+      if (vorbereitet()) {
+        raster.appendChild(startKarte('cg-gr-sweiter', '↻', 'Weiter bearbeiten',
+          'Deine Vorbereitung in dieser Session: ' + g.gruppen.length + ' Gruppen · ' + (g.pool.length ? reichNamen(g.pool).join(', ') : 'noch keine Reiche') +
+          (g.plan && g.plan.minuten ? ' · ' + g.plan.minuten + ' min' : ''), function () { gehe('wahl'); }));
+      }
+      var tb = global.CG && global.CG.tafelbild, tbName = tb && tb.titel ? '„' + tb.titel + '“' : 'dieses Tafelbild';
+      var da = vorschlag && typeof vorschlag === 'object';
+      var vText = vorschlag === 'laedt' || vorschlag === undefined ? 'Wird geladen …'
+        : da ? (vorschlag.gruppen || []).length + ' Gruppen · ' + reichNamen(vorschlag.pool || []).join(', ') + (vorschlag.plan && vorschlag.plan.minuten ? ' · ' + vorschlag.plan.minuten + ' min Arbeitszeit' : '')
+        : 'Für ' + tbName + ' ist kein Vorschlag hinterlegt.';
+      raster.appendChild(startKarte('cg-gr-svorschlag' + (da ? ' empfohlen' : ''), '★', 'Vorschlag für ' + tbName, vText,
+        da ? function () { importPruefen(vorschlag, 'vorschlag'); } : null));
+      var imp = startKarte('cg-gr-simport', '⇪', 'Datei importieren', 'Eine Vorbereitung aus „Exportieren“ auswählen oder hierher ziehen.', dateiWaehlen);
+      ablage(imp); raster.appendChild(imp);
+      raster.appendChild(startKarte('cg-gr-smanuell', '✎', vorbereitet() ? 'Neu von Hand erstellen' : 'Selbst erstellen',
+        'Schritt für Schritt: Gruppen, Reiche, Zuteilung, Arbeitsphase. Ohne Angaben gelten Standardwerte.' + (vorbereitet() ? ' Die bisherige Vorbereitung wird verworfen.' : ''),
+        function () {
+          if (vorbereitet()) {
+            if (!global.confirm('Bisherige Gruppen, Reiche und Ablauf verwerfen und neu beginnen?')) return;
+            setzen({ gruppen: [], pool: [], plan: {} });
+          }
+          gehe('gruppen');
+        }));
+      box.appendChild(raster);
+    }
+    // Datei per Drag and Drop annehmen
+    function ablage(z) {
+      z.addEventListener('dragover', function (e) { e.preventDefault(); z.classList.add('ziel'); });
+      z.addEventListener('dragleave', function () { z.classList.remove('ziel'); });
+      z.addEventListener('drop', function (e) {
+        e.preventDefault(); z.classList.remove('ziel');
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) dateiLesen(f);
+      });
+    }
+
     function tabGruppen(box) {
       var r = el('div', 'cg-gr-zeile cg-gr-karte cg-gr-anlegen'), n = el('input', 'cg-gr-feld cg-gr-anzahl');
       n.type = 'number'; n.min = 1; n.max = 40; n.value = g.gruppen.length || anzahlWunsch; n.setAttribute('aria-label', 'Anzahl der Gruppen');
@@ -1632,16 +1704,16 @@
     }
     function dateiWaehlen() {
       var i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.className = 'cg-gr-datei';
-      i.addEventListener('change', function () {
-        var f = i.files && i.files[0]; i.remove(); if (!f) return;
-        if (f.size > 500000) { melden('fehler', 'Die Datei ist zu groß für eine Vorbereitung.'); return; }
-        f.text().then(function (t) { importPruefen(JSON.parse(t)); }).catch(function () { melden('fehler', 'Die Datei konnte nicht gelesen werden. Ist es eine Datei aus „Exportieren“?'); });
-      });
+      i.addEventListener('change', function () { var f = i.files && i.files[0]; i.remove(); if (f) dateiLesen(f); });
       document.body.appendChild(i); i.click();
+    }
+    function dateiLesen(f) {
+      if (f.size > 500000) { melden('fehler', 'Die Datei ist zu groß für eine Vorbereitung.'); return; }
+      f.text().then(function (t) { importPruefen(JSON.parse(t)); }).catch(function () { melden('fehler', 'Die Datei konnte nicht gelesen werden. Ist es eine Datei aus „Exportieren“?'); });
     }
     // Datei prüfen und bereinigen: nur bekannte Felder, Grenzen wie in der Datenbank (cg_gruppen_ok), nur Reiche dieses Tafelbilds
     function zahl(x, min, max) { return typeof x === 'number' && isFinite(x) && x >= min && x <= max ? x : null; }
-    function importPruefen(d) {
+    function importPruefen(d, quelle) {
       if (!d || d.format !== 'chronoglobe-unterricht' || !(d.version >= 1)) { melden('fehler', 'Das ist keine ChronoGlobe-Vorbereitung (Datei aus „Exportieren“).'); return; }
       var da = CGL.reicheListe().map(function (r) { return r.id; }), freiOk = [];
       FREI.forEach(function (t) { t[1].forEach(function (f) { freiOk.push(f[0]); }); });
@@ -1667,12 +1739,13 @@
       importDaten = { gruppen: gruppen, pool: pool, plan: plan, weggelassen: weg, ansicht: d.ansicht && typeof d.ansicht === 'object' ? d.ansicht : null,
         rechte: d.rechte && typeof d.rechte === 'object' ? d.rechte : null, ui: d.schueler_ui && typeof d.schueler_ui === 'object' ? d.schueler_ui : null,
         mitsenden: d.fenster_mitsenden !== false, fremd: d.tafelbild && tafelbildId() && d.tafelbild !== tafelbildId() ? d.tafelbild : null,
-        teile: { gruppen: g.phase === 'aus', ansicht: true, rechte: !!d.rechte } };
+        teile: { gruppen: g.phase === 'aus', ansicht: true, rechte: !!d.rechte }, quelle: quelle || 'datei' };
       zeigen();
     }
     function importFenster() {
       var d = importDaten, o = el('div', 'cg-gr-import'), b = el('div', 'cg-gr-ibox'); b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Vorbereitung importieren');
-      b.appendChild(el('h3', null, 'Vorbereitung importieren'));
+      b.appendChild(el('h3', null, d.quelle === 'vorschlag' ? 'Vorschlag laden' : 'Vorbereitung importieren'));
+      if (d.quelle === 'vorschlag') b.appendChild(el('p', 'cg-gr-hinweis', 'Fertig vorbereitet für dieses Tafelbild. Wähle, was geladen wird; danach kannst du alles in den Schritten anpassen.'));
       if (d.fremd) b.appendChild(el('p', 'cg-gr-warn', 'Die Datei wurde für das Tafelbild „' + d.fremd + '“ erstellt. Reiche, die es hier nicht gibt, werden weggelassen.'));
       if (d.weggelassen) b.appendChild(el('p', 'cg-gr-hinweis', d.weggelassen + (d.weggelassen === 1 ? ' Reich kommt' : ' Reiche kommen') + ' in diesem Tafelbild nicht vor und ' + (d.weggelassen === 1 ? 'wird' : 'werden') + ' weggelassen.'));
       [['gruppen', 'Gruppen, Reiche, Regeln und Ablauf', d.gruppen.length + ' Gruppen · ' + d.pool.length + ' Reiche' + (d.plan && d.plan.minuten ? ' · ' + d.plan.minuten + ' min' : '') + (g.phase !== 'aus' ? ' · Achtung: ersetzt die laufende Einteilung' : '')],
@@ -1699,6 +1772,7 @@
       if (d.teile.ansicht && d.ansicht) { CGL.applyState(d.ansicht, { quelle: 'lokal', dauer: 1200 }); teile.push('Startansicht'); }
       if (d.teile.rechte && d.rechte && opt.sitzung) { opt.sitzung.laden(d.rechte, d.ui, d.mitsenden); teile.push('Schülerrechte'); }
       meldung = { art: 'ok', text: teile.length ? 'Geladen: ' + teile.join(', ') + '.' : 'Nichts ausgewählt.' };
+      if (reiter === 'start' && d.teile.gruppen) reiter = 'wahl';   // aus der Startauswahl: Überblick mit Prüfliste zeigen
       zeigen();
     }
 
