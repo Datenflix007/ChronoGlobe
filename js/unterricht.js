@@ -122,11 +122,19 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function knopf(text, cls, fn) { var b = el('button', 'cg-gr-knopf' + (cls ? ' ' + cls : ''), text); b.type = 'button'; if (fn) b.addEventListener('click', fn); return b; }
   function tx(k, de) { return global.CGSprache ? global.CGSprache.t(k, de) : de; }
+  // Pause, Uhr und Nachrichten wirken unabhängig von der Gruppenphase: Stil selbst laden (gleiche id wie in js/gruppen.js)
+  function css() {
+    if (document.getElementById('cgGruppenCss')) return;
+    var l = document.createElement('link'); l.id = 'cgGruppenCss'; l.rel = 'stylesheet';
+    l.href = global.cgUrl ? global.cgUrl('css/gruppen.css') : 'css/gruppen.css';
+    document.head.appendChild(l);
+  }
 
   /* ---------- Schüler:innen ----------
      opt: code, lokal, rpc, start (öffentlicher Stand), gruppe() → { id, reich } oder null (aus js/gruppen.js) */
   U.schueler = function (opt) {
     var st = opt.start.steuerung || null, versatz = 0, aus = !('steuerung' in opt.start);
+    css();
     if (typeof opt.start.jetzt === 'number') versatz = opt.start.jetzt - Date.now();
     function jetzt() { return Date.now() + versatz; }
     var LS_GELESEN = 'cg.gelesen.' + opt.code, LS_FORT = 'cg.fort.' + opt.code;

@@ -79,6 +79,12 @@ with sync_playwright() as p:
     check('Ohne Gruppenphase: kein Pop-up, keine Kopfzeile', not S1.locator('.cg-gr-modal').count() and not S1.locator('.cg-gr-kopf').count())
     T.evaluate("ChronoGlobe.setState({ jahr: -50 })")
     check('Ohne Gruppenphase: Schüler:innen folgen wie bisher', warte(S1, ST + '.jahr === -50'))
+    T.evaluate("document.querySelector('.cg-gr-menue .cg-un-pausek').click()")
+    check('Ohne Gruppenphase: Pause macht den Schülerbildschirm grau mit großem „Pause“',
+          warte(S1, "!!document.querySelector('.cg-un-pause') && getComputedStyle(document.querySelector('.cg-un-pause')).position === 'fixed' && document.documentElement.classList.contains('cg-pause') && getComputedStyle(document.getElementById('globe')).filter.includes('grayscale')"))
+    S1.bring_to_front(); S1.wait_for_timeout(900); bild(S1, '00-pause-ohne-gruppen'); T.bring_to_front()
+    T.evaluate("document.querySelector('.cg-gr-menue .cg-un-pausek').click()")
+    check('Ohne Gruppenphase: Pause beendet, Bildschirm wieder frei', warte(S1, "!document.querySelector('.cg-un-pause') && !document.documentElement.classList.contains('cg-pause')"))
 
     # --- 1. Konfiguration ---
     T.bring_to_front()
