@@ -281,14 +281,23 @@
       if (neu === undefined) return;
       if (typeof jetztServer === 'number') versatz = jetztServer - Date.now();
       st = neu; aus = false;
-      pauseZeigen(); uhrZeigen(); postZeigen();
+      pauseZeigen(); uhrZeigen(); postZeigen(); rolleErneuern();
+    }
+    // Die offene Schriftrolle nur neu zeichnen, wenn sich ihre Kommentare ändern: Neuzeichnen setzt angefangene
+    // Aufgaben (Zuordnen, Lückentext …) zurück, und die Abfrage kommt alle paar Sekunden
+    var rolleKey = null;
+    function rolleErneuern() {
+      var k = JSON.stringify(meine().filter(function (n) { return n.vignette != null; }).map(function (n) { return [n.id, n.reich, n.vignette, n.text]; }));
+      if (rolleKey === null) { rolleKey = k; return; }
+      if (k === rolleKey) return;
+      rolleKey = k;
       if (global.ChronoGlobe && global.ChronoGlobe.rolleNeu) global.ChronoGlobe.rolleNeu();
     }
-    pauseZeigen(); uhrZeigen(); postZeigen();
+    pauseZeigen(); uhrZeigen(); postZeigen(); rolleErneuern();
     return {
       ereignis: function (p) { uebernehmen(p.steuerung, p.jetzt); },
       uebernehmen: uebernehmen,
-      gruppeGeaendert: function () { postKey = ''; postZeigen(); uhrZeigen(); },
+      gruppeGeaendert: function () { postKey = ''; postZeigen(); uhrZeigen(); rolleErneuern(); },
       verfuegbar: function () { return !aus; }
     };
   };

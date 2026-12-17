@@ -292,7 +292,9 @@ with sync_playwright() as p:
 
     # --- Nachrichten, Kommentare, Live-Fortschritt ---
     T.bring_to_front()
-    # Früher baute jede Abfrage (alle 2–4 s) das Menü neu auf; ein Neuaufbau wegen echter Änderungen ist erlaubt
+    # Früher baute jede Abfrage (alle 2–4 s) das Menü neu auf; ein Neuaufbau wegen echter Änderungen ist erlaubt.
+    # Erst abwarten, bis sich das neu geladene Schülergerät wieder angemeldet hat (die Geräteanzahl ändert sich echt)
+    T.wait_for_timeout(6000)
     T.evaluate("""() => { window.__neu = 0; new MutationObserver(ms => { for (const m of ms) for (const n of m.removedNodes) if (n.classList && n.classList.contains('cg-gr-oeffnen')) window.__neu++; })
       .observe(document.getElementById('cgGruppenOrt'), { childList: true }); }"""); T.wait_for_timeout(12000)
     check('Lehrermenü wird bei laufender Uhr nicht ständig neu aufgebaut', T.evaluate('window.__neu') <= 1, T.evaluate('window.__neu'))
@@ -316,6 +318,9 @@ with sync_playwright() as p:
     check('„Ansehen“ öffnet die Vignette mit dem Kommentar in der Schriftrolle', warte(S1, "/Quelle genau/.test((document.querySelector('#vigView .vg-kommentar') || {textContent: ''}).textContent) && ChronoGlobe.getState().fenster.rolle.vignette === 1"))
     S1.wait_for_timeout(3000)
     bild(S1, '06c-kommentar')
+    S1.evaluate("window.__rolle = document.querySelector('#vigView').firstElementChild"); S1.wait_for_timeout(9000)
+    check('Schriftrolle wird während der Bearbeitung nicht neu aufgebaut (Aufgaben bleiben stehen)',
+          S1.evaluate("!!window.__rolle && window.__rolle.isConnected && window.__rolle === document.querySelector('#vigView').firstElementChild"))
     T.bring_to_front()
     lk = "document.querySelector('.cg-gr-lkarte[data-gruppe=\"%s\"]')" % karawane
     check('Live-Fortschritt: Lehrkraft sieht, an welcher Vignette die Gruppe ist', warte(T, lk + " && !!" + lk + ".querySelector('.cg-gr-vseg.dran') && /Gerade:/.test(" + lk + ".textContent)", 40000),
