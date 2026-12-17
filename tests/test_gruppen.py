@@ -285,7 +285,12 @@ with sync_playwright() as p:
     check('Reload: kein zweites Karussell, kein Pop-up', not S1.locator('.cg-gr-karussell, .cg-gr-modal').count())
 
     # --- Nachrichten, Kommentare, Live-Fortschritt ---
-    T.bring_to_front(); T.click('.cg-gr-oeffnen')
+    T.bring_to_front()
+    # Früher baute jede Abfrage (alle 2–4 s) das Menü neu auf; ein Neuaufbau wegen echter Änderungen ist erlaubt
+    T.evaluate("""() => { window.__neu = 0; new MutationObserver(ms => { for (const m of ms) for (const n of m.removedNodes) if (n.classList && n.classList.contains('cg-gr-oeffnen')) window.__neu++; })
+      .observe(document.getElementById('cgGruppenOrt'), { childList: true }); }"""); T.wait_for_timeout(12000)
+    check('Lehrermenü wird bei laufender Uhr nicht ständig neu aufgebaut', T.evaluate('window.__neu') <= 1, T.evaluate('window.__neu'))
+    T.click('.cg-gr-oeffnen')
     karawane = T.evaluate("JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')).gruppen.gruppen[0].id")
     check('Live-Ansicht: eine Karte je Gruppe', warte(T, "document.querySelectorAll('.cg-gr-lkarte').length === 3"))
     T.select_option('.cg-gr-postan', karawane); T.fill('.cg-gr-posttext', 'Noch fünf Minuten!'); T.click('.cg-gr-postsenden')

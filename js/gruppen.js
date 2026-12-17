@@ -673,7 +673,8 @@
         // Nur der Lernstand hat sich geändert: Live-Karten und Lesebestätigungen an Ort und Stelle erneuern (kein Neuaufbau)
         var nurStand = n === geraete && l.length === leute.length && l.every(function (x, i) { return x.id === leute[i].id && x.gruppe === leute[i].gruppe && x.name === leute[i].name; });
         leute = l; geraete = n;
-        if (nurStand && dash && dash.querySelector('.cg-gr-live')) { liveErneuern(); return; }
+        // Die Einstellungsseiten zeigen keinen Lernstand: dort nichts neu aufbauen (sonst träfe ein Klick oft einen ersetzten Knopf)
+        if (nurStand) { if (dash && dash.querySelector('.cg-gr-live')) liveErneuern(); else menue(); return; }
         zeigen();
       }, fehler);
     }
@@ -739,12 +740,16 @@
       uhrStellen(p.minuten);
     }
     // Uhr-Anzeigen jede Sekunde an Ort und Stelle aktualisieren (kein Neuaufbau des Dashboards)
-    setInterval(function () {
-      var s = uhrStand(), r = s ? s.rest : null;
-      document.querySelectorAll('[data-uhr]').forEach(function (x) {
+    function uhrAnzeigen(wurzel, stand) {
+      var s = stand === undefined ? uhrStand() : stand, r = s ? s.rest : null;
+      (wurzel || document).querySelectorAll('[data-uhr]').forEach(function (x) {
         x.textContent = r == null ? '–' : r === 0 ? 'Zeit um' : U.uhrText(r);
         var k = x.closest('.cg-un-luhr'); if (k) { k.classList.toggle('knapp', r != null && r > 0 && r <= 60); k.classList.toggle('um', r === 0); k.style.setProperty('--anteil', s && s.dauer ? Math.max(0, Math.min(1, r / s.dauer)) : 0); }
       });
+      return r;
+    }
+    setInterval(function () {
+      var r = uhrAnzeigen();
       if (uhrLaeuft() && r === 0 && !zeitUmGemeldet) { zeitUmGemeldet = true; toast('Die Arbeitszeit ist um.'); }
       if (r > 0) zeitUmGemeldet = false;
     }, 1000);
@@ -786,8 +791,17 @@
     }
 
     /* Abschnitt im Lehrermenü */
+    // Lehrermenü nur ersetzen, wenn sich sein Inhalt ändert: Die Abfrage alle 2–4 s würde es sonst ständig neu aufbauen,
+    // und ein Klick (z. B. auf „Laufende Gruppenarbeit“) träfe auf langsamen Geräten nie den aktuellen Knopf
     function menue() {
-      var s = opt.ort; s.textContent = '';
+      var t = document.createElement('div');
+      menueBauen(t);
+      var st = uhrStand(); uhrAnzeigen(t, st); uhrAnzeigen(opt.ort, st);   // beide mit demselben Uhrstand vergleichen
+      if (t.innerHTML === opt.ort.innerHTML) return;
+      opt.ort.textContent = '';
+      while (t.firstChild) opt.ort.appendChild(t.firstChild);
+    }
+    function menueBauen(s) {
       pauseErinnern();
       s.appendChild(el('h3', 'cg-h3', 'Gruppenarbeit'));
       if (tot) { s.appendChild(el('p', 'hint', 'Nicht verfügbar, bis die Datenbank aktualisiert ist (siehe Hinweis bei den Schülerrechten).')); return; }
@@ -1482,8 +1496,17 @@
     }
     /* Live-Karten je Gruppe: Fortschritt, gerade offene Vignette, Abweichung vom Erwartungshorizont */
     var STATUS = { gut: 'im Plan', achtung: 'Achtung', still: 'still', fertig: 'fertig', leer: 'noch keine Rückmeldung' };
-    function liveFuellen(live) {
-      live.textContent = '';
+    // Neu aufgebaute Inhalte nur dort einsetzen, wo sich etwas geändert hat: Die Abfrage alle 2–4 s ersetzt sonst Karten und
+    // Knöpfe, während die Lehrkraft gerade darauf klickt
+    function abgleichen(alt, neu) {
+      var a = alt.children, n = neu.children;
+      if (a.length !== n.length) { alt.textContent = ''; while (neu.firstChild) alt.appendChild(neu.firstChild); return; }
+      for (var i = n.length - 1; i >= 0; i--) if (a[i].outerHTML !== n[i].outerHTML) alt.replaceChild(n[i], a[i]);
+    }
+    // Zeit je Vignette für die Lehrkraft: Minuten genügen (und die Karte bleibt ruhig)
+    function minuten(s) { return s < 60 ? 'unter 1 min' : Math.floor(s / 60) + ' min'; }
+    function liveFuellen(live) { var t = document.createElement('div'); liveBauen(t); abgleichen(live, t); }
+    function liveBauen(live) {
       if (!stgDa) { live.appendChild(el('p', 'cg-gr-warn', 'Der Live-Fortschritt braucht die neue Datenbankfassung. ' + DB_ALT)); return; }
       var us = uhrStand();
       g.gruppen.forEach(function (gr) {
@@ -1504,13 +1527,13 @@
           var leiste = el('div', 'cg-gr-vleiste');
           a.zeilen.forEach(function (z) {
             var s = el('span', 'cg-gr-vseg' + (z.fertig ? ' fertig' : '') + (z.dran ? ' dran' : '') + (z.lang ? ' lang' : '') + (z.fehl >= 3 && !z.fertig ? ' fehl' : ''));
-            s.title = z.titel + ' · ' + U.uhrText(z.zeit) + (z.quiz ? ' · Quiz ' + z.ok + '/' + z.quiz : '') + (z.fehl ? ' · ' + z.fehl + ' Fehlversuche' : '');
+            s.title = z.titel + ' · ' + minuten(z.zeit) + (z.quiz ? ' · Quiz ' + z.ok + '/' + z.quiz : '') + (z.fehl ? ' · ' + z.fehl + ' Fehlversuche' : '');
             leiste.appendChild(s);
           });
           k.appendChild(leiste);
           k.appendChild(el('p', 'cg-gr-lzahl', a.erledigt + ' von ' + a.n + ' Vignetten erledigt' + (a.plan && a.plan.soll >= 1 ? ' · nach Zeitplan ≈ ' + Math.round(a.plan.soll) : '')));
           var dran = a.zeilen.filter(function (z) { return z.dran; })[0];
-          if (dran) k.appendChild(el('p', 'cg-gr-ldran' + (dran.lang ? ' lang' : ''), 'Gerade: ' + dran.titel + ' · ' + U.uhrText(dran.zeit) + ' (geplant ' + Math.round(erwartung(e.reich) / 60) + ' min)'));
+          if (dran) k.appendChild(el('p', 'cg-gr-ldran' + (dran.lang ? ' lang' : ''), 'Gerade: ' + dran.titel + ' · ' + minuten(dran.zeit) + ' (geplant ' + Math.round(erwartung(e.reich) / 60) + ' min)'));
         } else if (e) k.appendChild(el('p', 'cg-gr-hinweis', 'Dieses Reich hat keine Vignetten. Der Fortschritt wird nur bei Vignetten gemessen.'));
         if (a.hinweise.length) {
           var ul = el('ul', 'cg-gr-lhinweise');
@@ -1526,7 +1549,7 @@
     }
     function liveErneuern() {
       var live = dash && dash.querySelector('.cg-gr-live'); if (live) liveFuellen(live);
-      var pl = dash && dash.querySelector('.cg-gr-postliste'); if (pl) postListe(pl);
+      var pl = dash && dash.querySelector('.cg-gr-postliste'); if (pl) { var t = document.createElement('div'); postListe(t); abgleichen(pl, t); }
       menue();
     }
     /* Nachrichten und Kommentare an Gruppen (Lesebestätigung über den Lernstand der Geräte) */
