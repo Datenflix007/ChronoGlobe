@@ -2,13 +2,13 @@
 """Gruppenphase in Live-Sessions: ein Lehrkraft-Fenster, drei Schüler-Fenster und das Präsentationsfenster, über den
 lokalen Übertragungsweg (?sync=lokal, ohne Supabase). Spielt eine Stunde durch: Gruppen und Reich-Pool anlegen, Vorlage,
 Gruppenwahl, Umsetzen, Zuweisung mit Karussell, verankerter Globus, Reload, gesperrte Session, Gruppenwechsel, Niveau,
-Ende der Gruppenphase, ältere Datenbank.
+Pause, Uhr, Nachrichten und Kommentare, Live-Fortschritt, Export und Import, Ende der Gruppenphase, ältere Datenbank.
 
     python tests/test_gruppen.py [ordner-fuer-screenshots]
 
 Benötigt: playwright und Microsoft Edge oder Chromium. Die RPCs in sql/schema.sql prüft dieser Test NICHT.
 """
-import json, mimetypes, os, sys, urllib.parse
+import json, mimetypes, os, sys, tempfile, urllib.parse
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -88,18 +88,50 @@ with sync_playwright() as p:
     check('Gruppe umbenennen', warte(T, "JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')).gruppen.gruppen[0].name === 'Karawane'"))
     T.click('.cg-gr-neu')
     check('Gruppe hinzufügen', warte(T, "document.querySelectorAll('.cg-gr-name').length === 4"))
-    T.click('.cg-gr-liste .cg-gr-eintrag >> nth=3 >> text=Löschen')
+    T.click('.cg-gr-gzeile >> nth=3 >> .cg-gr-loeschen')
     check('Gruppe löschen', warte(T, "document.querySelectorAll('.cg-gr-name').length === 3"))
     T.fill('.cg-gr-max >> nth=0', '1'); T.dispatch_event('.cg-gr-max >> nth=0', 'change')
     check('Maximalgröße gespeichert', warte(T, "JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')).gruppen.gruppen[0].max === 1"))
     T.click('[data-reiter="reiche"]'); T.click('.cg-gr-vorschlag')
     check('Reich-Pool: Vorschlag Han, Parther, Kuschana', warte(T, "[...document.querySelectorAll('.cg-gr-poolkarte')].map(x => x.dataset.reich).join() === 'han,parth,kusch'"))
-    T.select_option('.cg-gr-reichwahl', 'xianb')
+    T.fill('.cg-gr-suche', 'zzzz-gibt-es-nicht')
+    check('Reich-Pool: Suchfeld filtert die Checkboxen', T.locator('.cg-gr-reichwahl .cg-gr-chip:visible').count() == 0)
+    T.fill('.cg-gr-suche', '')
+    T.check('.cg-gr-reichwahl input[value="xianb"]')
     check('Reich-Pool: weiteres Reich aus den vorhandenen', warte(T, "document.querySelectorAll('.cg-gr-poolkarte').length === 4"))
-    T.click('.cg-gr-poolkarte[data-reich="xianb"] >> text=Entfernen')
+    T.click('.cg-gr-poolkarte[data-reich="xianb"] .cg-gr-entfernen')
     check('Reich-Pool: Reich entfernen', warte(T, "document.querySelectorAll('.cg-gr-poolkarte').length === 3"))
     bild(T, '01-reiche')
-    T.click('[data-reiter="gruppen"]'); antworten.append('Seidenstraße 7b'); T.click('.cg-gr-vorlage-neu')
+    gespeicherte = "JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')).gruppen.gruppen"
+    T.click('.cg-gr-weiter')
+    check('„Weiter“ führt zu den Regeln je Gruppe', warte(T, "document.querySelectorAll('.cg-gr-regel').length === 3"))
+    T.click('.cg-gr-regel >> nth=0 >> [data-nicht="true"]')
+    check('Operator „bekommt nicht“', warte(T, gespeicherte + "[0].regel && " + gespeicherte + "[0].regel.nicht === true"))
+    T.click('.cg-gr-regel >> nth=0 >> input[value="han"]')
+    check('Regel „nicht Han“ gespeichert', warte(T, "JSON.stringify(" + gespeicherte + "[0].regel) === JSON.stringify({ nicht: true, reiche: ['han'] })"))
+    bild(T, '01b-regeln')
+    T.click('.cg-gr-weiter')
+    check('„Weiter“ führt zur Gruppenarbeit', warte(T, "document.querySelectorAll('.cg-gr-option').length === 6"))
+    check('Standard: Schriftrolle öffnen ist für die Gruppenarbeit freigegeben', warte(T, gespeicherte + ".every(x => (x.frei || []).join() === 'reiche')"))
+    T.click('[data-frei="zeit"]')
+    check('Freigabe für die Gruppenarbeit an allen Gruppen', warte(T, gespeicherte + ".every(x => (x.frei || []).slice().sort().join() === 'reiche,zeit')"))
+    plan = "(JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')).gruppen.plan || {})"
+    T.click('.cg-gr-minwahl >> text=20 min')
+    check('Ablauf: Arbeitszeit 20 Minuten, Uhr startet automatisch', warte(T, plan + ".minuten === 20 && !!document.querySelector('.cg-gr-autostart input:checked')"))
+    T.evaluate("ChronoGlobe.setState({ handel: { on: true } })"); T.click('.cg-gr-ebenen')
+    check('Ablauf: Ebenen der Lehrkraft für die Gruppen übernommen', warte(T, plan + ".ebenen && " + plan + ".ebenen.handel.on === true"))
+    T.evaluate("ChronoGlobe.setState({ handel: { on: false } })")
+    bild(T, '01c-arbeitsphase')
+    T.click('.cg-gr-weiter')
+    check('Letzter Schritt: Prüfliste mit Startknopf', warte(T, "document.querySelectorAll('.cg-gr-ppunkt').length === 4 && !!document.querySelector('.cg-gr-starten')"))
+    with T.expect_download() as dl: T.click('.cg-gr-seite .cg-gr-exportieren')
+    datei = os.path.join(tempfile.mkdtemp(), 'vorbereitung.json'); dl.value.save_as(datei)
+    exp = json.load(open(datei, encoding='utf-8'))
+    check('Export: Gruppen, Reiche, Ablauf, Ansicht und Rechte, ohne Schlüssel und Namen',
+          exp['format'] == 'chronoglobe-unterricht' and len(exp['gruppen']) == 3 and len(exp['pool']) == 3 and exp['plan']['minuten'] == 20
+          and 'jahr' in exp['ansicht'] and exp['rechte']['zeit'] == 'lehrer' and 'schluessel' not in json.dumps(exp) and 'fenster' not in exp['ansicht'], list(exp))
+    bild(T, '01d-start')
+    T.click('[data-reiter="gruppen"]'); bild(T, '00-gruppen'); antworten.append('Seidenstraße 7b'); T.click('.cg-gr-vorlage-neu')
     check('Vorlage gespeichert, ohne Namen von Schüler:innen', warte(T, "(() => { const v = JSON.parse(localStorage.getItem('chronoglobe.gruppenvorlagen') || '[]'); return v.length === 1 && v[0].name === 'Seidenstraße 7b' && v[0].pool.length === 3 && !('teilnehmer' in v[0]); })()"))
     check('Vor dem Start: kein Pop-up bei Schüler:innen', not S1.locator('.cg-gr-modal').count())
 
@@ -107,6 +139,8 @@ with sync_playwright() as p:
     T.click('[data-reiter="wahl"]'); T.click('.cg-gr-starten')
     check('„Gruppenwahl starten“: Pop-up bei Schüler 1 sofort', warte(S1, "!!document.querySelector('.cg-gr-modal input')", 5000))
     check('„Gruppenwahl starten“: Pop-up bei Schüler 2 sofort', warte(S2, "!!document.querySelector('.cg-gr-modal input')", 5000))
+    check('Nach dem Start: Laufzeitansicht statt Einrichtungs-Reitern', warte(T, "!!document.querySelector('.cg-gr-schritte') && !document.querySelector('.cg-gr-weg') && document.querySelector('.cg-gr-schritte li.jetzt').textContent === 'Gruppenwahl'"))
+    check('Nach dem Start: Erfolgsmeldung im Dashboard', warte(T, "/Gruppenwahl läuft/.test((document.querySelector('.cg-gr-meldung.ok') || {textContent: ''}).textContent)"))
     S1.bring_to_front(); S1.keyboard.press('Escape'); S1.mouse.click(20, 400); S1.wait_for_timeout(400)
     check('Pop-up lässt sich nicht wegklicken (Esc, Klick daneben)', S1.locator('.cg-gr-modal').count() == 1)
     S1.reload(); warte(S1, 'window.ChronoGlobe', 60000)
@@ -123,6 +157,22 @@ with sync_playwright() as p:
     T.bring_to_front()
     spalten = "[...document.querySelectorAll('.cg-gr-spalte')].map(s => [...s.querySelectorAll('.cg-gr-person span')].map(x => x.textContent).join('+')).join('|')"
     check('Lehrkraft sieht live, wer wo ist', warte(T, spalten + " === '|Mia|Ben|'"), T.evaluate(spalten))
+    gespeichert = T.evaluate("Object.keys(localStorage).filter(k => k.startsWith('cg.lokal.GRTEST.tn.')).map(k => JSON.parse(localStorage.getItem(k)).name)")
+    check('Gespeichert ist nur Chiffrat', len(gespeichert) == 2 and all(n.startswith('e1.') and len(n) == 300 for n in gespeichert), gespeichert)
+    roh = T.evaluate("CGGruppen.lokalRpc('teacher_teilnehmer', { p_code: 'GRTEST', p_token: 'test-token' }).then(JSON.stringify)")
+    check('Der Server liefert keinen Namen im Klartext', 'Mia' not in roh and 'Ben' not in roh)
+    check('Öffentlicher Stand enthält nur den öffentlichen Schlüssel', T.evaluate("(() => { const s = localStorage.getItem('cg.lokal.GRTEST.gruppen'); return /\"schluessel\":\"[\\w-]{87}\"/.test(s) && !s.includes('\"d\"'); })()"))
+    check('Klartext wird abgelehnt', T.evaluate("CGGruppen.lokalRpc('student_beitreten', { p_code: 'GRTEST', p_geheim: 'x', p_name: 'Tom' }).then(() => 'angenommen', e => e.message)").startswith('Der Name kam nicht verschlüsselt'))
+    schluessel = T.evaluate("localStorage.getItem('cg.schluessel.GRTEST')")
+    T.evaluate("localStorage.removeItem('cg.schluessel.GRTEST')"); T.reload(); warte(T, 'window.ChronoGlobe', 60000)
+    T.click('.cg-gr-oeffnen')
+    check('Reload mitten in der Wahl: wieder die Laufzeitansicht', warte(T, "!!document.querySelector('.cg-gr-schritte')"))
+    check('Ohne privaten Schlüssel: keine Namen, nur „Gerät 1, 2“', warte(T, spalten + " === '|Gerät 1|Gerät 2|'"), T.evaluate(spalten))
+    check('Ohne privaten Schlüssel: Hinweis für die Lehrkraft', T.locator('.cg-gr-ohneschluessel').count() == 1)
+    T.evaluate("k => localStorage.setItem('cg.schluessel.GRTEST', k)", schluessel); T.reload(); warte(T, 'window.ChronoGlobe', 60000)
+    T.evaluate("ChronoGlobe.setState({ drehen: false })")
+    T.click('.cg-gr-oeffnen')
+    check('Mit dem Schlüssel: Namen wieder lesbar, auch nach Reload', warte(T, spalten + " === '|Mia|Ben|'"), T.evaluate(spalten))
     check('Lehrkraft sieht verbundene Geräte neben den Anmeldungen', warte(T, "/2 Geräte verbunden · 2 Personen angemeldet/.test(document.querySelector('.cg-gr-stand').textContent)"))
 
     S3 = schueler(); S3.bring_to_front()
@@ -131,6 +181,9 @@ with sync_playwright() as p:
     warte(S3, "document.querySelectorAll('.cg-gr-wahl button').length === 3")
     T.bring_to_front()
     check('Lehrkraft sieht, wer noch nicht gewählt hat', warte(T, spalten + " === 'Lea|Mia|Ben|'"), T.evaluate(spalten))
+    balken = "(() => { const f = document.querySelector('%s .cg-gr-fortschritt'); return f ? f.querySelector('.cg-gr-ftext').textContent + ' / ' + f.querySelector('.cg-gr-balken i').style.width : ''; })()"
+    check('Fortschritt: 2 von 3', warte(T, balken % '.cg-gr-dash' + " === '2 von 3 haben eine Gruppe / 67%'"), T.evaluate(balken % '.cg-gr-dash'))
+    check('Fortschritt auch im Lehrermenü', warte(T, balken % '.cg-gr-menue' + " === '2 von 3 haben eine Gruppe / 67%'"), T.evaluate(balken % '.cg-gr-menue'))
     T.select_option('.cg-gr-spalte.offen .cg-gr-person select', label='Gruppe 3')
     check('Umsetzen per Auswahl', warte(T, spalten + " === '|Mia|Ben|Lea'"), T.evaluate(spalten))
     check('Umgesetzte Schülerin: Pop-up zu, Kopfzeile Gruppe 3', warte(S3, "!document.querySelector('.cg-gr-modal') && " + kopf('Gruppe 3')))
@@ -139,10 +192,27 @@ with sync_playwright() as p:
     T.select_option('.cg-gr-person:has-text("Lea") select', label='Gruppe 3'); warte(T, spalten + " === '|Mia|Ben|Lea'")
     bild(T, '03-dashboard-wahl')
 
+    # --- Pause und Uhr ---
+    T.click('.cg-gr-dkopf .cg-un-pausek')
+    check('Pause: Schülerbildschirm grau mit „Pause“', warte(S1, "!!document.querySelector('.cg-un-pause') && document.documentElement.classList.contains('cg-pause') && /Pause/.test(document.querySelector('.cg-un-ptitel').textContent)"))
+    check('Pause: Lehrkraft sieht die Erinnerung', warte(T, "!!document.querySelector('.cg-un-lpause')"))
+    S1.bring_to_front(); bild(S1, '02b-pause'); T.bring_to_front()
+    T.click('.cg-un-lpause .cg-gr-knopf')
+    check('Pause beendet: Bildschirm wieder frei', warte(S1, "!document.querySelector('.cg-un-pause') && !document.documentElement.classList.contains('cg-pause')"))
+    T.click('.cg-gr-dkopf .cg-un-min[data-min="5"]')
+    check('Uhr: 5 Minuten laufen bei den Schüler:innen', warte(S1, "/^[45]:\\d\\d$/.test((document.querySelector('.cg-un-uhr b') || {textContent: ''}).textContent)"), S1.evaluate("(document.querySelector('.cg-un-uhr') || {textContent: '–'}).textContent"))
+    T.click('.cg-gr-dkopf .cg-un-pausek'); warte(S1, "!!document.querySelector('.cg-un-pause')")
+    check('Pause hält die Uhr an', warte(T, "(() => { const u = JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')).steuerung.uhr; return u.ende === null && u.angehalten === true; })()"))
+    T.click('.cg-un-lpause .cg-gr-knopf'); warte(S1, "!document.querySelector('.cg-un-pause')")
+    T.click('.cg-gr-dkopf .cg-un-aus')
+    check('Uhr ausblenden', warte(S1, "!document.querySelector('.cg-un-uhr')"))
+
     # --- 3. Zuweisung ---
     T.click('.cg-gr-beenden')
     check('Wahl beendet: kein Wechselknopf bei Schüler:innen', warte(S1, kopf('Gleich bekommt ihr euer Reich') + " && !document.querySelector('.cg-gr-wechsel')"))
-    T.click('[data-reiter="zuweisung"]'); T.click('.cg-gr-wuerfeln')
+    check('Nach der Wahl: Schritt „Reiche zuweisen“', warte(T, "document.querySelector('.cg-gr-schritte li.jetzt').textContent === 'Reiche zuweisen'"))
+    T.click('.cg-gr-wuerfeln')
+    check('Würfeln: Regel „nicht Han“ wird eingehalten', warte(T, "(() => { const d = JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')); return d.entwurf && d.entwurf[d.gruppen.gruppen[0].id] !== 'han'; })()"))
     check('Würfeln: Entwurf mit drei verschiedenen Reichen', warte(T, "(() => { const e = JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')).entwurf; return e && new Set(Object.values(e)).size === 3; })()"))
     T.wait_for_timeout(1500)
     check('Entwurf erreicht die Schüler:innen nicht', not S1.locator('.cg-gr-karussell').count() and S1.evaluate("JSON.stringify(JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')).gruppen.zuweisung)") == '{}')
@@ -155,7 +225,7 @@ with sync_playwright() as p:
     with ctx.expect_page() as info: T.click('.cg-gr-zu'); T.click('#btnPraes')
     P = info.value; P.on('pageerror', lambda e: errs.append(str(e)))
     warte(P, 'window.ChronoGlobe', 60000); P.wait_for_timeout(2500)
-    T.bring_to_front(); T.click('.cg-gr-oeffnen'); T.click('[data-reiter="zuweisung"]')
+    T.bring_to_front(); T.click('.cg-gr-oeffnen')
     # Das Karussell schließt sich von selbst: in jedem Fenster mitschreiben, statt auf den richtigen Moment zu warten
     for pg in (T, P, S1, S2):
         pg.evaluate("""() => { window.__kar = null; new MutationObserver(() => {
@@ -184,6 +254,9 @@ with sync_playwright() as p:
     check('Eigenes Reich ist eingeblendet', S3.evaluate(ST + '.reiche.kusch') is True)
     S1.bring_to_front()
     check('Kopfzeile: Gruppe und Reich', warte(S1, kopf('Karawane') + ' && ' + kopf('Han-Reich')))
+    check('Arbeitsphase: Freigabe „Zeitriegel“ gilt auf dem Schülergerät', warte(S1, "CGSession.schueler.rechte().zeit === 'selbst'"))
+    check('Arbeitsphase: Ebenen aus dem Ablauf gelten bei der Gruppe', warte(S1, ST + ".handel.on === true") and T.evaluate(ST + ".handel.on") is False)
+    check('Arbeitsphase: Uhr ist automatisch gestartet', warte(S1, "/^(20|19):\\d\\d$/.test((document.querySelector('.cg-un-uhr b') || {textContent: ''}).textContent)"))
     check('Verankert: drehen und zoomen erlaubt', S1.evaluate('ChronoGlobe.globe.controls().enabled') is True)
     S1.wait_for_timeout(2500)
     bild(S1, '06-verankert')
@@ -204,6 +277,36 @@ with sync_playwright() as p:
     check('Reload: Globus wieder beim Reich, Jahr stimmt', warte(S1, nahe(98) + ' && ' + ST + '.jahr === 100'), S1.evaluate(ST + '.kamera'))
     check('Reload: kein zweites Karussell, kein Pop-up', not S1.locator('.cg-gr-karussell, .cg-gr-modal').count())
 
+    # --- Nachrichten, Kommentare, Live-Fortschritt ---
+    T.bring_to_front(); T.click('.cg-gr-oeffnen')
+    karawane = T.evaluate("JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')).gruppen.gruppen[0].id")
+    check('Live-Ansicht: eine Karte je Gruppe', warte(T, "document.querySelectorAll('.cg-gr-lkarte').length === 3"))
+    T.select_option('.cg-gr-postan', karawane); T.fill('.cg-gr-posttext', 'Noch fünf Minuten!'); T.click('.cg-gr-postsenden')
+    S1.bring_to_front()
+    check('Nachricht kommt bei der Gruppe an', warte(S1, "/Noch fünf Minuten!/.test((document.querySelector('.cg-un-brief.neu') || {textContent: ''}).textContent)"))
+    check('Nachricht kommt bei anderen Gruppen nicht an', not S2.locator('.cg-un-brief').count())
+    bild(S1, '06b-nachricht')
+    S1.click('.cg-un-brief.neu >> text=Gelesen ✓')
+    T.bring_to_front()
+    check('Lehrkraft sieht die Lesebestätigung', warte(T, "/gelesen 1\\/1/.test((document.querySelector('.cg-gr-brief .cg-gr-gelesen') || {textContent: ''}).textContent)", 30000),
+          T.evaluate("(document.querySelector('.cg-gr-brief .cg-gr-gelesen') || {textContent: ''}).textContent"))
+    T.click('.cg-gr-lkarte[data-gruppe="%s"] .cg-gr-kommentieren' % karawane)
+    T.select_option('.cg-gr-postvig', '1'); T.fill('.cg-gr-posttext', 'Schaut euch die Quelle genau an.'); T.click('.cg-gr-postsenden')
+    S1.bring_to_front()
+    check('Kommentar zu einer Vignette kommt an', warte(S1, "/Quelle genau/.test((document.querySelector('.cg-un-brief.neu') || {textContent: ''}).textContent)"))
+    S1.click('.cg-un-brief.neu >> text=Ansehen')
+    check('„Ansehen“ öffnet die Vignette mit dem Kommentar in der Schriftrolle', warte(S1, "/Quelle genau/.test((document.querySelector('#vigView .vg-kommentar') || {textContent: ''}).textContent) && ChronoGlobe.getState().fenster.rolle.vignette === 1"))
+    S1.wait_for_timeout(3000)
+    bild(S1, '06c-kommentar')
+    T.bring_to_front()
+    lk = "document.querySelector('.cg-gr-lkarte[data-gruppe=\"%s\"]')" % karawane
+    check('Live-Fortschritt: Lehrkraft sieht, an welcher Vignette die Gruppe ist', warte(T, lk + " && !!" + lk + ".querySelector('.cg-gr-vseg.dran') && /Gerade:/.test(" + lk + ".textContent)", 40000),
+          T.evaluate("(" + lk + " || {textContent: ''}).textContent"))
+    check('Live-Fortschritt: kein Neuaufbau beim Tippen (Text bleibt stehen)', (T.fill('.cg-gr-posttext', 'Entwurf …') or True) and (T.wait_for_timeout(5000) or True) and T.input_value('.cg-gr-posttext') == 'Entwurf …')
+    T.fill('.cg-gr-posttext', '')
+    bild(T, '08a-live')
+    T.click('.cg-gr-zu')
+
     T.bring_to_front(); T.click('text=Session sperren')
     warte(T, "JSON.parse(localStorage.getItem('cg.lokal.GRTEST')).is_open === false")
     S2.bring_to_front(); S2.reload(); warte(S2, 'window.ChronoGlobe', 60000)
@@ -223,7 +326,10 @@ with sync_playwright() as p:
     check('Wieder verankert: zurück bei Han', warte(S1, nahe(98) + ' && ' + ST + '.jahr === 100'), S1.evaluate(ST + '.kamera'))
 
     # --- 5. Gruppenwechsel ---
-    T.bring_to_front(); T.click('.cg-gr-oeffnen'); T.click('[data-reiter="wahl"]')
+    T.bring_to_front(); T.click('.cg-gr-oeffnen')
+    check('Arbeitsphase: letzter Schritt, Reich steht bei jeder Gruppe', warte(T, "document.querySelector('.cg-gr-schritte li.jetzt').textContent === 'Arbeitsphase' && document.querySelectorAll('.cg-gr-sreich').length === 3"))
+    if not T.evaluate("document.querySelector('.cg-gr-einteilung').open"): T.click('.cg-gr-einteilung summary')
+    bild(T, '08-laufzeit')
     T.click('.cg-gr-wechselfrei')
     S2.bring_to_front()
     check('Wechsel freigegeben: Knopf „Gruppe wechseln“', warte(S2, "!!document.querySelector('.cg-gr-wechsel')"))
@@ -242,8 +348,9 @@ with sync_playwright() as p:
     check('Lehrkraft setzt direkt um: Globus springt zu den Parthern', warte(S1, nahe(53) + ' && ' + kopf('Gruppe 2')), S1.evaluate(ST + '.kamera'))
 
     # --- 6. Differenzierung ---
-    T.bring_to_front(); T.click('[data-reiter="gruppen"]')
-    T.select_option('.cg-gr-liste .cg-gr-eintrag >> nth=1 >> select', 'C')
+    T.bring_to_front(); T.click('.cg-gr-einstellungen')
+    check('Einstellungen bleiben während der Gruppenphase erreichbar', warte(T, "!!document.querySelector('.cg-gr-name') && !!document.querySelector('.cg-gr-zurlauf')"))
+    T.select_option('.cg-gr-gzeile >> nth=1 >> select', 'C')
     S1.bring_to_front()
     check('Niveau „Experte“ der Gruppe stellt die Schülertexte auf C', warte(S1, ST + ".niveau === 'C'"))
 
@@ -256,13 +363,43 @@ with sync_playwright() as p:
     S3.set_viewport_size({'width': 1024, 'height': 768})
 
     # --- Ende und Vorlage ---
-    T.bring_to_front(); T.click('.cg-gr-oeffnen'); T.click('[data-reiter="zuweisung"]'); T.click('.cg-gr-aus')
+    T.bring_to_front(); T.click('.cg-gr-oeffnen'); T.click('.cg-gr-aus')
+    check('Gruppenphase beendet: Namen gelöscht', warte(T, "!Object.keys(localStorage).some(k => k.startsWith('cg.lokal.GRTEST.tn.'))"))
+    check('Gruppenphase beendet: öffentlicher und privater Schlüssel weg', warte(T, "!localStorage.getItem('cg.schluessel.GRTEST') && !('schluessel' in JSON.parse(localStorage.getItem('cg.lokal.GRTEST.gruppen')).gruppen)"))
     S1.bring_to_front()
     check('Gruppenphase beendet: Kopfzeile weg, Schüler folgen wieder', warte(S1, "!document.querySelector('.cg-gr-kopf') && " + nahe(-60) + ' && ' + ST + '.jahr === 250'), S1.evaluate(ST + '.kamera'))
+    check('Gruppenphase beendet: Freigabe „Zeitriegel“ ist wieder weg', warte(S1, "CGSession.schueler.rechte().zeit === 'lehrer'"))
     check('Gruppenphase beendet: keine Hervorhebung mehr', warte(S1, "!ChronoGlobe.globe.pathsData().some(d => d.gf)"))
     T.bring_to_front(); T.click('.cg-gr-oeffnen'); T.click('[data-reiter="gruppen"]')
     T.click('.cg-gr-vorlage-laden')
     check('Vorlage laden', warte(T, "[...document.querySelectorAll('.cg-gr-name')].map(x => x.value).join() === 'Karawane,Gruppe 2,Gruppe 3'"))
+    T.fill('.cg-gr-anzahl', '2'); T.click('.cg-gr-nummeriert')
+    warte(T, "document.querySelectorAll('.cg-gr-name').length === 2")
+    with T.expect_file_chooser() as fc: T.click('.cg-gr-dkopf .cg-gr-importieren')
+    fc.value.set_files(datei)
+    check('Import: Auswahl, was geladen wird', warte(T, "document.querySelectorAll('.cg-gr-import input[data-teil]').length === 3"))
+    T.click('.cg-gr-importladen')
+    check('Import: Gruppen, Reiche und Ablauf wieder da', warte(T, "[...document.querySelectorAll('.cg-gr-name')].map(x => x.value).join() === 'Karawane,Gruppe 2,Gruppe 3' && " + plan + ".minuten === 20"))
+    T.click('.cg-gr-weg [data-reiter="wahl"]')
+    bild(T, '09-import')
+
+    # --- Datenbank vor der Verschlüsselung: Start scheitert sichtbar, ohne Vor- und Zurückspringen ---
+    V = neu(); V.goto(URL + 'LIZENZEN.txt')
+    V.evaluate("""([c, t]) => {
+      localStorage.setItem('cg.lokal.' + c, JSON.stringify({ code: c, tafelbild_id: 'rom-zentrum-der-welt', token: t, state: {},
+        rechte: { zeit: 'lehrer', globus: 'lehrer', reiche: 'lehrer', routen: 'lehrer', sprache: 'lehrer' }, fenster_mitsenden: true, is_open: true, seq: 0 }));
+      localStorage.setItem('chronoglobe.sessions', JSON.stringify([{ code: c, token: t, lokal: true }].concat(JSON.parse(localStorage.getItem('chronoglobe.sessions') || '[]'))));
+    }""", ['ALTDB', TOKEN])
+    V.goto(URL + 'app.html?session=ALTDB&rolle=lehrer&sync=lokal&detail=niedrig&db=vorSchluessel'); warte(V, 'window.ChronoGlobe', 60000)
+    V.click('.cg-gr-oeffnen'); V.click('.cg-gr-weg [data-reiter="wahl"]')
+    V.evaluate("() => { window.__lauf = false; new MutationObserver(() => { if (document.querySelector('.cg-gr-schritte')) window.__lauf = true; }).observe(document.body, { subtree: true, childList: true }); }")
+    check('Ohne Gruppen: Startknopf legt Standardgruppen an', '6 Gruppen' in V.inner_text('.cg-gr-starten'), V.inner_text('.cg-gr-starten'))
+    V.click('.cg-gr-starten')
+    check('Start abgelehnt: Fehlermeldung im Dashboard nennt schema.sql', warte(V, "/schema\\.sql/.test((document.querySelector('.cg-gr-meldung.fehler') || {textContent: ''}).textContent)", 15000))
+    check('Start abgelehnt: Ansicht springt nicht vor und zurück', V.evaluate('window.__lauf') is False and V.evaluate("JSON.parse(localStorage.getItem('cg.lokal.ALTDB.gruppen')).gruppen.phase") == 'aus')
+    check('Start abgelehnt: Standardgruppen sind trotzdem angelegt', V.evaluate("JSON.parse(localStorage.getItem('cg.lokal.ALTDB.gruppen')).gruppen.gruppen.length") == 6)
+    bild(V, '10-startfehler')
+    V.close()
 
     # --- Datenbank ohne Migration ---
     A = neu(); A.goto(lehrer_url + '&db=alt'); warte(A, 'window.ChronoGlobe', 60000)

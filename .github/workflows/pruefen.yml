@@ -1,15 +1,22 @@
-# Prüfungen aus docs/REGELN.md (Regel 2) bei jedem Push und Pull Request.
-# Schnelle Prüfungen zuerst; die Browsertests brauchen Playwright mit Chromium (WebGL über SwiftShader).
+# Prüfungen aus docs/REGELN.md (Regel 2): bei jedem Pull Request und nach jedem Merge auf main.
+# Die schnellen Prüfungen laufen in einem Job, jeder Browsertest in einem eigenen: Sie laufen parallel, und ein
+# fehlgeschlagener Test verdeckt die anderen nicht. Browsertests brauchen Playwright mit Chromium (WebGL über SwiftShader)
+# und bekommen über tests/ci.py längere Wartezeiten.
 name: Prüfen
 
 on:
   push:
+    branches: [main]
   pull_request:
 
+concurrency:
+  group: pruefen-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  pruefen:
+  schnell:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -39,30 +46,42 @@ jobs:
       - name: KI-Assistent und Import
         run: node tests/ki.test.js
 
+      - name: Zuweisung der Reiche (Gruppenphase)
+        run: node tests/gruppen.test.js
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Regression Tafelbild „Rom – Zentrum der Welt“
+            test: tests/test_regression.py "app.html?tafelbild=rom-zentrum-der-welt"
+          - name: Römerstraßen
+            test: tests/test_strassen_browser.py
+          - name: Netze
+            test: tests/test_netze_browser.py
+          - name: Live-Session
+            test: tests/test_session.py
+          - name: Gruppenphase
+            test: tests/test_gruppen.py
+          - name: Content-Security-Policy
+            test: tests/test_csp.py
+          - name: Editor
+            test: tests/test_editor.py
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Playwright einrichten
         run: |
           pip install playwright
           python -m playwright install --with-deps chromium
 
-      - name: Regression Tafelbild „Rom – Zentrum der Welt“
-        run: python tests/test_regression.py "app.html?tafelbild=rom-zentrum-der-welt"
-
-      - name: Römerstraßen im Browser
-        run: python tests/test_strassen_browser.py
-
-      - name: Netze im Browser
-        run: python tests/test_netze_browser.py
-
-      - name: Live-Session (lokaler Übertragungsweg)
-        run: python tests/test_session.py
-
-      - name: Gruppenphase (Zuweisung und Ablauf)
-        run: |
-          node tests/gruppen.test.js
-          python tests/test_gruppen.py
-
-      - name: Content-Security-Policy
-        run: python tests/test_csp.py
-
-      - name: Editor
-        run: python tests/test_editor.py
+      - name: Test
+        run: python -u tests/ci.py ${{ matrix.test }}

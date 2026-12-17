@@ -105,7 +105,7 @@ Beispiel:
   "erklaerung": "…" }
 ```
 
-Die Kachel in der Übersicht zeigt, wie viele Quizfragen der Vignette schon richtig gelöst sind (z. B. „2/3“). Dieser Stand bleibt nur, solange die Seite geöffnet ist. Er wird nicht gespeichert und nicht übertragen.
+Die Kachel in der Übersicht zeigt, wie viele Quizfragen der Vignette schon richtig gelöst sind (z. B. „2/3“). Dieser Stand bleibt nur, solange die Seite geöffnet ist. Außerhalb der Gruppenphase wird er nicht übertragen. In der Gruppenphase meldet das Gerät Zeit je Vignette, richtige Quizfragen und Fehlversuche (ohne die gewählten Antworten) an die Lehrkraft; siehe `docs/ARCHITEKTUR.md`, Abschnitt „Gruppenphase“, „Lernstand“.
 
 ### Ziehen und Ablegen
 

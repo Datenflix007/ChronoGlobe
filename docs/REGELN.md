@@ -54,7 +54,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
    - Supabase (`vendor/supabase.min.js`, `js/config.js`) wird nur in Session-Seiten nachgeladen.
    - Im Frontend steht nur der Publishable Key, nie ein Secret Key.
    - Die Content-Security-Policy (`js/csp.js`) erzwingt das. Keine Inline-Skripte, keine fremden Server.
-   - Keine Namen, Konten oder personenbezogenen Daten. Einzige Ausnahme: Vorname oder Kürzel in der Gruppenphase einer Live-Session (nur für die Lehrkraft lesbar, nie in Realtime-Nachrichten, mit der Session gelöscht).
+   - Keine Namen, Konten oder personenbezogenen Daten. Einzige Ausnahme: Vorname oder Kürzel in der Gruppenphase einer Live-Session (Ende-zu-Ende verschlüsselt und nur für die Lehrkraft lesbar, nie im Klartext an den Server, nie in Realtime-Nachrichten, mit der Session gelöscht).
 7. **Sprache:** Oberfläche, Kommentare und Dokumentation auf Deutsch.
 8. **Git:** Nicht pushen und nicht nach `main` mergen ohne Rückfrage.
 
