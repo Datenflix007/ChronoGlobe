@@ -1,0 +1,10 @@
+{
+  "format": "chronoglobe-wissensgraph/1",
+  "id": "jena-schlachten-1500-1900",
+  "name": "Schlachten und Kriege um Jena (1500–1900)",
+  "zeit": { "von": 1500, "bis": 1900 },
+  "raum": { "art": "kreis", "zentrum": [11.586, 50.927], "radius_km": 50 },
+  "kategorien": ["schlachten", "kriege", "ereignisse"],
+  "quellen": ["wikidata", "factgrid"],
+  "hoechstens": 200
+}

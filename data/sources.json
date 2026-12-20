@@ -1,7 +1,7 @@
 {
   "_hinweis": "Zentrales Quellenregister für ChronoGlobe. usage_status beschreibt den nachweisbaren Einbindungsstand, nicht die wissenschaftliche Qualität. Einträge mit researched sind geprüft oder als Recherchegrundlage vermerkt, aber nicht als Datenimport belegt. Jede Datei unter data/ und img/ muss über local_files einem Eintrag zugeordnet sein (Prüfung: tools/check_sources.py). Bei neuen Daten oder Literatur hier und das Feld stand aktualisieren.",
   "schema_version": 1,
-  "stand": "2026-12-10",
+  "stand": "2026-12-16",
   "status_labels": {
     "used": "Verwendet",
     "partially_used": "Teilweise verwendet",
@@ -4135,6 +4135,67 @@
       "modifications": ["mehrere Artikel zum selben Ort zu einem Punkt zusammengefasst"],
       "limitations": ["Nur RE-Artikel, die in Wikidata schon mit einem Ort verknüpft sind.", "Lage nach Wikidata, teils heutiger Ort statt antiker Fundstelle."],
       "citation": "Paulys Realencyclopädie der classischen Altertumswissenschaft. Neue Bearbeitung, hg. von Georg Wissowa u. a., Stuttgart 1893–1980; Wikidata-Objekte der RE-Artikel (abgefragt 10.12.2026)."
+    },
+    {
+      "id": "wissensgraph-wikidata-factgrid",
+      "title": "Wissensgraph-Pipeline: Schlachten, Kriege, Ereignisse, Denkmäler und Bauwerke aus Wikidata und FactGrid",
+      "authors": [
+        "Wikidata-Community",
+        "FactGrid-Community (Forschungszentrum Gotha der Universität Erfurt)"
+      ],
+      "institution": "Wikimedia Foundation (Wikidata); Universität Erfurt / ThULB (FactGrid)",
+      "publication_year": null,
+      "version": "Live-Abfrage über query.wikidata.org und database.factgrid.de (js/wissensgraph.js, ort-und-zeit.html, tools/wissensgraph.js)",
+      "description": "Werkzeug, das für einen gewählten Zeitraum und Raum Objekte nach Kategorien (Klassen in Wikidata, Typbezeichnungen in FactGrid) abfragt, Datierung samt Genauigkeit, Epoche und Lage bestimmt und daraus Themenebenen im Format chronoglobe-ebene/1 erzeugt. Abfragen am 16.12.2026 gegen Wikidata geprüft.",
+      "historical_period": {
+        "start": -10000,
+        "end": 2026,
+        "description": "frei wählbar je Abfrage"
+      },
+      "geographic_scope": [
+        "weltweit (frei wählbarer Raum)"
+      ],
+      "categories": [
+        "ereignisse_orte"
+      ],
+      "primary_category": "ereignisse_orte",
+      "source_type": "database",
+      "usage_status": "researched",
+      "status_basis": "Werkzeug vorhanden; erzeugte Ebenen bleiben Vorschau bzw. lokale Kopie, bis eine geprüft nach data/ebenen/ übernommen und hier unter local_files eingetragen wird.",
+      "doi": null,
+      "dataset_url": "https://query.wikidata.org/",
+      "canonical_url": "https://database.factgrid.de/",
+      "license": {
+        "name": "CC0 1.0 (Wikidata und FactGrid)",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "note": "Wikipedia-Artikel werden nur verlinkt."
+      },
+      "local_files": [
+        {
+          "path": "js/wissensgraph.js",
+          "role": "Abfragen, Auswertung, Einordnung, Ebene"
+        },
+        {
+          "path": "tools/wissensgraph.js",
+          "role": "Kommandozeile für lokale Kopien"
+        },
+        {
+          "path": "ort-und-zeit.html",
+          "role": "Live-Abfrage im Browser"
+        }
+      ],
+      "used_by_layers": [],
+      "modifications": [
+        "Jahre von astronomischer (XSD 1.1) in historische Zählung umgerechnet",
+        "Wikidata- und FactGrid-Treffer mit gleichem Namen in höchstens 5 km Abstand zusammengeführt"
+      ],
+      "limitations": [
+        "Nur Objekte mit Koordinate (eigene oder die ihres Ortes) und Datum.",
+        "Ereignisse ohne eigene Koordinate stehen am Ort ihrer Ortsangabe, oft der Mittelpunkt eines Landes.",
+        "FactGrid steht seit 2026 hinter einer Sicherheitsprüfung der ThULB; direkte Abfragen können scheitern.",
+        "Suchgebiete aus der Ortssuche (Nominatim) haben Umrisse aus OpenStreetMap (ODbL 1.0); die Ebene nennt sie dann als Quelle."
+      ],
+      "citation": "Wikidata (CC0) und FactGrid (CC0), abgefragt mit der ChronoGlobe-Wissensgraph-Pipeline."
     }
   ]
 }

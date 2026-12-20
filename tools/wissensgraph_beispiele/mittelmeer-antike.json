@@ -1,0 +1,11 @@
+{
+  "format": "chronoglobe-wissensgraph/1",
+  "id": "mittelmeer-antike-schlachten",
+  "name": "Schlachten und Kriege im antiken Mittelmeerraum",
+  "zeit": { "von": -800, "bis": 480 },
+  "raum": { "art": "rechteck", "box": [-10, 29, 42, 47] },
+  "kategorien": ["schlachten", "kriege"],
+  "quellen": ["wikidata"],
+  "hoechstens": 400,
+  "nur_mit_artikel": true
+}

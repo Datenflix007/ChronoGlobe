@@ -1067,6 +1067,11 @@ code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
 /* Handels- und Verkehrsnetze (Forschungsdaten): aufklappbarer Menübereich, Netz-Schalter, Quellenübersicht */
 .netz-box > summary{display:flex;align-items:baseline;gap:8px;cursor:pointer;list-style:none;margin:0 0 8px}
 .netz-box > summary::-webkit-details-marker{display:none}
+.oz-form{display:flex;flex-direction:column;gap:6px;margin:2px 0 6px}
+.oz-zeile{display:flex;gap:8px}
+.oz-feld{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mut);flex:1 1 0;min-width:0}
+.oz-feld input{font:inherit;font-size:14px;color:var(--txt,#fff);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px 8px;width:100%;box-sizing:border-box}
+.oz-form button{align-self:flex-start}
 .netz-box > summary::before{content:"▸";color:var(--mut);font-size:12px;transition:transform .2s}
 .netz-box[open] > summary::before{transform:rotate(90deg)}
 .netz-box > summary h2{margin:0}

@@ -3220,7 +3220,13 @@
   /* ---------- Themenebenen (data/ebenen/, js/themen.js; Format und Editor: docs/EDITOR.md) ----------
      Register data/ebenen/index.json: { ebenen: [{ id, name, farbe, datei, von, bis, kurz }] }. Eine Ebenendatei wird erst
      geladen, wenn die Ebene eingeschaltet wird. ?vorschau=editor zeigt zusätzlich die Ebene, die gerade im Editor
-     (editor.html) entsteht. Sie kommt aus dem localStorage dieses Browsers, nicht aus dem Netz, und ist nur lokal sichtbar. */
+     (editor.html) entsteht, ?vorschau=wissensgraph die zuletzt in ort-und-zeit.html erzeugte. Sie kommt aus dem
+     localStorage dieses Browsers, nicht aus dem Netz, und ist nur lokal sichtbar. */
+  var VORSCHAU_QUELLEN = {
+    editor: { speicher: 'cg.editor.vorschau', kurz: 'Entwurf aus dem Editor – nur in diesem Browser sichtbar', hinweis: 'Diese Ebene stammt aus dem Editor und ist noch nicht geprüft.' },
+    wissensgraph: { speicher: 'cg.wissensgraph.vorschau', kurz: 'Automatisch aus Wikidata/FactGrid erzeugt – nur in diesem Browser sichtbar',
+      hinweis: 'Diese Ebene wurde automatisch aus Wikidata bzw. FactGrid zusammengestellt (ort-und-zeit.html) und ist nicht redaktionell geprüft.' }
+  };
   var THEMEN = { index: null, an: {}, daten: {}, laden: {}, obj: {} };
   function themaVorbereiten(d, m) {
     var obj = { orte: {}, linien: {} };
@@ -3232,8 +3238,9 @@
   }
   function initThemen(ix) {
     THEMEN.index = ix && Array.isArray(ix.ebenen) ? ix.ebenen.slice() : [];
-    if (/[?&]vorschau=editor\b/.test(location.search)) {
-      var v = null; try { v = JSON.parse(localStorage.getItem('cg.editor.vorschau') || 'null'); } catch (e) {}
+    var vq = (/[?&]vorschau=(editor|wissensgraph)\b/.exec(location.search) || [])[1], VQ = vq && VORSCHAU_QUELLEN[vq];
+    if (VQ) {
+      var v = null; try { v = JSON.parse(localStorage.getItem(VQ.speicher) || 'null'); } catch (e) {}
       if (v && Array.isArray(v.objekte)) {
         v.objekte = v.objekte.filter(function (o) {   // unfertige Objekte (ohne Geometrie oder Jahr) auslassen
           return o && Themen.TYPEN[o.typ] && typeof o.von === 'number' && (o.typ === 'punkt' ? Array.isArray(o.koordinaten) && o.koordinaten.length === 2 :
@@ -3242,9 +3249,9 @@
       }
       if (v && v.objekte && v.objekte.length) {
         var fehler = Themen.ebenePruefen(v), sp = Themen.spanne(v);
-        if (fehler.length) console.warn('Vorschau aus dem Editor: ' + fehler.length + ' Hinweise', fehler);
+        if (fehler.length) console.warn('Vorschau (' + vq + '): ' + fehler.length + ' Hinweise', fehler);
         var m = { id: 'vorschau', name: (v.name || 'Entwurf') + ' (Vorschau)', farbe: /^#[0-9a-f]{6}$/i.test(v.farbe || '') ? v.farbe : '#e0b040',
-          von: sp.von, bis: sp.bis, kurz: 'Entwurf aus dem Editor – nur in diesem Browser sichtbar', vorschau: true };
+          von: sp.von, bis: sp.bis, kurz: VQ.kurz, vorschau: true, vorschauHinweis: VQ.hinweis };
         THEMEN.index.unshift(m); themaVorbereiten(v, m);
       }
     }
@@ -3291,8 +3298,8 @@
   function themenMenuBauen() {
     var box = $('#themenChips'); if (!box) return;
     box.innerHTML = '';
-    if (!themenErlaubt()) { $('#themenSec').hidden = true; return; }
-    $('#themenSec').hidden = false;
+    if (!themenErlaubt()) { $('#themenSec').hidden = true; if ($('#ortZeitSec')) $('#ortZeitSec').hidden = true; return; }
+    $('#themenSec').hidden = false; if ($('#ortZeitSec')) $('#ortZeitSec').hidden = false;
     if (!THEMEN.index.length) { box.appendChild(el('p', 'hint', 'Noch keine Themenebenen übernommen.')); return; }
     THEMEN.index.forEach(function (n) {
       var b = el('button', 'chip plain thema'); b.type = 'button'; b.dataset.thema = n.id; b.setAttribute('aria-pressed', 'false');
@@ -3306,6 +3313,32 @@
       box.appendChild(b);
     });
   }
+  /* ---------- Ort & Zeit prüfen: Absprung zu ort-und-zeit.html (dort und nur dort werden Wikidata, FactGrid und die
+     Ortssuche angefragt, Regel 6). Zeitraum vorbelegt um das Jahr der Zeitleiste, ohne Ortsangabe die Mitte der Ansicht. */
+  function ortZeitBelegen() {
+    var j = state.year, von = j - 25, bis = j + 25;
+    if (von === 0) von = -1; if (bis === 0) bis = 1;
+    $('#ozVon').value = von; $('#ozBis').value = bis;
+  }
+  function ortZeitPruefen(ev) {
+    ev.preventDefault();
+    var von = parseInt($('#ozVon').value, 10), bis = parseInt($('#ozBis').value, 10), ort = $('#ozOrt').value.trim();
+    if (!isFinite(von) || !isFinite(bis) || bis < von || von === 0 || bis === 0) { toast('Bitte einen gültigen Zeitraum angeben (kein Jahr 0, v. Chr. negativ).'); return; }
+    var q = 'von=' + von + '&bis=' + bis + '&start=1';
+    if (ort) q += '&ort=' + encodeURIComponent(ort.slice(0, 200));
+    else {
+      var p = globe ? globe.pointOfView() : { lat: 50.93, lng: 11.59, altitude: 1 };
+      var km = Math.round(Math.max(10, Math.min(1500, p.altitude * 700)));   // grob: je weiter herausgezoomt, desto größer
+      q += '&zentrum=' + (Math.round(p.lng * 1000) / 1000) + ',' + (Math.round(p.lat * 1000) / 1000) + '&km=' + km;
+    }
+    window.open('ort-und-zeit.html?' + q, '_blank', 'noopener');
+  }
+  function ortZeitInit() {
+    var f = $('#ortZeitForm'); if (!f) return;
+    f.addEventListener('submit', ortZeitPruefen);
+    $('#ortZeitBox').addEventListener('toggle', function () { if (this.open) ortZeitBelegen(); });
+  }
+
   function openThemaObjekt(o, m) {
     if (!darfLokal('routen')) return; INFO_NEU = { art: 'thema', ebene: m.id, id: o.id };
     var d = THEMEN.daten[m.id];
@@ -3321,7 +3354,7 @@
       if (o.unsicher) row(b, 'Hinweis', 'Lage oder Datierung unsicher.').classList.add('twarn');
       if (d.hinweis) row(b, 'Zur Ebene', d.hinweis).classList.add('twarn');
       row(b, 'Quellen der Ebene', (d.quellen || []).map(function (q) { return q.zitat + (q.lizenz ? ' (' + q.lizenz + ')' : ''); }).join(' · ') || '–');
-      if (m.vorschau) row(b, 'Entwurf', 'Diese Ebene stammt aus dem Editor und ist noch nicht geprüft.').classList.add('twarn');
+      if (m.vorschau) row(b, 'Entwurf', m.vorschauHinweis || 'Diese Ebene ist noch nicht geprüft.').classList.add('twarn');
       else {
         var a = el('a', 'small tmore', 'Korrektur vorschlagen'); a.href = 'editor.html?ziel=' + encodeURIComponent('ebene:' + m.id + ':' + o.id);
         a.target = '_blank'; a.rel = 'noopener'; b.appendChild(a);
@@ -5565,7 +5598,7 @@
     DATA = res[0]; HANDEL = res[4]; ZHD = res[5];
     TEXTE = res[6]; res[7].titel.forEach(function (t) { LIT[t.id] = t; }); VIG = res[14];
     reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheErgaenzen(res[17]); reicheErgaenzen(res[18]); gliederLaden(res[19]); reicheFiltern(window.CG && CG.tafelbild); hauptreicheSetzen(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
-    initTrade(); initZh(); buildZhChips(); initNetze(res[13]); initThemen(res[15]); wbIndexLaden();
+    initTrade(); initZh(); buildZhChips(); initNetze(res[13]); initThemen(res[15]); ortZeitInit(); wbIndexLaden();
     if (window.CGSprache) {
       CGSprache.abonnieren(spracheGewechselt);
       var so = $('#sprachOrt'); if (so) so.appendChild(CGSprache.waehler());

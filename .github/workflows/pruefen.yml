@@ -49,6 +49,9 @@ jobs:
       - name: Zuweisung der Reiche (Gruppenphase)
         run: node tests/gruppen.test.js
 
+      - name: Ort & Zeit (Wissensgraph-Pipeline, ohne Netz)
+        run: node tests/wissensgraph.test.js
+
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -70,6 +73,8 @@ jobs:
             test: tests/test_csp.py
           - name: Editor
             test: tests/test_editor.py
+          - name: Ort & Zeit
+            test: tests/test_wissensgraph_browser.py
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4

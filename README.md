@@ -20,6 +20,8 @@ Die Startseite (`index.html`) bietet vier Wege:
 
 In der Live-Session legt die Lehrkraft im Lehrermenü unter **„Schüleransicht anpassen“** fest, welche Bedienelemente die Schüler:innen sehen: Reiche-Liste, Ebenen-Schalter, Suche, Spuren der Zeitleiste und Infokarten. Freigeschaltete Filter wirken nur auf dem eigenen Gerät, die Filter der Lehrkraft gelten weiter für alle. Standard ist wie bisher: kein Menü.
 
+**Ort & Zeit** (`ort-und-zeit.html`, erreichbar über Startseite, Globus-Menü „Ort & Zeit prüfen“, Editor und Themenebenen): Schlachten, Kriege, Ereignisse, Denkmäler und Bauwerke aus Wikidata und FactGrid für einen gewählten Zeitraum und Raum abfragen, automatisch zeitlich (Datierung, Genauigkeit, Epoche) und räumlich (Koordinate oder Ort) einordnen und als Themenebene auf dem Globus ansehen, herunterladen oder an den Editor geben. Dieselbe Pipeline läuft als Code-Version für eine lokale Kopie: `node tools/wissensgraph.js tools/wissensgraph_beispiele/jena-1500-1900.json`. Einzelheiten: `docs/WISSENSGRAPH.md`.
+
 Live-Sessions brauchen ein eigenes Supabase-Projekt (`docs/SETUP.md`). Ohne Einrichtung funktionieren freier Modus und Tafelbilder weiter; die Session-Kacheln zeigen dann „Supabase nicht eingerichtet“.
 
 Aufbau, Zustand, Synchronisierung und Rechte: `docs/ARCHITEKTUR.md`. Neues Tafelbild: `docs/TAFELBILD_ERSTELLEN.md`. Regeln für Änderungen (Kern oder einzelnes Tafelbild): `docs/REGELN.md`.
@@ -40,6 +42,7 @@ Aufbau, Zustand, Synchronisierung und Rechte: `docs/ARCHITEKTUR.md`. Neues Tafel
 - `python tests/test_kabel_browser.py`: Unterseekabel im Tafelbild „Kommunikations-Entwicklung“ und im freien Modus (`docs/KABEL.md`).
 - `python tests/test_praesentation.py`: Präsentationsfenster mit zwei bzw. drei Fenstern (freier Modus, Tafelbild, Session).
 - `node tests/netze.test.js`, `python tests/test_netze_browser.py`: Handels- und Verkehrsnetze.
+- `node tests/wissensgraph.test.js`, `python tests/test_wissensgraph_browser.py`: Wissensgraph-Pipeline (Wikidata/FactGrid, `docs/WISSENSGRAPH.md`).
 - `python tools/check_sources.py`: Quellenregister, lokale Dateiverweise, Literatur- und Fußnoten-IDs sowie Vollständigkeit (jede Datei unter `data/` und `img/` im Register).
 
 ## Wissenschaftliche Datengrundlage

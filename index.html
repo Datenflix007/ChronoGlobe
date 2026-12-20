@@ -2,13 +2,13 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="js/csp.js?v=ba8567e0f9"></script>
+<script src="js/csp.js?v=e1d3f2b65f"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101a27">
 <title>ChronoGlobe</title>
 <meta name="description" content="ChronoGlobe: interaktiver Globus mit Zeitleiste für den Geschichtsunterricht – frei nutzen, Tafelbilder ansehen oder als Live-Session mit der Klasse.">
 <link rel="icon" href="img/icons/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/landing.css?v=17e27805f8">
+<link rel="stylesheet" href="css/landing.css?v=9836c9488b">
 <script src="js/weiterleitung.js?v=d2b65b67b3"></script>
 </head>
 <body>
@@ -81,6 +81,22 @@
     <p class="hinweis-db" hidden>Live-Sessions sind auf dieser Seite noch nicht eingerichtet.</p>
   </section>
 
+  <section class="kachel ortzeit" aria-labelledby="hOrtZeit">
+    <h2 id="hOrtZeit">Ort &amp; Zeit</h2>
+    <p class="art">Was geschah hier – und wann?</p>
+    <p>Ort, Kreis, Region oder Postleitzahl eingeben: Schlachten, Kriege, Ereignisse, Denkmäler und Bauwerke aus Wikidata und FactGrid, zeitlich und räumlich eingeordnet.</p>
+    <form class="lz-form" action="ort-und-zeit.html" method="get" autocomplete="off">
+      <label class="feld lz-ort">Ort, Kreis, Region oder PLZ
+        <input name="ort" type="search" maxlength="200" placeholder="z. B. Naumburg, Burgenlandkreis, 06618" required spellcheck="false">
+      </label>
+      <label class="feld lz-jahr">von <input name="von" type="number" step="1" value="1500" required></label>
+      <label class="feld lz-jahr">bis <input name="bis" type="number" step="1" value="1900" required></label>
+      <input type="hidden" name="start" value="1">
+      <button class="knopf prim" type="submit">Prüfen</button>
+    </form>
+    <p class="klein">Öffnet die Seite „Ort &amp; Zeit“. Erst dort werden OpenStreetMap (Ortssuche), Wikidata und FactGrid angefragt. v.&nbsp;Chr. als negative Zahl. <a href="ort-und-zeit.html">Ohne Ort öffnen</a> (Karte, Umkreis, Rechteck).</p>
+  </section>
+
   <section class="kachel weltbilder" aria-labelledby="hWeltbilder">
     <h2 id="hWeltbilder">Bekannte Welt</h2>
     <p class="art">nach Autoren und Karten</p>
@@ -104,7 +120,7 @@
   <button id="offlineKnopf" class="knopf glas klein-knopf" type="button" hidden title="Lädt alle Daten in den Browser, damit der Globus auch bei schwachem WLAN läuft">Für den Unterricht offline speichern</button>
 </footer>
 
-<script src="js/version.js?v=57b9693833"></script>
+<script src="js/version.js?v=5b5f97f582"></script>
 <script src="js/offline.js?v=3eb48b4f90"></script>
 <script src="js/session.js?v=bbe7811b14"></script>
 <script src="js/landing.js?v=d78b978a5d"></script>

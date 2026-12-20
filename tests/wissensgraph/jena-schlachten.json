@@ -1,0 +1,294 @@
+{
+ "auswahl": {
+  "head": {
+   "vars": [
+    "item",
+    "koord",
+    "ortItem",
+    "bekannt"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q154426"
+     },
+     "koord": {
+      "type": "literal",
+      "value": "Point(11.575 50.95)",
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral"
+     },
+     "bekannt": {
+      "type": "literal",
+      "value": "49",
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q573972"
+     },
+     "koord": {
+      "type": "literal",
+      "value": "Point(11.89444444 51.26944444)",
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral"
+     },
+     "bekannt": {
+      "type": "literal",
+      "value": "31",
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q602786"
+     },
+     "koord": {
+      "type": "literal",
+      "value": "Point(11.366944444 50.65)",
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral"
+     },
+     "bekannt": {
+      "type": "literal",
+      "value": "15",
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q909154"
+     },
+     "koord": {
+      "type": "literal",
+      "value": "Point(11.8167 50.5833)",
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral"
+     },
+     "bekannt": {
+      "type": "literal",
+      "value": "13",
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2636580"
+     },
+     "koord": {
+      "type": "literal",
+      "value": "Point(11.5875 51.099444444)",
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral"
+     },
+     "bekannt": {
+      "type": "literal",
+      "value": "11",
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+     }
+    }
+   ]
+  }
+ },
+ "details": [
+  {
+   "head": {
+    "vars": [
+     "item",
+     "name",
+     "beschreibung",
+     "ort",
+     "wp_de",
+     "wp_en",
+     "land",
+     "daten",
+     "typen"
+    ]
+   },
+   "results": {
+    "bindings": [
+     {
+      "item": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q154426"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Schlacht bei Jena und Auerstedt",
+       "xml:lang": "de"
+      },
+      "beschreibung": {
+       "type": "literal",
+       "value": "Schlacht der Koalitionskriege",
+       "xml:lang": "de"
+      },
+      "land": {
+       "type": "literal",
+       "value": "Deutschland",
+       "xml:lang": "de"
+      },
+      "wp_de": {
+       "type": "uri",
+       "value": "https://de.wikipedia.org/wiki/Schlacht_bei_Jena_und_Auerstedt"
+      },
+      "wp_en": {
+       "type": "uri",
+       "value": "https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt"
+      },
+      "daten": {
+       "type": "literal",
+       "value": "P585|1806-10-14T00:00:00Z|11"
+      },
+      "typen": {
+       "type": "literal",
+       "value": "Schlacht"
+      }
+     },
+     {
+      "item": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q573972"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Schlacht bei Roßbach",
+       "xml:lang": "de"
+      },
+      "beschreibung": {
+       "type": "literal",
+       "value": "Schlacht des Siebenjährigen Kriegs",
+       "xml:lang": "de"
+      },
+      "land": {
+       "type": "literal",
+       "value": "Deutschland",
+       "xml:lang": "de"
+      },
+      "wp_de": {
+       "type": "uri",
+       "value": "https://de.wikipedia.org/wiki/Schlacht_bei_Ro%C3%9Fbach"
+      },
+      "wp_en": {
+       "type": "uri",
+       "value": "https://en.wikipedia.org/wiki/Battle_of_Rossbach"
+      },
+      "daten": {
+       "type": "literal",
+       "value": "P585|1757-11-05T00:00:00Z|11"
+      },
+      "typen": {
+       "type": "literal",
+       "value": "Schlacht"
+      }
+     },
+     {
+      "item": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q602786"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Gefecht bei Saalfeld",
+       "xml:lang": "de"
+      },
+      "beschreibung": {
+       "type": "literal",
+       "value": "Schlacht der Koalitionskriege",
+       "xml:lang": "de"
+      },
+      "land": {
+       "type": "literal",
+       "value": "Deutschland",
+       "xml:lang": "de"
+      },
+      "wp_de": {
+       "type": "uri",
+       "value": "https://de.wikipedia.org/wiki/Gefecht_bei_Saalfeld"
+      },
+      "wp_en": {
+       "type": "uri",
+       "value": "https://en.wikipedia.org/wiki/Battle_of_Saalfeld"
+      },
+      "daten": {
+       "type": "literal",
+       "value": "P585|1806-10-10T00:00:00Z|11"
+      },
+      "typen": {
+       "type": "literal",
+       "value": "Schlacht"
+      }
+     },
+     {
+      "item": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q909154"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Gefecht bei Schleiz",
+       "xml:lang": "de"
+      },
+      "beschreibung": {
+       "type": "literal",
+       "value": "1806 battle during the War of the Fourth Coalition",
+       "xml:lang": "de"
+      },
+      "land": {
+       "type": "literal",
+       "value": "Deutschland",
+       "xml:lang": "de"
+      },
+      "wp_de": {
+       "type": "uri",
+       "value": "https://de.wikipedia.org/wiki/Gefecht_bei_Schleiz"
+      },
+      "wp_en": {
+       "type": "uri",
+       "value": "https://en.wikipedia.org/wiki/Battle_of_Schleiz"
+      },
+      "daten": {
+       "type": "literal",
+       "value": "P585|1806-10-09T00:00:00Z|11"
+      },
+      "typen": {
+       "type": "literal",
+       "value": "Schlacht"
+      }
+     },
+     {
+      "item": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q2636580"
+      },
+      "name": {
+       "type": "literal",
+       "value": "Battle of Auerstädt",
+       "xml:lang": "en"
+      },
+      "beschreibung": {
+       "type": "literal",
+       "value": "1806 battle",
+       "xml:lang": "de"
+      },
+      "land": {
+       "type": "literal",
+       "value": "Deutschland",
+       "xml:lang": "de"
+      },
+      "daten": {
+       "type": "literal",
+       "value": "P585|1806-10-14T00:00:00Z|11"
+      },
+      "typen": {
+       "type": "literal",
+       "value": "Schlacht"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
