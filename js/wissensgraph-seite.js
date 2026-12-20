@@ -3,12 +3,15 @@
    Abfragedienste von Wikidata und FactGrid erreichen (js/csp.js, docs/REGELN.md Regel 6); erst auf Knopfdruck.
    Weitergabe an den Globus wie beim Editor über den localStorage dieses Browsers:
      'cg.wissensgraph.vorschau' → app.html?modus=frei&vorschau=wissensgraph
-     'cg.editor.entwurf'        → editor.html (als Beitrag „neue Ebene“) */
+     'cg.editor.entwurf'        → editor.html (als Beitrag „neue Ebene“)
+   Ortssuche über Nominatim (OpenStreetMap): nur auf Knopfdruck, höchstens eine Anfrage pro Sekunde, Antworten zwischengespeichert.
+   Aufruf aus dem Globus (Menü „Ort & Zeit prüfen“): wissensgraph.html?ort=…&von=…&bis=…[&zentrum=lng,lat&km=…][&start=1] */
 (function () {
   'use strict';
   var W = window.Wissensgraph, KAT = W.KATEGORIEN, BREIT = 960, HOCH = 480;
   var VORSCHAU = 'cg.wissensgraph.vorschau', MERKEN = 'cg.wissensgraph.konfig', EDITOR = 'cg.editor.entwurf';
-  var S = { letzt: null, roh: {}, lauf: null, sort: { feld: 'von', ab: false }, dateiZweck: null, land: null };
+  var S = { letzt: null, roh: {}, lauf: null, sort: { feld: 'von', ab: false }, dateiZweck: null, land: null, flaeche: null };
+  var ORTE = 'cg.wissensgraph.orte';   // Zwischenspeicher der Ortssuche (sessionStorage), wie Nominatim es verlangt
 
   function $(s) { return document.querySelector(s); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -27,6 +30,7 @@
   function konfigAusFormular() {
     var art = raumArt(), raum = art === 'welt' ? { art: 'welt' } : art === 'kreis'
       ? { art: 'kreis', zentrum: [zahl('#rLng'), zahl('#rLat')], radius_km: zahl('#rKm') }
+      : art === 'flaeche' ? (S.flaeche || { art: 'flaeche' })
       : { art: 'rechteck', box: [zahl('#rW'), zahl('#rS'), zahl('#rO'), zahl('#rN')] };
     var k = {
       format: W.FORMAT, zeit: { von: ganz('#zVon'), bis: ganz('#zBis') }, raum: raum,
@@ -43,7 +47,10 @@
   function formularAusKonfig(roh) {
     var k = W.konfigNormal(roh);
     $('#zVon').value = k.zeit.von; $('#zBis').value = k.zeit.bis; $('#zVorlage').value = '';
-    var r = k.raum; document.querySelector('input[name=rArt][value=' + r.art + ']').checked = true;
+    var r = k.raum;
+    if (r.art === 'flaeche') S.flaeche = r;
+    $('#rArtFlaeche').hidden = !S.flaeche;
+    document.querySelector('input[name=rArt][value=' + r.art + ']').checked = true;
     if (r.art === 'kreis') { $('#rLng').value = r.zentrum[0]; $('#rLat').value = r.zentrum[1]; $('#rKm').value = r.radius_km; }
     if (r.art === 'rechteck') { $('#rW').value = r.box[0]; $('#rS').value = r.box[1]; $('#rO').value = r.box[2]; $('#rN').value = r.box[3]; }
     $('#rVorlage').value = '';
@@ -58,9 +65,17 @@
 
   function aktualisieren() {
     var art = raumArt();
-    $('#rKreis').hidden = art !== 'kreis'; $('#rRechteck').hidden = art !== 'rechteck';
+    $('#rKreis').hidden = art !== 'kreis'; $('#rRechteck').hidden = art !== 'rechteck'; $('#rFlaeche').hidden = art !== 'flaeche' || !S.flaeche;
+    $('#rArtFlaeche').hidden = !S.flaeche;
+    if (S.flaeche) {
+      $('#rFlaecheName').textContent = S.flaeche.name;
+      $('#rFlaecheInfo').textContent = 'Umriss' + (S.flaeche.osm ? ' aus OpenStreetMap (' + S.flaeche.osm + ')' : '') + ' · ' +
+        Math.round(W.geometrieKm2(S.flaeche.geometrie)).toLocaleString('de-DE') + ' km²' + (S.flaeche.wikidata ? ' · Wikidata ' + S.flaeche.wikidata : '');
+    }
     $('#rText').textContent = art === 'rechteck' ? 'Auf der Karte ein Rechteck aufziehen (verschieben: mit gedrückter Alt-Taste ziehen).'
-      : art === 'kreis' ? 'Ein Klick auf die Karte setzt die Mitte des Umkreises. Ziehen verschiebt die Karte.' : 'Weltweit – je Thema werden die bekanntesten Treffer genommen.';
+      : art === 'kreis' ? 'Ein Klick auf die Karte setzt die Mitte des Umkreises. Ziehen verschiebt die Karte.'
+      : art === 'flaeche' ? 'Gesucht wird im umschließenden Rechteck; danach zählt nur, was innerhalb des Umrisses liegt.'
+      : 'Weltweit – je Thema werden die bekanntesten Treffer genommen.';
     var fg = $('#qFactgrid').checked; $('#fgHinweis').hidden = !fg; $('#startFg').hidden = !fg;
     var k = konfigAusFormular(), f = W.konfigPruefen(W.konfigNormal(k));
     var z = k.zeit;
@@ -120,7 +135,7 @@
     if (S.land) K.g.append('path').attr('class', 'land').attr('d', K.pfad(S.land));
     if (S.staaten) K.g.append('path').attr('class', 'grenzen').attr('d', K.pfad(S.staaten));   // heutige Grenzen zur Orientierung
     K.raum = K.g.append('g').attr('class', 'wg-raum'); K.punkte = K.g.append('g').attr('class', 'wg-punkte'); K.ziehen = K.g.append('rect').attr('class', 'wg-ziehen').attr('display', 'none');
-    K.zoom = d3.zoom().scaleExtent([1, 60]).translateExtent([[0, 0], [BREIT, HOCH]]).clickDistance(4)
+    K.zoom = d3.zoom().scaleExtent([1, 400]).translateExtent([[0, 0], [BREIT, HOCH]]).clickDistance(4)
       .filter(function (ev) { return ev.type === 'wheel' || ev.type === 'dblclick' || ev.type.indexOf('touch') === 0 || raumArt() !== 'rechteck' || ev.altKey || ev.button === 1; })
       .on('zoom', function (ev) { K.k = ev.transform.k; K.g.attr('transform', ev.transform); punkteGroesse(); });
     svg.call(K.zoom).on('dblclick.zoom', null);
@@ -160,6 +175,7 @@
     var k = W.konfigNormal(konfigAusFormular()), r = k.raum;
     if (W.konfigPruefen(k).some(function (f) { return /^raum/.test(f); })) return null;
     if (r.art === 'kreis') return d3.geoCircle().center(r.zentrum).radius(r.radius_km / 111.195).precision(2)();
+    if (r.art === 'flaeche') return d3Umriss(r.geometrie);
     if (r.art === 'rechteck') {
       var b = r.box, o = b[2] >= b[0] ? b[2] : b[2] + 360, pts = [], i;
       for (i = 0; i <= 20; i++) pts.push([b[0] + (o - b[0]) * i / 20, b[1]]);
@@ -168,6 +184,16 @@
       return { type: 'Polygon', coordinates: [pts.map(function (p) { return [p[0] > 180 ? p[0] - 360 : p[0], p[1]]; }).reverse()] };
     }
     return null;
+  }
+  /* d3 erwartet Außenringe im Uhrzeigersinn (umgekehrt zu GeoJSON nach RFC 7946). Größer als die halbe Erde → umdrehen. */
+  function d3Umriss(g) {
+    var polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+    return { type: 'MultiPolygon', coordinates: polys.map(function (poly) {
+      return poly.map(function (ring, i) {
+        var t = { type: 'Polygon', coordinates: [ring] }, gross = d3.geoArea(t) > 2 * Math.PI;
+        return (i === 0 ? gross : !gross) ? ring.slice().reverse() : ring;   // Löcher andersherum
+      });
+    }) };
   }
   function raumZeichnen() {
     if (!K.raum) return;
@@ -178,7 +204,7 @@
     var g = raumGeo();
     if (!g) { K.svg.transition().duration(450).call(K.zoom.transform, d3.zoomIdentity); return; }
     var b = K.pfad.bounds(g), dx = b[1][0] - b[0][0], dy = b[1][1] - b[0][1];
-    var k = Math.max(1, Math.min(60, 0.8 / Math.max(dx / BREIT, dy / HOCH)));
+    var k = Math.max(1, Math.min(400, 0.8 / Math.max(dx / BREIT, dy / HOCH)));
     K.svg.transition().duration(650).call(K.zoom.transform, d3.zoomIdentity.translate(BREIT / 2 - k * (b[0][0] + b[1][0]) / 2, HOCH / 2 - k * (b[0][1] + b[1][1]) / 2).scale(k));
   }
   function punkteZeichnen(L) {
@@ -282,7 +308,10 @@
     tr.scrollIntoView({ behavior: 'smooth', block: 'center' }); tr.classList.add('blink'); setTimeout(function () { tr.classList.remove('blink'); }, 1600);
   }
   function befehl(k) {
-    var r = k.raum, raum = r.art === 'welt' ? 'welt' : r.art === 'kreis' ? 'kreis:' + r.zentrum.join(',') + ',' + r.radius_km : 'rechteck:' + r.box.join(',');
+    var r = k.raum;
+    if (r.art === 'flaeche') return 'node tools/wissensgraph.js wissensgraph-' + k.id + '.json\n# Konfiguration mit Umriss über „Konfiguration speichern“ sichern\n' +
+      '# (oder: --raum flaeche:umriss.geojson mit einer GeoJSON-Datei)';
+    var raum = r.art === 'welt' ? 'welt' : r.art === 'kreis' ? 'kreis:' + r.zentrum.join(',') + ',' + r.radius_km : 'rechteck:' + r.box.join(',');
     var t = ['node tools/wissensgraph.js', '--zeit ' + k.zeit.von + ':' + k.zeit.bis, '--raum ' + raum, '--kategorien ' + k.kategorien.join(','), '--quellen ' + k.quellen.join(','),
       '--hoechstens ' + k.hoechstens, '--id ' + k.id];
     if (!k.ueber_ort) t.push('--ohne-ort'); if (k.nur_mit_artikel) t.push('--nur-mit-artikel');
@@ -332,6 +361,80 @@
     });
   }
 
+  /* ---------- Ortssuche (Nominatim) ---------- */
+  var SUCHE = { letzte: 0, laeuft: false };
+  function orteCache() { try { return JSON.parse(sessionStorage.getItem(ORTE) || '{}') || {}; } catch (e) { return {}; } }
+  function orteMerken(url, j) {
+    var c = orteCache(); c[url] = j;
+    var k = Object.keys(c); while (k.length > 30) delete c[k.shift()];
+    try { sessionStorage.setItem(ORTE, JSON.stringify(c)); } catch (e) { /* zu groß: dann eben ohne Zwischenspeicher */ }
+  }
+  function ortSuchen(text) {
+    var a = W.ortsucheAnfrage(text, $('#oSprache').value);
+    if (a.fehler) { toast(a.fehler); return Promise.resolve([]); }
+    if (a.raum) return Promise.resolve([{ name: a.name, art: 'Koordinate', bezeichnung: a.name, raum: a.raum, umriss: false }]);
+    var c = orteCache()[a.url];
+    if (c) return Promise.resolve(W.ortsucheAuswerten(c));
+    if (SUCHE.laeuft) return Promise.reject(new Error('Die Suche läuft noch.'));
+    SUCHE.laeuft = true;
+    var warten = Math.max(0, SUCHE.letzte + 1100 - Date.now());   // Nominatim: höchstens eine Anfrage pro Sekunde
+    return new Promise(function (r) { setTimeout(r, warten); }).then(function () {
+      SUCHE.letzte = Date.now();
+      return fetch(a.url, { headers: { 'Accept': 'application/json' }, referrerPolicy: 'strict-origin-when-cross-origin' });
+    }).then(function (r) {
+      if (!r.ok) throw new Error('Ortssuche: HTTP ' + r.status + (r.status === 429 ? ' – zu viele Anfragen, bitte kurz warten' : ''));
+      return r.json();
+    }, function () { throw new Error('Ortssuche nicht erreichbar (Netz oder Werbeblocker?).'); }).then(function (j) {
+      orteMerken(a.url, j); return W.ortsucheAuswerten(j);
+    }).then(function (x) { SUCHE.laeuft = false; return x; }, function (e) { SUCHE.laeuft = false; throw e; });
+  }
+  function trefferZeigen(L) {
+    var ul = $('#rTreffer'); ul.textContent = ''; ul.hidden = false;
+    if (!L.length) { ul.appendChild(el('li', 'leer', 'Nichts gefunden. Anders schreiben oder eine größere Einheit versuchen (Stadt, Kreis, Land).')); return; }
+    L.forEach(function (t, i) {
+      var li = el('li'), b = el('button'); b.type = 'button';
+      b.appendChild(el('b', null, t.name));
+      b.appendChild(el('span', 'art' + (t.umriss ? ' umriss' : ''), t.art + (t.umriss ? ' · Umriss' : t.raum.art === 'kreis' ? ' · Umkreis ' + t.raum.radius_km + ' km' : ' · Rechteck')));
+      b.appendChild(el('small', null, t.bezeichnung)); b.title = t.bezeichnung;
+      b.addEventListener('click', function () { trefferWaehlen(t); ul.querySelectorAll('button').forEach(function (x) { x.classList.remove('gewaehlt'); }); b.classList.add('gewaehlt'); });
+      if (i === 0) b.classList.add('gewaehlt');
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  function trefferWaehlen(t) {
+    var r = JSON.parse(JSON.stringify(t.raum));
+    if (r.art === 'flaeche') S.flaeche = r;
+    if (r.art === 'kreis') { $('#rLng').value = r.zentrum[0]; $('#rLat').value = r.zentrum[1]; $('#rKm').value = r.radius_km; }
+    if (r.art === 'rechteck') { $('#rW').value = r.box[0]; $('#rS').value = r.box[1]; $('#rO').value = r.box[2]; $('#rN').value = r.box[3]; }
+    $('#rArtFlaeche').hidden = !S.flaeche;
+    document.querySelector('input[name=rArt][value=' + r.art + ']').checked = true;
+    $('#rVorlage').value = ''; aktualisieren(); einpassen();
+  }
+  function sucheAusfuehren() {
+    var t = $('#rSuche').value; $('#rSucheKnopf').disabled = true;
+    return ortSuchen(t).then(function (L) {
+      trefferZeigen(L); if (L.length) trefferWaehlen(L[0]);
+      return L;
+    }, function (e) { toast(e.message); return []; }).then(function (L) { $('#rSucheKnopf').disabled = false; return L; });
+  }
+
+  /* Aufruf aus dem Globus: ?ort=…&von=…&bis=…&zentrum=lng,lat&km=…&start=1 */
+  function ausAdresse() {
+    var q = new URLSearchParams(location.search), von = parseInt(q.get('von'), 10), bis = parseInt(q.get('bis'), 10), da = false;
+    if (isFinite(von) && isFinite(bis)) { $('#zVon').value = von; $('#zBis').value = bis; $('#zVorlage').value = ''; da = true; }
+    var z = (q.get('zentrum') || '').split(',').map(parseFloat), km = parseFloat(q.get('km'));
+    if (z.length === 2 && z.every(isFinite)) {
+      document.querySelector('input[name=rArt][value=kreis]').checked = true;
+      $('#rLng').value = Math.round(z[0] * 1000) / 1000; $('#rLat').value = Math.round(z[1] * 1000) / 1000; $('#rKm').value = isFinite(km) && km > 0 ? Math.min(km, 5000) : 50;
+      $('#rVorlage').value = ''; da = true;
+    }
+    if (da) aktualisieren();
+    var ort = (q.get('ort') || '').trim(), start = q.get('start') === '1';
+    if (!ort) { if (da) einpassen(); if (start && da) starten(null); return; }
+    $('#rSuche').value = ort.slice(0, 200);
+    sucheAusfuehren().then(function (L) { if (start && L.length) starten(null); });
+  }
+
   /* ---------- Weitergabe ---------- */
   function csv(erg) {
     var kopf = 'id;quelle;kategorie;name;von;bis;genauigkeit;epoche;lage;ort;laenge;breite;land;unsicher;url';
@@ -343,6 +446,7 @@
   }
   function verdrahten() {
     $('#btnStart').addEventListener('click', function () { starten(null); });
+    $('#rSucheForm').addEventListener('submit', function (ev) { ev.preventDefault(); sucheAusfuehren(); });
     $('#btnAbbruch').addEventListener('click', function () { if (S.lauf) { S.lauf.abbruch = true; toast('Wird nach der laufenden Abfrage abgebrochen.'); } });
     $('#eFilter').addEventListener('input', tabelleZeigen); $('#eUnsicher').addEventListener('change', tabelleZeigen);
     document.querySelectorAll('th[data-sort]').forEach(function (th) { th.addEventListener('click', function () {
@@ -401,5 +505,6 @@
     var alt = null; try { alt = JSON.parse(localStorage.getItem(MERKEN) || 'null'); } catch (e) {}
     if (alt && alt.zeit) formularAusKonfig(alt); else aktualisieren();
     setTimeout(einpassen, 50);
+    if (location.search) ausAdresse();
   });
 })();

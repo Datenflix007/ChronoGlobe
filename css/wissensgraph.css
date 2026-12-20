@@ -18,6 +18,21 @@
 .wg-start .knoepfe{margin-top:8px}
 #kFehler{color:var(--bad);min-height:1em}
 
+/* Ortssuche */
+.wg-suche{display:flex;gap:8px;align-items:flex-end;margin-bottom:6px}
+.wg-suche .feld{flex:1 1 auto;margin:0}
+.wg-suche button{flex:0 0 auto}
+.wg-treffer{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-direction:column;gap:3px;max-height:220px;overflow:auto}
+.wg-treffer button{width:100%;text-align:left;display:grid;grid-template-columns:1fr auto;gap:1px 8px;padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--txt);cursor:pointer;font:inherit;font-size:13.5px}
+.wg-treffer button:hover,.wg-treffer button.gewaehlt{border-color:var(--acc);background:rgba(92,194,255,.1)}
+.wg-treffer small{grid-column:1/3;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-treffer .art{color:var(--mut);font-size:12px}
+.wg-treffer .art.umriss{color:var(--ok)}
+.wg-treffer li.leer{color:var(--mut);font-size:13px;padding:4px 2px}
+.wg-osm{font-size:12px;margin-top:0}
+.wg-flaeche{display:flex;flex-direction:column;gap:2px;padding:7px 10px;border-radius:10px;background:rgba(92,194,255,.08);border:1px solid var(--line);margin:6px 0;font-size:14px}
+.wg-flaeche small{color:var(--mut);font-size:12px}
+
 /* Karte */
 .wg-kartenbox{position:relative}
 #karte .grenzen{fill:none;stroke:rgba(80,60,30,.55);stroke-width:.6;vector-effect:non-scaling-stroke;pointer-events:none}

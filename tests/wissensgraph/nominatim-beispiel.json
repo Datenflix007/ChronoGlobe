@@ -1,0 +1,15 @@
+[
+ {"place_id": 1, "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright", "osm_type": "relation", "osm_id": 900001,
+  "lat": "51.0", "lon": "11.57", "category": "boundary", "type": "administrative", "place_rank": 12, "importance": 0.5, "addresstype": "county",
+  "name": "Testkreis", "display_name": "Testkreis, Thüringen, Deutschland", "boundingbox": ["50.85", "51.15", "11.4", "11.75"],
+  "extratags": {"wikidata": "Q900001", "admin_level": "6"},
+  "geojson": {"type": "Polygon", "coordinates": [[[11.4, 50.85], [11.75, 50.85], [11.75, 51.15], [11.4, 51.15], [11.4, 50.85]]]}},
+ {"place_id": 2, "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright", "osm_type": "node", "osm_id": 900002,
+  "lat": "51.1", "lon": "11.58", "category": "place", "type": "village", "place_rank": 19, "importance": 0.3, "addresstype": "village",
+  "name": "Testdorf", "display_name": "Testdorf, Testkreis, Thüringen, Deutschland", "boundingbox": ["51.08", "51.12", "11.56", "11.60"],
+  "extratags": {}, "geojson": {"type": "Point", "coordinates": [11.58123, 51.10045]}},
+ {"place_id": 3, "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright", "osm_type": "way", "osm_id": 900003,
+  "lat": "51.0", "lon": "11.6", "category": "waterway", "type": "river", "place_rank": 22, "importance": 0.2, "addresstype": "river",
+  "name": "Testfluss", "display_name": "Testfluss, Deutschland", "boundingbox": ["50.4", "51.3", "11.3", "11.9"],
+  "geojson": {"type": "LineString", "coordinates": [[11.3, 50.4], [11.9, 51.3]]}}
+]

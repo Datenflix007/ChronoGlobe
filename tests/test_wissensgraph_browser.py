@@ -3,8 +3,9 @@
 
 Die Abfragedienste werden mit den gespeicherten Antworten aus tests/wissensgraph/ nachgestellt (echte Wikidata-Antworten
 vom 16.12.2026). FactGrid antwortet wie derzeit mit der HTML-Sicherheitsprüfung der ThULB; danach wird die Antwort von Hand
-eingelesen. Geprüft werden Formular, Karte, Ablauf, Ergebnis, Downloads, Vorschau auf dem Globus, Übergabe an den Editor
-und die Content-Security-Policy (die Seite darf nur Wikidata und FactGrid erreichen).
+eingelesen. Geprüft werden Formular, Karte, Ablauf, Ergebnis, Downloads, Vorschau auf dem Globus, Übergabe an den Editor,
+die Ortssuche (Nominatim, nachgestellt mit tests/wissensgraph/nominatim-beispiel.json), der Absprung „Ort & Zeit prüfen“
+aus dem Globus und die Content-Security-Policy (die Seite darf nur Wikidata, FactGrid und Nominatim erreichen).
 
     python tests/test_wissensgraph_browser.py
 """
@@ -16,6 +17,7 @@ URL = 'http://localhost:8765/'
 FIX = os.path.join(ROOT, 'tests', 'wissensgraph')
 JENA = json.load(open(os.path.join(FIX, 'jena-schlachten.json'), encoding='utf-8'))
 FG = json.load(open(os.path.join(FIX, 'factgrid-beispiel.json'), encoding='utf-8'))
+NOMI = json.load(open(os.path.join(FIX, 'nominatim-beispiel.json'), encoding='utf-8'))
 LEER = {'head': {'vars': ['item']}, 'results': {'bindings': []}}
 ok, fehl = 0, 0
 anfragen = []
@@ -48,6 +50,11 @@ def factgrid(route):
     route.fulfill(status=200, content_type='text/html', body='<html><h1>Security Check</h1></html>')   # wie die ThULB-Prüfung
 
 
+def nominatim(route):
+    anfragen.append(('nominatim', route.request.url))
+    route.fulfill(status=200, content_type='application/json', body=json.dumps(NOMI), headers={'Access-Control-Allow-Origin': '*'})
+
+
 def check(name, bed, info=''):
     global ok, fehl
     if bed: ok += 1; print('  ok   ' + name)
@@ -70,6 +77,7 @@ with sync_playwright() as p:
     ctx.route(URL + '**', serve)
     ctx.route('https://query.wikidata.org/**', wikidata)
     ctx.route('https://database.factgrid.de/**', factgrid)
+    ctx.route('https://nominatim.openstreetmap.org/**', nominatim)
     ctx.add_init_script("window.__csp = []; document.addEventListener('securitypolicyviolation', e => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI));")
     errs = []
     pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('dialog', lambda d: d.accept())
@@ -77,7 +85,8 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.removeItem('cg.wissensgraph.konfig')"); pg.reload()
     check('0. Seite geladen, Karte mit Land', warte(pg, "document.querySelector('#karte path.land')"))
     csp = pg.evaluate("(document.querySelector('meta[http-equiv=Content-Security-Policy]') || {}).content || ''")
-    check('0. CSP: Wikidata und FactGrid erlaubt, Supabase nicht', 'query.wikidata.org' in csp and 'database.factgrid.de' in csp and 'supabase' not in csp, csp)
+    check('0. CSP: Wikidata, FactGrid und Nominatim erlaubt, Supabase nicht', 'query.wikidata.org' in csp and 'database.factgrid.de' in csp and 'nominatim.openstreetmap.org' in csp and 'supabase' not in csp, csp)
+    check('0. Ortssuche fragt nichts von selbst an', not [a for a in anfragen if a[0] == 'nominatim'])
     check('0. CSP: fremder Server blockiert', pg.evaluate("fetch('https://example.org/x').then(() => 'erlaubt', () => 'blockiert')") == 'blockiert')
     check('0. Vorlagen und Kategorien', pg.locator('#zVorlage option').count() >= 7 and pg.locator('#kKategorien input').count() == 7)
 
@@ -150,6 +159,56 @@ with sync_playwright() as p:
     o = [x for x in aus.get('ebene', {}).get('objekte', []) if x.get('id') == 'wd-q154426']
     check('6. Editor behält den Link je Objekt', o and o[0].get('url', '').startswith('https://de.wikipedia.org/'), o[:1])
     ed.close()
+
+    # --- Ortssuche: Gebiet mit Umriss ---
+    pg.fill('#rSuche', 'Testkreis'); pg.click('#rSucheKnopf')
+    check('8. Treffer der Ortssuche', warte(pg, "document.querySelectorAll('#rTreffer button').length === 3"))
+    nomi = [a for a in anfragen if a[0] == 'nominatim']
+    check('8. eine Anfrage an Nominatim mit Umriss', len(nomi) == 1 and 'polygon_geojson=1' in nomi[0][1] and 'q=Testkreis' in nomi[0][1], nomi)
+    check('8. erster Treffer gewählt: Gebiet', pg.is_checked('input[name=rArt][value=flaeche]') and 'Testkreis' in pg.text_content('#rFlaeche'))
+    check('8. Umriss auf der Karte', pg.locator('#karte .wg-raum path').count() == 1)
+    check('8. Info: Gebiet und Suchweise', 'Testkreis' in pg.text_content('#kInfo') and 'erst Raum' in pg.text_content('#kInfo'), pg.text_content('#kInfo'))
+    pg.fill('#rSuche', 'Testkreis'); pg.click('#rSucheKnopf'); pg.wait_for_timeout(400)
+    check('8. gleiche Suche aus dem Zwischenspeicher', len([a for a in anfragen if a[0] == 'nominatim']) == 1)
+    pg.fill('#rSuche', '06618'); pg.click('#rSucheKnopf'); warte(pg, "true"); pg.wait_for_timeout(1500)
+    nomi = [a for a in anfragen if a[0] == 'nominatim']
+    check('8. PLZ als strukturierte Suche', len(nomi) == 2 and 'postalcode=06618' in nomi[1][1] and 'countrycodes=de' in nomi[1][1], nomi[-1:])
+    pg.click('#rTreffer li:nth-child(2) button'); pg.wait_for_timeout(150)
+    check('8. Treffer ohne Umriss → Umkreis', pg.is_checked('input[name=rArt][value=kreis]') and pg.input_value('#rKm') == '4')
+    pg.click('#rTreffer li:nth-child(1) button'); pg.wait_for_timeout(150)
+    pg.click('#btnStart')
+    check('8. Lauf im Gebiet: nur die 2 Schlachten im Umriss', warte(pg, "!document.querySelector('#btnStart').disabled && document.querySelectorAll('#eTabelle tr').length === 2", 30), pg.locator('#eTabelle tr').count())
+    check('8. Kennzahlen: 3 außerhalb des Raums verworfen', '3 außerhalb des Raums' in pg.text_content('#eKennzahlen'), pg.text_content('#eKennzahlen'))
+    check('8. Befehl verweist auf die Konfiguration', 'Konfiguration' in pg.text_content('#eBefehl'))
+    with pg.expect_download() as dl: pg.click('#btnEbene')
+    e = json.load(open(dl.value.path(), encoding='utf-8'))
+    check('8. Ebene nennt OpenStreetMap als Quelle', any('OpenStreetMap' in q['zitat'] and q.get('lizenz') == 'ODbL 1.0' for q in e['quellen']), e['quellen'])
+
+    # --- Absprung aus dem Globus: „Ort & Zeit prüfen“ ---
+    gl = ctx.new_page(); gl_errs = []; gl.on('pageerror', lambda x: gl_errs.append(str(x)))
+    gl.goto(URL + 'app.html?modus=frei')
+    check('9. Globus: Menü „Ort & Zeit prüfen“', warte(gl, "document.querySelector('#ortZeitSec') && !document.querySelector('#ortZeitSec').hidden", 60))
+    gl_csp = gl.evaluate("(document.querySelector('meta[http-equiv=Content-Security-Policy]') || {}).content || ''")
+    check('9. Globus: CSP ohne Nominatim und Wikidata', 'nominatim' not in gl_csp and 'wikidata' not in gl_csp, gl_csp)
+    gl.evaluate("document.querySelector('#ortZeitBox').open = true"); gl.wait_for_timeout(200)
+    check('9. Zeitraum um das Jahr der Zeitleiste vorbelegt', gl.input_value('#ozVon') != '' and int(gl.input_value('#ozBis')) - int(gl.input_value('#ozVon')) in (50, 51))
+    gl.fill('#ozOrt', 'Testkreis'); gl.fill('#ozVon', '1500'); gl.fill('#ozBis', '1900')
+    vorher = len([a for a in anfragen if a[0] == 'nominatim'])
+    pg.evaluate("sessionStorage.clear()")
+    with ctx.expect_page() as neu: gl.click('#ortZeitForm button[type=submit]')
+    w = neu.value; w_errs = []; w.on('pageerror', lambda x: w_errs.append(str(x)))
+    check('9. Wissensgraph mit Ort und Zeit aus der Adresse', 'ort=Testkreis' in w.url and 'von=1500' in w.url and 'start=1' in w.url, w.url)
+    check('9. sucht, wählt das Gebiet und startet selbst', warte(w, "document.querySelectorAll('#eTabelle tr').length === 2 && !document.querySelector('#teilErgebnis').hidden", 40),
+          w.locator('#eTabelle tr').count())
+    check('9. Zeitraum übernommen', w.input_value('#zVon') == '1500' and w.input_value('#zBis') == '1900')
+    w.close()
+    gl.evaluate("document.querySelector('#ozOrt').value = ''")
+    with ctx.expect_page() as neu: gl.click('#ortZeitForm button[type=submit]')
+    w = neu.value
+    check('9. ohne Ort: Mitte der Ansicht als Umkreis', 'zentrum=' in w.url and 'km=' in w.url and 'ort=' not in w.url, w.url)
+    w.close()
+    check('9. Globus: keine Skriptfehler', not gl_errs and not w_errs, (gl_errs + w_errs)[:3])
+    gl.close()
 
     verstoesse = [v for v in pg.evaluate('window.__csp') if 'example.org' not in v]
     check('7. keine CSP-Verstöße im Betrieb', not verstoesse, verstoesse[:5])

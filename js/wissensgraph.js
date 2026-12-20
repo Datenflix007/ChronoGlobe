@@ -15,6 +15,7 @@
        zeit:  { von, bis },                                    // Jahre, v. Chr. negativ (wie überall in ChronoGlobe)
        raum:  { art: 'rechteck', box: [west, sued, ost, nord] }
             | { art: 'kreis', zentrum: [lng, lat], radius_km }
+            | { art: 'flaeche', name, geometrie: GeoJSON-Polygon/MultiPolygon, box?, wikidata?, osm? }   // Umriss, z. B. aus der Ortssuche
             | { art: 'welt' },
        kategorien: ['schlachten', 'kriege', …], quellen: ['wikidata', 'factgrid'],
        sprache: 'de', hoechstens: 300,                         // je Quelle und Kategorie
@@ -160,12 +161,74 @@
       .replace(/\b(die|der|das|the|of|von|bei|am|an|zu|la|le|de)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
   }
 
+  /* ---------- Flächen (GeoJSON-Polygon oder -MultiPolygon in Längen-/Breitengrad) ----------
+     Abgefragt wird über das umschließende Rechteck (schnell, wie bisher); danach prüft imRaum jeden Punkt genau gegen den
+     Umriss (Strahlverfahren, Löcher berücksichtigt). Gebiete über die Datumsgrenze hinweg werden nicht unterstützt. */
+  function polygone(g) {   // → [[ring, ring, …], …]
+    if (!g) return [];
+    if (g.type === 'Feature') return polygone(g.geometry);
+    if (g.type === 'Polygon') return [g.coordinates];
+    if (g.type === 'MultiPolygon') return g.coordinates;
+    return [];
+  }
+  function ringOk(r) { return Array.isArray(r) && r.length >= 4 && r.every(function (p) { return Array.isArray(p) && p.length >= 2 && zahl(p[0]) && zahl(p[1]) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90; }); }
+  function geometriePruefen(g) {
+    var P = polygone(g);
+    return !!P.length && P.every(function (poly) { return Array.isArray(poly) && poly.length >= 1 && poly.every(ringOk); });
+  }
+  function geometrieBox(g) {
+    var w = 180, s = 90, o = -180, n = -90;
+    polygone(g).forEach(function (poly) { (poly[0] || []).forEach(function (p) { if (p[0] < w) w = p[0]; if (p[0] > o) o = p[0]; if (p[1] < s) s = p[1]; if (p[1] > n) n = p[1]; }); });
+    var r = function (x, nach) { return Math.round((x + nach) * 1e4) / 1e4; };   // ein wenig Rand, damit die Abfrage nichts am Umriss verliert
+    return [r(w, -0.001), r(s, -0.001), r(o, 0.001), r(n, 0.001)];
+  }
+  /* Geometrie verkleinern: auf 4 Nachkommastellen (gut 10 m) runden, doppelte Punkte weglassen */
+  function geometrieRunden(g) {
+    var r = function (x) { return Math.round(x * 1e4) / 1e4; };
+    var P = polygone(g).map(function (poly) {
+      return poly.map(function (ring) {
+        var out = [];
+        ring.forEach(function (p) { var q = [r(p[0]), r(p[1])], l = out[out.length - 1]; if (!l || l[0] !== q[0] || l[1] !== q[1]) out.push(q); });
+        if (out.length && (out[0][0] !== out[out.length - 1][0] || out[0][1] !== out[out.length - 1][1])) out.push(out[0].slice());
+        return out;
+      }).filter(function (ring) { return ring.length >= 4; });
+    }).filter(function (poly) { return poly.length; });
+    return P.length === 1 ? { type: 'Polygon', coordinates: P[0] } : { type: 'MultiPolygon', coordinates: P };
+  }
+  function imRing(xy, ring) {
+    var x = xy[0], y = xy[1], innen = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var a = ring[i], b = ring[j];
+      if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) innen = !innen;
+    }
+    return innen;
+  }
+  function inGeometrie(xy, g) {
+    return polygone(g).some(function (poly) { return poly.length && imRing(xy, poly[0]) && !poly.slice(1).some(function (loch) { return imRing(xy, loch); }); });
+  }
+  function geometrieKm2(g) {   // Fläche auf der Kugel (Ring als Folge kleiner Trapeze, genau genug für die Wahl der Suchweise)
+    var R = 6371.0088, rad = Math.PI / 180;
+    function ring(L) {
+      var s = 0;
+      for (var i = 0; i < L.length - 1; i++) s += (L[i + 1][0] - L[i][0]) * rad * (2 + Math.sin(L[i][1] * rad) + Math.sin(L[i + 1][1] * rad));
+      return Math.abs(s * R * R / 2);
+    }
+    return polygone(g).reduce(function (sum, poly) { return sum + ring(poly[0] || []) - poly.slice(1).reduce(function (t, l) { return t + ring(l); }, 0); }, 0);
+  }
+  function punktzahl(g) { return polygone(g).reduce(function (n, poly) { return n + poly.reduce(function (m, r) { return m + r.length; }, 0); }, 0); }
+  var FLAECHE_PUNKTE_HOECHSTENS = 20000;
+
   /* ---------- Konfiguration ---------- */
   function konfigNormal(k0) {
     var k = kopie(k0 || {});
     k.format = FORMAT;
     k.zeit = k.zeit || {};
     k.raum = k.raum || { art: 'welt' };
+    if (k.raum.art === 'flaeche' && geometriePruefen(k.raum.geometrie)) {
+      k.raum.geometrie = geometrieRunden(k.raum.geometrie);
+      k.raum.box = geometrieBox(k.raum.geometrie);
+      k.raum.name = String(k.raum.name || 'eigenes Gebiet').replace(/[\r\n\t]+/g, ' ').slice(0, 120);
+    }
     if (!Array.isArray(k.kategorien) || !k.kategorien.length) k.kategorien = REIHENFOLGE.filter(function (id) { return KATEGORIEN[id].standard; });
     k.kategorien = REIHENFOLGE.filter(function (id) { return k.kategorien.indexOf(id) >= 0; });
     if (!Array.isArray(k.quellen) || !k.quellen.length) k.quellen = ['wikidata'];
@@ -184,6 +247,7 @@
   function raumText(r) {
     if (!r || r.art === 'welt') return 'weltweit';
     if (r.art === 'kreis') return 'im Umkreis von ' + r.radius_km + ' km um ' + r.zentrum[1].toFixed(2) + '° N, ' + r.zentrum[0].toFixed(2) + '° O';
+    if (r.art === 'flaeche') return 'im Gebiet „' + (r.name || 'eigenes Gebiet') + '“' + (r.osm ? ' (Umriss aus OpenStreetMap)' : '');
     var b = r.box; return 'zwischen ' + b[1] + '° und ' + b[3] + '° Breite, ' + b[0] + '° und ' + b[2] + '° Länge';
   }
   function autoName(k) {
@@ -212,7 +276,11 @@
       if (!Array.isArray(r.zentrum) || r.zentrum.length !== 2 || !r.zentrum.every(zahl) || Math.abs(r.zentrum[0]) > 180 || Math.abs(r.zentrum[1]) > 90)
         f.push('raum.zentrum: [Länge, Breite] in Grad');
       if (!zahl(r.radius_km) || r.radius_km <= 0 || r.radius_km > 5000) f.push('raum.radius_km: 1 bis 5000');
-    } else if (r.art !== 'welt') f.push('raum.art: rechteck, kreis oder welt');
+    } else if (r.art === 'flaeche') {
+      if (!geometriePruefen(r.geometrie)) f.push('raum.geometrie: GeoJSON-Polygon oder -MultiPolygon in Längen-/Breitengrad');
+      else if (punktzahl(r.geometrie) > FLAECHE_PUNKTE_HOECHSTENS) f.push('raum.geometrie: zu fein (höchstens ' + FLAECHE_PUNKTE_HOECHSTENS + ' Punkte) – Umriss vereinfachen');
+      else { var bx = r.box || geometrieBox(r.geometrie); if (bx[2] - bx[0] > 180) f.push('raum.geometrie: Gebiete über die Datumsgrenze werden nicht unterstützt'); }
+    } else if (r.art !== 'welt') f.push('raum.art: rechteck, kreis, flaeche oder welt');
     (k.kategorien || []).forEach(function (id) { if (!KATEGORIEN[id]) f.push('Kategorie unbekannt: ' + id); });
     if (!(k.kategorien || []).length) f.push('mindestens eine Kategorie');
     (k.quellen || []).forEach(function (q) { if (!QUELLEN[q]) f.push('Quelle unbekannt: ' + q); });
@@ -223,6 +291,7 @@
   function flaecheKm2(r) {
     if (!r || r.art === 'welt') return 510e6;
     if (r.art === 'kreis') return Math.PI * r.radius_km * r.radius_km;
+    if (r.art === 'flaeche') return geometrieKm2(r.geometrie);
     var b = r.box, breite = b[2] >= b[0] ? b[2] - b[0] : 360 - b[0] + b[2];
     var R = 6371.0088, rad = Math.PI / 180;
     return R * R * breite * rad * Math.abs(Math.sin(b[3] * rad) - Math.sin(b[1] * rad));
@@ -230,12 +299,15 @@
   function strategie(k) {
     if (k.strategie !== 'auto') return k.raum.art === 'welt' ? 'klasse' : k.strategie;
     if (k.raum.art === 'rechteck' && k.raum.box[2] < k.raum.box[0]) return 'klasse';   // über die Datumsgrenze: box-Dienst kann das nicht
-    return flaecheKm2(k.raum) <= RAUM_GRENZE_KM2 ? 'raum' : 'klasse';
+    var abgefragt = k.raum.art === 'flaeche' ? { art: 'rechteck', box: k.raum.box } : k.raum;   // gesucht wird im umschließenden Rechteck
+    return flaecheKm2(abgefragt) <= RAUM_GRENZE_KM2 ? 'raum' : 'klasse';
   }
 
   /* ---------- SPARQL ---------- */
   function kopf(q) { return q.prefixe.map(function (p) { return 'PREFIX ' + p; }).join('\n') + '\n'; }
+  function abfrageRaum(r) { return r && r.art === 'flaeche' ? { art: 'rechteck', box: r.box || geometrieBox(r.geometrie) } : r; }
   function raumDienst(r, prop, s, c) {   // räumlich zuerst: Geodienst der Wikibase-Abfragedienste
+    r = abfrageRaum(r);
     if (r.art === 'kreis') return '  SERVICE wikibase:around { ' + s + ' wdt:' + prop + ' ' + c + ' .\n' +
       '    bd:serviceParam wikibase:center "Point(' + zahlText(r.zentrum[0]) + ' ' + zahlText(r.zentrum[1]) + ')"^^geo:wktLiteral .\n' +
       '    bd:serviceParam wikibase:radius "' + zahlText(r.radius_km) + '" . }\n';
@@ -245,6 +317,7 @@
       '    bd:serviceParam wikibase:cornerNorthEast "Point(' + zahlText(b[2]) + ' ' + zahlText(b[3]) + ')"^^geo:wktLiteral . }\n';
   }
   function raumFilter(r, c) {            // Filter auf eine schon gebundene Koordinate
+    r = abfrageRaum(r);
     if (!r || r.art === 'welt') return '';
     if (r.art === 'kreis') return '  FILTER(geof:distance(' + c + ', "Point(' + zahlText(r.zentrum[0]) + ' ' + zahlText(r.zentrum[1]) + ')"^^geo:wktLiteral) <= ' + zahlText(r.radius_km) + ')\n';
     var b = r.box;
@@ -435,6 +508,7 @@
   function imRaum(xy, r) {
     if (!r || r.art === 'welt') return true;
     if (r.art === 'kreis') return entfernungKm(xy, r.zentrum) <= r.radius_km + 0.5;
+    if (r.art === 'flaeche') return inGeometrie(xy, r.geometrie);
     var b = r.box, lngOk = b[2] >= b[0] ? xy[0] >= b[0] && xy[0] <= b[2] : xy[0] >= b[0] || xy[0] <= b[2];
     return lngOk && xy[1] >= b[1] && xy[1] <= b[3];
   }
@@ -514,7 +588,8 @@
       quellen: genutzt.map(function (q) {
         return { zitat: QUELLEN[q].zitat + ' Abfrage am ' + heute + ': ' + k.kategorien.map(function (id) { return KATEGORIEN[id].name; }).join(', ') + '.',
           url: q === 'wikidata' ? 'https://www.wikidata.org/' : 'https://database.factgrid.de/', lizenz: QUELLEN[q].lizenz };
-      }),
+      }).concat(k.raum.art === 'flaeche' && k.raum.osm ? [{ zitat: 'Umriss des Suchgebiets „' + k.raum.name + '“: © OpenStreetMap-Mitwirkende (' + k.raum.osm + '), gesucht über Nominatim am ' + heute + '.',
+        url: 'https://www.openstreetmap.org/' + k.raum.osm, lizenz: 'ODbL 1.0' }] : []),
       objekte: objekte
     };
   }
@@ -606,6 +681,59 @@
      Die Seite bzw. die Kommandozeile legt sie als roh[schluessel].auswahl ab; die Details holt die Pipeline dann selbst
      oder – wenn auch das scheitert – aus einer zweiten Datei. */
 
+  /* ---------- Ortssuche (Nominatim, OpenStreetMap) ----------
+     Freitext → Gebiet mit echtem Umriss. Nur auf wissensgraph.html und nur auf Knopfdruck (Regel 6). Nutzungsregeln von
+     Nominatim (operations.osmfoundation.org/policies/nominatim): höchstens eine Anfrage pro Sekunde, keine Suche beim Tippen,
+     Ergebnisse zwischenspeichern, OpenStreetMap nennen. Das erledigt die Seite; hier nur Anfrage bauen und Antwort lesen.
+     Eingaben:
+       „06618“            fünfstellige Zahl → deutsche Postleitzahl (strukturierte Suche, countrycodes=de)
+       „50.93, 11.59“     Koordinate → Umkreis, ohne Anfrage
+       alles andere        Freitext (Ort, Kreis, Region, Land …) */
+  var NOMINATIM = 'https://nominatim.openstreetmap.org/search';
+  var ORT_ARTEN = {
+    country: 'Staat', state: 'Bundesland bzw. Region', region: 'Region', province: 'Provinz', state_district: 'Regierungsbezirk',
+    county: 'Landkreis bzw. Kreis', district: 'Kreis bzw. Bezirk', municipality: 'Gemeinde', city: 'Stadt', town: 'Stadt', village: 'Dorf',
+    hamlet: 'Weiler', suburb: 'Stadtteil', borough: 'Bezirk', quarter: 'Viertel', neighbourhood: 'Viertel', city_district: 'Stadtbezirk',
+    postcode: 'Postleitzahl', island: 'Insel', river: 'Fluss', peak: 'Berg', mountain_range: 'Gebirge', water: 'Gewässer',
+    historic: 'historischer Ort', castle: 'Burg bzw. Schloss', archaeological_site: 'Fundstätte', administrative: 'Verwaltungseinheit', boundary: 'Grenze'
+  };
+  var PUNKT_RADIUS = { city: 15, town: 8, village: 4, hamlet: 2, suburb: 3, quarter: 2, neighbourhood: 1, isolated_dwelling: 1 };   // km, wenn es keinen Umriss gibt
+  function ortsucheAnfrage(text, sprache) {
+    var t = String(text || '').trim();
+    if (!t) return { fehler: 'Bitte einen Ort, Kreis, eine Region oder Postleitzahl eingeben.' };
+    var m = /^(-?\d{1,2}(?:[.,]\d+)?)\s*[,; ]\s*(-?\d{1,3}(?:[.,]\d+)?)$/.exec(t);
+    if (m) {
+      var lat = parseFloat(m[1].replace(',', '.')), lng = parseFloat(m[2].replace(',', '.'));
+      if (Math.abs(lat) <= 90 && Math.abs(lng) <= 180) return { raum: { art: 'kreis', zentrum: [lng, lat], radius_km: 10 }, name: lat + '° N, ' + lng + '° O' };
+    }
+    var p = 'format=jsonv2&polygon_geojson=1&polygon_threshold=0.002&extratags=1&addressdetails=0&limit=8&accept-language=' + encodeURIComponent((sprache || 'de') + ',en');
+    if (/^\d{5}$/.test(t)) return { url: NOMINATIM + '?postalcode=' + t + '&countrycodes=de&' + p, art: 'plz' };
+    return { url: NOMINATIM + '?q=' + encodeURIComponent(t.slice(0, 200)) + '&' + p, art: 'text' };
+  }
+  /* Nominatim-Antwort (jsonv2) → [{ name, art, bezeichnung, raum, umriss }] */
+  function ortsucheAuswerten(liste) {
+    if (!Array.isArray(liste)) return [];
+    return liste.map(function (x) {
+      var g = x && x.geojson, osm = x && x.osm_type && x.osm_id ? x.osm_type + '/' + x.osm_id : null;
+      var name = String(x.name || (x.display_name || '').split(',')[0] || '').trim() || 'Ort';
+      var typ = x.addresstype || x.type || x.category || x['class'] || '';
+      var art = ORT_ARTEN[typ] || ORT_ARTEN[x.type] || typ.replace(/_/g, ' ');
+      var wd = x.extratags && /^Q\d+$/.test(x.extratags.wikidata || '') ? x.extratags.wikidata : null;
+      var raum = null, umriss = false;
+      if (g && (g.type === 'Polygon' || g.type === 'MultiPolygon') && geometriePruefen(g)) {
+        raum = { art: 'flaeche', name: name, geometrie: geometrieRunden(g), osm: osm };
+        if (wd) raum.wikidata = wd;
+        raum.box = geometrieBox(raum.geometrie); umriss = true;
+      } else if (g && g.type === 'Point' && Array.isArray(g.coordinates)) {
+        raum = { art: 'kreis', zentrum: [Math.round(g.coordinates[0] * 1e4) / 1e4, Math.round(g.coordinates[1] * 1e4) / 1e4], radius_km: PUNKT_RADIUS[typ] || PUNKT_RADIUS[x.type] || 5 };
+      } else if (Array.isArray(x.boundingbox) && x.boundingbox.length === 4) {   // [süd, nord, west, ost] als Zeichenketten
+        var b = x.boundingbox.map(parseFloat);
+        if (b.every(zahl) && b[1] > b[0]) raum = { art: 'rechteck', box: [b[2], b[0], b[3], b[1]].map(function (v) { return Math.round(v * 100) / 100; }) };
+      }
+      return raum ? { name: name, art: art, bezeichnung: String(x.display_name || name), raum: raum, umriss: umriss, osm: osm, wikidata: wd } : null;
+    }).filter(Boolean);
+  }
+
   var Wissensgraph = {
     FORMAT: FORMAT, KATEGORIEN: KATEGORIEN, REIHENFOLGE: REIHENFOLGE, QUELLEN: QUELLEN, EPOCHEN: EPOCHEN, GENAU: GENAU,
     ZEIT_VORLAGEN: ZEIT_VORLAGEN, RAUM_VORLAGEN: RAUM_VORLAGEN, RAUM_GRENZE_KM2: RAUM_GRENZE_KM2,
@@ -615,7 +743,9 @@
     auswerten: auswerten, zusammenfuehren: zusammenfuehren, ebeneBauen: ebeneBauen, bericht: bericht,
     ausfuehren: ausfuehren, holenMitFetch: holenMitFetch,
     astro: astro, histJahr: histJahr, jahrAus: jahrAus, datumLit: datumLit, punktAus: punktAus, entfernungKm: entfernungKm,
-    epoche: epoche, epochen: epochen, zeitspanne: zeitspanne, datenLesen: datenLesen, imRaum: imRaum, spanneText: spanneText, slug: slug
+    epoche: epoche, epochen: epochen, zeitspanne: zeitspanne, datenLesen: datenLesen, imRaum: imRaum, spanneText: spanneText, slug: slug,
+    NOMINATIM: NOMINATIM, ortsucheAnfrage: ortsucheAnfrage, ortsucheAuswerten: ortsucheAuswerten,
+    geometriePruefen: geometriePruefen, geometrieBox: geometrieBox, geometrieRunden: geometrieRunden, inGeometrie: inGeometrie, geometrieKm2: geometrieKm2
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Wissensgraph; else wurzel.Wissensgraph = Wissensgraph;
 })(typeof window !== 'undefined' ? window : this);

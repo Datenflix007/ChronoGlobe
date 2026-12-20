@@ -206,6 +206,69 @@ test('14. Holen: HTML statt JSON (Sicherheitsprüfung) wird klar gemeldet', func
   });
 });
 
+var KREIS = { art: 'flaeche', name: 'Testkreis', osm: 'relation/900001',
+  geometrie: { type: 'Polygon', coordinates: [[[11.4, 50.85], [11.75, 50.85], [11.75, 51.15], [11.4, 51.15], [11.4, 50.85]]] } };
+
+test('15. Fläche: Box, Prüfung, Punkt im Umriss (mit Loch), Fläche auf der Kugel', function () {
+  var k = W.konfigNormal({ zeit: { von: 1500, bis: 1900 }, raum: KREIS });
+  assert.deepStrictEqual(k.raum.box, [11.399, 50.849, 11.751, 51.151]);
+  assert.deepStrictEqual(W.konfigPruefen(k), []);
+  assert.ok(W.imRaum([11.575, 50.95], k.raum) && W.imRaum([11.5875, 51.0994], k.raum));     // Jena, Auerstedt
+  assert.ok(!W.imRaum([11.8944, 51.2694], k.raum) && !W.imRaum([11.367, 50.65], k.raum));   // Roßbach, Saalfeld
+  var loch = { art: 'flaeche', geometrie: { type: 'Polygon', coordinates: KREIS.geometrie.coordinates.concat([[[11.5, 50.9], [11.5, 51.0], [11.65, 51.0], [11.65, 50.9], [11.5, 50.9]]]) } };
+  assert.ok(!W.imRaum([11.575, 50.95], loch) && W.imRaum([11.5875, 51.0994], loch));
+  var multi = { art: 'flaeche', geometrie: { type: 'MultiPolygon', coordinates: [KREIS.geometrie.coordinates, [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]]] } };
+  assert.ok(W.imRaum([0.5, 0.5], multi) && W.imRaum([11.575, 50.95], multi) && !W.imRaum([5, 5], multi));
+  var grad = W.geometrieKm2({ type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]] });
+  assert.ok(Math.abs(grad - 12364) < 60, grad);                                                // 1° × 1° am Äquator
+  assert.ok(Math.abs(W.flaecheKm2(k.raum) - 0.35 * 0.3 * 12364 * Math.cos(51 * Math.PI / 180)) < 40, W.flaecheKm2(k.raum));
+  assert.ok(/Testkreis/.test(W.raumText(k.raum)) && /OpenStreetMap/.test(W.raumText(k.raum)));
+  assert.ok(W.konfigPruefen({ zeit: { von: 1500, bis: 1900 }, raum: { art: 'flaeche', geometrie: { type: 'Point', coordinates: [1, 2] } } })
+    .some(function (f) { return /raum.geometrie/.test(f); }));
+  var rund = W.geometrieRunden({ type: 'Polygon', coordinates: [[[11.123456, 50.1], [11.123459, 50.1], [11.2, 50.1], [11.2, 50.2], [11.123456, 50.1]]] });
+  assert.deepStrictEqual(rund.coordinates[0][0], [11.1235, 50.1]); assert.strictEqual(rund.coordinates[0].length, 4);
+});
+
+test('16. Fläche: Abfrage über das umschließende Rechteck', function () {
+  var k = W.konfigNormal({ zeit: { von: 1500, bis: 1900 }, raum: KREIS, kategorien: ['schlachten'] });
+  assert.strictEqual(W.strategie(k), 'raum');
+  var q = W.wikidataSparql(k, 'schlachten', 'direkt');
+  assert.ok(/wikibase:box/.test(q) && /cornerSouthWest "Point\(11\.399 50\.849\)"/.test(q), q);
+  var o = W.wikidataSparql(k, 'schlachten', 'ort');
+  assert.ok(/\?lat0 >= 50\.849/.test(o) && /\?lng0 <= 11\.751/.test(o));
+  assert.ok(/Testkreis/.test(W.factgridSparql(k, ['schlachten'])));
+});
+
+test('17. Fläche: ganze Pipeline offline, nur Treffer im Umriss, OSM als Quelle', function () {
+  var J = lies('jena-schlachten.json');
+  var k = { id: 'testkreis', zeit: { von: 1500, bis: 1900 }, raum: KREIS, kategorien: ['schlachten'], ueber_ort: false };
+  var holen = function (a) { return Promise.resolve(/Details zu/.test(a.sparql) ? J.details[0] : J.auswahl); };
+  return W.ausfuehren(k, { holen: holen, datum: '2026-12-20' }).then(function (x) {
+    var namen = x.daten.map(function (d) { return d.name; }).sort();
+    assert.deepStrictEqual(namen, ['Battle of Auerstädt', 'Schlacht bei Jena und Auerstedt']);
+    assert.strictEqual(x.bericht.verworfen.raum, 3);
+    assert.deepStrictEqual(Themen.ebenePruefen(x.ebene), []);
+    var osm = x.ebene.quellen.filter(function (q) { return /OpenStreetMap/.test(q.zitat); })[0];
+    assert.ok(osm && osm.lizenz === 'ODbL 1.0' && osm.url === 'https://www.openstreetmap.org/relation/900001', JSON.stringify(x.ebene.quellen));
+  });
+});
+
+test('18. Ortssuche: Anfrage (PLZ, Freitext, Koordinate) und Auswertung der Nominatim-Antwort', function () {
+  var plz = W.ortsucheAnfrage('06618');
+  assert.ok(/postalcode=06618/.test(plz.url) && /countrycodes=de/.test(plz.url) && !/[?&]q=/.test(plz.url) && /polygon_geojson=1/.test(plz.url));
+  var t = W.ortsucheAnfrage('  Burgenlandkreis ');
+  assert.ok(t.url.indexOf(W.NOMINATIM + '?q=Burgenlandkreis&') === 0 && /extratags=1/.test(t.url));
+  assert.deepStrictEqual(W.ortsucheAnfrage('50,927; 11,586').raum, { art: 'kreis', zentrum: [11.586, 50.927], radius_km: 10 });
+  assert.ok(W.ortsucheAnfrage('').fehler);
+  var L = W.ortsucheAuswerten(lies('nominatim-beispiel.json'));
+  assert.strictEqual(L.length, 3);
+  assert.ok(L[0].umriss && L[0].raum.art === 'flaeche' && L[0].raum.wikidata === 'Q900001' && L[0].raum.osm === 'relation/900001' && L[0].art === 'Landkreis bzw. Kreis');
+  assert.deepStrictEqual(W.konfigPruefen(W.konfigNormal({ zeit: { von: 1500, bis: 1900 }, raum: L[0].raum })), []);
+  assert.deepStrictEqual(L[1].raum, { art: 'kreis', zentrum: [11.5812, 51.1005], radius_km: 4 });
+  assert.deepStrictEqual(L[2].raum, { art: 'rechteck', box: [11.3, 50.4, 11.9, 51.3] });
+  assert.deepStrictEqual(W.ortsucheAuswerten({ error: 'x' }), []);
+});
+
 Promise.all(offen).then(function () {
   console.log('\n' + ok + ' bestanden, ' + fehler + ' fehlgeschlagen');
   process.exit(fehler ? 1 : 0);

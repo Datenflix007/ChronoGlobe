@@ -3274,8 +3274,8 @@
   function themenMenuBauen() {
     var box = $('#themenChips'); if (!box) return;
     box.innerHTML = '';
-    if (!themenErlaubt()) { $('#themenSec').hidden = true; return; }
-    $('#themenSec').hidden = false;
+    if (!themenErlaubt()) { $('#themenSec').hidden = true; if ($('#ortZeitSec')) $('#ortZeitSec').hidden = true; return; }
+    $('#themenSec').hidden = false; if ($('#ortZeitSec')) $('#ortZeitSec').hidden = false;
     if (!THEMEN.index.length) { box.appendChild(el('p', 'hint', 'Noch keine Themenebenen übernommen.')); return; }
     THEMEN.index.forEach(function (n) {
       var b = el('button', 'chip plain thema'); b.type = 'button'; b.dataset.thema = n.id; b.setAttribute('aria-pressed', 'false');
@@ -3289,6 +3289,32 @@
       box.appendChild(b);
     });
   }
+  /* ---------- Ort & Zeit prüfen: Absprung zu wissensgraph.html (dort und nur dort werden Wikidata, FactGrid und die
+     Ortssuche angefragt, Regel 6). Zeitraum vorbelegt um das Jahr der Zeitleiste, ohne Ortsangabe die Mitte der Ansicht. */
+  function ortZeitBelegen() {
+    var j = state.year, von = j - 25, bis = j + 25;
+    if (von === 0) von = -1; if (bis === 0) bis = 1;
+    $('#ozVon').value = von; $('#ozBis').value = bis;
+  }
+  function ortZeitPruefen(ev) {
+    ev.preventDefault();
+    var von = parseInt($('#ozVon').value, 10), bis = parseInt($('#ozBis').value, 10), ort = $('#ozOrt').value.trim();
+    if (!isFinite(von) || !isFinite(bis) || bis < von || von === 0 || bis === 0) { toast('Bitte einen gültigen Zeitraum angeben (kein Jahr 0, v. Chr. negativ).'); return; }
+    var q = 'von=' + von + '&bis=' + bis + '&start=1';
+    if (ort) q += '&ort=' + encodeURIComponent(ort.slice(0, 200));
+    else {
+      var p = globe ? globe.pointOfView() : { lat: 50.93, lng: 11.59, altitude: 1 };
+      var km = Math.round(Math.max(10, Math.min(1500, p.altitude * 700)));   // grob: je weiter herausgezoomt, desto größer
+      q += '&zentrum=' + (Math.round(p.lng * 1000) / 1000) + ',' + (Math.round(p.lat * 1000) / 1000) + '&km=' + km;
+    }
+    window.open('wissensgraph.html?' + q, '_blank', 'noopener');
+  }
+  function ortZeitInit() {
+    var f = $('#ortZeitForm'); if (!f) return;
+    f.addEventListener('submit', ortZeitPruefen);
+    $('#ortZeitBox').addEventListener('toggle', function () { if (this.open) ortZeitBelegen(); });
+  }
+
   function openThemaObjekt(o, m) {
     if (!darfLokal('routen')) return; INFO_NEU = { art: 'thema', ebene: m.id, id: o.id };
     var d = THEMEN.daten[m.id];
@@ -5543,7 +5569,7 @@
     DATA = res[0]; HANDEL = res[4]; ZHD = res[5];
     TEXTE = res[6]; res[7].titel.forEach(function (t) { LIT[t.id] = t; }); VIG = res[14];
     reicheErgaenzen(res[10]); reicheErgaenzen(res[16]); reicheErgaenzen(res[17]); reicheErgaenzen(res[18]); gliederLaden(res[19]); reicheFiltern(window.CG && CG.tafelbild); hauptreicheSetzen(window.CG && CG.tafelbild); zeitleisteEinrichten(); mittelalterEinrichten(); abschnitteZuschneiden();
-    initTrade(); initZh(); buildZhChips(); initNetze(res[13]); initThemen(res[15]); wbIndexLaden();
+    initTrade(); initZh(); buildZhChips(); initNetze(res[13]); initThemen(res[15]); ortZeitInit(); wbIndexLaden();
     if (window.CGSprache) {
       CGSprache.abonnieren(spracheGewechselt);
       var so = $('#sprachOrt'); if (so) so.appendChild(CGSprache.waehler());

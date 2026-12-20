@@ -53,7 +53,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
 6. **Datenschutz:**
    - Freier Modus und Tafelbilder laden nichts von fremden Servern.
    - Supabase (`vendor/supabase.min.js`, `js/config.js`) wird nur in Session-Seiten nachgeladen.
-   - Ausnahme Wissensgraph (`wissensgraph.html`): Nur diese Seite darf die Abfragedienste von Wikidata und FactGrid erreichen, erst auf Knopfdruck. Ergebnisse kommen nur über den `localStorage` dieses Browsers auf den Globus (`docs/WISSENSGRAPH.md`).
+   - Ausnahme Wissensgraph (`wissensgraph.html`): Nur diese Seite darf die Abfragedienste von Wikidata und FactGrid sowie die Ortssuche Nominatim (OpenStreetMap) erreichen, erst auf Knopfdruck. Ergebnisse kommen nur über den `localStorage` dieses Browsers auf den Globus (`docs/WISSENSGRAPH.md`).
    - Im Frontend steht nur der Publishable Key, nie ein Secret Key.
    - Die Content-Security-Policy (`js/csp.js`) erzwingt das. Keine Inline-Skripte, keine fremden Server.
    - Keine Namen, Konten oder personenbezogenen Daten.

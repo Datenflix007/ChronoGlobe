@@ -14,7 +14,7 @@
 
    Optionen
      --ausgabe <ordner>   Zielordner (Standard: ausgabe/wissensgraph/<id>/, per .gitignore ausgeschlossen)
-     --zeit von:bis       Jahre, v. Chr. negativ          --raum kreis:lng,lat,km | rechteck:w,s,o,n | welt | vorlage:<id>
+     --zeit von:bis       Jahre, v. Chr. negativ          --raum kreis:lng,lat,km | rechteck:w,s,o,n | flaeche:datei.geojson | welt | vorlage:<id>
      --kategorien a,b     schlachten, kriege, ereignisse, denkmaeler, bauwerke, fundstaetten, gebaeude
      --quellen a,b        wikidata, factgrid               --hoechstens n   je Quelle und Kategorie (Standard 300)
      --id, --name, --farbe, --sprache, --strategie auto|raum|klasse, --ohne-ort, --nur-mit-artikel, --pause ms */
@@ -46,10 +46,17 @@ function raumAus(s) {
   var t = String(s).split(':'), art = t[0];
   if (art === 'welt') return { art: 'welt' };
   if (art === 'vorlage') { var v = W.RAUM_VORLAGEN.filter(function (r) { return r.id === t[1]; })[0]; if (!v) fehler('unbekannte Raumvorlage ' + t[1] + ' (' + W.RAUM_VORLAGEN.map(function (r) { return r.id; }).join(', ') + ')'); return JSON.parse(JSON.stringify(v.raum)); }
+  if (art === 'flaeche') {   // GeoJSON-Datei: Geometrie, Feature oder FeatureCollection (erstes Feature)
+    var d = t.slice(1).join(':'), g = lies(d), name = path.basename(d).replace(/\.(geo)?json$/i, '');
+    if (g.type === 'FeatureCollection') g = (g.features || [])[0] || {};
+    if (g.type === 'Feature') { name = (g.properties && (g.properties.name || g.properties.display_name)) || name; g = g.geometry; }
+    if (!W.geometriePruefen(g)) fehler(d + ': kein GeoJSON-Polygon oder -MultiPolygon');
+    return { art: 'flaeche', name: name, geometrie: g };
+  }
   var z = zahlen(t[1] || '');
   if (art === 'kreis' && z.length === 3) return { art: 'kreis', zentrum: [z[0], z[1]], radius_km: z[2] };
   if (art === 'rechteck' && z.length === 4) return { art: 'rechteck', box: z };
-  fehler('--raum kreis:lng,lat,km | rechteck:w,s,o,n | welt | vorlage:<id>');
+  fehler('--raum kreis:lng,lat,km | rechteck:w,s,o,n | flaeche:datei.geojson | welt | vorlage:<id>');
 }
 function konfiguration(a) {
   var k = a.datei ? lies(a.datei) : {}, f = a.flags;

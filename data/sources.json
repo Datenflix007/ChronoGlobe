@@ -4192,7 +4192,8 @@
       "limitations": [
         "Nur Objekte mit Koordinate (eigene oder die ihres Ortes) und Datum.",
         "Ereignisse ohne eigene Koordinate stehen am Ort ihrer Ortsangabe, oft der Mittelpunkt eines Landes.",
-        "FactGrid steht seit 2026 hinter einer Sicherheitsprüfung der ThULB; direkte Abfragen können scheitern."
+        "FactGrid steht seit 2026 hinter einer Sicherheitsprüfung der ThULB; direkte Abfragen können scheitern.",
+        "Suchgebiete aus der Ortssuche (Nominatim) haben Umrisse aus OpenStreetMap (ODbL 1.0); die Ebene nennt sie dann als Quelle."
       ],
       "citation": "Wikidata (CC0) und FactGrid (CC0), abgefragt mit der ChronoGlobe-Wissensgraph-Pipeline."
     }
