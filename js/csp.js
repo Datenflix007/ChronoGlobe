@@ -4,7 +4,7 @@
 
    Freier Modus, Tafelbilder, Quellen- und Lehrkraftseite: Verbindungen nur zur eigenen Adresse.
    Live-Sessions (app.html?session=…) und Startseite (legt Sessions an, tritt bei): zusätzlich Supabase.
-   Wissensgraph (wissensgraph.html): zusätzlich die Abfragedienste von Wikidata und FactGrid sowie die Ortssuche Nominatim
+   Ort & Zeit (ort-und-zeit.html, Wissensgraph-Pipeline): zusätzlich die Abfragedienste von Wikidata und FactGrid sowie die Ortssuche Nominatim
    (OpenStreetMap), nur auf dieser Seite und erst auf Knopfdruck (docs/WISSENSGRAPH.md). Der Globus bekommt die Ergebnisse nur über den localStorage dieses Browsers.
    Wer Supabase unter einer eigenen Domain betreibt, trägt sie unten in SUPABASE ein. */
 (function () {
@@ -13,7 +13,7 @@
   var seite = location.pathname.split('/').pop() || 'index.html';
   var WISSENSGRAPH = 'https://query.wikidata.org https://database.factgrid.de https://nominatim.openstreetmap.org';
   var mitSession = /[?&]session=/.test(location.search) || seite === 'index.html';
-  var mitWissensgraph = seite === 'wissensgraph.html';
+  var mitWissensgraph = seite === 'ort-und-zeit.html';
   var regeln = [
     "default-src 'self'",
     "script-src 'self'",

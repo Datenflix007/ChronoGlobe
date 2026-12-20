@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Wissensgraph-Seite (wissensgraph.html) im Browser, ohne echtes Netz.
+"""Wissensgraph-Seite (ort-und-zeit.html) im Browser, ohne echtes Netz.
 
 Die Abfragedienste werden mit den gespeicherten Antworten aus tests/wissensgraph/ nachgestellt (echte Wikidata-Antworten
 vom 16.12.2026). FactGrid antwortet wie derzeit mit der HTML-Sicherheitsprüfung der ThULB; danach wird die Antwort von Hand
@@ -81,7 +81,7 @@ with sync_playwright() as p:
     ctx.add_init_script("window.__csp = []; document.addEventListener('securitypolicyviolation', e => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI));")
     errs = []
     pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('dialog', lambda d: d.accept())
-    pg.goto(URL + 'wissensgraph.html')
+    pg.goto(URL + 'ort-und-zeit.html')
     pg.evaluate("localStorage.removeItem('cg.wissensgraph.konfig')"); pg.reload()
     check('0. Seite geladen, Karte mit Land', warte(pg, "document.querySelector('#karte path.land')"))
     csp = pg.evaluate("(document.querySelector('meta[http-equiv=Content-Security-Policy]') || {}).content || ''")
@@ -209,6 +209,19 @@ with sync_playwright() as p:
     w.close()
     check('9. Globus: keine Skriptfehler', not gl_errs and not w_errs, (gl_errs + w_errs)[:3])
     gl.close()
+
+    # --- Startseite: Kachel „Ort & Zeit“ ---
+    st = ctx.new_page(); st_errs = []; st.on('pageerror', lambda x: st_errs.append(str(x)))
+    st.goto(URL + 'index.html')
+    check('10. Startseite: Kachel „Ort & Zeit“', st.locator('.kachel.ortzeit form[action="ort-und-zeit.html"]').count() == 1)
+    st.fill('.kachel.ortzeit input[name=ort]', 'Testkreis'); st.fill('.kachel.ortzeit input[name=von]', '1500'); st.fill('.kachel.ortzeit input[name=bis]', '1900')
+    pg.evaluate("sessionStorage.clear()")
+    st.click('.kachel.ortzeit button[type=submit]'); st.wait_for_load_state()
+    check('10. Startseite → ort-und-zeit.html mit Ort, Zeit und Start', 'ort-und-zeit.html' in st.url and 'ort=Testkreis' in st.url and 'start=1' in st.url, st.url)
+    check('10. Seite heißt „Ort & Zeit“', 'Ort & Zeit' in st.title())
+    check('10. sucht und startet selbst', warte(st, "document.querySelectorAll('#eTabelle tr').length === 2", 40), st.locator('#eTabelle tr').count())
+    check('10. keine Skriptfehler', not st_errs, st_errs[:3])
+    st.close()
 
     verstoesse = [v for v in pg.evaluate('window.__csp') if 'example.org' not in v]
     check('7. keine CSP-Verstöße im Betrieb', not verstoesse, verstoesse[:5])

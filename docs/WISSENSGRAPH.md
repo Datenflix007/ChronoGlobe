@@ -1,4 +1,6 @@
-# Wissensgraph-Pipeline (Wikidata und FactGrid)
+# Ort & Zeit – Wissensgraph-Pipeline (Wikidata und FactGrid)
+
+Die Seite heißt für Nutzer **„Ort & Zeit“** (`ort-und-zeit.html`). Im Code (`js/wissensgraph*.js`, `tools/wissensgraph.js`, Formate `chronoglobe-wissensgraph/1`, `localStorage`-Schlüssel `cg.wissensgraph.*`, `?vorschau=wissensgraph`) bleibt der Name der Pipeline, weil Konfigurationen und Rohdaten darauf verweisen.
 
 Stand: 20.12.2026 (Ortssuche, Gebiete mit Umriss und „Ort & Zeit prüfen“ im Globus ergänzt).
 
@@ -8,7 +10,7 @@ Es gibt sie zweimal, mit derselben Logik (`js/wissensgraph.js`):
 
 | Weg | Datei | Wofür |
 |---|---|---|
-| **Live im Browser** | `wissensgraph.html`, `js/wissensgraph-seite.js` | Ausprobieren, ansehen, auf dem Globus zeigen, an den Editor übergeben |
+| **Live im Browser** | `ort-und-zeit.html`, `js/wissensgraph-seite.js` | Ausprobieren, ansehen, auf dem Globus zeigen, an den Editor übergeben |
 | **Code-Version (lokale Kopie)** | `tools/wissensgraph.js` (Node ≥ 18, keine Pakete) | Eine Zeit-/Raum-Konfiguration als Ordner mit Ebene, Bericht, Tabelle, Abfragen und Rohantworten; offline neu bauen; in den Kern übernehmen |
 
 ## Einordnung
@@ -140,13 +142,13 @@ Im Abschnitt „Raum“ ein Textfeld für Ort, Kreis, Region oder Postleitzahl (
 Im Globus-Menü unter den Themenebenen (`#ortZeitSec` in `app.html`):
 
 - Ort und Zeitraum eingeben. Der Zeitraum ist beim Aufklappen mit dem Jahr der Zeitleiste ±25 Jahre vorbelegt.
-- „Prüfen“ öffnet `wissensgraph.html?ort=…&von=…&bis=…&start=1` in einem neuen Tab. Ohne Ort wird die Mitte der Ansicht als Umkreis übergeben (`zentrum=lng,lat&km=…`, Radius nach Zoomstufe).
-- Die Wissensgraph-Seite sucht den Ort, wählt den ersten Treffer und startet die Pipeline. Ein anderer Treffer lässt sich in der Liste wählen.
-- Der Globus selbst fragt nichts an (Regel 6). Er legt keine Ebene an, bis man auf der Wissensgraph-Seite „Auf dem Globus ansehen“ wählt.
+- „Prüfen“ öffnet `ort-und-zeit.html?ort=…&von=…&bis=…&start=1` in einem neuen Tab. Ohne Ort wird die Mitte der Ansicht als Umkreis übergeben (`zentrum=lng,lat&km=…`, Radius nach Zoomstufe).
+- Die Seite „Ort & Zeit“ sucht den Ort, wählt den ersten Treffer und startet die Pipeline. Ein anderer Treffer lässt sich in der Liste wählen.
+- Der Globus selbst fragt nichts an (Regel 6). Er legt keine Ebene an, bis man auf der Seite „Ort & Zeit“ „Auf dem Globus ansehen“ wählt.
 
 ## Live im Browser
 
-`wissensgraph.html` (auch verlinkt im Editor und im Globus unter „Themenebenen“):
+`ort-und-zeit.html` (auch verlinkt im Editor und im Globus unter „Themenebenen“):
 
 1. **Eingaben:**
    - Zeit und Raum: Vorlagen; Ortssuche; auf der Karte ein Rechteck aufziehen oder die Kreismitte setzen.

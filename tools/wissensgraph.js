@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* ChronoGlobe-Wissensgraph auf der Kommandozeile: dieselbe Pipeline wie wissensgraph.html (js/wissensgraph.js),
+/* ChronoGlobe-Wissensgraph auf der Kommandozeile: dieselbe Pipeline wie ort-und-zeit.html (js/wissensgraph.js),
    aber als lokale Kopie – Ebene, Bericht, Abfragen und Rohantworten landen in einem Ordner und lassen sich ohne Netz
    neu bauen. Anleitung: docs/WISSENSGRAPH.md. Braucht Node ≥ 18 (fetch), keine Pakete.
 

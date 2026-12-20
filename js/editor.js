@@ -87,7 +87,7 @@
         if (o.bis != null) y.bis = o.bis;
         if (o.beschreibung && o.beschreibung.trim()) y.beschreibung = o.beschreibung.trim();
         if (o.beleg && o.beleg.trim()) y.beleg = o.beleg.trim();
-        if (o.url && /^https:\/\//.test(o.url.trim())) { y.url = o.url.trim(); if (o.link && o.link.trim()) y.link = o.link.trim(); }   // z. B. aus wissensgraph.html
+        if (o.url && /^https:\/\//.test(o.url.trim())) { y.url = o.url.trim(); if (o.link && o.link.trim()) y.link = o.link.trim(); }   // z. B. aus ort-und-zeit.html
         if (o.unsicher) y.unsicher = true;
         y.koordinaten = o.typ === 'punkt' ? (o.koordinaten[0] || null) : o.koordinaten;
         return y;

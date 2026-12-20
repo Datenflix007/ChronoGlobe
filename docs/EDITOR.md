@@ -16,7 +16,7 @@ Datenschutz: Der Editor lädt nur Dateien dieses Projekts und fragt keine Namen 
 
 ## Bedienung
 
-- **Start:** vier Wege – Änderung vorschlagen, neue Themenebene zeichnen, mit KI aus einem Datensatz, Datei importieren. Dazu der Verweis auf `wissensgraph.html` (Ebenen aus Wikidata und FactGrid, `docs/WISSENSGRAPH.md`); deren Ergebnis kommt über „Im Editor weiterbearbeiten“ als Entwurf hierher. Links je Objekt (`url`, `link`) bleiben dabei erhalten.
+- **Start:** vier Wege – Änderung vorschlagen, neue Themenebene zeichnen, mit KI aus einem Datensatz, Datei importieren. Dazu der Verweis auf `ort-und-zeit.html` (Ebenen aus Wikidata und FactGrid, `docs/WISSENSGRAPH.md`); deren Ergebnis kommt über „Im Editor weiterbearbeiten“ als Entwurf hierher. Links je Objekt (`url`, `link`) bleiben dabei erhalten.
 - **Schrittanzeige** im Kopf (Art · Inhalt · Belege · Einreichen) und ein Status („3 offen“, „✓ bereit“).
 - **Karte:**
   - Klick setzt Punkte (✎, Esc schaltet zwischen Zeichnen und Auswählen um).

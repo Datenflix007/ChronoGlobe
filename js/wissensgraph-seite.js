@@ -1,11 +1,11 @@
-/* ChronoGlobe · Wissensgraph-Seite (wissensgraph.html): Formular, Karte, Ablauf, Ergebnis.
+/* ChronoGlobe · Seite „Ort & Zeit“ (ort-und-zeit.html; intern Wissensgraph-Pipeline): Formular, Karte, Ablauf, Ergebnis.
    Die Logik steckt in js/wissensgraph.js; hier nur Oberfläche. Diese Seite darf – anders als Globus und Tafelbilder – die
    Abfragedienste von Wikidata und FactGrid erreichen (js/csp.js, docs/REGELN.md Regel 6); erst auf Knopfdruck.
    Weitergabe an den Globus wie beim Editor über den localStorage dieses Browsers:
      'cg.wissensgraph.vorschau' → app.html?modus=frei&vorschau=wissensgraph
      'cg.editor.entwurf'        → editor.html (als Beitrag „neue Ebene“)
    Ortssuche über Nominatim (OpenStreetMap): nur auf Knopfdruck, höchstens eine Anfrage pro Sekunde, Antworten zwischengespeichert.
-   Aufruf aus dem Globus (Menü „Ort & Zeit prüfen“): wissensgraph.html?ort=…&von=…&bis=…[&zentrum=lng,lat&km=…][&start=1] */
+   Aufruf aus dem Globus (Menü „Ort & Zeit prüfen“): ort-und-zeit.html?ort=…&von=…&bis=…[&zentrum=lng,lat&km=…][&start=1] */
 (function () {
   'use strict';
   var W = window.Wissensgraph, KAT = W.KATEGORIEN, BREIT = 960, HOCH = 480;
@@ -488,7 +488,7 @@
       if (alt && alt.art && !window.confirm('Im Editor liegt schon ein Entwurf („' + (alt.titel || 'ohne Titel') + '“). Ersetzen?')) return;
       var e = S.letzt.ebene, k = S.letzt.konfiguration;
       var beitrag = { format: 'chronoglobe-beitrag/1', art: 'neue-ebene', titel: e.name,
-        begruendung: 'Automatisch mit der Wissensgraph-Pipeline erzeugt (' + W.spanneText(k.zeit.von, k.zeit.bis) + ', ' + W.raumText(k.raum) + '). Lage und Datierung bitte vor dem Einreichen prüfen.',
+        begruendung: 'Automatisch mit „Ort & Zeit“ (ort-und-zeit.html) erzeugt (' + W.spanneText(k.zeit.von, k.zeit.bis) + ', ' + W.raumText(k.raum) + '). Lage und Datierung bitte vor dem Einreichen prüfen.',
         belege: e.quellen.map(function (q) { return { zitat: q.zitat, url: q.url || '' }; }), ebene: e };
       try { localStorage.setItem(EDITOR, JSON.stringify(beitrag)); } catch (x) { toast('Lokaler Speicher nicht verfügbar.'); return; }
       window.open('editor.html', '_blank', 'noopener');

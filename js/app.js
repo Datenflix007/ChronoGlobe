@@ -3196,12 +3196,12 @@
   /* ---------- Themenebenen (data/ebenen/, js/themen.js; Format und Editor: docs/EDITOR.md) ----------
      Register data/ebenen/index.json: { ebenen: [{ id, name, farbe, datei, von, bis, kurz }] }. Eine Ebenendatei wird erst
      geladen, wenn die Ebene eingeschaltet wird. ?vorschau=editor zeigt zusätzlich die Ebene, die gerade im Editor
-     (editor.html) entsteht, ?vorschau=wissensgraph die zuletzt in wissensgraph.html erzeugte. Sie kommt aus dem
+     (editor.html) entsteht, ?vorschau=wissensgraph die zuletzt in ort-und-zeit.html erzeugte. Sie kommt aus dem
      localStorage dieses Browsers, nicht aus dem Netz, und ist nur lokal sichtbar. */
   var VORSCHAU_QUELLEN = {
     editor: { speicher: 'cg.editor.vorschau', kurz: 'Entwurf aus dem Editor – nur in diesem Browser sichtbar', hinweis: 'Diese Ebene stammt aus dem Editor und ist noch nicht geprüft.' },
     wissensgraph: { speicher: 'cg.wissensgraph.vorschau', kurz: 'Automatisch aus Wikidata/FactGrid erzeugt – nur in diesem Browser sichtbar',
-      hinweis: 'Diese Ebene wurde automatisch aus Wikidata bzw. FactGrid zusammengestellt (wissensgraph.html) und ist nicht redaktionell geprüft.' }
+      hinweis: 'Diese Ebene wurde automatisch aus Wikidata bzw. FactGrid zusammengestellt (ort-und-zeit.html) und ist nicht redaktionell geprüft.' }
   };
   var THEMEN = { index: null, an: {}, daten: {}, laden: {}, obj: {} };
   function themaVorbereiten(d, m) {
@@ -3289,7 +3289,7 @@
       box.appendChild(b);
     });
   }
-  /* ---------- Ort & Zeit prüfen: Absprung zu wissensgraph.html (dort und nur dort werden Wikidata, FactGrid und die
+  /* ---------- Ort & Zeit prüfen: Absprung zu ort-und-zeit.html (dort und nur dort werden Wikidata, FactGrid und die
      Ortssuche angefragt, Regel 6). Zeitraum vorbelegt um das Jahr der Zeitleiste, ohne Ortsangabe die Mitte der Ansicht. */
   function ortZeitBelegen() {
     var j = state.year, von = j - 25, bis = j + 25;
@@ -3307,7 +3307,7 @@
       var km = Math.round(Math.max(10, Math.min(1500, p.altitude * 700)));   // grob: je weiter herausgezoomt, desto größer
       q += '&zentrum=' + (Math.round(p.lng * 1000) / 1000) + ',' + (Math.round(p.lat * 1000) / 1000) + '&km=' + km;
     }
-    window.open('wissensgraph.html?' + q, '_blank', 'noopener');
+    window.open('ort-und-zeit.html?' + q, '_blank', 'noopener');
   }
   function ortZeitInit() {
     var f = $('#ortZeitForm'); if (!f) return;

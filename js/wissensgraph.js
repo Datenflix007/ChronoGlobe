@@ -1,5 +1,5 @@
 /* ChronoGlobe: Wissensgraph-Pipeline – Einträge aus Wikidata und FactGrid zeitlich und räumlich einordnen.
-   Reine Logik ohne Oberfläche. Genutzt von wissensgraph.html (js/wissensgraph-seite.js, live im Browser),
+   Reine Logik ohne Oberfläche. Genutzt von ort-und-zeit.html (js/wissensgraph-seite.js, live im Browser),
    tools/wissensgraph.js (Kommandozeile, lokale Kopie) und tests/wissensgraph.test.js. Anleitung: docs/WISSENSGRAPH.md.
 
    Ablauf
@@ -582,7 +582,7 @@
       beschreibung: 'Automatisch aus ' + genutzt.map(function (q) { return QUELLEN[q].name; }).join(' und ') + ' zusammengestellt: ' +
         (objekte.length ? objekte.length + ' Objekte (' + liste + ')' : 'keine Objekte') + ', ' + raumText(k.raum) + ', ' + spanneText(k.zeit.von, k.zeit.bis) +
         '. Jede Infokarte nennt Datierung und Genauigkeit, Epoche, Herkunft der Lage und den Datensatz.',
-      hinweis: 'Automatisch erzeugt am ' + heute + ' mit der Wissensgraph-Pipeline (docs/WISSENSGRAPH.md), nicht redaktionell geprüft. ' +
+      hinweis: 'Automatisch erzeugt am ' + heute + ' mit „Ort & Zeit“ aus Wikidata/FactGrid (docs/WISSENSGRAPH.md), nicht redaktionell geprüft. ' +
         'Zeit und Lage stammen aus den Datensätzen. Ereignisse ohne eigene Koordinate stehen am Ort ihrer Ortsangabe (gestrichelt bzw. als unsicher markiert), ' +
         'Bauwerke ohne Abrissdatum bleiben bis heute sichtbar. Ungenaue Datierungen (Jahrzehnt, Jahrhundert) gelten als unsicher. Vor dem Einsatz im Unterricht prüfen.',
       quellen: genutzt.map(function (q) {
@@ -682,7 +682,7 @@
      oder – wenn auch das scheitert – aus einer zweiten Datei. */
 
   /* ---------- Ortssuche (Nominatim, OpenStreetMap) ----------
-     Freitext → Gebiet mit echtem Umriss. Nur auf wissensgraph.html und nur auf Knopfdruck (Regel 6). Nutzungsregeln von
+     Freitext → Gebiet mit echtem Umriss. Nur auf ort-und-zeit.html und nur auf Knopfdruck (Regel 6). Nutzungsregeln von
      Nominatim (operations.osmfoundation.org/policies/nominatim): höchstens eine Anfrage pro Sekunde, keine Suche beim Tippen,
      Ergebnisse zwischenspeichern, OpenStreetMap nennen. Das erledigt die Seite; hier nur Anfrage bauen und Antwort lesen.
      Eingaben:

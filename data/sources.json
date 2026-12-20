@@ -4145,7 +4145,7 @@
       ],
       "institution": "Wikimedia Foundation (Wikidata); Universität Erfurt / ThULB (FactGrid)",
       "publication_year": null,
-      "version": "Live-Abfrage über query.wikidata.org und database.factgrid.de (js/wissensgraph.js, wissensgraph.html, tools/wissensgraph.js)",
+      "version": "Live-Abfrage über query.wikidata.org und database.factgrid.de (js/wissensgraph.js, ort-und-zeit.html, tools/wissensgraph.js)",
       "description": "Werkzeug, das für einen gewählten Zeitraum und Raum Objekte nach Kategorien (Klassen in Wikidata, Typbezeichnungen in FactGrid) abfragt, Datierung samt Genauigkeit, Epoche und Lage bestimmt und daraus Themenebenen im Format chronoglobe-ebene/1 erzeugt. Abfragen am 16.12.2026 gegen Wikidata geprüft.",
       "historical_period": {
         "start": -10000,
@@ -4180,7 +4180,7 @@
           "role": "Kommandozeile für lokale Kopien"
         },
         {
-          "path": "wissensgraph.html",
+          "path": "ort-und-zeit.html",
           "role": "Live-Abfrage im Browser"
         }
       ],
