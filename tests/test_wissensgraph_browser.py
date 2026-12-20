@@ -61,8 +61,11 @@ def check(name, bed, info=''):
     else: fehl += 1; print('  FEHL ' + name + ('  ' + str(info) if info else ''))
 
 
+FAKTOR = 4 if os.environ.get('GITHUB_ACTIONS') else 1   # GitHub-Runner ohne Grafikkarte: Globus viel langsamer (tests/ci.py)
+
+
 def warte(pg, ausdruck, sek=20):   # ohne wait_for_function (nutzt eval, das die CSP zu Recht verbietet)
-    ende = time.time() + sek
+    ende = time.time() + sek * FAKTOR
     while time.time() < ende:
         if pg.evaluate('!!(' + ausdruck + ')'): return True
         pg.wait_for_timeout(150)

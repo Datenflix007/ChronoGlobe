@@ -17,7 +17,10 @@
    Schüleransicht (schueler_ui, „Schüleransicht anpassen“): welche Bedienelemente die Schüler:innen sehen
      reiche (Reiche-Liste) · ebenen (Ebenen-Schalter) · suche · spuren (Spuren der Zeitleiste) · infokarten (Infoband).
      Freigeschaltete Filter wirken nur auf dem eigenen Gerät; stellt die Lehrkraft denselben Filter um, gilt ihr Wert.
-   Von Schüler-Geräten wird nichts gespeichert und nichts Personenbezogenes übertragen. */
+   Unterrichtssteuerung (js/unterricht.js): Pause (alle Schülerbildschirme grau), Uhr und Nachrichten an Gruppen.
+   Von Schüler-Geräten wird nichts gespeichert und nichts Personenbezogenes übertragen. Ausnahme ist die Gruppenphase
+   (js/gruppen.js): Vorname oder Kürzel (Ende-zu-Ende verschlüsselt), die gewählte Gruppe und in der Arbeitsphase der
+   Lernstand des Geräts (Zahlen je Vignette, keine Antworten). Alles wird mit der Gruppenphase gelöscht. */
 (function () {
   'use strict';
   var LS_KEY = 'chronoglobe.sessions';
@@ -85,6 +88,7 @@
       return db().then(function (d) { return d.rpc(name, args); }).then(function (r) { if (r.error) throw r.error; return r.data; });
     }
     return {
+      rpc: rpc,
       erstellen: function (tb) { return rpc('create_session', { p_tafelbild_id: tb }); },
       oeffentlich: function (code) { return rpc('get_session_public', { p_code: code }); },
       lehrerStand: function (code, tok) { return rpc('teacher_snapshot', { p_code: code, p_token: tok }); },
@@ -136,16 +140,33 @@
     function bc(code) { return new BroadcastChannel('cg.lokal.' + code); }
     function senden(code, ev, p) { var b = bc(code); b.postMessage({ ev: ev, p: p }); b.close(); }
     function lehrer(code, tok) { var s = lesen(code); if (!s || s.token !== tok) throw new Error('Lehrer-Zugriff verweigert'); return s; }
-    function oeff(s) { return s ? { code: s.code, tafelbild_id: s.tafelbild_id, kanal: s.code, state: s.state, rechte: s.rechte, fenster_mitsenden: s.fenster_mitsenden, schueler_ui: s.schueler_ui || null, is_open: s.is_open, seq: s.seq } : null; }
+    function oeff(s) {
+      if (!s) return null;
+      var o = { code: s.code, tafelbild_id: s.tafelbild_id, kanal: s.code, state: s.state, rechte: s.rechte, fenster_mitsenden: s.fenster_mitsenden, schueler_ui: s.schueler_ui || null, is_open: s.is_open, seq: s.seq };
+      if (window.CGGruppen && !/[?&]db=alt\b/.test(location.search)) {
+        var f = CGGruppen.lokalFelder(s.code); o.gruppen = f.gruppen; o.steuerung = f.steuerung || null; o.jetzt = Date.now();
+      }
+      return o;
+    }
     var P = Promise.resolve.bind(Promise);
     return {
+      rpc: function (name, args) {
+        if (name !== 'teacher_snapshot') return CGGruppen.lokalRpc(name, args);
+        return new Promise(function (ok) { var o = oeff(lehrer(args.p_code, args.p_token)); o.gruppen_entwurf = CGGruppen.lokalFelder(args.p_code).entwurf; ok(o); });
+      },
       erstellen: function (tb) {
         var code = zufall(3).toUpperCase(), tok = zufall(24);
         schreiben(code, { code: code, tafelbild_id: tb, token: tok, state: {}, rechte: RECHTE_STANDARD, fenster_mitsenden: true, is_open: true, seq: 0 });
         return P({ code: code, token: tok, kanal: code });
       },
       oeffentlich: function (code) { return P(oeff(lesen(code))); },
-      lehrerStand: function (code, tok) { return new Promise(function (ok) { ok(oeff(lehrer(code, tok))); }); },
+      lehrerStand: function (code, tok) {
+        return new Promise(function (ok) {
+          var o = oeff(lehrer(code, tok));
+          if ('gruppen' in o) o.gruppen_entwurf = CGGruppen.lokalFelder(code).entwurf;
+          ok(o);
+        });
+      },
       senden: function (code, tok, st, modus) {
         return new Promise(function (ok) {
           var s = lehrer(code, tok); s.state = st; s.seq++; schreiben(code, s);
@@ -164,7 +185,13 @@
         });
       },
       offenSetzen: function (code, tok, offen) { return new Promise(function (ok) { var s = lehrer(code, tok); s.is_open = offen; schreiben(code, s); senden(code, 'offen', { is_open: offen }); ok(); }); },
-      beenden: function (code, tok) { return new Promise(function (ok) { lehrer(code, tok); localStorage.removeItem('cg.lokal.' + code); senden(code, 'beendet', {}); ok(); }); },
+      beenden: function (code, tok) {
+        return new Promise(function (ok) {
+          lehrer(code, tok);
+          Object.keys(localStorage).forEach(function (k) { if (k === 'cg.lokal.' + code || k.indexOf('cg.lokal.' + code + '.') === 0) localStorage.removeItem(k); });
+          senden(code, 'beendet', {}); ok();
+        });
+      },
       abonnieren: function (kanal, h, anwesend) {
         var b = bc(kanal), ich = zufall(6), gesehen = {}, t1, t2;
         b.onmessage = function (e) {
@@ -250,12 +277,21 @@
       if (!o) throw Object.assign(new Error('Zu diesem Code gibt es keine Session. Bitte den Code prüfen.'), { art: 'unbekannt' });
       SITZ.oeff = o; SITZ.kanal = o.kanal;
       if (rolle !== 'lehrer') {
-        if (!o.is_open) throw Object.assign(new Error('Die Lehrkraft hat die Session gerade gesperrt. Bitte später erneut versuchen.'), { art: 'gesperrt' });
-        return o;
+        if (o.is_open) return o;
+        return angemeldet(code).then(function (stand) {
+          if (!stand) throw Object.assign(new Error('Die Lehrkraft hat die Session gerade gesperrt. Bitte später erneut versuchen.'), { art: 'gesperrt' });
+          SITZ.oeff = stand; SITZ.kanal = stand.kanal; return stand;
+        });
       }
       return lehrerZugang(code).then(function (stand) { SITZ.oeff = stand; return stand; });
     }).catch(function (e) { SITZ.fehler = e; throw e; });
   };
+  /* Gesperrte Session: Wer in der Gruppenphase schon angemeldet ist, bekommt den vollen Stand weiter (Reload, Abfrage). */
+  function angemeldet(code) {
+    var geheim = window.CGGruppen && CGGruppen.geheim(code, LOKAL);
+    if (!geheim) return Promise.resolve(null);
+    return WEG.rpc('student_stand', { p_code: code, p_geheim: geheim }).then(function (r) { return r && r.ich ? r.session : null; }, function () { return null; });
+  }
   function lehrerZugang(code) {
     var tok = tokenVon(code);
     function pruefen(t) { return WEG.lehrerStand(code, t).then(function (st) { if (!st) throw new Error('verweigert'); SITZ.token = t; return st; }); }
@@ -306,7 +342,13 @@
     function nachricht(ev, p) { if (p && p.seq) seq = Math.max(seq, p.seq); h.nachricht(ev, p); }
     function pollen() {
       WEG.oeffentlich(SITZ.code).then(function (o) {
+        if (o && !o.is_open && SITZ.rolle !== 'lehrer') return angemeldet(SITZ.code).then(function (stand) { return stand || false; });
+        return o;
+      }).then(function (o) {
+        if (o === false) return;   // gesperrt und nicht angemeldet: Stand unverändert lassen
         if (!o) { nachricht('beendet', {}); return; }
+        if (h.gruppen && 'gruppen' in o) h.gruppen(o.gruppen);
+        if (h.steuerung && 'steuerung' in o) h.steuerung(o.steuerung, o.jetzt);
         if (!gleich(o.rechte, h.rechte && h.rechte()) || o.fenster_mitsenden !== (h.mitsenden && h.mitsenden()) || (h.ui && !gleich(uiNorm(o.schueler_ui), h.ui())))
           nachricht('rechte', { rechte: o.rechte, fenster_mitsenden: o.fenster_mitsenden, schueler_ui: o.schueler_ui });
         if (o.seq > seq) nachricht('state', { state: o.state, seq: o.seq });
@@ -358,6 +400,18 @@
     // Fortsetzen nach Reload: gespeicherten Lehrerzustand übernehmen
     if (o.state && o.state.v) CGL.applyState(o.state, { quelle: 'tafelbild' });
     lehrerMenu(L);
+    // Export und Import der Vorbereitung (js/gruppen.js): Schülerrechte und Schüleransicht lesen und setzen
+    var sitzung = {
+      lesen: function () { return { rechte: Object.assign({}, L.rechte), ui: Object.assign({}, L.ui), mitsenden: L.mitsenden }; },
+      laden: function (r, ui, mit) {
+        Object.keys(RECHTE_STANDARD).forEach(function (k) { if (r && (r[k] === 'lehrer' || r[k] === 'selbst')) L.rechte[k] = r[k]; });
+        if (ui) L.ui = uiNorm(ui);
+        L.mitsenden = mit !== false; lehrerKontrollen(L);
+        return S.rechteSenden(!!ui);
+      }
+    };
+    if (window.CGGruppen) L.gruppen = CGGruppen.lehrer({ code: SITZ.code, token: SITZ.token, rpc: WEG.rpc, start: o, sitzung: sitzung,
+      geraete: function () { return S.anzahl; }, ort: document.getElementById('cgGruppenOrt'), warnung: function (t) { lehrerWarnung(L, 'gruppen', t); } });
     if (CGL.stift) CGL.stift();   // Leuchtstift: nur in der Lehreransicht
     // Sendetakt nach Geräteanzahl (js/synctakt.js): Zustandswechsel voll, reine Kamerabewegungen halb,
     // bei „Globus: selbst bedienen“ gar nicht. „Fokus“ und „Alle zurück“ (senden mit modus) gehen immer sofort raus.
@@ -448,9 +502,10 @@
     r2.appendChild(bOffen);
     r2.appendChild(knopf('Session beenden', function () {
       if (!window.confirm('Session ' + SITZ.code + ' beenden? Sie wird sofort gelöscht; alle Geräte werden getrennt.')) return;
-      WEG.beenden(SITZ.code, SITZ.token).then(function () { S.vergessen(SITZ.code); location.href = 'index.html'; });
+      WEG.beenden(SITZ.code, SITZ.token).then(function () { S.vergessen(SITZ.code); if (window.CGGruppen) CGGruppen.schluesselVergessen(SITZ.code); location.href = 'index.html'; });
     }, 'warn'));
     sec.appendChild(r2);
+    var gruppenOrt = el('div', 'cg-gr-menue'); gruppenOrt.id = 'cgGruppenOrt'; sec.appendChild(gruppenOrt);
 
     sec.appendChild(el('h3', 'cg-h3', 'Fokus für alle'));
     var fr = el('div', 'row cg-wrap');
@@ -459,12 +514,13 @@
         var t = Object.assign({}, f.filter || {}); t.kamera = { lat: f.lat, lng: f.lng, alt: f.alt === 'standard' || f.alt == null ? CGL.homeAlt() : f.alt };
         if (f.jahr != null) t.jahr = f.jahr;
         CGL.setState(t, { dauer: 1400 });
+        ankerHinweis(L);
         setTimeout(function () { S.senden('fokus'); }, 1450);
       }));
     });
-    fr.appendChild(knopf('Aktuelle Ansicht für alle', function () { S.senden('fokus'); }, 'prim'));
+    fr.appendChild(knopf('Aktuelle Ansicht für alle', function () { S.senden('fokus'); ankerHinweis(L); }, 'prim'));
     sec.appendChild(fr);
-    sec.appendChild(knopf('Alle zurück zu meiner Ansicht', function () { S.senden('zurueck'); }, 'voll'));
+    sec.appendChild(knopf('Alle zurück zu meiner Ansicht', function () { S.senden('zurueck'); ankerHinweis(L); }, 'voll'));
 
     // Sprache für alle: gilt sofort auf allen Geräten (auch bei „selbst wählen“ setzt ein Wechsel alle zurück)
     if (window.CGSprache) {
@@ -515,6 +571,13 @@
     var pb = document.querySelector('#panelBody'); pb.insertBefore(sec, pb.firstChild);
     notKnoepfe(L);
   }
+  var ANKER_TXT = 'Der Globus der Schüler:innen ist verankert und bewegt sich nicht mit. Hebe zuerst die Verankerung auf (Lehrermenü → Gruppenphase).';
+  function ankerHinweis(L) {
+    if (!L.gruppen || !L.gruppen.verankert()) return false;
+    var t = document.getElementById('toast');
+    if (t) { t.textContent = ANKER_TXT; t.classList.add('show'); clearTimeout(ankerHinweis.t); ankerHinweis.t = setTimeout(function () { t.classList.remove('show'); }, 6000); }
+    return true;
+  }
   /* Kopfzeile der Lehrkraft: immer sichtbar, auch bei eingeklapptem Menü (und auf dem Handy) */
   function notKnoepfe(L) {
     var ort = document.querySelector('.top-btns'); if (!ort) return;
@@ -525,7 +588,7 @@
       return b;
     }
     var stopp = knopf('cg-stopp', 'Alle Rechte entziehen', 'Stopp', 'Sofort alle Schülerrechte und freigegebenen Menüs entziehen; alle sehen wieder deine Ansicht.', alleEntziehen);
-    var zumir = knopf('cg-zumir', 'Alle zu mir', 'Zu mir', 'Alle Geräte sofort zu deiner Ansicht holen (Karte, Jahr, Fenster). Die Rechte bleiben.', function () { S.senden('zurueck'); meldung('Alle sehen jetzt deine Ansicht.'); });
+    var zumir = knopf('cg-zumir', 'Alle zu mir', 'Zu mir', 'Alle Geräte sofort zu deiner Ansicht holen (Karte, Jahr, Fenster). Die Rechte bleiben.', function () { S.senden('zurueck'); if (!ankerHinweis(L)) meldung('Alle sehen jetzt deine Ansicht.'); });
     ort.insertBefore(zumir, ort.firstChild); ort.insertBefore(stopp, zumir);
     function meldung(text) {
       var t = document.getElementById('toast'); if (!t) return;
@@ -537,6 +600,7 @@
        Anzeige-Einstellungen und bleiben. */
     function alleEntziehen(b) {
       b.disabled = true;
+      if (L.gruppen) L.gruppen.rechteEntzogen();
       L.rechte = Object.assign({}, RECHTE_STANDARD); lehrerKontrollen(L);
       S.rechteSenden().then(function () {
         if (!(L.ui.reiche || L.ui.ebenen || L.ui.suche)) return;
@@ -564,7 +628,34 @@
   function schuelerStarten() {
     var CGL = window.ChronoGlobe, o = SITZ.oeff, g = CGL.globe;
     var R = Object.assign({}, RECHTE_STANDARD, o.rechte || {}), mitsenden = o.fenster_mitsenden !== false, UI = uiNorm(o.schueler_ui);
+    var RS = R, UIS = UI;   // Stand der Session; R und UI enthalten zusätzlich die Freigaben der eigenen Gruppe
     var T = null, abw = { zeit: false, globus: false, fenster: false, filter: false }, wendet = 0, eigeneSprache = false;
+    // Gruppenphase: eigenes Reich, Verankerung (js/gruppen.js)
+    var UN = null;   // Pause, Uhr, Nachrichten, Lernstand (js/unterricht.js)
+    var GR = window.CGGruppen ? CGGruppen.schueler({ code: SITZ.code, lokal: LOKAL, rpc: WEG.rpc, start: o, geaendert: gruppeGeaendert,
+      steuerung: function (st, jetzt) { if (UN) UN.uebernehmen(st, jetzt); } }) : null;
+    if (window.CGUnterricht) UN = CGUnterricht.schueler({ code: SITZ.code, lokal: LOKAL, rpc: WEG.rpc, start: o,
+      gruppe: function () { return GR ? GR.gruppe() : null; }, geheim: function () { return CGGruppen.geheim(SITZ.code, LOKAL); } });
+    function anker() { return GR && GR.anker(); }
+    // Ebenen, die die Lehrkraft für die Arbeitsphase festgelegt hat; solange verankert, gelten sie statt ihrer eigenen
+    function gruppenEbenen() { return GR && anker() ? GR.ebenen() : null; }
+    function gruppeGeaendert(grund) {
+      if (UN) UN.gruppeGeaendert();
+      var e = GR.eintrag();
+      CGL.gruppenFokus(e);
+      if (grund === 'reich' && e) { abw.globus = false; abw.zeit = false; }
+      rechteAnwenden();
+      if (grund === 'reich' && e) zumReich(e);
+      else if (!anker() && T) anwenden(T, null, true);
+    }
+    function zumReich(e) {
+      var t = Object.assign({}, GR.ebenen() || {}, { jahr: e.jahr, reiche: {}, drehen: false }), k = e.kamera;
+      t.reiche[e.reich] = true;
+      if (GR.niveau()) t.niveau = GR.niveau();
+      if (k) t.kamera = { lat: k.lat, lng: k.lng, alt: Math.max(0.15, Math.min(6, (k.alt || 1.2) * CGL.homeAlt() / (k.ref || 2.7))) };
+      wendet++;
+      try { CGL.applyState(t, { quelle: 'lehrer', dauer: 1800 }); } finally { wendet--; }
+    }
     // Filter, die Schüler:innen mit freigeschalteter Schüleransicht selbst stellen dürfen (Schlüssel aus getState)
     var FILTER = { reiche: 'reiche', globus: 'ebenen', handel: 'ebenen', strassen: 'ebenen', zh: 'ebenen', weltbild: 'ebenen', netze: 'ebenen', themen: 'ebenen', kolonien: 'ebenen' };
     // Recht „Routen, Orte …: selbst“: diese Schalter (und beim Globus nur „Orte“) gehören dann auch den Schüler:innen
@@ -610,12 +701,18 @@
       });
     }
     function rechteAnwenden() {
+      R = Object.assign({}, RS); UI = Object.assign({}, UIS);
+      (GR ? GR.frei() : []).forEach(function (k) {
+        if (k.indexOf('ui:') === 0) { if (k.slice(3) in UI) UI[k.slice(3)] = true; } else if (k in R) R[k] = 'selbst';
+      });
       // „ui:…“ fragt die Schüleransicht ab (z. B. ob die Suche Reiche einblenden darf), sonst die vier Schülerrechte
-      CGL.setzeRechte(function (k) { return k.indexOf('ui:') === 0 ? !!UI[k.slice(3)] : R[k] === 'selbst'; });
-      g.controls().enabled = R.globus === 'selbst';
+      // Verankert: drehen und zoomen ja, Sprünge (Suche, Kamera aus dem Menü) nein
+      CGL.setzeRechte(function (k) { return k.indexOf('ui:') === 0 ? !!UI[k.slice(3)] : R[k] === 'selbst' && !(k === 'globus' && anker()); });
+      g.controls().enabled = R.globus === 'selbst' || !!anker();
       var h = document.documentElement;
+      h.classList.toggle('cg-verankert', !!anker());
       h.classList.toggle('cg-zeit-aus', R.zeit !== 'selbst');
-      h.classList.toggle('cg-globus-aus', R.globus !== 'selbst');
+      h.classList.toggle('cg-globus-aus', R.globus !== 'selbst' && !anker());
       h.classList.toggle('cg-ui-reiche', UI.reiche); h.classList.toggle('cg-ui-ebenen', UI.ebenen); h.classList.toggle('cg-ui-suche', UI.suche);
       h.classList.toggle('cg-frei-routen', R.routen === 'selbst');
       h.classList.toggle('cg-menue', UI.reiche || UI.ebenen || R.routen === 'selbst');   // Menü-Knopf ☰ zeigen
@@ -663,6 +760,15 @@
         });
         t.fenster = f;
       }
+      var eigenes = GR && GR.eintrag();
+      if (eigenes) { t.reiche = Object.assign({}, t.reiche || {}); t.reiche[eigenes.reich] = true; }
+      if (GR && GR.niveau()) t.niveau = GR.niveau();
+      if (anker()) {
+        delete t.kamera; delete t.drehen;
+        if (alles || R.zeit !== 'selbst' || !abw.zeit) t.jahr = anker().jahr;
+        var eb = gruppenEbenen();
+        if (eb) Object.keys(eb).forEach(function (k) { if (k !== 'reiche') t[k] = eb[k]; });
+      }
       wendet++;
       // laufende Updates: Kamera gleitend abspielen (strom); „Alle zurück“ und Rechtewechsel: gezielter Flug
       try { CGL.applyState(t, alles ? { quelle: 'lehrer', dauer: 900 } : { quelle: 'lehrer', dauer: TAKT.gleitdauer(takt), strom: true, takt: takt }); } finally { wendet--; }
@@ -678,10 +784,14 @@
         else anwenden(T, alt, false);
       } else if (ev === 'rechte') {
         var altR = R, altUI = UI;
-        R = Object.assign({}, RECHTE_STANDARD, p.rechte || {}); mitsenden = p.fenster_mitsenden !== false;
-        if ('schueler_ui' in p) UI = uiNorm(p.schueler_ui);
+        RS = Object.assign({}, RECHTE_STANDARD, p.rechte || {}); mitsenden = p.fenster_mitsenden !== false;
+        if ('schueler_ui' in p) UIS = uiNorm(p.schueler_ui);
         rechteAnwenden();
         freigabeMelden(altR, altUI);
+      } else if (ev === 'gruppen') {
+        if (GR) GR.ereignis(p);
+      } else if (ev === 'steuerung') {
+        if (UN) UN.ereignis(p);
       } else if (ev === 'beendet') {
         sperre('Session beendet', 'Die Lehrkraft hat die Session beendet. Vielen Dank fürs Mitmachen!');
         if (S.abo) S.abo.stop();
@@ -691,7 +801,7 @@
     CGL.abonnieren(function (q) {
       if (q !== 'lokal' || wendet || !T) return;
       var st = CGL.getState();
-      if (R.zeit === 'selbst' && st.jahr !== T.jahr) abw.zeit = true;
+      if (R.zeit === 'selbst' && st.jahr !== (anker() ? anker().jahr : T.jahr)) abw.zeit = true;
       if ((R.reiche === 'selbst' || R.routen === 'selbst') && T.fenster && !gleich(st.fenster, Object.assign({}, T.fenster, { modal: T.fenster.modal === 'lehrer' ? null : T.fenster.modal }))) abw.fenster = true;
       abw.filter = filterAbweichung();
       hinweis();
@@ -703,11 +813,12 @@
       else if (T && T.sprache) CGSprache.setzen(T.sprache, 'lehrer');
     });
     // Suche auf dem Schülergerät (wenn freigeschaltet) bewegt die eigene Kamera: wie selbst gedreht
-    document.addEventListener('chronoglobe:eigeneKamera', function () { if (R.globus === 'selbst') { abw.globus = true; hinweis(); } });
-    g.controls().addEventListener('start', function () { if (R.globus === 'selbst') { abw.globus = true; hinweis(); } });
+    document.addEventListener('chronoglobe:eigeneKamera', function () { if (R.globus === 'selbst' && !anker()) { abw.globus = true; hinweis(); } });
+    g.controls().addEventListener('start', function () { if (R.globus === 'selbst' && !anker()) { abw.globus = true; hinweis(); } });
     if (o.state && o.state.v) { T = o.state; }
     rechteAnwenden();
     if (T) anwenden(T, null, true);
-    S.abo = verbinden({ nachricht: nachricht, rechte: function () { return R; }, mitsenden: function () { return mitsenden; }, ui: function () { return UI; } }, true);
+    S.abo = verbinden({ nachricht: nachricht, rechte: function () { return RS; }, mitsenden: function () { return mitsenden; }, ui: function () { return UIS; },
+      gruppen: function (x) { if (GR) GR.uebernehmen(x); }, steuerung: function (st, j) { if (UN) UN.uebernehmen(st, j); } }, true);
   }
 })();

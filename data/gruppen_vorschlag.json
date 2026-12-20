@@ -1,0 +1,14 @@
+{
+  "_hinweis": "Vorschlag für den Reich-Pool der Gruppenphase (Dashboard → Reiche → „Vorschlag“). Fachlich von der Lehrkraft zu prüfen. routen: Punktbereiche (von, bis; ab 0 gezählt) im Feld pfad der Verbindung id aus data/handel.json; sie werden nur hervorgehoben und behaupten keinen Grenzverlauf. Han: ab_punkt 7 bzw. 31 wie die chinesische Seite in handel.json. Parther: Punkt 3 (Seleukia/Ktesiphon) bis 6 (Merv). Kuschana: Punkt 7 (Raum Baktra) bis 10 (Kaschgar). Bewusst ohne Barygaza/Südroute für die Kuschana: Die Stadt unterstand um 100 n. Chr. vermutlich den Westlichen Satrapen.",
+  "pool": [
+    { "reich": "han", "jahr": 100, "niveau": null,
+      "kamera": { "lat": 31, "lng": 98, "alt": 1.45 },
+      "routen": [ { "id": "mittel", "von": 7, "bis": 16 }, { "id": "sued", "von": 31, "bis": 39 } ] },
+    { "reich": "parth", "jahr": 100, "niveau": null,
+      "kamera": { "lat": 33, "lng": 53, "alt": 1.0 },
+      "routen": [ { "id": "mittel", "von": 3, "bis": 6 } ] },
+    { "reich": "kusch", "jahr": 100, "niveau": null,
+      "kamera": { "lat": 34, "lng": 71, "alt": 0.95 },
+      "routen": [ { "id": "mittel", "von": 7, "bis": 10 } ] }
+  ]
+}

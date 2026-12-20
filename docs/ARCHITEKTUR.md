@@ -373,7 +373,7 @@ Im Lehrermenü legt die Lehrkraft fest, welche Bedienelemente die Schüler:innen
   - Damit kann kein Gerät, auch kein manipuliertes, falsche Zustände an die Klasse senden.
 - **Kanalname:** `cg:` plus eine zufällige UUID. Er wird erst nach Eingabe des Codes bekannt.
 - **Rückfall B:** Darf die Rolle `anon` einen privaten Kanal in einem Projekt nicht abonnieren, meldet sich das Gerät einmalig anonym an (Supabase „Anonymous Sign-ins“, ohne Name und E-Mail) und versucht es erneut. Klappt auch das nicht, bleibt die Abfrage per RPC. Siehe `docs/SETUP.md`.
-- **Keine personenbezogenen Daten:** Schüler-Geräte schreiben nichts in die Datenbank. Die Presence-Meldung ist ein leeres Objekt unter einem zufälligen Schlüssel; die Lehrkraft sieht nur die Zahl.
+- **Keine personenbezogenen Daten** außerhalb der Gruppenphase: Schüler-Geräte schreiben dann nichts in die Datenbank. Die Presence-Meldung ist ein leeres Objekt unter einem zufälligen Schlüssel; die Lehrkraft sieht nur die Zahl. Was die Gruppenphase speichert, steht im Abschnitt „Gruppenphase“.
 - **Mengen (Sendetakt, `js/synctakt.js`):**
   - Supabase zählt jede Broadcast-Nachricht einmal beim Senden und einmal je empfangendem Gerät. Der Free-Plan erlaubt 100 Nachrichten/s (`REALTIME_GRENZE` in `js/config.js`), darüber werden Verbindungen getrennt. Ein Beitritt erreicht als Anwesenheitsmeldung ebenfalls alle Geräte.
   - Nachrichten je Update: 1 + Schülergeräte + 2 (Lehreransicht und ein mögliches zweites Lehrergerät).
@@ -393,6 +393,75 @@ Im Lehrermenü legt die Lehrkraft fest, welche Bedienelemente die Schüler:innen
   - Ab etwa 60 Geräten reicht der Free-Plan nicht mehr sicher; dann den Pro-Plan nehmen und `REALTIME_GRENZE` auf 500 setzen.
   - Den aktuellen Takt zeigt die Lehreransicht als Tooltip über „… Geräte verbunden“.
   - Monatskontingent (Free: 2 Mio. Nachrichten): Eine Doppelstunde mit 28 Geräten und viel Kamerabewegung braucht mit dem angepassten Takt grob 30 000–50 000 Nachrichten (vorher mit festen 3 Updates/s etwa doppelt so viel). Das Kontingent gilt für das ganze Supabase-Projekt, also für alle Lehrkräfte, die es nutzen.
+
+### Gruppenphase (`js/gruppen.js`, `css/gruppen.css`)
+
+Die Lehrkraft lässt Gruppen wählen und verteilt Reiche an die Gruppen; der Globus jedes Schülergeräts steht danach beim Reich der eigenen Gruppe.
+
+**Daten.** Nicht Teil von `state` (der gehört der Lehreransicht und wird laufend überschrieben):
+
+```js
+// cg_sessions.gruppen, öffentlich; null = in dieser Session nie benutzt
+{ phase: 'aus' | 'wahl' | 'geschlossen' | 'zugewiesen',
+  rev: 7,   // steigt mit jeder Änderung; ältere Antworten werden verworfen
+  lauf: 1,  // steigt mit jeder Bestätigung; ein neuer Wert startet das Karussell
+  gruppen: [{ id, name, niveau: null | 'A' | 'B' | 'C', max: null | 6,
+              regel?: { nicht: false, reiche: ['han'] },  // nicht: false = nur eines davon, true = keines davon
+              frei?: ['zeit', 'routen', 'ui:ebenen'] }],   // Freigaben während der Gruppenarbeit
+  pool: [{ reich: 'parth', jahr: 100, niveau, kamera: { lat, lng, alt, ref? }, routen: [{ id: 'mittel', von: 3, bis: 6 }] }],
+  zuweisung: { <gruppen-id>: <reich> },
+  plan?: { minuten: 20, autostart: true, jeVignette: 4, ebenen: { handel: { on: true }, … } },  // Ablauf der Arbeitsphase
+  verankert: true, wechselFrei: false }
+// cg_sessions.steuerung, öffentlich: Pause, Uhr, Nachrichten (js/unterricht.js, RPC teacher_steuerung)
+{ pause: false,
+  uhr?: { dauer: 1200, ende: <ms Serverzeit, solange sie läuft> | null, rest: <s, wenn sie steht>, angehalten?: true },  // angehalten = durch die Pause
+  nachrichten: [{ id, an: '*' | <gruppen-id>, text, t: <ms Serverzeit>, reich?, vignette? }] }   // höchstens 40
+// cg_sessions.gruppen_entwurf: gewürfelte, noch nicht bestätigte Zuweisung (nur Lehrkraft)
+// cg_teilnehmer: id, session_id (on delete cascade), geheim_hash, name, gruppe_id, fortschritt, fortschritt_am
+// fortschritt (Lernstand, ≤ 4 KB): { r: <reich>, a: <offene Vignette>, v: { <nr>: [sekunden, richtige Quiz, Fehlversuche] }, g: [gelesene Nachrichten-ids] }
+```
+
+`routen` sind Punktbereiche im `pfad` einer Verbindung aus `data/handel.json`. Der Vorschlag im Dashboard steht in `data/gruppen_vorschlag.json`.
+
+**RPCs.**
+
+| RPC | Wer | Zweck |
+|---|---|---|
+| `student_stand(code, geheim)` | Gerät | eigener Stand und Belegung (nur Zahlen); für Angemeldete auch bei gesperrter Session |
+| `student_beitreten(code, geheim, name)` | Gerät | anmelden (nur bei laufender Gruppenphase und offener Session, höchstens 100) |
+| `student_gruppe_waehlen(code, geheim, gruppe)` | Gerät | wählen oder wechseln; prüft Phase, Freigabe und Maximalgröße unter Zeilensperre |
+| `teacher_gruppen_setzen(code, token, patch)` | Lehrkraft | Gruppen, Pool, Phase, Verankerung, Wechselfreigabe |
+| `teacher_teilnehmer(code, token)` | Lehrkraft | Namen (Chiffrat) und Gruppen |
+| `teacher_umsetzen(code, token, id, gruppe)` | Lehrkraft | eine Person umsetzen |
+| `teacher_zuweisen(code, token, zuweisung, bestaetigen)` | Lehrkraft | Entwurf speichern oder verbindlich machen |
+| `teacher_steuerung(code, token, aktion)` | Lehrkraft | Pause, Uhr (`setzen`, `start`, `stopp`, `plus`, `aus`), Nachricht/Kommentar senden, löschen, leeren; sendet `steuerung` |
+| `student_fortschritt(code, geheim, stand)` | Gerät | Lernstand melden; höchstens alle 4 s, nur in der Gruppenphase |
+
+Alle Antworten mit Session-Objekt enthalten `steuerung` und `jetzt` (Serverzeit in ms, `cg_jetzt()`); die Geräte rechnen die Uhr mit diesem Versatz, damit falsch gestellte Geräteuhren nichts verschieben.
+
+**Übertragung.** Aktionen der Lehrkraft senden das Ereignis `gruppen` (ohne Namen). Schreibzugriffe der Schülergeräte senden **nichts**: Eine Klasse, die gleichzeitig wählt, läge sonst weit über 100 Realtime-Nachrichten/s. Die Lehreransicht fragt `teacher_teilnehmer` alle 2–4 s ab, Schülergeräte `student_stand` alle 3–6 s.
+
+**Namen.** Ende-zu-Ende verschlüsselt. Beim ersten Start der Gruppenwahl erzeugt die Lehreransicht ein ECDH-Paar (P-256): Der öffentliche Schlüssel steht in `gruppen.schluessel`, der private nur im `localStorage` (`cg.schluessel.<code>`). Schülergeräte senden `e1.<Einmalschlüssel>.<iv>.<Chiffrat>` (ECDH, HKDF, AES-GCM, gebunden an den Code, auf 128 Byte aufgefüllt); `student_beitreten` nimmt nichts anderes an. Ohne privaten Schlüssel zeigt die Lehreransicht „Gerät n“. Beim Beenden der Gruppenphase werden die Teilnehmer:innen und der Schlüssel gelöscht. Nicht abgedeckt: ein aktiv manipulierter Server, der den öffentlichen Schlüssel oder die ausgelieferte App austauscht.
+
+**Zuweisung.** Gewürfelt wird in der Lehreransicht (`wuerfeln`, getestet in `tests/gruppen.test.js`), die Datenbank prüft und speichert. Das Karussell zeigt nur den bestätigten Stand. Das Präsentationsfenster bekommt ihn über seinen `BroadcastChannel` (Ereignis `gruppen`) und sieht nie Namen.
+
+**Einrichtung und Freigaben.** Vor dem Start ist das Dashboard ein Assistent (Gruppen, Reiche, Zuteilung, Arbeitsphase, Start). `regel` wertet nur `wuerfeln` aus; von Hand kann die Lehrkraft trotzdem jedes Reich des Pools zuweisen. `frei` legt das Schülergerät auf die Schülerrechte und die Schüleransicht der Session obendrauf, solange seine Gruppe ein Reich hat (`rechteAnwenden`); gespeichert werden `rechte` und `schueler_ui` dabei nicht. Das Dashboard setzt `frei` für alle Gruppen gleich, „Alle Rechte entziehen“ entfernt es. Beide Felder brauchen keine Änderung am Datenbankschema.
+
+**Verankerung** (`schuelerStarten` in `js/session.js`): Solange `phase = 'zugewiesen'` und `verankert`, verwirft `anwenden` die Kamera der Lehrkraft (auch bei `fokus` und `zurueck`) und hält das Jahr des Reichs. Drehen und Zoomen ist unabhängig vom Recht `globus` erlaubt, Suche und andere Kamerasprünge sind gesperrt. Die Hervorhebung (`ChronoGlobe.gruppenFokus`) gehört zum Gerät und steht nicht in `getState`.
+
+**Reload und Sperre.** Der Geräteschlüssel liegt je Session-Code im `localStorage` (im Testweg `sessionStorage`). Wer angemeldet ist, kommt auch in eine gesperrte Session zurück; Realtime lehnt dort ein neues Abo ab, das Gerät läuft dann über die Abfrage.
+
+**Vorlagen** (Gruppen und Pool) liegen im Browser der Lehrkraft: `localStorage` `chronoglobe.gruppenvorlagen`.
+
+**Start.** „Gruppenwahl starten“ wartet auf die Antwort der Datenbank, bevor die Ansicht umschaltet (`setzen(patch, { warten: true })`). Fehlen Gruppen, legt der Start 6 nummerierte an. Lehnt die Datenbank ab, zeigt das Dashboard einen roten Hinweis mit dem Grund (`erklaeren`); bei einer Datenbank ohne die Felder `schluessel`/`plan` ist das die Bitte, `sql/schema.sql` auszuführen. Im Testweg spielt `&db=vorSchluessel` eine solche Datenbank.
+
+**Unterrichtssteuerung** (`js/unterricht.js`). Pause legt bei allen Schülergeräten eine graue Fläche mit „Pause“ über die App und hält eine laufende Uhr an. Die Uhr steht oben bei den Schüler:innen; `plan.minuten` mit `autostart` startet sie beim Bestätigen der Zuweisung. Nachrichten gehen an alle oder an eine Gruppe; mit `reich` und `vignette` sind sie Kommentare, die zusätzlich in der Schriftrolle über der Vignette stehen (`Vignetten.kommentare`). Jede Nachricht steht in `cg_sessions.steuerung` und erreicht damit technisch jedes Gerät der Session; angezeigt wird sie nur der gewählten Gruppe. Kommentare gehen nur von der Lehrkraft an die Gruppen, die Gruppen bestätigen das Lesen.
+
+**Lernstand.** Das Schülergerät zählt die Sekunden je geöffneter Vignette (nur bei sichtbarer Seite, nicht während der Pause) und die Quizversuche (`Vignetten.beobachten`) und meldet sie mit `student_fortschritt`: bei Änderungen nach 5 s, sonst alle 15 s. `CGUnterricht.auswerten` fasst die Geräte einer Gruppe zusammen (Maximum je Vignette). Erledigt ist eine Vignette, wenn alle Quizfragen richtig gelöst sind, ohne Quiz nach min(60 s, halber Erwartung). Hinweise: „lang“ (mehr als das 1,5-Fache von `plan.jeVignette`, Standard Arbeitszeit ÷ Vignetten, sonst 8 min), „fehler“ (≥ 3 Fehlversuche), „still“ (≥ 180 s keine Meldung), „plan“ (laut Uhr mindestens eine Vignette zurück). Der Lernstand liegt in `cg_teilnehmer` und wird mit den Teilnehmer:innen gelöscht.
+
+**Startauswahl.** Vor der Gruppenphase öffnet das Dashboard mit drei Wegen: „Vorschlag für dieses Tafelbild“ (Datei aus `tafelbild.json` → `gruppenarbeit`, im Format von „Exportieren“; fehlt das Feld, ist die Karte ausgegraut), „Datei importieren“ (Dateiauswahl oder Drag and Drop) und „Selbst erstellen“ (Assistent). Gibt es in der Session schon eine Vorbereitung, kommt „Weiter bearbeiten“ dazu, und „Neu von Hand“ verwirft sie nach Rückfrage. „Anders beginnen“ in der Schrittleiste führt zurück zur Auswahl.
+
+**Export und Import.** „Exportieren“ speichert eine JSON-Datei (`format: 'chronoglobe-unterricht'`, `v: 1`) mit Gruppen, Pool, Ablauf (`plan`), Ansicht der Lehrkraft (`getState` ohne Fenster, Zeichnung und Tafelbild), Schülerrechten und Schüleransicht. Sie enthält keine Namen, keine Zuweisung und keinen Schlüssel. „Importieren“ prüft die Datei (`importPruefen`) und lädt die gewählten Teile; das geht auch während der Stunde.
 
 ## Laden, Geräteprofil und Offline-Betrieb
 

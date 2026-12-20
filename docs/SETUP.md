@@ -18,6 +18,7 @@ Freies Nutzen und Tafelbilder brauchen nichts davon. Supabase ist nur für Live-
    - Die vier Kernrechte (Zeit, Globus, Reiche, Routen) bleiben im aktuellen Browser auch mit einer alten Vier-Parameter-RPC bedienbar. Das ist nur eine Übergangskompatibilität; für die konfigurierbare Schüleransicht muss die Migration trotzdem erfolgt sein.
    - Es legt die Tabelle `cg_sessions` an.
    - Es legt die RPCs an: `create_session`, `get_session_public`, `teacher_snapshot`, `teacher_update_state`, `teacher_update_rechte`, `set_session_open`, `delete_session`, `cleanup_old_sessions`.
+   - Es legt für die Gruppenphase die Tabelle `cg_teilnehmer`, die Spalten `gruppen`/`gruppen_entwurf` und die RPCs `student_*`, `teacher_gruppen_setzen`, `teacher_teilnehmer`, `teacher_umsetzen`, `teacher_zuweisen` an. Ohne diesen Schritt zeigt das Lehrermenü statt der Gruppenphase einen Hinweis; alles andere läuft weiter.
    - Es legt die Realtime-Richtlinien an.
 3. Danach `sql/cron.sql` ausführen. Das richtet die tägliche Löschung von Sessions ein, die älter als 30 Tage sind.
 
@@ -67,7 +68,8 @@ Die automatischen Tests (`tests/test_session.py`) laufen über den lokalen Über
    ch.subscribe(s => s === 'SUBSCRIBED' && ch.send({ type: 'broadcast', event: 'state', payload: { state: { jahr: 1 } } }));
    ```
 
-8. Session beenden. Die Schüleransicht zeigt „Session beendet“.
+8. **Gruppenphase** im Gruppen-Dashboard starten (ohne Eingaben entstehen 6 Gruppen). Zeigt das Dashboard einen roten Hinweis „Die Datenbank hat die Änderung abgelehnt …“, ist `sql/schema.sql` noch nicht in der aktuellen Fassung ausgeführt. Danach Pause, Uhr und eine Nachricht an eine Gruppe prüfen.
+9. Session beenden. Die Schüleransicht zeigt „Session beendet“.
 
 ### Fehlerbild bei einer unvollständigen Schema-Migration
 
@@ -117,7 +119,8 @@ anschließend beendeten Test-Session prüfen.
   - Zustand der Lehreransicht und Schülerrechte,
   - der Hash des Lehrer-Tokens,
   - Zeitstempel.
-- Keine Namen, keine Konten, keine IP-Adressen in eigenen Tabellen.
-- Schüler-Geräte schreiben nichts in die Datenbank. Die Anwesenheit ist eine leere Meldung; die Lehrkraft sieht nur die Zahl.
+- Keine Konten, keine IP-Adressen in eigenen Tabellen.
+- Ohne Gruppenphase schreiben Schüler-Geräte nichts in die Datenbank. Die Anwesenheit ist eine leere Meldung; die Lehrkraft sieht nur die Zahl.
+- **Gruppenphase** (nur wenn die Lehrkraft sie startet): In `cg_teilnehmer` stehen je Gerät ein selbst eingegebener Vorname oder ein Kürzel, die gewählte Gruppe und der Hash eines zufälligen Geräteschlüssels. Die Namen sind Ende-zu-Ende verschlüsselt: In der Datenbank steht nur Chiffrat, der Schlüssel liegt im Browser, in dem die Lehrkraft die Gruppenwahl gestartet hat. Werden dort die Browserdaten gelöscht, sind die Namen nicht mehr lesbar. Zusätzlich steht dort der Lernstand des Geräts (Sekunden je Vignette, Zahl richtiger Quizfragen und Fehlversuche, gelesene Nachrichten). Namen stehen nie in Realtime-Nachrichten; Namen und Lernstand werden beim Beenden der Gruppenphase oder der Session gelöscht. Nachrichten der Lehrkraft an Gruppen stehen in der Session und sind für alle Geräte der Session abrufbar: keine Namen oder Noten hineinschreiben. Nie beendete Sessions werden nach 30 Tagen gelöscht: durch `sql/cron.sql`, und zusätzlich sobald irgendwer eine neue Session erstellt. Im Datenschutzhinweis der Schule erwähnen.
 - „Session beenden“ löscht sofort, sonst löscht die Bereinigung nach 30 Tagen.
 - Supabase verarbeitet technisch Verbindungsdaten. Die Region des Projekts (z. B. Frankfurt, `eu-central-1`) beim Anlegen wählen und im Datenschutzhinweis der Schule erwähnen.

@@ -101,3 +101,14 @@ L = Lehreransicht (die SuS folgen), **S** = selbst bedienen.
 | Nachzügler | Zugang per QR-Code. Erst nach Beginn der Präsentationen sperren. |
 | Lehrerrechner abgestürzt | Auf einem anderen Gerät mit dem Lehrer-Schlüssel weitermachen. |
 | Technikausfall | Screenshots aus der Anleitung als Folien, Vignettentexte als Ausdruck. |
+
+## Mit dem Gruppen-Dashboard (Live-Session)
+
+Die Gruppenarbeit ist als Datei vorbereitet: `tafelbilder/rom-zentrum-der-welt/gruppenarbeit_vorbereitung.json`. Im Gruppen-Dashboard auf **Importieren** gehen und die Datei laden.
+
+- **Gruppen:** sechs Gruppentische, „Tisch 1“ bis „Tisch 6“. Die Namen verraten das Reich nicht, damit die Irritation in Minute 18–22 erhalten bleibt.
+- **Reiche** von West nach Ost wie in der Reise um den Globus: Tisch 1 Parther (100), Tisch 2 Sasaniden (360), Tisch 3 Kuschan (150), Tisch 4 Gupta (400), Tisch 5 Xiongnu (170 v. Chr.), Tisch 6 Han (100). Je Tisch legt eine Regel das Reich fest, „Reiche auslosen“ ergibt also genau die Umschläge.
+- **Arbeitsphase:** 26 Minuten (Minute 24–50), die Uhr startet beim Bestätigen der Zuweisung; Erwartungshorizont 5 Minuten je Vignette.
+- **Freigaben** während der Erarbeitung: Schriftrolle öffnen, Zeitriegel, Routen und Orte. Eingeblendet bei den Gruppen: Handel (Land, See, Gesandtschaften) und Orte.
+- **Ablauf:** Gruppenwahl in Minute 22 starten, die Kinder wählen ihren Tisch; „Wahl beenden“, „Reiche auslosen“, „Bestätigen und allen zeigen“. Für den Sicherungscheck in Minute 50 **Pause** drücken: Die Bildschirme werden grau, die Tablets können liegen bleiben.
+- Die Jahre sind Vorschläge (größte Ausdehnung bzw. Zeit der Vignetten) und vor der Stunde fachlich zu prüfen.

@@ -1,0 +1,323 @@
+{
+  "format": "chronoglobe-unterricht",
+  "version": 1,
+  "erstellt": "2026-12-17T12:00:00.000Z",
+  "tafelbild": "rom-zentrum-der-welt",
+  "_hinweis": "Beispiel-Vorbereitung für die Gruppenarbeit der Doppelstunde (lehrerhinweise/06_verlaufsplan.md, Minute 22–50). Gruppen-Dashboard → Importieren. Sechs Gruppentische, je ein Reich (Regel „bekommt“, damit „Reiche auslosen“ die Umschläge aus der Vorbereitung trifft); die Tischnamen verraten das Reich nicht (Irritation in Minute 18–22). Arbeitszeit 26 min (Minute 24–50), Uhr startet beim Bestätigen der Zuweisung. Freigaben in der Erarbeitung wie im Freigabe-Drehbuch: Schriftrolle, Zeitriegel, Routen. Bei den Gruppen eingeblendet: Handel (Land, See, Gesandtschaften) und Orte. Jahre: Parther und Han 100, Kuschan 150 (Kanischka), Sasaniden 360 (Schapur II.), Gupta 400 (Chandragupta II.), Xiongnu 170 v. Chr. (größte Ausdehnung); fachlich von der Lehrkraft zu prüfen.",
+  "gruppen": [
+    {
+      "id": "t1",
+      "name": "Tisch 1",
+      "niveau": null,
+      "max": null,
+      "regel": {
+        "nicht": false,
+        "reiche": [
+          "parth"
+        ]
+      },
+      "frei": [
+        "reiche",
+        "zeit",
+        "routen"
+      ]
+    },
+    {
+      "id": "t2",
+      "name": "Tisch 2",
+      "niveau": null,
+      "max": null,
+      "regel": {
+        "nicht": false,
+        "reiche": [
+          "sasan"
+        ]
+      },
+      "frei": [
+        "reiche",
+        "zeit",
+        "routen"
+      ]
+    },
+    {
+      "id": "t3",
+      "name": "Tisch 3",
+      "niveau": null,
+      "max": null,
+      "regel": {
+        "nicht": false,
+        "reiche": [
+          "kusch"
+        ]
+      },
+      "frei": [
+        "reiche",
+        "zeit",
+        "routen"
+      ]
+    },
+    {
+      "id": "t4",
+      "name": "Tisch 4",
+      "niveau": null,
+      "max": null,
+      "regel": {
+        "nicht": false,
+        "reiche": [
+          "gupta"
+        ]
+      },
+      "frei": [
+        "reiche",
+        "zeit",
+        "routen"
+      ]
+    },
+    {
+      "id": "t5",
+      "name": "Tisch 5",
+      "niveau": null,
+      "max": null,
+      "regel": {
+        "nicht": false,
+        "reiche": [
+          "xiong"
+        ]
+      },
+      "frei": [
+        "reiche",
+        "zeit",
+        "routen"
+      ]
+    },
+    {
+      "id": "t6",
+      "name": "Tisch 6",
+      "niveau": null,
+      "max": null,
+      "regel": {
+        "nicht": false,
+        "reiche": [
+          "han"
+        ]
+      },
+      "frei": [
+        "reiche",
+        "zeit",
+        "routen"
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "reich": "parth",
+      "jahr": 100,
+      "niveau": null,
+      "kamera": {
+        "lat": 33,
+        "lng": 53,
+        "alt": 1.0
+      },
+      "routen": [
+        {
+          "id": "mittel",
+          "von": 3,
+          "bis": 6
+        }
+      ]
+    },
+    {
+      "reich": "sasan",
+      "jahr": 360,
+      "niveau": null,
+      "kamera": {
+        "lat": 33,
+        "lng": 52,
+        "alt": 1.0
+      },
+      "routen": []
+    },
+    {
+      "reich": "kusch",
+      "jahr": 150,
+      "niveau": null,
+      "kamera": {
+        "lat": 34,
+        "lng": 71,
+        "alt": 0.95
+      },
+      "routen": [
+        {
+          "id": "mittel",
+          "von": 7,
+          "bis": 10
+        }
+      ]
+    },
+    {
+      "reich": "gupta",
+      "jahr": 400,
+      "niveau": null,
+      "kamera": {
+        "lat": 24,
+        "lng": 82,
+        "alt": 1.0
+      },
+      "routen": []
+    },
+    {
+      "reich": "xiong",
+      "jahr": -170,
+      "niveau": null,
+      "kamera": {
+        "lat": 46,
+        "lng": 104,
+        "alt": 1.2
+      },
+      "routen": []
+    },
+    {
+      "reich": "han",
+      "jahr": 100,
+      "niveau": null,
+      "kamera": {
+        "lat": 31,
+        "lng": 98,
+        "alt": 1.45
+      },
+      "routen": [
+        {
+          "id": "mittel",
+          "von": 7,
+          "bis": 16
+        },
+        {
+          "id": "sued",
+          "von": 31,
+          "bis": 39
+        }
+      ]
+    }
+  ],
+  "plan": {
+    "minuten": 26,
+    "autostart": true,
+    "jeVignette": 5,
+    "ebenen": {
+      "ansicht": "sat",
+      "globus": {
+        "orte": true,
+        "schlachten": true,
+        "vw": false,
+        "alexander": false,
+        "islam": false,
+        "kolonisation": false,
+        "limes": false,
+        "geo": false
+      },
+      "handel": {
+        "on": true,
+        "land": true,
+        "see": true,
+        "waren": true,
+        "gesandt": true,
+        "karawanen": false,
+        "strassen": false,
+        "schiff": false,
+        "hanseide": false
+      }
+    }
+  },
+  "ansicht": {
+    "jahr": 117,
+    "ansicht": "sat",
+    "kamera": {
+      "lat": 36,
+      "lng": 59.488,
+      "alt": 2.2
+    },
+    "drehen": true,
+    "reiche": {
+      "rom": true,
+      "han": true,
+      "karth": false,
+      "ptol": false,
+      "seleu": false,
+      "parth": false,
+      "sasan": false,
+      "maurya": false,
+      "kusch": false,
+      "gupta": false,
+      "xiong": false,
+      "xianb": false,
+      "hunnen": false,
+      "franken": false,
+      "alaman": false,
+      "westgot": false,
+      "sueben": false,
+      "vandal": false,
+      "burgund": false,
+      "odoaker": false,
+      "ostgot": false,
+      "syagrius": false,
+      "angels": false,
+      "weitere": false,
+      "china_ma": false
+    },
+    "globus": {
+      "orte": false,
+      "schlachten": true,
+      "vw": false,
+      "alexander": false,
+      "islam": false,
+      "kolonisation": false,
+      "limes": false,
+      "geo": false
+    },
+    "handel": {
+      "on": false,
+      "land": true,
+      "see": true,
+      "waren": true,
+      "gesandt": true,
+      "karawanen": false,
+      "strassen": false,
+      "schiff": false,
+      "hanseide": false
+    },
+    "strassen": {
+      "ehemals": false,
+      "animieren": true
+    },
+    "zh": {
+      "on": true,
+      "fahrten": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "bilder": false
+    },
+    "niveau": "B",
+    "sprache": "de"
+  },
+  "rechte": {
+    "zeit": "lehrer",
+    "globus": "lehrer",
+    "reiche": "lehrer",
+    "routen": "lehrer",
+    "sprache": "lehrer"
+  },
+  "schueler_ui": {
+    "reiche": false,
+    "ebenen": false,
+    "suche": false,
+    "spuren": true,
+    "infokarten": true
+  },
+  "fenster_mitsenden": true
+}

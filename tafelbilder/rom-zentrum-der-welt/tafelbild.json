@@ -19,6 +19,7 @@
     "drehen": true
   },
   "hauptreiche": ["rom", "han"],
+  "gruppenarbeit": "gruppenarbeit_vorbereitung.json",
   "reiche": {
     "verfuegbar": "alle",
     "aktiv": [
