@@ -2,13 +2,13 @@
    Inhalts-Hashes der per fetch geladenen Dateien: cgUrl(u) hängt ?v=<hash> an, damit nach einem Deploy
    keine veralteten Dateien aus dem Browser-Cache kommen. sw.js nutzt dieselbe Liste. */
 self.CG_VERSION = {
-  stand: "00e445e501",
+  stand: "92473b9394",
   dateien: {
     "css/editor.css": "feb00bdf56",
     "css/gruppen.css": "eae3b5b724",
-    "css/landing.css": "9836c9488b",
+    "css/landing.css": "9f561a9bc0",
     "css/quellen.css": "c09d90a377",
-    "css/style.css": "c534b4acc8",
+    "css/style.css": "800e60276d",
     "css/wissensgraph.css": "a87c55aad4",
     "data/buende.json": "269d706625",
     "data/ebenen/archaeologische-funde.json": "a30fbf8217",
@@ -153,7 +153,7 @@ self.CG_VERSION = {
     "data/zhenghe.json": "d16102ad2a",
     "docs/ARCHITEKTUR.md": "adac4f9c2d",
     "docs/DATENQUELLEN.md": "ed686fb218",
-    "docs/EDITOR.md": "2fa7441e6a",
+    "docs/EDITOR.md": "3e91a2000f",
     "docs/GRUNDREGELN.md": "15199b54bd",
     "docs/HANDELSNETZE.md": "4fa54ff4fb",
     "docs/KABEL.md": "2acf642dfb",
@@ -164,7 +164,7 @@ self.CG_VERSION = {
     "docs/STRASSEN_ZEITMODELL.md": "22173f0995",
     "docs/TAFELBILD_ERSTELLEN.md": "9385969095",
     "docs/VIGNETTEN.md": "4b773d01cd",
-    "docs/WISSENSGRAPH.md": "be632ad85f",
+    "docs/WISSENSGRAPH.md": "022989383e",
     "img/earth-blue-marble-2k.webp": "eab55178f1",
     "img/earth-blue-marble-8k.webp": "c51bc2d65f",
     "img/earth-blue-marble.webp": "217fdac660",
@@ -180,7 +180,7 @@ self.CG_VERSION = {
     "img/night-sky.webp": "17415248cf",
     "img/weltbilder/ebstorf_projektion.webp": "a7e85d9c24",
     "img/weltbilder/plinius_projektion.webp": "aa7d43cfee",
-    "js/app.js": "dba31c5eba",
+    "js/app.js": "fe5fd72ba0",
     "js/config.js": "181d2e3b45",
     "js/csp.js": "e1d3f2b65f",
     "js/editor.js": "1dffa68a73",

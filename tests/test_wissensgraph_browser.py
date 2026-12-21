@@ -4,8 +4,8 @@
 Die Abfragedienste werden mit den gespeicherten Antworten aus tests/wissensgraph/ nachgestellt (echte Wikidata-Antworten
 vom 16.12.2026). FactGrid antwortet wie derzeit mit der HTML-Sicherheitsprüfung der ThULB; danach wird die Antwort von Hand
 eingelesen. Geprüft werden Formular, Karte, Ablauf, Ergebnis, Downloads, Vorschau auf dem Globus, Übergabe an den Editor,
-die Ortssuche (Nominatim, nachgestellt mit tests/wissensgraph/nominatim-beispiel.json), der Absprung „Ort & Zeit prüfen“
-aus dem Globus und die Content-Security-Policy (die Seite darf nur Wikidata, FactGrid und Nominatim erreichen).
+die Ortssuche (Nominatim, nachgestellt mit tests/wissensgraph/nominatim-beispiel.json), dass Globus, Startseite und Editor
+keinen Einstieg mehr zeigen (verstecktes Feature, nur über die Adresse) und die Content-Security-Policy (die Seite darf nur Wikidata, FactGrid und Nominatim erreichen).
 
     python tests/test_wissensgraph_browser.py
 """
@@ -187,42 +187,27 @@ with sync_playwright() as p:
     e = json.load(open(dl.value.path(), encoding='utf-8'))
     check('8. Ebene nennt OpenStreetMap als Quelle', any('OpenStreetMap' in q['zitat'] and q.get('lizenz') == 'ODbL 1.0' for q in e['quellen']), e['quellen'])
 
-    # --- Absprung aus dem Globus: „Ort & Zeit prüfen“ ---
+    # --- Verstecktes Feature: kein Einstieg im Globus, auf der Startseite und im Editor, nur über die direkte Adresse ---
     gl = ctx.new_page(); gl_errs = []; gl.on('pageerror', lambda x: gl_errs.append(str(x)))
     gl.goto(URL + 'app.html?modus=frei')
-    check('9. Globus: Menü „Ort & Zeit prüfen“', warte(gl, "document.querySelector('#ortZeitSec') && !document.querySelector('#ortZeitSec').hidden", 60))
+    check('9. Globus lädt', warte(gl, "!!document.querySelector('#themenSec')", 60))
+    check('9. Globus: kein Menü „Ort & Zeit prüfen“', gl.locator('#ortZeitSec').count() == 0)
+    check('9. Globus: kein Link auf ort-und-zeit.html', gl.locator('a[href*="ort-und-zeit"]').count() == 0)
     gl_csp = gl.evaluate("(document.querySelector('meta[http-equiv=Content-Security-Policy]') || {}).content || ''")
     check('9. Globus: CSP ohne Nominatim und Wikidata', 'nominatim' not in gl_csp and 'wikidata' not in gl_csp, gl_csp)
-    gl.evaluate("document.querySelector('#ortZeitBox').open = true"); gl.wait_for_timeout(200)
-    check('9. Zeitraum um das Jahr der Zeitleiste vorbelegt', gl.input_value('#ozVon') != '' and int(gl.input_value('#ozBis')) - int(gl.input_value('#ozVon')) in (50, 51))
-    gl.fill('#ozOrt', 'Testkreis'); gl.fill('#ozVon', '1500'); gl.fill('#ozBis', '1900')
-    vorher = len([a for a in anfragen if a[0] == 'nominatim'])
-    pg.evaluate("sessionStorage.clear()")
-    with ctx.expect_page() as neu: gl.click('#ortZeitForm button[type=submit]')
-    w = neu.value; w_errs = []; w.on('pageerror', lambda x: w_errs.append(str(x)))
-    check('9. Wissensgraph mit Ort und Zeit aus der Adresse', 'ort=Testkreis' in w.url and 'von=1500' in w.url and 'start=1' in w.url, w.url)
-    check('9. sucht, wählt das Gebiet und startet selbst', warte(w, "document.querySelectorAll('#eTabelle tr').length === 2 && !document.querySelector('#teilErgebnis').hidden", 40),
-          w.locator('#eTabelle tr').count())
-    check('9. Zeitraum übernommen', w.input_value('#zVon') == '1500' and w.input_value('#zBis') == '1900')
-    w.close()
-    gl.evaluate("document.querySelector('#ozOrt').value = ''")
-    with ctx.expect_page() as neu: gl.click('#ortZeitForm button[type=submit]')
-    w = neu.value
-    check('9. ohne Ort: Mitte der Ansicht als Umkreis', 'zentrum=' in w.url and 'km=' in w.url and 'ort=' not in w.url, w.url)
-    w.close()
-    check('9. Globus: keine Skriptfehler', not gl_errs and not w_errs, (gl_errs + w_errs)[:3])
+    check('9. Globus: keine Skriptfehler', not gl_errs, gl_errs[:3])
     gl.close()
+    for seite in ('index.html', 'editor.html'):
+        sp = ctx.new_page(); sp.goto(URL + seite); sp.wait_for_load_state()
+        check('10. ' + seite + ': kein Einstieg zu „Ort & Zeit“', sp.locator('[href*="ort-und-zeit"], [action*="ort-und-zeit"], .kachel.ortzeit').count() == 0)
+        sp.close()
 
-    # --- Startseite: Kachel „Ort & Zeit“ ---
     st = ctx.new_page(); st_errs = []; st.on('pageerror', lambda x: st_errs.append(str(x)))
-    st.goto(URL + 'index.html')
-    check('10. Startseite: Kachel „Ort & Zeit“', st.locator('.kachel.ortzeit form[action="ort-und-zeit.html"]').count() == 1)
-    st.fill('.kachel.ortzeit input[name=ort]', 'Testkreis'); st.fill('.kachel.ortzeit input[name=von]', '1500'); st.fill('.kachel.ortzeit input[name=bis]', '1900')
     pg.evaluate("sessionStorage.clear()")
-    st.click('.kachel.ortzeit button[type=submit]'); st.wait_for_load_state()
-    check('10. Startseite → ort-und-zeit.html mit Ort, Zeit und Start', 'ort-und-zeit.html' in st.url and 'ort=Testkreis' in st.url and 'start=1' in st.url, st.url)
+    st.goto(URL + 'ort-und-zeit.html?ort=Testkreis&von=1500&bis=1900&start=1')
     check('10. Seite heißt „Ort & Zeit“', 'Ort & Zeit' in st.title())
-    check('10. sucht und startet selbst', warte(st, "document.querySelectorAll('#eTabelle tr').length === 2", 40), st.locator('#eTabelle tr').count())
+    check('10. direkte Adresse: sucht und startet selbst', warte(st, "document.querySelectorAll('#eTabelle tr').length === 2", 40), st.locator('#eTabelle tr').count())
+    check('10. Zeitraum übernommen', st.input_value('#zVon') == '1500' and st.input_value('#zBis') == '1900')
     check('10. keine Skriptfehler', not st_errs, st_errs[:3])
     st.close()
 
