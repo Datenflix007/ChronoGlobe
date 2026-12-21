@@ -137,18 +137,16 @@ Im Abschnitt „Raum“ ein Textfeld für Ort, Kreis, Region oder Postleitzahl (
 - Stammt das Gebiet aus OpenStreetMap, nennt die Ebene es als Quelle (ODbL 1.0).
 - Nicht live geprüft (aus der Entwicklungsumgebung nicht erreichbar). Getestet mit einer nachgebauten Antwort im Format `jsonv2` (`tests/wissensgraph/nominatim-beispiel.json`). Offen: ob Nominatim für jede deutsche PLZ einen Umriss liefert oder nur einen Punkt.
 
-## Ort & Zeit prüfen (aus dem Globus)
+## Verstecktes Feature
 
-Im Globus-Menü unter den Themenebenen (`#ortZeitSec` in `app.html`):
+Seit 21.12.2026 ist „Ort & Zeit“ nicht mehr verlinkt: kein Menüpunkt im Globus, keine Kachel auf der Startseite, kein Verweis im Editor oder bei den Themenebenen. Die Seite bleibt über die direkte Adresse erreichbar, auch mit Vorbelegung:
 
-- Ort und Zeitraum eingeben. Der Zeitraum ist beim Aufklappen mit dem Jahr der Zeitleiste ±25 Jahre vorbelegt.
-- „Prüfen“ öffnet `ort-und-zeit.html?ort=…&von=…&bis=…&start=1` in einem neuen Tab. Ohne Ort wird die Mitte der Ansicht als Umkreis übergeben (`zentrum=lng,lat&km=…`, Radius nach Zoomstufe).
-- Die Seite „Ort & Zeit“ sucht den Ort, wählt den ersten Treffer und startet die Pipeline. Ein anderer Treffer lässt sich in der Liste wählen.
+- `ort-und-zeit.html?ort=…&von=…&bis=…&start=1` sucht den Ort, wählt den ersten Treffer und startet die Pipeline. Statt `ort=` geht auch ein Umkreis `zentrum=lng,lat&km=…`.
 - Der Globus selbst fragt nichts an (Regel 6). Er legt keine Ebene an, bis man auf der Seite „Ort & Zeit“ „Auf dem Globus ansehen“ wählt.
 
 ## Live im Browser
 
-`ort-und-zeit.html` (auch verlinkt im Editor und im Globus unter „Themenebenen“):
+`ort-und-zeit.html` (nur über die direkte Adresse):
 
 1. **Eingaben:**
    - Zeit und Raum: Vorlagen; Ortssuche; auf der Karte ein Rechteck aufziehen oder die Kreismitte setzen.
@@ -200,5 +198,5 @@ Ergebnis in `ausgabe/wissensgraph/<id>/` (per `.gitignore` ausgeschlossen):
 - `python tests/test_wissensgraph_browser.py`: Seite mit nachgestellten Diensten.
   - Formular, Karte, Ablauf; FactGrid-Sicherheitsprüfung und Einlesen.
   - Downloads, Vorschau auf dem Globus, Übergabe an den Editor.
-  - Ortssuche (Treffer, Umriss, Zwischenspeicher, PLZ), Lauf im Gebiet; „Ort & Zeit prüfen“ aus dem Globus.
+  - Ortssuche (Treffer, Umriss, Zwischenspeicher, PLZ), Lauf im Gebiet; kein Einstieg in Globus, Startseite und Editor.
   - CSP.
