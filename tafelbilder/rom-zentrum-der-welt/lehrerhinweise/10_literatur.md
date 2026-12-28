@@ -61,6 +61,11 @@
 - Schippmann, Klaus: *Grundzüge der parthischen Geschichte.* Darmstadt 1980.
 - Schreiber, Waltraud: Ein Kompetenz-Strukturmodell historischen Denkens. In: *Zeitschrift für Pädagogik* 54 (2008), H. 2, S. 198–212.
 - Schreiber, Waltraud u. a.: Historisches Denken. Ein Kompetenz-Strukturmodell (Basisbeitrag). In: Körber, Andreas/Schreiber, Waltraud/Schöner, Alexander (Hg.): *Kompetenzen historischen Denkens.* Neuried 2007, S. 17–53.
+- De Romanis, Federico: Notes on Barygaza’s Trade. In: Fabian, Lara u. a. (Hg.): *Economies of the Edge.* Heidelberg 2025, S. 121–143.
+- Encyclopaedia Iranica: Isidorus of Charax, iranicaonline.org [28.12.2026].
+- Hirth, Friedrich: The Story of Chang K’ién. In: *Journal of the American Oriental Society* 37 (1917), S. 89–152.
+- Prokop: Gotenkriege 4,17 (Bericht über die Seidenraupen).
+- Schoff, Wilfred H.: *Parthian Stations by Isidore of Charax.* Philadelphia 1914.
 - Schwabe, Astrid/Gundermann, Christine: Medien. In: Barricelli/Lücke (Hg.): *Handbuch Praxis des Geschichtsunterrichts.* 2. Aufl. Frankfurt am Main 2026, S. 370–380.
 - Sieberkrob, Matthias/Wickner, Mareike-Cathrine: Sprachbildung im Geschichtsunterricht. In: Barricelli/Lücke (Hg.): *Handbuch Praxis des Geschichtsunterrichts.* 2. Aufl. Frankfurt am Main 2026, S. 463–478.
 - Thapar, Romila: *Early India. From the Origins to AD 1300.* Berkeley/Los Angeles 2003.

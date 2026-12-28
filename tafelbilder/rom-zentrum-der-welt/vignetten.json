@@ -7,7 +7,7 @@
       "schriftrolle": true,
       "modus": "wiederholung",
       "titel": "",
-      "einleitung": "**Blitzrunde: Rom in fünf Stationen.** In den letzten Stunden seid ihr durch die Geschichte Roms gereist, von der Gründung bis zum Ende des Westreichs. Jetzt geht ihr die Strecke noch einmal im Schnelldurchlauf: Jede Station steht für eine Stunde unserer Reihe.\n\nLöst die Aufgaben zu zweit. Wie viele Stationen schafft ihr in drei Minuten?\n\nTipp: Schaut zuerst genau auf das Bild oder die Quelle. Die roten Nummern im Bild könnt ihr antippen.",
+      "einleitung": "**Blitzrunde: Rom in fünf Stationen.** In den letzten Stunden seid ihr durch die Geschichte Roms gereist, von der Gründung bis zum Ende des Westreichs. Heute schließen wir Rom ab: Ihr geht die Strecke noch einmal im Schnelldurchlauf. In der nächsten Doppelstunde reisen wir weiter, die Seidenstraße entlang.\n\nLöst die Aufgaben zu zweit.\n\nTipp: Schaut zuerst genau auf das Bild oder die Quelle. Die roten Nummern im Bild könnt ihr antippen.",
       "vignetten": [
         {
           "id": "rom-1",
@@ -964,8 +964,66 @@
       "schriftrolle": true,
       "modus": "vignetten",
       "titel": "",
-      "einleitung": "**Fast so groß wie Rom und fast genauso viele Menschen.** Trotzdem wussten die beiden Reiche kaum etwas voneinander. Findet heraus, warum!\n\n**So teilt ihr euch auf:** Vignette 2 → Zeile „Herrscher“ · Vignette 4 → Zeile „Ende“ · Vignette 5 → Zeilen „Glaube“ und „Mitte der Welt?“. Vignette 1 lest ihr alle: Danach malt ihr euer Reich in die Karte. Vignette 3 ist die Profi-Aufgabe: Kannte euer Reich Rom?\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette.",
+      "einleitung": "**Fast so groß wie Rom und fast genauso viele Menschen.** Trotzdem wussten die beiden Reiche kaum etwas voneinander. Findet heraus, warum!\n\n**So teilt ihr euch auf:** Vignette 1 lest ihr alle zusammen. Sie erzählt einen Fall aus eurem Reich. Danach nimmt jedes Kind eine Zeile auf dem Arbeitsblatt: Vignette 1 → „Unser Fall“ · Vignette 2 → „Ware und Weg“ · Vignette 3 → „Unser Reich“ · Vignette 4 → „Blick auf Rom“. Vignette 5 ist für alle, die schneller fertig sind.\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette.",
       "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "138 v. Chr. schickt Kaiser Wu einen Beamten nach Westen: Zhang Qian. Er soll die Yuezhi finden, ein Volk, das den Han gegen die Xiongnu helfen könnte. Doch die Xiongnu fangen ihn. Mehr als zehn Jahre halten sie ihn fest. Er heiratet dort und bekommt einen Sohn.¹\n\nDann flieht er, und zwar weiter nach Westen. In Baktrien, im heutigen Afghanistan, staunt er: Dort gibt es Bambusstöcke und Stoffe aus seiner Heimat China! Händler hatten sie in Indien gekauft.¹ Die Waren waren also schneller als der Bote des Kaisers. Erst nach 13 Jahren ist Zhang Qian zurück und berichtet, was im Westen liegt.²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Das Bündnis mit den Yuezhi kam nicht zustande. War die Reise trotzdem ein Erfolg? Begründe."
+              ]
+            }
+          ],
+          "quellen": [
+            "Shiji 123, nach Hirth, Story of Chang K’ién.",
+            "Vgl. Hansen, Silk Road."
+          ],
+          "source_ids": [
+            "hirth1917",
+            "hansen2012"
+          ],
+          "id": "han-1",
+          "titel": "Zhang Qian: 13 Jahre unterwegs"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Der wichtigste Nachbar waren die Xiongnu, Reitervölker aus der Steppe im Norden. Gegen sie suchte der Kaiser Verbündete. Deshalb reiste der **Gesandte** Zhang Qian ab 138 v. Chr. weit nach Westen. Später entstanden dort Handelswege, die wir heute „Seidenstraßen“ nennen.¹\n\nSeide aus China kam bis nach Rom. Sie wanderte aber von Hand zu Hand, über **Zwischenhändler** bei den Parthern, den Kuschan und in Indien.¹ Ein Bote des Han-Generals Ban Chao sollte 97 n. Chr. sogar bis nach „Daqin“ reisen, so hieß in China das Römische Reich.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Ein Bote soll nach Daqin reisen (97 n. Chr.)",
+              "text": "Der Generalgouverneur Ban Chao schickte Gan Ying als Gesandten nach Daqin. Er kam bis Tiaozhi. Am großen Meer wollte er übersetzen. Da sagten ihm Seeleute von der Westgrenze von Anxi [Parthien]: „Das Meer ist riesig. Mit gutem Wind braucht man drei Monate hinüber, bei schlechtem Wind auch zwei Jahre. Darum nehmen alle, die aufs Meer fahren, Essen für drei Jahre mit. Auf dem Meer bekommen die Menschen großes Heimweh, und viele sterben.“ Als Gan Ying das hörte, gab er auf.",
+              "nachweis": "Hou Hanshu 88 (Bericht über die Westgebiete, Abschnitt Anxi)²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Die Seeleute kamen aus dem Partherreich. Die Parther verdienten am Seidenhandel.³ Warum könnten sie Gan Ying Angst gemacht haben?"
+              ]
+            }
+          ],
+          "quellen": [
+            "Vgl. Hansen, Silk Road.",
+            "Hou Hanshu 88 [Übers. d. Verf.]; vgl. Hill, Jade Gate.",
+            "Vgl. Leslie/Gardiner, Roman Empire."
+          ],
+          "source_ids": [
+            "hansen2012",
+            "hill2009",
+            "leslie-gardiner1996"
+          ],
+          "id": "han-2",
+          "titel": "Was reiste hier durch?"
+        },
         {
           "bloecke": [
             {
@@ -976,6 +1034,152 @@
               "typ": "merke",
               "titel": "Fast so groß wie Rom",
               "text": "Im Jahr 2 n. Chr. zählten Beamte im Han-Reich knapp 58 Millionen Menschen. Für das Römische Reich schätzen Forscher etwa 60 Millionen.²"
+            },
+            {
+              "typ": "text",
+              "text": "An der Spitze stand der Kaiser. Er galt als **„Sohn des Himmels“**. Man glaubte: Der Himmel gibt einem guten Herrscher den Auftrag zu regieren. Regierte ein Kaiser schlecht, durfte eine andere Familie die Macht übernehmen.³\n\nDas Reich war in Bezirke eingeteilt. Dort arbeiteten **Beamte**, die der Staat bezahlte. Viele lernten die Lehren des Konfuzius, eines chinesischen Lehrers.³\n\nDie meisten Menschen waren Bauernfamilien. Sie zahlten Steuern, arbeiteten für den Staat und dienten als Soldaten. Es gab auch Unfreie. Für die Wirtschaft waren sie aber viel weniger wichtig als die Versklavten im römischen Italien.²"
+            },
+            {
+              "typ": "einfach",
+              "frage": "Wie nannte man den Kaiser der Han?",
+              "antworten": [
+                {
+                  "text": "„Sohn des Himmels“",
+                  "richtig": true
+                },
+                {
+                  "text": "„König der Könige“",
+                  "feedback": "So nannten sich die Herrscher der Parther und Sasaniden."
+                },
+                {
+                  "text": "„Chanyu“",
+                  "feedback": "So hieß der Herrscher der Xiongnu, der Nachbarn der Han."
+                },
+                {
+                  "text": "„Pharao“",
+                  "feedback": "So hießen die Könige im alten Ägypten."
+                }
+              ],
+              "feedback": {
+                "falsch": "Noch nicht. Lies die Vignette noch einmal."
+              }
+            }
+          ],
+          "quellen": [
+            "Vgl. Lewis, Early Chinese Empires.",
+            "Vgl. Scheidel, Rome and China.",
+            "Vgl. Loewe, Government."
+          ],
+          "source_ids": [
+            "lewis2007",
+            "scheidel2009",
+            "loewe2006"
+          ],
+          "id": "han-3",
+          "titel": "Das Reich in Kürze"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "einfach",
+              "titel": "Verbindung zu Rom?",
+              "frage": "Hatte das Han-Reich direkten oder indirekten Kontakt zu Rom?",
+              "antworten": [
+                {
+                  "text": "Direkt: Es gab Kriege, Verträge oder Gesandte zwischen beiden Reichen.",
+                  "feedback": "Gan Ying kam nie in Rom an. Ein direkter Kontakt ist nicht sicher belegt."
+                },
+                {
+                  "text": "Indirekt: Waren und Nachrichten kamen über andere Völker und Händler.",
+                  "richtig": true
+                },
+                {
+                  "text": "Gar keine Verbindung.",
+                  "feedback": "Doch, es gab eine Verbindung: Chinesische Seide kam bis nach Rom."
+                }
+              ],
+              "mischen": false,
+              "tipp": "Lies die Vignette noch einmal: Trafen sich Menschen aus beiden Reichen, oder kamen nur Waren an?",
+              "feedback": {
+                "richtig": "Richtig! Trage das in deine Vignette 4 ein.",
+                "falsch": "Noch nicht. Schau dir die Handelswege und Gesandtschaften auf dem Globus an."
+              },
+              "erklaerung": "Es gab keine dauerhaften direkten Beziehungen zwischen dem Han-Reich und Rom. Gan Ying kehrte um, und die „Gesandten“ von 166 waren vermutlich Händler. Seide kam über Zwischenhändler nach Westen. Die Han kannten Rom nur vom Hörensagen."
+            },
+            {
+              "typ": "text",
+              "text": "**Glaube:** Viele Glaubensformen gab es nebeneinander: die Verehrung der **Ahnen** (verstorbene Vorfahren), die Lehren des Konfuzius und daoistische Vorstellungen. Im 1. Jahrhundert n. Chr. kam der **Buddhismus** über Zentralasien nach China.¹\n\n**Mitte der Welt?** Ja! China nannte sich *Zhongguo*, „Reich der Mitte“. Gemeint war die Mitte von allem, was „unter dem Himmel“ liegt. Andere Völker sollten dem Kaiser Geschenke als **Tribut** bringen. Das war die Sicht des Kaiserhofs, die Nachbarn sahen sich selbst anders.¹"
+            },
+            {
+              "typ": "quelle",
+              "titel": "So beschreibt ein chinesisches Geschichtsbuch die Römer",
+              "text": "Die Menschen dort sind alle groß und aufrecht. Sie ähneln den Menschen im Reich der Mitte. Darum heißt das Land Daqin [„Groß-Qin“].",
+              "nachweis": "Hou Hanshu 88 (Abschnitt Daqin)²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Mit wem vergleicht der Schreiber die Römer?",
+                "Was verrät das über seinen Blick auf die Welt?"
+              ]
+            },
+            {
+              "typ": "merke",
+              "titel": "Wer berichtet über dieses Reich?",
+              "text": "Vor allem chinesische Geschichtsschreiber: Sima Qian schrieb um 90 v. Chr. das *Shiji*, das *Hou Hanshu* erzählt von der späteren Han-Zeit. Der Römer Plinius kannte China nur als fernes Land der „Serer“, aus dem die Seide kam.³"
+            }
+          ],
+          "quellen": [
+            "Vgl. Lewis, Early Chinese Empires.",
+            "Hou Hanshu 88 [Übers. d. Verf.]; vgl. Hill, Jade Gate.",
+            "Plin. nat. 12,84."
+          ],
+          "source_ids": [
+            "hansen2012",
+            "hill2009",
+            "leslie-gardiner1996",
+            "lewis2007",
+            "plinius"
+          ],
+          "id": "han-4",
+          "titel": "Rom, von hier aus gesehen"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Im 2. Jahrhundert n. Chr. stritten am Kaiserhof mehrere Gruppen um die Macht: die Familien der Kaiserinnen, die **Eunuchen** (einflussreiche Diener am Hof) und die Beamten. Reiche Großgrundbesitzer wurden mächtiger, viele Bauern wurden arm.¹\n\n184 n. Chr. begann der Aufstand der „Gelben Turbane“. Um ihn zu besiegen, bekamen Heerführer viel Macht. 220 n. Chr. trat der letzte Han-Kaiser zurück. Danach war China geteilt (Zeit der Drei Reiche).¹"
+            },
+            {
+              "typ": "merke",
+              "titel": "Vergleich mit Rom",
+              "text": "Das Han-Reich endete 220 n. Chr., also über 250 Jahre vor dem Ende Westroms (476 n. Chr.)."
+            },
+            {
+              "typ": "einfach",
+              "frage": "Wann endete das Han-Reich?",
+              "antworten": [
+                {
+                  "text": "220 n. Chr.",
+                  "richtig": true
+                },
+                {
+                  "text": "476 n. Chr.",
+                  "feedback": "Das ist das Ende Westroms."
+                },
+                {
+                  "text": "184 n. Chr.",
+                  "feedback": "In diesem Jahr begann der Aufstand der Gelben Turbane. Das Reich bestand danach noch einige Jahrzehnte."
+                },
+                {
+                  "text": "9 n. Chr.",
+                  "feedback": "Damals kam Wang Mang an die Macht. Die Han kehrten aber 23 n. Chr. zurück."
+                }
+              ],
+              "feedback": {
+                "falsch": "Noch nicht. Lies die Vignette noch einmal."
+              }
             },
             {
               "typ": "bild",
@@ -1019,220 +1223,31 @@
                 {
                   "text": "Für Kaiser Wu waren schnelle Pferde aus dem Westen sehr wertvoll. Wozu brauchte er sie wohl?",
                   "stern": true,
-                  "hilfe": "Denk an die Reiter der Xiongnu im Norden (Vignette 3)."
+                  "hilfe": "Denk an die Reiter der Xiongnu im Norden (Vignette 2)."
                 }
-              ]
-            }
-          ],
-          "quellen": [
-            "Vgl. Lewis, Early Chinese Empires.",
-            "Vgl. Scheidel, Rome and China."
-          ],
-          "source_ids": [
-            "lewis2007",
-            "scheidel2009"
-          ],
-          "id": "han-1",
-          "titel": "Wie wurde das Reich groß?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "An der Spitze stand der Kaiser. Er galt als **„Sohn des Himmels“**. Man glaubte: Der Himmel gibt einem guten Herrscher den Auftrag zu regieren. Regierte ein Kaiser schlecht, durfte eine andere Familie die Macht übernehmen.¹\n\nDas Reich war in Bezirke eingeteilt. Dort arbeiteten **Beamte**, die der Staat bezahlte. Viele lernten die Lehren des Konfuzius, eines chinesischen Lehrers.¹\n\nDie meisten Menschen waren Bauernfamilien. Sie zahlten Steuern, arbeiteten für den Staat und dienten als Soldaten. Es gab auch Unfreie. Für die Wirtschaft waren sie aber viel weniger wichtig als die Versklavten im römischen Italien.²"
-            },
-            {
-              "typ": "einfach",
-              "frage": "Wie nannte man den Kaiser der Han?",
-              "antworten": [
-                {
-                  "text": "„Sohn des Himmels“",
-                  "richtig": true
-                },
-                {
-                  "text": "„König der Könige“",
-                  "feedback": "So nannten sich die Herrscher der Parther und Sasaniden."
-                },
-                {
-                  "text": "„Chanyu“",
-                  "feedback": "So hieß der Herrscher der Xiongnu, der Nachbarn der Han."
-                },
-                {
-                  "text": "„Pharao“",
-                  "feedback": "So hießen die Könige im alten Ägypten."
-                }
-              ],
-              "feedback": {
-                "richtig": "Richtig! Das kannst du in deine Zeile schreiben.",
-                "falsch": "Noch nicht. Lies die Vignette noch einmal."
-              },
-              "titel": "Für eure Zeile „Herrscher“"
-            }
-          ],
-          "quellen": [
-            "Vgl. Loewe, Government.",
-            "Vgl. Scheidel, Rome and China."
-          ],
-          "source_ids": [
-            "loewe2006",
-            "scheidel2009"
-          ],
-          "id": "han-2",
-          "titel": "Wer herrschte? Wie lebten die Menschen?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "Der wichtigste Nachbar waren die Xiongnu, Reitervölker aus der Steppe im Norden. Gegen sie suchte der Kaiser Verbündete. Deshalb reiste der **Gesandte** Zhang Qian ab 138 v. Chr. weit nach Westen. Später entstanden dort Handelswege, die wir heute „Seidenstraßen“ nennen.¹\n\nSeide aus China kam bis nach Rom. Sie wanderte aber von Hand zu Hand, über **Zwischenhändler** bei den Parthern, den Kuschan und in Indien.¹ Ein Bote des Han-Generals Ban Chao sollte 97 n. Chr. sogar bis nach „Daqin“ reisen, so hieß in China das Römische Reich.²"
-            },
-            {
-              "typ": "quelle",
-              "titel": "Ein Bote soll nach Daqin reisen (97 n. Chr.)",
-              "text": "Der Generalgouverneur Ban Chao schickte Gan Ying als Gesandten nach Daqin. Er kam bis Tiaozhi. Am großen Meer wollte er übersetzen. Da sagten ihm Seeleute von der Westgrenze von Anxi [Parthien]: „Das Meer ist riesig. Mit gutem Wind braucht man drei Monate hinüber, bei schlechtem Wind auch zwei Jahre. Darum nehmen alle, die aufs Meer fahren, Essen für drei Jahre mit. Auf dem Meer bekommen die Menschen großes Heimweh, und viele sterben.“ Als Gan Ying das hörte, gab er auf.",
-              "nachweis": "Hou Hanshu 88 (Bericht über die Westgebiete, Abschnitt Anxi)²"
-            },
-            {
-              "typ": "aufgabe",
-              "titel": "Denk nach!",
-              "aufgaben": [
-                "Die Seeleute kamen aus dem Partherreich. Die Parther verdienten am Seidenhandel.³ Warum könnten sie Gan Ying Angst gemacht haben?"
-              ]
-            },
-            {
-              "typ": "einfach",
-              "titel": "Verbindung zu Rom?",
-              "frage": "Hatte das Han-Reich direkten oder indirekten Kontakt zu Rom?",
-              "antworten": [
-                {
-                  "text": "Direkt: Es gab Kriege, Verträge oder Gesandte zwischen beiden Reichen.",
-                  "feedback": "Gan Ying kam nie in Rom an. Ein direkter Kontakt ist nicht sicher belegt."
-                },
-                {
-                  "text": "Indirekt: Waren und Nachrichten kamen über andere Völker und Händler.",
-                  "richtig": true
-                },
-                {
-                  "text": "Gar keine Verbindung.",
-                  "feedback": "Doch, es gab eine Verbindung: Chinesische Seide kam bis nach Rom."
-                }
-              ],
-              "mischen": false,
-              "tipp": "Lies die Vignette noch einmal: Trafen sich Menschen aus beiden Reichen, oder kamen nur Waren an?",
-              "feedback": {
-                "richtig": "Richtig! Trage das in deine Vignette 3 ein.",
-                "falsch": "Noch nicht. Schau dir die Handelswege und Gesandtschaften auf dem Globus an."
-              },
-              "erklaerung": "Es gab keine dauerhaften direkten Beziehungen zwischen dem Han-Reich und Rom. Gan Ying kehrte um, und die „Gesandten“ von 166 waren vermutlich Händler. Seide kam über Zwischenhändler nach Westen. Die Han kannten Rom nur vom Hörensagen."
-            }
-          ],
-          "quellen": [
-            "Vgl. Hansen, Silk Road.",
-            "Hou Hanshu 88 [Übers. d. Verf.]; vgl. Hill, Jade Gate.",
-            "Vgl. Leslie/Gardiner, Roman Empire."
-          ],
-          "source_ids": [
-            "hansen2012",
-            "hill2009",
-            "leslie-gardiner1996"
-          ],
-          "id": "han-3",
-          "titel": "Mit wem kämpften und handelten sie?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "Im 2. Jahrhundert n. Chr. stritten am Kaiserhof mehrere Gruppen um die Macht: die Familien der Kaiserinnen, die **Eunuchen** (einflussreiche Diener am Hof) und die Beamten. Reiche Großgrundbesitzer wurden mächtiger, viele Bauern wurden arm.¹\n\n184 n. Chr. begann der Aufstand der „Gelben Turbane“. Um ihn zu besiegen, bekamen Heerführer viel Macht. 220 n. Chr. trat der letzte Han-Kaiser zurück. Danach war China geteilt (Zeit der Drei Reiche).¹"
-            },
-            {
-              "typ": "merke",
-              "titel": "Vergleich mit Rom",
-              "text": "Das Han-Reich endete 220 n. Chr., also über 250 Jahre vor dem Ende Westroms (476 n. Chr.)."
-            },
-            {
-              "typ": "einfach",
-              "frage": "Wann endete das Han-Reich?",
-              "antworten": [
-                {
-                  "text": "220 n. Chr.",
-                  "richtig": true
-                },
-                {
-                  "text": "476 n. Chr.",
-                  "feedback": "Das ist das Ende Westroms."
-                },
-                {
-                  "text": "184 n. Chr.",
-                  "feedback": "In diesem Jahr begann der Aufstand der Gelben Turbane. Das Reich bestand danach noch einige Jahrzehnte."
-                },
-                {
-                  "text": "9 n. Chr.",
-                  "feedback": "Damals kam Wang Mang an die Macht. Die Han kehrten aber 23 n. Chr. zurück."
-                }
-              ],
-              "feedback": {
-                "richtig": "Richtig! Das kannst du in deine Zeile schreiben.",
-                "falsch": "Noch nicht. Lies die Vignette noch einmal."
-              },
-              "titel": "Für eure Zeile „Ende“"
-            }
-          ],
-          "quellen": [
-            "Vgl. Twitchett/Loewe, Cambridge History of China 1."
-          ],
-          "source_ids": [
-            "twitchett-loewe1986"
-          ],
-          "id": "han-4",
-          "titel": "Warum und wann ging das Reich unter?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "**Glaube:** Viele Glaubensformen gab es nebeneinander: die Verehrung der **Ahnen** (verstorbene Vorfahren), die Lehren des Konfuzius und daoistische Vorstellungen. Im 1. Jahrhundert n. Chr. kam der **Buddhismus** über Zentralasien nach China.¹\n\n**Mitte der Welt?** Ja! China nannte sich *Zhongguo*, „Reich der Mitte“. Gemeint war die Mitte von allem, was „unter dem Himmel“ liegt. Andere Völker sollten dem Kaiser Geschenke als **Tribut** bringen. Das war die Sicht des Kaiserhofs, die Nachbarn sahen sich selbst anders.¹"
-            },
-            {
-              "typ": "quelle",
-              "titel": "So beschreibt ein chinesisches Geschichtsbuch die Römer",
-              "text": "Die Menschen dort sind alle groß und aufrecht. Sie ähneln den Menschen im Reich der Mitte. Darum heißt das Land Daqin [„Groß-Qin“].",
-              "nachweis": "Hou Hanshu 88 (Abschnitt Daqin)²"
-            },
-            {
-              "typ": "aufgabe",
-              "titel": "Denk nach!",
-              "aufgaben": [
-                "Mit wem vergleicht der Schreiber die Römer?",
-                "Was verrät das über seinen Blick auf die Welt?"
               ]
             },
             {
               "typ": "audio",
               "src": "tafelbilder/rom-zentrum-der-welt/media/han_guqin.mp3",
               "titel": "Hörprobe: die Guqin",
-              "unterschrift": "Die Guqin ist eine Zither mit sieben Saiten und eines der ältesten Instrumente Chinas.³ Das Stück „Yangguan Sandie“ ist viel jünger als die Han-Zeit. Heutige Aufnahme.",
+              "unterschrift": "Die Guqin ist eine Zither mit sieben Saiten und eines der ältesten Instrumente Chinas.² Das Stück „Yangguan Sandie“ ist viel jünger als die Han-Zeit. Heutige Aufnahme.",
               "lizenz": "Spiel: CharlieHuang, Wikimedia Commons, CC BY-SA 3.0 (Ausschnitt)."
-            },
-            {
-              "typ": "merke",
-              "titel": "Wer berichtet über dieses Reich?",
-              "text": "Vor allem chinesische Geschichtsschreiber: Sima Qian schrieb um 90 v. Chr. das *Shiji*, das *Hou Hanshu* erzählt von der späteren Han-Zeit. Der Römer Plinius kannte China nur als fernes Land der „Serer“, aus dem die Seide kam.⁴"
             }
           ],
           "quellen": [
-            "Vgl. Lewis, Early Chinese Empires.",
-            "Hou Hanshu 88 [Übers. d. Verf.]; vgl. Hill, Jade Gate.",
-            "Vgl. UNESCO, Guqin and its Music.",
-            "Plin. nat. 12,84."
+            "Vgl. Twitchett/Loewe, Cambridge History of China 1.",
+            "Vgl. UNESCO, Guqin and its Music."
           ],
           "source_ids": [
+            "twitchett-loewe1986",
             "lewis2007",
+            "scheidel2009",
             "hill2009",
             "plinius"
           ],
           "id": "han-5",
-          "titel": "Woran glaubten sie? Mitte der Welt?"
+          "titel": "Zusatz: Wie es weiterging"
         }
       ]
     },
@@ -1343,8 +1358,71 @@
       "schriftrolle": true,
       "modus": "vignetten",
       "titel": "",
-      "einleitung": "**Sie besiegten ein römisches Heer und hinterließen kein einziges eigenes Geschichtsbuch.** Wer erzählt dann ihre Geschichte?\n\n**So teilt ihr euch auf:** Vignette 2 → Zeile „Herrscher“ · Vignette 4 → Zeile „Ende“ · Vignette 5 → Zeilen „Glaube“ und „Mitte der Welt?“. Vignette 1 lest ihr alle: Danach malt ihr euer Reich in die Karte. Vignette 3 ist die Profi-Aufgabe: Kannte euer Reich Rom?\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette.",
+      "einleitung": "**Sie besiegten ein römisches Heer und hinterließen kein einziges eigenes Geschichtsbuch.** Wer erzählt dann ihre Geschichte?\n\n**So teilt ihr euch auf:** Vignette 1 lest ihr alle zusammen. Sie erzählt einen Fall aus eurem Reich. Danach nimmt jedes Kind eine Zeile auf dem Arbeitsblatt: Vignette 1 → „Unser Fall“ · Vignette 2 → „Ware und Weg“ · Vignette 3 → „Unser Reich“ · Vignette 4 → „Blick auf Rom“. Vignette 5 ist für alle, die schneller fertig sind.\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette.",
       "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Isidor kommt aus Charax am Persischen Golf. Um Christi Geburt schreibt er eine Liste. Sie zählt alle Stationen auf dem Weg durch das Partherreich, vom Fluss Euphrat bis nach Arachosien im heutigen Afghanistan.¹\n\nZu jedem Abschnitt notiert er, wie weit es ist und wo es Dörfer, Städte und Stationen gibt.² So eine Straße brauchten Boten, Soldaten und Händler.¹"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Isidor beschreibt einen Abschnitt",
+              "text": "Dahinter liegt Komisene, 58 Schoinoi. Dort gibt es acht Dörfer, in denen Stationen sind, aber keine Stadt. … Dahinter liegt Hyrkanien, 60 Schoinoi. Dort gibt es elf Dörfer mit Stationen.",
+              "nachweis": "Isidor von Charax, Parthische Stationen 9–10 (gekürzt).²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Was erfährt ein Händler aus Isidors Liste? Was würde er noch gern wissen?"
+              ]
+            }
+          ],
+          "quellen": [
+            "Vgl. Encyclopaedia Iranica, Isidorus of Charax.",
+            "Isid. Char. 9–10, nach Schoff, Parthian Stations [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "iranica-isidor",
+            "schoff1914"
+          ],
+          "id": "parth-1",
+          "titel": "Isidor schreibt eine Liste"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Für Rom waren die Parther der einzige gleich starke Gegner. 53 v. Chr. besiegte der Feldherr Surena das römische Heer des Crassus bei Carrhae. Die Parther erbeuteten die **Feldzeichen**, die Abzeichen der römischen Truppen. Augustus bekam sie 20 v. Chr. durch Verhandlungen zurück.¹\n\nDie Parther verdienten auch am Fernhandel als **Zwischenhändler**. Ein chinesisches Geschichtsbuch berichtet: Parthien wollte verhindern, dass China und Rom direkt miteinander handeln.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Augustus erzählt in seinem Tatenbericht (um 14 n. Chr.)",
+              "text": "Die Parther habe ich gezwungen, mir die Beute und die Feldzeichen dreier römischer Heere zurückzugeben und demütig um die Freundschaft des römischen Volkes zu bitten.",
+              "nachweis": "Augustus, Res gestae 29,2.³"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Augustus bekam die Feldzeichen durch Verhandlungen zurück, nicht durch einen Krieg. Wie hätte ein Partherkönig dieselbe Geschichte erzählt?"
+              ]
+            }
+          ],
+          "quellen": [
+            "Vgl. Winter/Dignas, Rom und das Perserreich.",
+            "Hou Hanshu 88, vgl. Hill, Jade Gate.",
+            "R. Gest. div. Aug. 29,2 [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "winter-dignas2001",
+            "hill2009"
+          ],
+          "id": "parth-2",
+          "titel": "Was reiste hier durch?"
+        },
         {
           "bloecke": [
             {
@@ -1352,35 +1430,13 @@
               "text": "Die Parther waren zuerst ein Verband iranischer Reiter. Unter ihrem Anführer Arsakes I. übernahmen sie die Provinz Parthien südöstlich des Kaspischen Meeres.¹\n\nKönig Mithridates I. (ca. 171–132 v. Chr.) eroberte Mesopotamien, das Land an Euphrat und Tigris. Dort entstand Ktesiphon, die spätere Stadt der Könige.¹\n\nAm größten reichte das Reich vom Euphrat bis an den Rand Indiens. Es lag genau zwischen Rom und dem Han-Reich."
             },
             {
-              "typ": "bild",
-              "src": "tafelbilder/rom-zentrum-der-welt/media/parth_reiter.jpg",
-              "alt": "Relief aus Ton: Ein Reiter auf einem springenden Pferd dreht sich um und spannt einen Bogen",
-              "titel": "Der „parthische Schuss“",
-              "unterschrift": "Ein Reiter dreht sich im Galopp um und schießt mit dem Bogen nach hinten. Für ihre Reiterei waren die Parther gefürchtet.² Tonrelief, Palazzo Madama, Turin.",
-              "lizenz": "Foto: Jean Chardin, Wikimedia Commons, CC BY-SA 3.0."
-            },
-            {
               "typ": "details",
               "titel": "Mehr wissen: Warum ist das unsicher?",
               "text": "Wann genau die Parther Parthien übernahmen, wissen wir nicht sicher: um 247 oder um 238 v. Chr.¹"
-            }
-          ],
-          "quellen": [
-            "Vgl. Schippmann, Parthische Geschichte.",
-            "Vgl. Wiesehöfer, Persien."
-          ],
-          "source_ids": [
-            "schippmann1980",
-            "wiesehoefer1993"
-          ],
-          "id": "parth-1",
-          "titel": "Wie wurde das Reich groß?"
-        },
-        {
-          "bloecke": [
+            },
             {
               "typ": "text",
-              "text": "Der Herrscher nannte sich **„König der Könige“**. Unter ihm regierten **Unterkönige** und mächtige Adelsfamilien mit. Das Reich wurde deshalb weniger von einer Mitte aus regiert als Rom oder das Han-Reich.¹\n\nIm Reich lebten sehr verschiedene Menschen: Griechen in ihren Städten, Babylonier, jüdische Gemeinden und iranischer Adel.¹"
+              "text": "Der Herrscher nannte sich **„König der Könige“**. Unter ihm regierten **Unterkönige** und mächtige Adelsfamilien mit. Das Reich wurde deshalb weniger von einer Mitte aus regiert als Rom oder das Han-Reich.²\n\nIm Reich lebten sehr verschiedene Menschen: Griechen in ihren Städten, Babylonier, jüdische Gemeinden und iranischer Adel.²"
             },
             {
               "typ": "bild",
@@ -1449,40 +1505,23 @@
                 }
               ],
               "feedback": {
-                "richtig": "Richtig! Das kannst du in deine Zeile schreiben.",
                 "falsch": "Noch nicht. Lies die Vignette noch einmal."
-              },
-              "titel": "Für eure Zeile „Herrscher“"
+              }
             }
           ],
           "quellen": [
+            "Vgl. Schippmann, Parthische Geschichte.",
             "Vgl. Wiesehöfer, Persien."
           ],
           "source_ids": [
+            "schippmann1980",
             "wiesehoefer1993"
           ],
-          "id": "parth-2",
-          "titel": "Wer herrschte? Wie lebten die Menschen?"
+          "id": "parth-3",
+          "titel": "Das Reich in Kürze"
         },
         {
           "bloecke": [
-            {
-              "typ": "text",
-              "text": "Für Rom waren die Parther der einzige gleich starke Gegner. 53 v. Chr. besiegte der Feldherr Surena das römische Heer des Crassus bei Carrhae. Die Parther erbeuteten die **Feldzeichen**, die Abzeichen der römischen Truppen. Augustus bekam sie 20 v. Chr. durch Verhandlungen zurück.¹\n\nDie Parther verdienten auch am Fernhandel als **Zwischenhändler**. Ein chinesisches Geschichtsbuch berichtet: Parthien wollte verhindern, dass China und Rom direkt miteinander handeln.²"
-            },
-            {
-              "typ": "quelle",
-              "titel": "Augustus erzählt in seinem Tatenbericht (um 14 n. Chr.)",
-              "text": "Die Parther habe ich gezwungen, mir die Beute und die Feldzeichen dreier römischer Heere zurückzugeben und demütig um die Freundschaft des römischen Volkes zu bitten.",
-              "nachweis": "Augustus, Res gestae 29,2.³"
-            },
-            {
-              "typ": "aufgabe",
-              "titel": "Denk nach!",
-              "aufgaben": [
-                "Augustus bekam die Feldzeichen durch Verhandlungen zurück, nicht durch einen Krieg. Wie hätte ein Partherkönig dieselbe Geschichte erzählt?"
-              ]
-            },
             {
               "typ": "einfach",
               "titel": "Verbindung zu Rom?",
@@ -1504,23 +1543,38 @@
               "mischen": false,
               "tipp": "Lies die Vignette noch einmal: Trafen sich Menschen aus beiden Reichen, oder kamen nur Waren an?",
               "feedback": {
-                "richtig": "Richtig! Trage das in deine Vignette 3 ein.",
+                "richtig": "Richtig! Trage das in deine Vignette 4 ein.",
                 "falsch": "Noch nicht. Schau dir die Handelswege und Gesandtschaften auf dem Globus an."
               },
               "erklaerung": "Die Parther hatten direkten Kontakt zu Rom: durch Kriege (Carrhae, Trajans Feldzug), Verhandlungen (Feldzeichen) und den Streit um Armenien. Zugleich standen sie als Zwischenhändler zwischen Rom und China."
+            },
+            {
+              "typ": "text",
+              "text": "**Glaube:** Im Partherreich gab es viele Religionen nebeneinander: iranische Götter und zoroastrische Bräuche, griechische und babylonische Kulte und das Judentum. Die Könige duldeten sie.¹\n\n**Mitte der Welt?** Das wissen wir nicht genau, weil eigene Texte der Parther fehlen. Der Titel „König der Könige“ zeigt aber einen großen Anspruch. Und sogar ein römischer Geschichtsschreiber gab zu, dass sich Rom die Welt mit den Parthern teilen musste:"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Ein römischer Geschichtsschreiber aus der Zeit des Augustus",
+              "text": "Die Parther, bei denen jetzt die Herrschaft über den Osten liegt, so als hätten sie die Welt mit den Römern geteilt … Die Römer griffen sie dreimal an, mit den besten Feldherren und zur Zeit ihrer größten Stärke. Doch als einziges von allen Völkern waren die Parther ihnen nicht nur gewachsen, sondern sogar überlegen.",
+              "nachweis": "Pompeius Trogus, überliefert im Auszug des Justin, 41,1,1 und 41,1,7.²"
+            },
+            {
+              "typ": "merke",
+              "titel": "Wer berichtet über dieses Reich?",
+              "text": "Von den Parthern selbst ist keine Geschichtsschreibung erhalten. Wir kennen sie aus griechischen, römischen und chinesischen Texten, also aus der Sicht von Gegnern und von Menschen, die weit weg lebten. Dazu kommen Münzen.¹ Überlegt: Wessen Stimme fehlt hier?"
             }
           ],
           "quellen": [
-            "Vgl. Winter/Dignas, Rom und das Perserreich.",
-            "Hou Hanshu 88, vgl. Hill, Jade Gate.",
-            "R. Gest. div. Aug. 29,2 [Übers. d. Verf.]."
+            "Vgl. Wiesehöfer, Persien.",
+            "Iust. 41,1,1; 41,1,7 [Übers. d. Verf.]."
           ],
           "source_ids": [
             "winter-dignas2001",
-            "hill2009"
+            "hill2009",
+            "wiesehoefer1993"
           ],
-          "id": "parth-3",
-          "titel": "Mit wem kämpften und handelten sie?"
+          "id": "parth-4",
+          "titel": "Rom, von hier aus gesehen"
         },
         {
           "bloecke": [
@@ -1550,48 +1604,28 @@
                 }
               ],
               "feedback": {
-                "richtig": "Richtig! Das kannst du in deine Zeile schreiben.",
                 "falsch": "Noch nicht. Lies die Vignette noch einmal."
-              },
-              "titel": "Für eure Zeile „Ende“"
+              }
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/parth_reiter.jpg",
+              "alt": "Relief aus Ton: Ein Reiter auf einem springenden Pferd dreht sich um und spannt einen Bogen",
+              "titel": "Der „parthische Schuss“",
+              "unterschrift": "Ein Reiter dreht sich im Galopp um und schießt mit dem Bogen nach hinten. Für ihre Reiterei waren die Parther gefürchtet.² Tonrelief, Palazzo Madama, Turin.",
+              "lizenz": "Foto: Jean Chardin, Wikimedia Commons, CC BY-SA 3.0."
             }
           ],
           "quellen": [
-            "Vgl. Schippmann, Parthische Geschichte."
+            "Vgl. Schippmann, Parthische Geschichte.",
+            "Vgl. Wiesehöfer, Persien."
           ],
           "source_ids": [
-            "schippmann1980"
-          ],
-          "id": "parth-4",
-          "titel": "Warum und wann ging das Reich unter?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "**Glaube:** Im Partherreich gab es viele Religionen nebeneinander: iranische Götter und zoroastrische Bräuche, griechische und babylonische Kulte und das Judentum. Die Könige duldeten sie.¹\n\n**Mitte der Welt?** Das wissen wir nicht genau, weil eigene Texte der Parther fehlen. Der Titel „König der Könige“ zeigt aber einen großen Anspruch. Und sogar ein römischer Geschichtsschreiber gab zu, dass sich Rom die Welt mit den Parthern teilen musste:"
-            },
-            {
-              "typ": "quelle",
-              "titel": "Ein römischer Geschichtsschreiber aus der Zeit des Augustus",
-              "text": "Die Parther, bei denen jetzt die Herrschaft über den Osten liegt, so als hätten sie die Welt mit den Römern geteilt … Die Römer griffen sie dreimal an, mit den besten Feldherren und zur Zeit ihrer größten Stärke. Doch als einziges von allen Völkern waren die Parther ihnen nicht nur gewachsen, sondern sogar überlegen.",
-              "nachweis": "Pompeius Trogus, überliefert im Auszug des Justin, 41,1,1 und 41,1,7.²"
-            },
-            {
-              "typ": "merke",
-              "titel": "Wer berichtet über dieses Reich?",
-              "text": "Von den Parthern selbst ist keine Geschichtsschreibung erhalten. Wir kennen sie aus griechischen, römischen und chinesischen Texten, also aus der Sicht von Gegnern und von Menschen, die weit weg lebten. Dazu kommen Münzen.¹ Überlegt: Wessen Stimme fehlt hier?"
-            }
-          ],
-          "quellen": [
-            "Vgl. Wiesehöfer, Persien.",
-            "Iust. 41,1,1; 41,1,7 [Übers. d. Verf.]."
-          ],
-          "source_ids": [
+            "schippmann1980",
             "wiesehoefer1993"
           ],
           "id": "parth-5",
-          "titel": "Woran glaubten sie? Mitte der Welt?"
+          "titel": "Zusatz: Wie es weiterging"
         }
       ]
     },
@@ -1600,90 +1634,32 @@
       "schriftrolle": true,
       "modus": "vignetten",
       "titel": "",
-      "einleitung": "**Ein persischer Großkönig nahm einen römischen Kaiser gefangen und ließ das in den Fels meißeln.** Wer war dieser König?\n\n**So teilt ihr euch auf:** Vignette 2 → Zeile „Herrscher“ · Vignette 4 → Zeile „Ende“ · Vignette 5 → Zeilen „Glaube“ und „Mitte der Welt?“. Vignette 1 lest ihr alle: Danach malt ihr euer Reich in die Karte. Vignette 3 ist die Profi-Aufgabe: Kannte euer Reich Rom?\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette.",
+      "einleitung": "**Ein persischer Großkönig nahm einen römischen Kaiser gefangen und ließ das in den Fels meißeln.** Wer war dieser König?\n\n**So teilt ihr euch auf:** Vignette 1 lest ihr alle zusammen. Sie erzählt einen Fall aus eurem Reich. Danach nimmt jedes Kind eine Zeile auf dem Arbeitsblatt: Vignette 1 → „Unser Fall“ · Vignette 2 → „Ware und Weg“ · Vignette 3 → „Unser Reich“ · Vignette 4 → „Blick auf Rom“. Vignette 5 ist für alle, die schneller fertig sind.\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette.",
       "vignetten": [
         {
           "bloecke": [
             {
               "typ": "text",
-              "text": "Ardaschir I. stammte aus der Persis, dem Kernland des alten Perserreiches. 224 n. Chr. besiegte er die Parther und gründete das Sasanidenreich.¹\n\nSein Sohn Schapur I. vergrößerte das Reich: nach Osten bis nach Baktrien, wo er Gebiete der Kuschan übernahm, und nach Westen auf Kosten Roms.¹ Das Reich umfasste Mesopotamien und das iranische Hochland. Die Hauptstadt war Ktesiphon am Tigris."
+              "text": "298 n. Chr. hat Rom einen Krieg gegen die Sasaniden gewonnen. Im Friedensvertrag steht: Händler aus beiden Reichen dürfen nur noch in **einer** Stadt handeln, in Nisibis.¹ So lässt sich der Handel überwachen, und Zoll kommt auch herein.\n\nSpäter gehört Nisibis den Sasaniden. Wer in Ostrom Seide will, muss sie bei Persern kaufen, auch wenn beide Reiche verfeindet sind.² Um 552 kommen Mönche zu Kaiser Justinian. Sie wissen, wie man Seide macht, und bringen ihm Eier von Seidenraupen. Jetzt kann Ostrom selbst Seide herstellen.²"
             },
             {
-              "typ": "details",
-              "titel": "Mehr wissen: Warum ist das unsicher?",
-              "text": "Ardaschir regierte von 224 bis 240 oder 242, Schapur I. bis 270 oder 272. Die genauen Jahre sind nicht sicher. Deshalb stehen in Büchern oft zwei Zahlen (z. B. 240/42).¹"
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Warum war das eine schlechte Nachricht für die persischen Händler?"
+              ]
             }
           ],
           "quellen": [
-            "Vgl. Schippmann, Sasanidisches Reich."
+            "Petr. Patr. frg. 14; vgl. Winter/Dignas, Rom und das Perserreich.",
+            "Prok. BG 4,17."
           ],
           "source_ids": [
-            "schippmann1990"
+            "winter-dignas2001",
+            "prokop"
           ],
           "id": "sasan-1",
-          "titel": "Wie wurde das Reich groß?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "Der Herrscher nannte sich **„König der Könige von Iran und Nicht-Iran“**. Die Sasaniden regierten stärker von der Mitte aus als die Parther. Der Großkönig stützte sich auf den hohen Adel, auf Beamte und auf zoroastrische Priester.¹\n\nMan stellte sich die Gesellschaft in feste **Stände** geteilt vor: Priester, Krieger, Schreiber sowie Bauern und Handwerker.¹"
-            },
-            {
-              "typ": "quelle",
-              "titel": "Schapur I. stellt sich vor (Inschrift, um 262 n. Chr.)",
-              "text": "Ich, der Mazda verehrende Herr Schapur, König der Könige von Iran und Nicht-Iran, dessen Abstammung von den Göttern ist …",
-              "nachweis": "Inschrift Schapurs I. an der „Kaaba des Zarathustra“, § 1.²",
-              "autor": "König Schapur I. selbst. Er ließ diesen Text in Stein meißeln, in drei Sprachen.",
-              "woerter": [
-                {
-                  "wort": "Mazda",
-                  "erklaerung": "Ahura Mazda, der höchste Gott der Zoroastrier"
-                },
-                {
-                  "wort": "Nicht-Iran",
-                  "erklaerung": "die Länder außerhalb von Iran, die der König auch beherrschen wollte"
-                }
-              ]
-            },
-            {
-              "typ": "einfach",
-              "frage": "Wie nannte sich der Herrscher der Sasaniden?",
-              "antworten": [
-                {
-                  "text": "„König der Könige von Iran und Nicht-Iran“",
-                  "richtig": true
-                },
-                {
-                  "text": "„Sohn des Himmels“",
-                  "feedback": "So hieß der Kaiser der Han in China."
-                },
-                {
-                  "text": "„Chanyu“",
-                  "feedback": "So hieß der Herrscher der Xiongnu."
-                },
-                {
-                  "text": "„Oberkönig der Großkönige“",
-                  "feedback": "So nannten sich die Gupta-Könige in Indien."
-                }
-              ],
-              "feedback": {
-                "richtig": "Richtig! Das kannst du in deine Zeile schreiben.",
-                "falsch": "Noch nicht. Lies die Vignette noch einmal."
-              },
-              "titel": "Für eure Zeile „Herrscher“"
-            }
-          ],
-          "quellen": [
-            "Vgl. Daryaee, Sasanian Persia.",
-            "ŠKZ § 1, nach der englischen Übersetzung bei Sasanika (Daryaee) [Übers. d. Verf.]; vgl. Huyse, Inschrift Šābuhrs I."
-          ],
-          "source_ids": [
-            "daryaee2009",
-            "huyse1999"
-          ],
-          "id": "sasan-2",
-          "titel": "Wer herrschte? Wie lebten die Menschen?"
+          "titel": "Nisibis: die Stadt an der Grenze"
         },
         {
           "bloecke": [
@@ -1746,7 +1722,96 @@
               "titel": "Ein persischer Großkönig schreibt an den Kaiser in Konstantinopel (590 n. Chr.)",
               "text": "Gott hat es so eingerichtet, dass die ganze Welt von zwei Augen erleuchtet wird: vom Reich der Römer und vom Reich der Perser.",
               "nachweis": "Sinngemäß nach Theophylaktos Simokates, Historien 4,11,2. Der Brief ist viel später geschrieben, zur Zeit Ostroms.⁴"
+            }
+          ],
+          "quellen": [
+            "Vgl. Winter/Dignas, Rom und das Perserreich.",
+            "Vgl. Huyse, Inschrift Šābuhrs I.",
+            "Vgl. Canepa, Two Eyes.",
+            "Theophyl. Sim. 4,11,2, nach Whitby/Whitby, Theophylact Simocatta."
+          ],
+          "source_ids": [
+            "winter-dignas2001",
+            "huyse1999",
+            "canepa2009",
+            "whitby1986"
+          ],
+          "id": "sasan-2",
+          "titel": "Was reiste hier durch?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Ardaschir I. stammte aus der Persis, dem Kernland des alten Perserreiches. 224 n. Chr. besiegte er die Parther und gründete das Sasanidenreich.¹\n\nSein Sohn Schapur I. vergrößerte das Reich: nach Osten bis nach Baktrien, wo er Gebiete der Kuschan übernahm, und nach Westen auf Kosten Roms.¹ Das Reich umfasste Mesopotamien und das iranische Hochland. Die Hauptstadt war Ktesiphon am Tigris."
             },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Warum ist das unsicher?",
+              "text": "Ardaschir regierte von 224 bis 240 oder 242, Schapur I. bis 270 oder 272. Die genauen Jahre sind nicht sicher. Deshalb stehen in Büchern oft zwei Zahlen (z. B. 240/42).¹"
+            },
+            {
+              "typ": "text",
+              "text": "Der Herrscher nannte sich **„König der Könige von Iran und Nicht-Iran“**. Die Sasaniden regierten stärker von der Mitte aus als die Parther. Der Großkönig stützte sich auf den hohen Adel, auf Beamte und auf zoroastrische Priester.²\n\nMan stellte sich die Gesellschaft in feste **Stände** geteilt vor: Priester, Krieger, Schreiber sowie Bauern und Handwerker.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Schapur I. stellt sich vor (Inschrift, um 262 n. Chr.)",
+              "text": "Ich, der Mazda verehrende Herr Schapur, König der Könige von Iran und Nicht-Iran, dessen Abstammung von den Göttern ist …",
+              "nachweis": "Inschrift Schapurs I. an der „Kaaba des Zarathustra“, § 1.³",
+              "autor": "König Schapur I. selbst. Er ließ diesen Text in Stein meißeln, in drei Sprachen.",
+              "woerter": [
+                {
+                  "wort": "Mazda",
+                  "erklaerung": "Ahura Mazda, der höchste Gott der Zoroastrier"
+                },
+                {
+                  "wort": "Nicht-Iran",
+                  "erklaerung": "die Länder außerhalb von Iran, die der König auch beherrschen wollte"
+                }
+              ]
+            },
+            {
+              "typ": "einfach",
+              "frage": "Wie nannte sich der Herrscher der Sasaniden?",
+              "antworten": [
+                {
+                  "text": "„König der Könige von Iran und Nicht-Iran“",
+                  "richtig": true
+                },
+                {
+                  "text": "„Sohn des Himmels“",
+                  "feedback": "So hieß der Kaiser der Han in China."
+                },
+                {
+                  "text": "„Chanyu“",
+                  "feedback": "So hieß der Herrscher der Xiongnu."
+                },
+                {
+                  "text": "„Oberkönig der Großkönige“",
+                  "feedback": "So nannten sich die Gupta-Könige in Indien."
+                }
+              ],
+              "feedback": {
+                "falsch": "Noch nicht. Lies die Vignette noch einmal."
+              }
+            }
+          ],
+          "quellen": [
+            "Vgl. Schippmann, Sasanidisches Reich.",
+            "Vgl. Daryaee, Sasanian Persia.",
+            "ŠKZ § 1, nach der englischen Übersetzung bei Sasanika (Daryaee) [Übers. d. Verf.]; vgl. Huyse, Inschrift Šābuhrs I."
+          ],
+          "source_ids": [
+            "schippmann1990",
+            "daryaee2009",
+            "huyse1999"
+          ],
+          "id": "sasan-3",
+          "titel": "Das Reich in Kürze"
+        },
+        {
+          "bloecke": [
             {
               "typ": "einfach",
               "titel": "Verbindung zu Rom?",
@@ -1768,26 +1833,34 @@
               "mischen": false,
               "tipp": "Lies die Vignette noch einmal: Trafen sich Menschen aus beiden Reichen, oder kamen nur Waren an?",
               "feedback": {
-                "richtig": "Richtig! Trage das in deine Vignette 3 ein.",
+                "richtig": "Richtig! Trage das in deine Vignette 4 ein.",
                 "falsch": "Noch nicht. Schau dir die Handelswege und Gesandtschaften auf dem Globus an."
               },
               "erklaerung": "Die Sasaniden hatten direkten Kontakt zu Rom: Kriege, Verträge, Gesandtschaften und Handel an der Grenze. Ein Brief spricht sogar von Rom und Persien als „zwei Augen“ der Welt."
+            },
+            {
+              "typ": "text",
+              "text": "**Glaube:** Die Sasaniden förderten den **Zoroastrismus**, eine alte persische Religion mit **Feuertempeln**. Im Reich lebten auch Christen, Juden, Manichäer und Buddhisten. Sie wurden aber zeitweise verfolgt.¹\n\n**Mitte der Welt?** Ein Brief eines Großkönigs spricht von „zwei Augen“ der Welt: Rom und Persien (siehe Vignette 2).² Hier beschreibt eine Quelle selbst eine Welt mit zwei Zentren.\n\nHofkultur und Verwaltung der Sasaniden nahmen sich später die arabischen Kalifen zum Vorbild. Die Erinnerung an die persischen Könige lebt im *Schahname* („Buch der Könige“, um 1000) bis heute fort.¹"
+            },
+            {
+              "typ": "merke",
+              "titel": "Wer berichtet über dieses Reich?",
+              "text": "Die Sasaniden selbst, in Felsbildern und Inschriften. Dazu kommen römische und oströmische Geschichtsschreiber. Viel später sammelte das persische *Schahname* Erzählungen über die Könige.¹"
             }
           ],
           "quellen": [
-            "Vgl. Winter/Dignas, Rom und das Perserreich.",
-            "Vgl. Huyse, Inschrift Šābuhrs I.",
-            "Vgl. Canepa, Two Eyes.",
+            "Vgl. Daryaee, Sasanian Persia.",
             "Theophyl. Sim. 4,11,2, nach Whitby/Whitby, Theophylact Simocatta."
           ],
           "source_ids": [
             "winter-dignas2001",
             "huyse1999",
             "canepa2009",
-            "whitby1986"
+            "whitby1986",
+            "daryaee2009"
           ],
-          "id": "sasan-3",
-          "titel": "Mit wem kämpften und handelten sie?"
+          "id": "sasan-4",
+          "titel": "Rom, von hier aus gesehen"
         },
         {
           "bloecke": [
@@ -1822,26 +1895,8 @@
                 }
               ],
               "feedback": {
-                "richtig": "Richtig! Das kannst du in deine Zeile schreiben.",
                 "falsch": "Noch nicht. Lies die Vignette noch einmal."
-              },
-              "titel": "Für eure Zeile „Ende“"
-            }
-          ],
-          "quellen": [
-            "Vgl. Daryaee, Sasanian Persia."
-          ],
-          "source_ids": [
-            "daryaee2009"
-          ],
-          "id": "sasan-4",
-          "titel": "Warum und wann ging das Reich unter?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "**Glaube:** Die Sasaniden förderten den **Zoroastrismus**, eine alte persische Religion mit **Feuertempeln**. Im Reich lebten auch Christen, Juden, Manichäer und Buddhisten. Sie wurden aber zeitweise verfolgt.¹\n\n**Mitte der Welt?** Ein Brief eines Großkönigs spricht von „zwei Augen“ der Welt: Rom und Persien (siehe Vignette 3).² Hier beschreibt eine Quelle selbst eine Welt mit zwei Zentren.\n\nHofkultur und Verwaltung der Sasaniden nahmen sich später die arabischen Kalifen zum Vorbild. Die Erinnerung an die persischen Könige lebt im *Schahname* („Buch der Könige“, um 1000) bis heute fort.¹"
+              }
             },
             {
               "typ": "beschriften",
@@ -1886,23 +1941,17 @@
               },
               "erklaerung": "Vorne der König mit einer Krone, die wie eine Stadtmauer aussieht. Hinten ein Feueraltar mit zwei Wächtern. Das Feuer war im Zoroastrismus heilig.",
               "lizenz": "Foto: Classical Numismatic Group, Wikimedia Commons, CC BY-SA 2.5."
-            },
-            {
-              "typ": "merke",
-              "titel": "Wer berichtet über dieses Reich?",
-              "text": "Die Sasaniden selbst, in Felsbildern und Inschriften. Dazu kommen römische und oströmische Geschichtsschreiber. Viel später sammelte das persische *Schahname* Erzählungen über die Könige.¹"
             }
           ],
           "quellen": [
-            "Vgl. Daryaee, Sasanian Persia.",
-            "Theophyl. Sim. 4,11,2, nach Whitby/Whitby, Theophylact Simocatta."
+            "Vgl. Daryaee, Sasanian Persia."
           ],
           "source_ids": [
             "daryaee2009",
             "whitby1986"
           ],
           "id": "sasan-5",
-          "titel": "Woran glaubten sie? Mitte der Welt?"
+          "titel": "Zusatz: Wie es weiterging"
         }
       ]
     },
@@ -1945,8 +1994,67 @@
       "schriftrolle": true,
       "modus": "vignetten",
       "titel": "",
-      "einleitung": "**Ein König, der sich „Kaisar“ nannte, wie der Kaiser in Rom.** Willkommen an einer Kreuzung der alten Welt!\n\n**So teilt ihr euch auf:** Vignette 2 → Zeile „Herrscher“ · Vignette 4 → Zeile „Ende“ · Vignette 5 → Zeilen „Glaube“ und „Mitte der Welt?“. Vignette 1 lest ihr alle: Danach malt ihr euer Reich in die Karte. Vignette 3 ist die Profi-Aufgabe: Kannte euer Reich Rom?\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette.",
+      "einleitung": "**Ein König, der sich „Kaisar“ nannte, wie der Kaiser in Rom.** Willkommen an einer Kreuzung der alten Welt!\n\n**So teilt ihr euch auf:** Vignette 1 lest ihr alle zusammen. Sie erzählt einen Fall aus eurem Reich. Danach nimmt jedes Kind eine Zeile auf dem Arbeitsblatt: Vignette 1 → „Unser Fall“ · Vignette 2 → „Ware und Weg“ · Vignette 3 → „Unser Reich“ · Vignette 4 → „Blick auf Rom“. Vignette 5 ist für alle, die schneller fertig sind.\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette.",
       "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "1937 und 1939 graben Archäologen in Begram, nördlich von Kabul im heutigen Afghanistan. Sie öffnen zwei zugemauerte Räume. Darin liegt ein Schatz, der fast 2000 Jahre lang niemandem aufgefallen ist.¹"
+            },
+            {
+              "typ": "text",
+              "text": "In Begram fanden Archäologen einen großen Schatz: römisches Glas, indische Schnitzereien aus Elfenbein und chinesische Lackarbeiten, alles an einem Ort.¹ Der Fund zeigt, wie der Handel die Welt verband. Er beweist aber nicht, dass sich Römer und Chinesen direkt trafen."
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Wem könnte der Schatz gehört haben: einem König oder einem Händler? Forscher sind sich nicht einig. Was spricht für welche Antwort?"
+              ]
+            }
+          ],
+          "quellen": [
+            "Vgl. Morris, Begram Hoard."
+          ],
+          "source_ids": [
+            "morris2021"
+          ],
+          "id": "kusch-1",
+          "titel": "Der Schatz von Begram"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Das Kuschanreich lag an wichtigen Wegen zwischen China, Iran und Indien.¹\n\nRömisches Gold kam über den Handel mit Indien ins Land.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Ein griechisches Handbuch für Seefahrer (1. Jh. n. Chr.)",
+              "text": "Ganz im Norden liegt eine sehr große Stadt im Landesinneren namens Thinai [in China]. Von dort bringt man Rohseide, Seidengarn und Seidenstoffe zu Fuß durch Baktrien nach Barygaza [Hafen in Westindien] … Das Land ist aber nicht leicht zu erreichen. Nur wenige Menschen kommen von dort, und selten.",
+              "nachweis": "Periplus Maris Erythraei 64.³"
+            },
+            {
+              "typ": "merke",
+              "titel": "Auf dem Globus",
+              "text": "Baktrien war das Kernland der Kuschan. Sucht den Weg der Seide auf dem Globus: Schaltet die Handelswege ein und verfolgt ihn von China durch Baktrien bis an die Küste Indiens."
+            }
+          ],
+          "quellen": [
+            "Vgl. Liu, Silk Road.",
+            "Vgl. McLaughlin, Distant East.",
+            "Peripl. M. Rubr. 64, nach Schoff, Periplus [Übers. d. Verf.]; vgl. Casson, Periplus."
+          ],
+          "source_ids": [
+            "liu2010",
+            "mclaughlin2010",
+            "schoff1912",
+            "casson1989"
+          ],
+          "id": "kusch-2",
+          "titel": "Was reiste hier durch?"
+        },
         {
           "bloecke": [
             {
@@ -1957,24 +2065,10 @@
               "typ": "details",
               "titel": "Mehr wissen: Warum ist das unsicher?",
               "text": "Wann Kanischka zu regieren begann, war lange umstritten. Viele Forscher folgen heute dem Vorschlag des Indologen Harry Falk: um 127 n. Chr.²"
-            }
-          ],
-          "quellen": [
-            "Vgl. Mukherjee, Kuṣāṇa Empire.",
-            "Vgl. Falk, Era of the Kuṣāṇas."
-          ],
-          "source_ids": [
-            "mukherjee1988",
-            "falk2001"
-          ],
-          "id": "kusch-1",
-          "titel": "Wie wurde das Reich groß?"
-        },
-        {
-          "bloecke": [
+            },
             {
               "typ": "text",
-              "text": "Im Kuschanreich lebten Menschen mit vielen Sprachen, Religionen und Schriften. Kanischka ließ auf Münzen und Inschriften die Sprache **Baktrisch** verwenden. Geschrieben wurde sie mit griechischen Buchstaben.¹\n\nDie Herrscher trugen Titel aus vielen Richtungen. Eine Inschrift gibt einem Kuschanherrscher gleich vier Titel: **Großkönig**, **König der Könige**, **Sohn der Götter** und **Kaisar**.² Über den Alltag der einfachen Menschen sagen die Texte wenig. Mehr wissen wir aus Ausgrabungen und Kunstwerken.¹"
+              "text": "Im Kuschanreich lebten Menschen mit vielen Sprachen, Religionen und Schriften. Kanischka ließ auf Münzen und Inschriften die Sprache **Baktrisch** verwenden. Geschrieben wurde sie mit griechischen Buchstaben.¹\n\nDie Herrscher trugen Titel aus vielen Richtungen. Eine Inschrift gibt einem Kuschanherrscher gleich vier Titel: **Großkönig**, **König der Könige**, **Sohn der Götter** und **Kaisar**.³ Über den Alltag der einfachen Menschen sagen die Texte wenig. Mehr wissen wir aus Ausgrabungen und Kunstwerken.¹"
             },
             {
               "typ": "zuordnen",
@@ -2007,31 +2101,18 @@
           ],
           "quellen": [
             "Vgl. Mukherjee, Kuṣāṇa Empire.",
+            "Vgl. Falk, Era of the Kuṣāṇas.",
             "Ara-Inschrift, vgl. Lüders, Inscription of Ara."
           ],
           "source_ids": [
-            "mukherjee1988"
+            "mukherjee1988",
+            "falk2001"
           ],
-          "id": "kusch-2",
-          "titel": "Wer herrschte? Wie lebten die Menschen?"
+          "id": "kusch-3",
+          "titel": "Das Reich in Kürze"
         },
         {
           "bloecke": [
-            {
-              "typ": "text",
-              "text": "Das Kuschanreich lag an wichtigen Wegen zwischen China, Iran und Indien.¹\n\nIn Begram fanden Archäologen einen großen Schatz: römisches Glas, indische Schnitzereien aus Elfenbein und chinesische Lackarbeiten, alles an einem Ort.² Der Fund zeigt, wie der Handel die Welt verband. Er beweist aber nicht, dass sich Römer und Chinesen direkt trafen.\n\nRömisches Gold kam über den Handel mit Indien ins Land.³"
-            },
-            {
-              "typ": "quelle",
-              "titel": "Ein griechisches Handbuch für Seefahrer (1. Jh. n. Chr.)",
-              "text": "Ganz im Norden liegt eine sehr große Stadt im Landesinneren namens Thinai [in China]. Von dort bringt man Rohseide, Seidengarn und Seidenstoffe zu Fuß durch Baktrien nach Barygaza [Hafen in Westindien] … Das Land ist aber nicht leicht zu erreichen. Nur wenige Menschen kommen von dort, und selten.",
-              "nachweis": "Periplus Maris Erythraei 64.⁴"
-            },
-            {
-              "typ": "merke",
-              "titel": "Auf dem Globus",
-              "text": "Baktrien war das Kernland der Kuschan. Sucht den Weg der Seide auf dem Globus: Schaltet die Handelswege ein und verfolgt ihn von China durch Baktrien bis an die Küste Indiens."
-            },
             {
               "typ": "einfach",
               "titel": "Verbindung zu Rom?",
@@ -2053,26 +2134,33 @@
               "mischen": false,
               "tipp": "Lies die Vignette noch einmal: Trafen sich Menschen aus beiden Reichen, oder kamen nur Waren an?",
               "feedback": {
-                "richtig": "Richtig! Trage das in deine Vignette 3 ein.",
+                "richtig": "Richtig! Trage das in deine Vignette 4 ein.",
                 "falsch": "Noch nicht. Schau dir die Handelswege und Gesandtschaften auf dem Globus an."
               },
               "erklaerung": "Das Kuschanreich war über den Handel mit Rom verbunden: Römisches Glas, Bronze und Gold kamen ins Land. Dass sich Menschen aus beiden Reichen direkt trafen, ist nicht sicher belegt."
+            },
+            {
+              "typ": "text",
+              "text": "**Glaube:** Auf Kuschanmünzen stehen Götter aus Griechenland, Iran und Indien nebeneinander: Helios, Mithra, Nana, Shiva und sogar Buddha.¹ In der Region **Gandhara** entstanden einige der frühesten Bilder Buddhas in Menschengestalt. Kuschanische Mönche brachten buddhistische Texte nach China.¹\n\n**Mitte der Welt?** Das wissen wir nicht. Die vielen Herrschertitel aus allen Richtungen zeigen aber einen großen Anspruch. Wichtig war das Reich vor allem, weil hier Waren, Götter und Ideen aus vielen Richtungen zusammenkamen."
+            },
+            {
+              "typ": "merke",
+              "titel": "Wer berichtet über dieses Reich?",
+              "text": "Die Kuschan selbst, mit Münzen und Inschriften. Dazu kommen chinesische Berichte und griechische Texte wie der *Periplus*. Vieles wissen wir nur aus Ausgrabungen und Kunst. Deshalb sind viele Jahreszahlen unsicher.¹"
             }
           ],
           "quellen": [
-            "Vgl. Liu, Silk Road.",
-            "Vgl. Morris, Begram Hoard.",
-            "Vgl. McLaughlin, Distant East.",
-            "Peripl. M. Rubr. 64, nach Schoff, Periplus [Übers. d. Verf.]; vgl. Casson, Periplus."
+            "Vgl. Mukherjee, Kuṣāṇa Empire."
           ],
           "source_ids": [
             "liu2010",
             "mclaughlin2010",
             "schoff1912",
-            "casson1989"
+            "casson1989",
+            "mukherjee1988"
           ],
-          "id": "kusch-3",
-          "titel": "Mit wem kämpften und handelten sie?"
+          "id": "kusch-4",
+          "titel": "Rom, von hier aus gesehen"
         },
         {
           "bloecke": [
@@ -2107,26 +2195,8 @@
                 }
               ],
               "feedback": {
-                "richtig": "Richtig! Das kannst du in deine Zeile schreiben.",
                 "falsch": "Noch nicht. Lies die Vignette noch einmal."
-              },
-              "titel": "Für eure Zeile „Ende“"
-            }
-          ],
-          "quellen": [
-            "Vgl. Kulke, Indische Geschichte."
-          ],
-          "source_ids": [
-            "kulke2005"
-          ],
-          "id": "kusch-4",
-          "titel": "Warum und wann ging das Reich unter?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "**Glaube:** Auf Kuschanmünzen stehen Götter aus Griechenland, Iran und Indien nebeneinander: Helios, Mithra, Nana, Shiva und sogar Buddha.¹ In der Region **Gandhara** entstanden einige der frühesten Bilder Buddhas in Menschengestalt. Kuschanische Mönche brachten buddhistische Texte nach China.¹\n\n**Mitte der Welt?** Das wissen wir nicht. Die vielen Herrschertitel aus allen Richtungen zeigen aber einen großen Anspruch. Wichtig war das Reich vor allem, weil hier Waren, Götter und Ideen aus vielen Richtungen zusammenkamen."
+              }
             },
             {
               "typ": "bild",
@@ -2161,21 +2231,17 @@
                   "text": "Die Schrift **ΒΟΔΔΟ** („Boddo“) in griechischen Buchstaben heißt „Buddha“."
                 }
               ]
-            },
-            {
-              "typ": "merke",
-              "titel": "Wer berichtet über dieses Reich?",
-              "text": "Die Kuschan selbst, mit Münzen und Inschriften. Dazu kommen chinesische Berichte und griechische Texte wie der *Periplus*. Vieles wissen wir nur aus Ausgrabungen und Kunst. Deshalb sind viele Jahreszahlen unsicher.¹"
             }
           ],
           "quellen": [
-            "Vgl. Mukherjee, Kuṣāṇa Empire."
+            "Vgl. Kulke, Indische Geschichte."
           ],
           "source_ids": [
+            "kulke2005",
             "mukherjee1988"
           ],
           "id": "kusch-5",
-          "titel": "Woran glaubten sie? Mitte der Welt?"
+          "titel": "Zusatz: Wie es weiterging"
         }
       ]
     },
@@ -2184,37 +2250,79 @@
       "schriftrolle": true,
       "modus": "vignetten",
       "titel": "",
-      "einleitung": "**Ein König, der auf seinen Goldmünzen Musik macht, und Gelehrte, deren Rechenweise bis in euer Matheheft reicht.** Das ist das Gupta-Reich.\n\n**So teilt ihr euch auf:** Vignette 2 → Zeile „Herrscher“ · Vignette 4 → Zeile „Ende“ · Vignette 5 → Zeilen „Glaube“ und „Mitte der Welt?“. Vignette 1 lest ihr alle: Danach malt ihr euer Reich in die Karte. Vignette 3 ist die Profi-Aufgabe: Kannte euer Reich Rom?\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette.",
+      "einleitung": "**Ein König, der auf seinen Goldmünzen Musik macht, und Gelehrte, deren Rechenweise bis in euer Matheheft reicht.** Das ist das Gupta-Reich.\n\n**So teilt ihr euch auf:** Vignette 1 lest ihr alle zusammen. Sie erzählt einen Fall aus eurem Reich. Danach nimmt jedes Kind eine Zeile auf dem Arbeitsblatt: Vignette 1 → „Unser Fall“ · Vignette 2 → „Ware und Weg“ · Vignette 3 → „Unser Reich“ · Vignette 4 → „Blick auf Rom“. Vignette 5 ist für alle, die schneller fertig sind.\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette.",
       "vignetten": [
         {
           "bloecke": [
             {
               "typ": "text",
-              "text": "Um 320 n. Chr. begann König Chandragupta I. eine eigene Zeitrechnung. Sein Sohn Samudragupta (ca. 335–375) führte viele Kriege. Danach war die Familie der Gupta die stärkste Macht in Nordindien.¹\n\nEin Hofdichter schrieb ein Loblied auf Samudragupta. Es wurde in eine viel ältere Steinsäule gemeißelt, die heute in Allahabad (Prayagraj) steht. Darin werden besiegte Könige aufgezählt und Herrscher, die **Tribut** zahlen mussten.²\n\nUnter Chandragupta II. (ca. 375–415) war das Reich am größten. Sein Zentrum war die Ebene am Fluss Ganges.¹"
+              "text": "Barygaza (heute Bharuch) liegt an der Westküste Indiens. Im 1. Jahrhundert n. Chr. kommen hier Schiffe aus Ägypten an, das damals römisch ist. Sie bringen Wein, Metalle, Korallen und Münzen. Zurück nehmen sie Elfenbein, Baumwolle und Seide aus China.¹\n\nDie Einfahrt ist gefährlich: Sandbänke und starke Flut. Darum hat der König eigene Lotsen.² Dieser König heißt Nahapana.³ Das Gupta-Reich gibt es da noch nicht. Erst um 400 erobern die Gupta die Küste mit dem Hafen.⁴"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Ein griechisches Handbuch für Seefahrer (1. Jh. n. Chr.)",
+              "text": "Die Einfahrt ist schwierig. Darum fahren Fischer im Dienst des Königs mit großen, gut besetzten Booten den Schiffen entgegen und führen sie nach Barygaza.",
+              "nachweis": "Periplus Maris Erythraei 44 (gekürzt).²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Warum bezahlt ein König Lotsen für fremde Schiffe?"
+              ]
             }
           ],
           "quellen": [
-            "Vgl. Kulke/Rothermund, Geschichte Indiens.",
-            "Allahabad-Säuleninschrift, vgl. Fleet, Inscriptions of the Early Gupta Kings."
+            "Peripl. M. Rubr. 49, nach Schoff, Periplus; vgl. Casson, Periplus.",
+            "Peripl. M. Rubr. 44 und 46, nach Schoff, Periplus.",
+            "Vgl. De Romanis, Barygaza’s Trade.",
+            "Vgl. Kulke/Rothermund, Geschichte Indiens."
           ],
           "source_ids": [
-            "kulke-rothermund2006",
-            "fleet1888"
+            "schoff1912",
+            "casson1989",
+            "deromanis2025",
+            "kulke-rothermund2006"
           ],
           "id": "gupta-1",
-          "titel": "Wie wurde das Reich groß?"
+          "titel": "Barygaza: der Hafen mit den Lotsen"
         },
         {
           "bloecke": [
             {
               "typ": "text",
-              "text": "Der Herrscher nannte sich *maharajadhiraja*, **„Oberkönig der Großkönige“**. Direkt regierte er nur das Kernland am Ganges. In anderen Gebieten herrschten abhängige Fürsten. Sie zahlten Tribut und halfen im Krieg.¹\n\nDie Gesellschaft war in feste Gruppen geteilt, in die man hineingeboren wurde (*varna* und *jati*, später „Kasten“ genannt).¹ Der chinesische Mönch Faxian reiste um 400 n. Chr. durch das Land und schrieb auf, was er sah:"
+              "text": "Das Gupta-Reich war Teil eines großen Handelsnetzes im Indischen Ozean. Über das Meer gingen Waren nach Südostasien, China, Persien und in den oströmischen Raum.¹\n\nEin spannendes Detail: Die Goldmünze der Gupta heißt in Inschriften *dinara*. Das Wort kommt vom lateinischen *denarius*, einer römischen Münze.¹"
+            },
+            {
+              "typ": "merke",
+              "text": "Der direkte Handel zwischen Rom und Indien war im 1. und 2. Jahrhundert am stärksten. Das war, bevor es das Gupta-Reich gab. Die Gupta lebten zur Zeit des späten Rom. Prüft das auf der Zeitleiste!",
+              "titel": "Auf die Zeit achten"
+            }
+          ],
+          "quellen": [
+            "Vgl. Thapar, Early India."
+          ],
+          "source_ids": [
+            "thapar2002"
+          ],
+          "id": "gupta-2",
+          "titel": "Was reiste hier durch?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Um 320 n. Chr. begann König Chandragupta I. eine eigene Zeitrechnung. Sein Sohn Samudragupta (ca. 335–375) führte viele Kriege. Danach war die Familie der Gupta die stärkste Macht in Nordindien.¹\n\nEin Hofdichter schrieb ein Loblied auf Samudragupta. Es wurde in eine viel ältere Steinsäule gemeißelt, die heute in Allahabad (Prayagraj) steht. Darin werden besiegte Könige aufgezählt und Herrscher, die **Tribut** zahlen mussten.²\n\nUnter Chandragupta II. (ca. 375–415) war das Reich am größten. Sein Zentrum war die Ebene am Fluss Ganges.¹"
+            },
+            {
+              "typ": "text",
+              "text": "Der Herrscher nannte sich *maharajadhiraja*, **„Oberkönig der Großkönige“**. Direkt regierte er nur das Kernland am Ganges. In anderen Gebieten herrschten abhängige Fürsten. Sie zahlten Tribut und halfen im Krieg.³\n\nDie Gesellschaft war in feste Gruppen geteilt, in die man hineingeboren wurde (*varna* und *jati*, später „Kasten“ genannt).³ Der chinesische Mönch Faxian reiste um 400 n. Chr. durch das Land und schrieb auf, was er sah:"
             },
             {
               "typ": "quelle",
               "titel": "Ein Pilger aus China berichtet (um 400 n. Chr.)",
               "text": "Die Menschen sind zahlreich und glücklich. Sie müssen ihre Haushalte nicht in Listen eintragen lassen. Nur wer das Land des Königs bebaut, gibt einen Teil der Ernte ab. … Der König regiert ohne Hinrichtungen; Verbrecher zahlen nur eine Geldstrafe. … Die Chandalas gelten als „böse Menschen“ und wohnen getrennt von den anderen. Wenn sie durch ein Stadttor oder auf einen Markt gehen, schlagen sie auf ein Stück Holz. So erkennen die Leute sie und gehen ihnen aus dem Weg.",
-              "nachweis": "Faxian, Bericht über die buddhistischen Reiche, Kap. 16.²",
+              "nachweis": "Faxian, Bericht über die buddhistischen Reiche, Kap. 16.⁴",
               "autor": "Faxian, ein buddhistischer Mönch aus China. Er reiste als Gast durch Indien, um heilige Schriften zu sammeln.",
               "woerter": [
                 {
@@ -2252,34 +2360,27 @@
                 }
               ],
               "feedback": {
-                "richtig": "Richtig! Das kannst du in deine Zeile schreiben.",
                 "falsch": "Noch nicht. Lies die Vignette noch einmal."
-              },
-              "titel": "Für eure Zeile „Herrscher“"
+              }
             }
           ],
           "quellen": [
+            "Vgl. Kulke/Rothermund, Geschichte Indiens.",
+            "Allahabad-Säuleninschrift, vgl. Fleet, Inscriptions of the Early Gupta Kings.",
             "Vgl. Kulke, Indische Geschichte.",
             "Faxian, Kap. 16, nach Legge, Faxian [Übers. d. Verf.]."
           ],
           "source_ids": [
+            "kulke-rothermund2006",
+            "fleet1888",
             "kulke2005",
             "legge1886"
           ],
-          "id": "gupta-2",
-          "titel": "Wer herrschte? Wie lebten die Menschen?"
+          "id": "gupta-3",
+          "titel": "Das Reich in Kürze"
         },
         {
           "bloecke": [
-            {
-              "typ": "text",
-              "text": "Das Gupta-Reich war Teil eines großen Handelsnetzes im Indischen Ozean. Über das Meer gingen Waren nach Südostasien, China, Persien und in den oströmischen Raum.¹\n\nEin spannendes Detail: Die Goldmünze der Gupta heißt in Inschriften *dinara*. Das Wort kommt vom lateinischen *denarius*, einer römischen Münze.¹"
-            },
-            {
-              "typ": "merke",
-              "text": "Der direkte Handel zwischen Rom und Indien war im 1. und 2. Jahrhundert am stärksten. Das war, bevor es das Gupta-Reich gab. Die Gupta lebten zur Zeit des späten Rom. Prüft das auf der Zeitleiste!",
-              "titel": "Auf die Zeit achten"
-            },
             {
               "typ": "einfach",
               "titel": "Verbindung zu Rom?",
@@ -2301,20 +2402,31 @@
               "mischen": false,
               "tipp": "Lies die Vignette noch einmal: Trafen sich Menschen aus beiden Reichen, oder kamen nur Waren an?",
               "feedback": {
-                "richtig": "Richtig! Trage das in deine Vignette 3 ein.",
+                "richtig": "Richtig! Trage das in deine Vignette 4 ein.",
                 "falsch": "Noch nicht. Schau dir die Handelswege und Gesandtschaften auf dem Globus an."
               },
               "erklaerung": "Das Gupta-Reich war über den Seehandel im Indischen Ozean mit dem oströmischen Raum verbunden. Das Wort *dinara* erinnert an römisches Geld. Die Verbindung lief über Händler und Waren."
+            },
+            {
+              "typ": "text",
+              "text": "**Glaube:** Die Gupta-Könige verehrten vor allem die Götter **Vishnu** und **Shiva**. Buddhismus und Jainismus gab es weiter.¹\n\nDer Mathematiker Aryabhata arbeitete 499 mit dem **Stellenwertsystem**: Der Wert einer Ziffer hängt davon ab, an welcher Stelle sie steht. Über arabische Gelehrte kam es nach Europa. Daraus wurden „unsere“ Ziffern.¹\n\n**Mitte der Welt?** Die Könige ließen sich als Herrscher über viele Könige feiern (siehe Vignette 3). Den Namen „goldenes Zeitalter“ gaben der Gupta-Zeit aber erst Geschichtsschreiber im 39. und 20. Jahrhundert. Er ist eine spätere Deutung.²"
+            },
+            {
+              "typ": "merke",
+              "titel": "Wer berichtet über dieses Reich?",
+              "text": "Die Gupta selbst, zum Beispiel mit der Inschrift auf der Säule von Allahabad, geschrieben, um den König zu loben. Und der Pilger Faxian, der als Buddhist schrieb. Beide zeigen also eine bestimmte Sicht."
             }
           ],
           "quellen": [
-            "Vgl. Thapar, Early India."
+            "Vgl. Thapar, Early India.",
+            "Vgl. Grewe, Geschichtsdidaktik postkolonial."
           ],
           "source_ids": [
-            "thapar2002"
+            "thapar2002",
+            "grewe2016"
           ],
-          "id": "gupta-3",
-          "titel": "Mit wem kämpften und handelten sie?"
+          "id": "gupta-4",
+          "titel": "Rom, von hier aus gesehen"
         },
         {
           "bloecke": [
@@ -2349,28 +2461,8 @@
                 }
               ],
               "feedback": {
-                "richtig": "Richtig! Das kannst du in deine Zeile schreiben.",
                 "falsch": "Noch nicht. Lies die Vignette noch einmal."
-              },
-              "titel": "Für eure Zeile „Ende“"
-            }
-          ],
-          "quellen": [
-            "Vgl. Kulke, Indische Geschichte.",
-            "Vgl. Kim, Huns."
-          ],
-          "source_ids": [
-            "kulke2005",
-            "kim2013"
-          ],
-          "id": "gupta-4",
-          "titel": "Warum und wann ging das Reich unter?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "**Glaube:** Die Gupta-Könige verehrten vor allem die Götter **Vishnu** und **Shiva**. Buddhismus und Jainismus gab es weiter.¹\n\nDer Mathematiker Aryabhata arbeitete 499 mit dem **Stellenwertsystem**: Der Wert einer Ziffer hängt davon ab, an welcher Stelle sie steht. Über arabische Gelehrte kam es nach Europa. Daraus wurden „unsere“ Ziffern.¹\n\n**Mitte der Welt?** Die Könige ließen sich als Herrscher über viele Könige feiern (siehe Vignette 1). Den Namen „goldenes Zeitalter“ gaben der Gupta-Zeit aber erst Geschichtsschreiber im 19. und 20. Jahrhundert. Er ist eine spätere Deutung.²"
+              }
             },
             {
               "typ": "beschriften",
@@ -2417,23 +2509,20 @@
               "titel": "Hörprobe: die Veena",
               "unterschrift": "So klingt eine Veena heute. Sie sieht anders aus als das Instrument auf der Münze. L. Ramakrishnan spielt einen Raga (Kiravani). Wie die Musik am Hof der Gupta klang, wissen wir nicht genau.",
               "lizenz": "Spiel: L. Ramakrishnan, Wikimedia Commons, CC0 (Ausschnitt)."
-            },
-            {
-              "typ": "merke",
-              "titel": "Wer berichtet über dieses Reich?",
-              "text": "Die Gupta selbst, zum Beispiel mit der Inschrift auf der Säule von Allahabad, geschrieben, um den König zu loben. Und der Pilger Faxian, der als Buddhist schrieb. Beide zeigen also eine bestimmte Sicht."
             }
           ],
           "quellen": [
-            "Vgl. Thapar, Early India.",
-            "Vgl. Grewe, Geschichtsdidaktik postkolonial."
+            "Vgl. Kulke, Indische Geschichte.",
+            "Vgl. Kim, Huns."
           ],
           "source_ids": [
+            "kulke2005",
+            "kim2013",
             "thapar2002",
             "grewe2016"
           ],
           "id": "gupta-5",
-          "titel": "Woran glaubten sie? Mitte der Welt?"
+          "titel": "Zusatz: Wie es weiterging"
         }
       ]
     },
@@ -2442,8 +2531,61 @@
       "schriftrolle": true,
       "modus": "vignetten",
       "titel": "",
-      "einleitung": "**Keine Städte, keine eigene Schrift, und trotzdem zwangen sie den Kaiser von China zu Verträgen.** Wie ging das?\n\n**So teilt ihr euch auf:** Vignette 2 → Zeile „Herrscher“ · Vignette 4 → Zeile „Ende“ · Vignette 5 → Zeilen „Glaube“ und „Mitte der Welt?“. Vignette 1 lest ihr alle: Danach malt ihr euer Reich in die Karte. Vignette 3 ist die Profi-Aufgabe: Kannte euer Reich Rom?\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette.",
+      "einleitung": "**Keine Städte, keine eigene Schrift, und trotzdem zwangen sie den Kaiser von China zu Verträgen.** Wie ging das?\n\n**So teilt ihr euch auf:** Vignette 1 lest ihr alle zusammen. Sie erzählt einen Fall aus eurem Reich. Danach nimmt jedes Kind eine Zeile auf dem Arbeitsblatt: Vignette 1 → „Unser Fall“ · Vignette 2 → „Ware und Weg“ · Vignette 3 → „Unser Reich“ · Vignette 4 → „Blick auf Rom“. Vignette 5 ist für alle, die schneller fertig sind.\n\nDie kleinen Zahlen im Text (¹ ²) führen zu den Belegen unter jeder Vignette.",
       "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "In den Bergen der heutigen Mongolei liegt Noin-Ula. Dort begruben die Xiongnu mächtige Tote.¹ Sie lebten weit weg von Rom, von den Häfen und von den großen Städten. Trotzdem lagen in den Gräbern Dinge aus vielen Ländern."
+            },
+            {
+              "typ": "text",
+              "text": "In Fürstengräbern in Noin-Ula (Mongolei) fanden Archäologen chinesische Seide und Stoffe aus Zentral- und Westasien. Die Xiongnu waren also selbst Teil weiter Handelsnetze.¹"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_noinula.jpg",
+              "alt": "Gestickte Figuren: zwei Männer mit langen Gewändern, einer hebt den Arm",
+              "titel": "Ein Stoff aus einem Fürstengrab",
+              "unterschrift": "Stickerei aus einem Grab in Noin-Ula (Mongolei). Die Männer tragen Kleidung aus Zentralasien. Forscher vermuten, dass der Stoff aus Baktrien stammt.²",
+              "lizenz": "Wikimedia Commons, gemeinfrei."
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Die Xiongnu waren Hirten und Krieger. Wie könnten Seide und Stoffe aus fernen Ländern in das Grab gekommen sein? Findet zwei Möglichkeiten."
+              ]
+            }
+          ],
+          "quellen": [
+            "Vgl. Brosseder/Miller, Xiongnu Archaeology.",
+            "Vgl. Yatsenko, Yuezhi on Bactrian Embroidery."
+          ],
+          "source_ids": [
+            "brosseder-miller2011"
+          ],
+          "id": "xiong-1",
+          "titel": "Ein Fürstengrab in der Steppe"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Nach Baideng schloss das Han-Reich Verträge mit den Xiongnu (*heqin*). China lieferte Seide, Getreide und Prinzessinnen zur Heirat. Dafür verzichteten die Xiongnu auf Raubzüge.¹ Ab 133 v. Chr. griff Kaiser Wu die Xiongnu an.¹"
+            }
+          ],
+          "quellen": [
+            "Vgl. Barfield, Perilous Frontier."
+          ],
+          "source_ids": [
+            "barfield1989",
+            "brosseder-miller2011"
+          ],
+          "id": "xiong-2",
+          "titel": "Was reiste hier durch?"
+        },
         {
           "bloecke": [
             {
@@ -2451,45 +2593,25 @@
               "text": "Um 209 v. Chr. übernahm Modu die Macht. Er vereinte viele Gruppen aus der **Steppe**, einem weiten Grasland, zu einem Bund. Bald beherrschten die Xiongnu die Steppen der heutigen Mongolei und weit darüber hinaus.¹\n\n200 v. Chr. kesselte Modu sogar den Han-Kaiser Gaozu bei Baideng ein.¹"
             },
             {
-              "typ": "bild",
-              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_tiger.jpg",
-              "alt": "Liegender Tiger aus Gold mit Löchern zum Annähen",
-              "titel": "Ein Tiger aus Gold",
-              "unterschrift": "Kleiderschmuck der Xiongnu in Form eines Tigers (200–100 v. Chr.). Östasiatiska museet, Stockholm.",
-              "lizenz": "Foto: Daderot, Wikimedia Commons, CC0."
-            },
-            {
               "typ": "merke",
               "titel": "Karte prüfen",
               "text": "Ein Steppenreich hatte keine festen Grenzen wie Rom. Die Fläche auf dem Globus ist deshalb nur eine ungefähre Rekonstruktion."
-            }
-          ],
-          "quellen": [
-            "Vgl. Di Cosmo, Ancient China."
-          ],
-          "source_ids": [
-            "dicosmo2002"
-          ],
-          "id": "xiong-1",
-          "titel": "Wie wurde das Reich groß?"
-        },
-        {
-          "bloecke": [
+            },
             {
               "typ": "text",
-              "text": "An der Spitze stand der **Chanyu**, der oberste Herrscher. Zusammengehalten wurde der Bund durch Treue, Verwandtschaft und das Verteilen von Beute und Geschenken.¹\n\nDie meisten Menschen lebten von Pferden, Schafen und Rindern und zogen mit ihren Herden umher. Ausgrabungen zeigen aber auch Siedlungen mit Ackerbau.¹ Eine eigene Schrift ist nicht überliefert. Was wir lesen, schrieben ihre Nachbarn, die Han:"
+              "text": "An der Spitze stand der **Chanyu**, der oberste Herrscher. Zusammengehalten wurde der Bund durch Treue, Verwandtschaft und das Verteilen von Beute und Geschenken.²\n\nDie meisten Menschen lebten von Pferden, Schafen und Rindern und zogen mit ihren Herden umher. Ausgrabungen zeigen aber auch Siedlungen mit Ackerbau.² Eine eigene Schrift ist nicht überliefert. Was wir lesen, schrieben ihre Nachbarn, die Han:"
             },
             {
               "typ": "quelle",
               "titel": "Ein Geschichtsschreiber der Han (um 90 v. Chr.)",
               "text": "Sie ziehen dem Wasser und dem Gras nach. Sie haben keine Städte mit Mauern und keine festen Felder. … Sie haben keine Schrift; Abmachungen treffen sie mit Worten. … Die Kräftigen essen das Fetteste und Beste, die Alten essen, was übrig bleibt. Sie ehren die Starken und verachten die Alten und Schwachen.",
-              "nachweis": "Sima Qian, Shiji 110.²"
+              "nachweis": "Sima Qian, Shiji 110.³"
             },
             {
               "typ": "quelle",
               "titel": "Widerspruch! Ein Überläufer antwortet einem Gesandten der Han",
               "text": "Der Gesandte sagte: „Bei den Xiongnu verachtet man die Alten.“ Zhonghang Yue antwortete: „Die Xiongnu leben vom Kampf. Die Alten und Schwachen können nicht kämpfen. Darum geben sie den Starken das beste Essen. So beschützen die Starken alle, und Väter und Söhne bleiben lange am Leben. Wie kannst du sagen, die Xiongnu achten die Alten nicht?“",
-              "nachweis": "Sima Qian, Shiji 110.²"
+              "nachweis": "Sima Qian, Shiji 110.³"
             },
             {
               "typ": "aufgabe",
@@ -2525,37 +2647,25 @@
                 }
               ],
               "feedback": {
-                "richtig": "Richtig! Das kannst du in deine Zeile schreiben.",
                 "falsch": "Noch nicht. Lies die Vignette noch einmal."
-              },
-              "titel": "Für eure Zeile „Herrscher“"
+              }
             }
           ],
           "quellen": [
+            "Vgl. Di Cosmo, Ancient China.",
             "Vgl. Brosseder/Miller, Xiongnu Archaeology.",
             "Shiji 110 [Übers. d. Verf.]; vgl. Watson, Records of the Grand Historian."
           ],
           "source_ids": [
+            "dicosmo2002",
             "brosseder-miller2011",
             "watson1993"
           ],
-          "id": "xiong-2",
-          "titel": "Wer herrschte? Wie lebten die Menschen?"
+          "id": "xiong-3",
+          "titel": "Das Reich in Kürze"
         },
         {
           "bloecke": [
-            {
-              "typ": "text",
-              "text": "Nach Baideng schloss das Han-Reich Verträge mit den Xiongnu (*heqin*). China lieferte Seide, Getreide und Prinzessinnen zur Heirat. Dafür verzichteten die Xiongnu auf Raubzüge.¹ Ab 133 v. Chr. griff Kaiser Wu die Xiongnu an.¹\n\nIn Fürstengräbern in Noin-Ula (Mongolei) fanden Archäologen chinesische Seide und Stoffe aus Zentral- und Westasien. Die Xiongnu waren also selbst Teil weiter Handelsnetze.²"
-            },
-            {
-              "typ": "bild",
-              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_noinula.jpg",
-              "alt": "Gestickte Figuren: zwei Männer mit langen Gewändern, einer hebt den Arm",
-              "titel": "Ein Stoff aus einem Fürstengrab",
-              "unterschrift": "Stickerei aus einem Grab in Noin-Ula (Mongolei). Die Männer tragen Kleidung aus Zentralasien. Forscher vermuten, dass der Stoff aus Baktrien stammt.³",
-              "lizenz": "Wikimedia Commons, gemeinfrei."
-            },
             {
               "typ": "wahrfalsch",
               "titel": "Verbindung zu Rom?",
@@ -2579,20 +2689,51 @@
                 "richtig": "Richtig!",
                 "falsch": "Lies noch einmal den Absatz über Noin-Ula."
               },
-              "erklaerung": "Ein direkter Kontakt zu Rom ist nicht bekannt. Die Funde zeigen aber weite Verbindungen nach Westen. Ob ihr in Vignette 3 „indirekt“ oder „keine“ ankreuzt: Wichtig ist, dass ihr es begründet."
+              "erklaerung": "Ein direkter Kontakt zu Rom ist nicht bekannt. Die Funde zeigen aber weite Verbindungen nach Westen. Ob ihr in Vignette 4 „indirekt“ oder „keine“ ankreuzt: Wichtig ist, dass ihr es begründet."
+            },
+            {
+              "typ": "text",
+              "text": "**Glaube:** Die Xiongnu verehrten den Himmel, die Sonne, den Mond und ihre Ahnen. Der Chanyu galt als vom Himmel eingesetzt.¹\n\n**Mitte der Welt?** Lest selbst, wie sich Kaiser und Chanyu Briefe schrieben:"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Wer ist der Größte? Briefe zwischen Kaiser und Chanyu",
+              "text": "Der Kaiser schrieb auf einer Holztafel, einen Fuß und einen Zoll lang: „Der Kaiser fragt den großen Chanyu der Xiongnu ehrerbietig, ob es ihm gut geht.“ Der Chanyu antwortete auf einer längeren Tafel, einen Fuß und zwei Zoll lang, mit größerem Siegel: „Der von Himmel und Erde geborene, von Sonne und Mond eingesetzte große Chanyu der Xiongnu fragt den Kaiser der Han ehrerbietig, ob es ihm gut geht.“ … Kaiser Wen schrieb 162 v. Chr.: „Nördlich der Großen Mauer, das Land der Bogenschützen, gehorcht dem Chanyu. Innerhalb der Mauer regiere ich.“",
+              "nachweis": "Sima Qian, Shiji 110.²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Denk nach!",
+              "aufgaben": [
+                "Warum war die Länge der Holztafel wichtig?",
+                "Wie viele „Mitten der Welt“ gibt es in diesen Briefen?"
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Mehr wissen: Was ist umstritten?",
+              "text": "Stammen die Hunnen, die im 4. Jahrhundert in Europa auftauchten, von den Xiongnu ab? Manche Forscher meinen ja, andere bezweifeln es.³ ChronoGlobe zeigt beide deshalb getrennt."
+            },
+            {
+              "typ": "merke",
+              "titel": "Wer berichtet über dieses Reich?",
+              "text": "Fast nur ihre Gegner: chinesische Geschichtsschreiber wie Sima Qian. Eigene Texte der Xiongnu gibt es nicht. Deshalb sind Ausgrabungen so wichtig: Gräber und Siedlungen erzählen von ihrem Leben."
             }
           ],
           "quellen": [
-            "Vgl. Barfield, Perilous Frontier.",
-            "Vgl. Brosseder/Miller, Xiongnu Archaeology.",
-            "Vgl. Yatsenko, Yuezhi on Bactrian Embroidery."
+            "Vgl. Di Cosmo, Ancient China.",
+            "Shiji 110 [Übers. d. Verf.]; vgl. Watson, Records of the Grand Historian.",
+            "Vgl. Kim, Huns."
           ],
           "source_ids": [
             "barfield1989",
-            "brosseder-miller2011"
+            "brosseder-miller2011",
+            "dicosmo2002",
+            "watson1993",
+            "kim2013"
           ],
-          "id": "xiong-3",
-          "titel": "Mit wem kämpften und handelten sie?"
+          "id": "xiong-4",
+          "titel": "Rom, von hier aus gesehen"
         },
         {
           "bloecke": [
@@ -2622,40 +2763,16 @@
                 }
               ],
               "feedback": {
-                "richtig": "Richtig! Das kannst du in deine Zeile schreiben.",
                 "falsch": "Noch nicht. Lies die Vignette noch einmal."
-              },
-              "titel": "Für eure Zeile „Ende“"
-            }
-          ],
-          "quellen": [
-            "Vgl. Di Cosmo, Ancient China."
-          ],
-          "source_ids": [
-            "dicosmo2002"
-          ],
-          "id": "xiong-4",
-          "titel": "Warum und wann ging das Reich unter?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "**Glaube:** Die Xiongnu verehrten den Himmel, die Sonne, den Mond und ihre Ahnen. Der Chanyu galt als vom Himmel eingesetzt.¹\n\n**Mitte der Welt?** Lest selbst, wie sich Kaiser und Chanyu Briefe schrieben:"
+              }
             },
             {
-              "typ": "quelle",
-              "titel": "Wer ist der Größte? Briefe zwischen Kaiser und Chanyu",
-              "text": "Der Kaiser schrieb auf einer Holztafel, einen Fuß und einen Zoll lang: „Der Kaiser fragt den großen Chanyu der Xiongnu ehrerbietig, ob es ihm gut geht.“ Der Chanyu antwortete auf einer längeren Tafel, einen Fuß und zwei Zoll lang, mit größerem Siegel: „Der von Himmel und Erde geborene, von Sonne und Mond eingesetzte große Chanyu der Xiongnu fragt den Kaiser der Han ehrerbietig, ob es ihm gut geht.“ … Kaiser Wen schrieb 162 v. Chr.: „Nördlich der Großen Mauer, das Land der Bogenschützen, gehorcht dem Chanyu. Innerhalb der Mauer regiere ich.“",
-              "nachweis": "Sima Qian, Shiji 110.²"
-            },
-            {
-              "typ": "aufgabe",
-              "titel": "Denk nach!",
-              "aufgaben": [
-                "Warum war die Länge der Holztafel wichtig?",
-                "Wie viele „Mitten der Welt“ gibt es in diesen Briefen?"
-              ]
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_tiger.jpg",
+              "alt": "Liegender Tiger aus Gold mit Löchern zum Annähen",
+              "titel": "Ein Tiger aus Gold",
+              "unterschrift": "Kleiderschmuck der Xiongnu in Form eines Tigers (200–100 v. Chr.). Östasiatiska museet, Stockholm.",
+              "lizenz": "Foto: Daderot, Wikimedia Commons, CC0."
             },
             {
               "typ": "audio",
@@ -2663,22 +2780,10 @@
               "titel": "Hörprobe aus der Steppe: Kehlgesang",
               "unterschrift": "Obertongesang aus Tuwa (Südsibirien): Ein Mensch singt zwei Töne gleichzeitig. Heutige Aufnahme. Wie die Xiongnu sangen, weiß niemand.",
               "lizenz": "Gesang: Giovanni Bortoluzzi, Wikimedia Commons, CC BY-SA 4.0."
-            },
-            {
-              "typ": "details",
-              "titel": "Mehr wissen: Was ist umstritten?",
-              "text": "Stammen die Hunnen, die im 4. Jahrhundert in Europa auftauchten, von den Xiongnu ab? Manche Forscher meinen ja, andere bezweifeln es.³ ChronoGlobe zeigt beide deshalb getrennt."
-            },
-            {
-              "typ": "merke",
-              "titel": "Wer berichtet über dieses Reich?",
-              "text": "Fast nur ihre Gegner: chinesische Geschichtsschreiber wie Sima Qian. Eigene Texte der Xiongnu gibt es nicht. Deshalb sind Ausgrabungen so wichtig: Gräber und Siedlungen erzählen von ihrem Leben."
             }
           ],
           "quellen": [
-            "Vgl. Di Cosmo, Ancient China.",
-            "Shiji 110 [Übers. d. Verf.]; vgl. Watson, Records of the Grand Historian.",
-            "Vgl. Kim, Huns."
+            "Vgl. Di Cosmo, Ancient China."
           ],
           "source_ids": [
             "dicosmo2002",
@@ -2686,7 +2791,7 @@
             "kim2013"
           ],
           "id": "xiong-5",
-          "titel": "Woran glaubten sie? Mitte der Welt?"
+          "titel": "Zusatz: Wie es weiterging"
         }
       ]
     },

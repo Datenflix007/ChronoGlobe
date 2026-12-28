@@ -86,6 +86,7 @@ with sync_playwright() as p:
     T.click('#tabKarte'); check('3a Reiter folgt', warte(S, ST + ".fenster.rolle && " + ST + ".fenster.rolle.reiter === 'karte'"))
     T.click('#mapClose'); check('3a Schließen folgt', warte(S, ST + '.fenster.rolle === null'))
     T.wait_for_timeout(1700)
+    T.evaluate("ChronoGlobe.setState({ handel: { on: false } })"); warte(S, ST + '.handel.on === false')   # Startzustand hängt vom Tafelbild ab
     T.click('#tglHandel'); check('Filter: Handel an bei allen', warte(S, ST + '.handel.on === true'))
     T.click('#tglStr'); check('Filter: Römerstraßen bei allen', warte(S, ST + '.handel.strassen === true'))
     T.evaluate("ChronoGlobe.setState({ jahr: 117 })"); warte(S, ST + '.jahr === 117')
