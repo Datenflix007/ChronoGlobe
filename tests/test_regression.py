@@ -75,6 +75,7 @@ with sync_playwright() as p:
     klick('#yPlus'); fp('+10'); klick('#yMinus'); klick('#yMinus'); fp('-10 -10')
     pg.keyboard.press('ArrowRight'); fp('pfeil rechts'); pg.keyboard.press('Shift+ArrowLeft'); fp('shift pfeil links')
     pg.evaluate(T + '.setYear(117)'); fp('jahr 117')
+    if pg.evaluate("document.querySelector('#tglHandel').getAttribute('aria-pressed') === 'true'"): klick('#tglHandel')   # Tafelbilder dürfen mit eingeschaltetem Handel starten
     klick('#tglHandel'); fp('handel an')
     for s in ('#tglLand', '#tglSee', '#tglWaren', '#tglGes', '#tglKar', '#tglSchiff', '#tglStr'):
         klick(s); fp('klick ' + s)

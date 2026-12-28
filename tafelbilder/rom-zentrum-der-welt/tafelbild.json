@@ -1,9 +1,9 @@
 {
   "id": "rom-zentrum-der-welt",
   "titel": "Rom – Zentrum der Welt?",
-  "kopf": "Digitales Tafelbild",
+  "kopf": "Entlang der Seidenstraße",
   "untertitel": "Rom - Das Zentrum der Welt?",
-  "beschreibung": "Römisches Reich und Han-Reich im Vergleich: Ausdehnung, Nachbarreiche, Handel über Zwischenhändler, Römerstraßen, Grenzanlagen und Völkerwanderung (300 v. bis 480 n. Chr.).",
+  "beschreibung": "Reise entlang der Seidenstraße von China bis Rom: sechs Reiche erzählen je einen Fall (Vignetten nach Susanne Popp). Handel über Zwischenhändler, Gesandte, Seewege und die Frage, für wen Rom ein Zentrum war. Dazu eine Wiederholung zu Rom, Römerstraßen, Grenzanlagen und Völkerwanderung (300 v. bis 480 n. Chr.).",
   "vorschaubild": "vorschau.jpg",
   "zeitraum": {
     "von": -300,
@@ -13,13 +13,14 @@
     ]
   },
   "start": {
-    "jahr": 117,
+    "jahr": 100,
     "ansicht": "sat",
     "kamera": "eurasien",
     "drehen": true
   },
   "hauptreiche": ["rom", "han"],
   "gruppenarbeit": "gruppenarbeit_vorbereitung.json",
+  "ablauf": "ablauf.json",
   "reiche": {
     "verfuegbar": "alle",
     "aktiv": [
@@ -46,9 +47,9 @@
     ],
     "aktiv": {
       "orte": false,
-      "schlachten": true,
+      "schlachten": false,
       "vw": false,
-      "handel": false,
+      "handel": true,
       "land": true,
       "see": true,
       "waren": true,
@@ -62,20 +63,44 @@
   },
   "fokuspunkte": [
     {
-      "id": "rom",
-      "name": "Rom",
-      "knopf": "→ Rom",
-      "lat": 41.5,
-      "lng": 14,
-      "alt": 1.0
-    },
-    {
       "id": "china",
       "name": "China/Han",
       "knopf": "→ China",
       "lat": 34,
       "lng": 108,
       "alt": 1.1
+    },
+    {
+      "id": "baktrien",
+      "name": "Baktrien/Begram",
+      "knopf": "→ Baktrien",
+      "lat": 35,
+      "lng": 70,
+      "alt": 0.9
+    },
+    {
+      "id": "barygaza",
+      "name": "Barygaza",
+      "knopf": "→ Barygaza",
+      "lat": 21,
+      "lng": 71,
+      "alt": 0.9
+    },
+    {
+      "id": "persien",
+      "name": "Persien/Ktesiphon",
+      "knopf": "→ Persien",
+      "lat": 34,
+      "lng": 49,
+      "alt": 0.9
+    },
+    {
+      "id": "rom",
+      "name": "Rom",
+      "knopf": "→ Rom",
+      "lat": 41.5,
+      "lng": 14,
+      "alt": 1.0
     },
     {
       "id": "eurasien",

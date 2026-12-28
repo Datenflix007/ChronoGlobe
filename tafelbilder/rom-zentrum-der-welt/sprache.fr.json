@@ -1,11 +1,18 @@
 {
- "_hinweis": "Übersetzung (French) der Texte dieses Tafelbilds (Titel, Fokuspunkte …); ergänzt data/sprache/fr.json und geht vor.",
- "sprache": "fr",
- "texte": {
-  "Rom - Das Zentrum der Welt?": "Rome – le centre du monde ?",
-  "Rom – Zentrum der Welt?": "Rome – centre du monde ?",
-  "China/Han": "Chine/Han",
-  "→ Rom": "→ Rome",
-  "→ China": "→ Chine"
- }
+  "_hinweis": "Übersetzung (French) der Texte dieses Tafelbilds (Titel, Fokuspunkte …); ergänzt data/sprache/fr.json und geht vor.",
+  "sprache": "fr",
+  "texte": {
+    "Rom - Das Zentrum der Welt?": "Rome – le centre du monde ?",
+    "Rom – Zentrum der Welt?": "Rome – centre du monde ?",
+    "China/Han": "Chine/Han",
+    "→ Rom": "→ Rome",
+    "→ China": "→ Chine",
+    "Baktrien/Begram": "Bactriane/Begram",
+    "→ Baktrien": "→ Bactriane",
+    "Barygaza": "Barygaza",
+    "→ Barygaza": "→ Barygaza",
+    "Persien/Ktesiphon": "Perse/Ctésiphon",
+    "→ Persien": "→ Perse",
+    "Entlang der Seidenstraße": "Le long de la route de la soie"
+  }
 }

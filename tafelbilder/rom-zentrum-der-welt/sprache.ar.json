@@ -1,11 +1,18 @@
 {
- "_hinweis": "Übersetzung (Arabisch) der Texte dieses Tafelbilds (Titel, Fokuspunkte …); ergänzt data/sprache/ar.json und geht vor.",
- "sprache": "ar",
- "texte": {
-  "Rom - Das Zentrum der Welt?": "روما – مركز العالم؟",
-  "Rom – Zentrum der Welt?": "روما – مركز العالم؟",
-  "China/Han": "الصين/هان",
-  "→ Rom": "← روما",
-  "→ China": "← الصين"
- }
+  "_hinweis": "Übersetzung (Arabisch) der Texte dieses Tafelbilds (Titel, Fokuspunkte …); ergänzt data/sprache/ar.json und geht vor.",
+  "sprache": "ar",
+  "texte": {
+    "Rom - Das Zentrum der Welt?": "روما – مركز العالم؟",
+    "Rom – Zentrum der Welt?": "روما – مركز العالم؟",
+    "China/Han": "الصين/هان",
+    "→ Rom": "← روما",
+    "→ China": "← الصين",
+    "Baktrien/Begram": "باكتريا/بغرام",
+    "→ Baktrien": "← باكتريا",
+    "Barygaza": "باريغازا",
+    "→ Barygaza": "← باريغازا",
+    "Persien/Ktesiphon": "فارس/قطيسفون",
+    "→ Persien": "← فارس",
+    "Entlang der Seidenstraße": "على طول طريق الحرير"
+  }
 }

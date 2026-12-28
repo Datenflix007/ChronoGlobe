@@ -1,5 +1,18 @@
 # Sachanalyse
 
+## Die Fälle entlang der Seidenstraße
+
+„Seidenstraße“ ist kein antiker Name und bezeichnet keine einzelne Straße, sondern ein Geflecht aus Land- und Seewegen, auf dem Waren oft den Besitzer wechselten. Jede Schriftrolle hat denselben Aufbau: **V1 Unser Fall**, **V2 Ware und Weg**, **V3 Unser Reich**, **V4 Blick auf Rom**, V5 Zusatz.
+
+- **Han-Reich – Zhang Qian (138–126 v. Chr.):** über zehn Jahre bei den Xiongnu festgehalten. In Baktrien sah er Bambusstäbe und Tuch aus dem heutigen Sichuan, die Händler in Indien gekauft hatten (Shiji 123). Der Handel war vor der Diplomatie da.
+- **Xiongnu – Noin-Ula (um Christi Geburt):** Seide aus China und Stoffe aus Zentral- und Westasien in Fürstengräbern. Ob Tribut, Geschenk, Beute oder Handelsgut, ist im Einzelfall offen.
+- **Kuschan – Begram (1.–2. Jh.):** zwei zugemauerte Räume, 1937 und 1939 ausgegraben. Königsschatz oder Warenlager ist umstritten (Morris, Begram Hoard).
+- **Indien – Barygaza (1. Jh.):** Popps eigenes Beispiel (Globalgeschichte, S. 173). Lotsen im Dienst des Königs, Wein und Metalle gegen Elfenbein, Baumwolle und Seide (Periplus 44–49). Herrscher war Nahapana. **Zu beachten:** Erst um 400 kam der Hafen zum Gupta-Reich. Die Schriftrolle spricht den Zeitsprung offen an.
+- **Parther – Isidor von Charax (um Christi Geburt):** Liste der Stationen vom Euphrat bis nach Arachosien mit Entfernungen und Orten.
+- **Sasaniden – Nisibis (298/299) und die Seidenraupen (um 552):** Der Friedensvertrag machte Nisibis zum einzigen Handelsplatz. Der Bericht Prokops (BG 4,17) liegt nach dem Zeitraum des Tafelbilds und dient als Ausblick.
+
+**Grad und Art der Vernetzung:** direkt zwischen Rom und Parthern bzw. Sasaniden, zwischen Han und Xiongnu sowie zwischen dem römischen Ägypten und Barygaza. Zwischen Rom und dem Han-Reich ist kein sicherer direkter Kontakt belegt.
+
 ## Fragestellung, Auswahl und Vergleichskategorien
 
 Um 150 n. Chr. reihten sich zwischen Atlantik und Pazifik vier große Herrschaftsräume aneinander: das Imperium Romanum, das Partherreich, das Kuschanreich und das chinesische Han-Reich. Allein Rom und das Han-Reich beherrschten auf ihrem Höhepunkt jeweils mehr als vier Millionen Quadratkilometer mit je 60 bis 70 Millionen Menschen (vgl. Alfani u. a., Income inequality, S. 1–2). Wer Rom als „Weltreich“ kennenlernt, übernimmt leicht den Blick römischer Autoren, für die der *orbis terrarum* weitgehend mit dem eigenen Herrschaftsanspruch zusammenfiel.
@@ -17,13 +30,13 @@ Die fünf Kategorien entsprechen den fünf Fragen des Wiederholungsquiz zu Rom u
 
 | | Kategorie | Leitfrage für die SuS |
 |---|---|---|
-| V1 | Aufstieg und Ausdehnung | Wie und wann wurde das Reich groß? Wo lag sein Zentrum? |
-| V2 | Herrschaft, Gesellschaft, Alltag | Wer herrschte? Wie lebten die Menschen? Gab es Unfreie? |
-| V3 | Nachbarn: Krieg, Handel, Austausch | Mit wem kämpfte und handelte das Reich – gab es Verbindungen zu Rom? |
-| V4 | Krise und Zerfall | Warum und wann endete das Reich? |
-| V5 | Religion, Weltbild und Erbe | Woran glaubten die Menschen? Sah sich das Reich als Mitte der Welt? Was ist geblieben? |
+| K1 | Aufstieg und Ausdehnung | Wie und wann wurde das Reich groß? Wo lag sein Zentrum? |
+| K2 | Herrschaft, Gesellschaft, Alltag | Wer herrschte? Wie lebten die Menschen? Gab es Unfreie? |
+| K3 | Nachbarn: Krieg, Handel, Austausch | Mit wem kämpfte und handelte das Reich – gab es Verbindungen zu Rom? |
+| K4 | Krise und Zerfall | Warum und wann endete das Reich? |
+| K5 | Religion, Weltbild und Erbe | Woran glaubten die Menschen? Sah sich das Reich als Mitte der Welt? Was ist geblieben? |
 
-Ein *Vergleich* zweier Reiche markiert leicht Unterschiede und schreibt Gegensätze fest. Eine *Verflechtungsgeschichte* fragt nach tatsächlichen Beziehungen (Grewe, Geschichtsdidaktik postkolonial, S. 23–24). Popp fordert, die Kontakte zwischen Rom und dem Han-Reich nicht nur zu bestaunen, sondern nach ihrer Qualität und Bedeutung für beide Seiten zu fragen (Popp, Globalgeschichte, S. 170). V3 prüft deshalb in jedem Porträt ausdrücklich die Verbindung zu Rom.
+Ein *Vergleich* zweier Reiche markiert leicht Unterschiede und schreibt Gegensätze fest. Eine *Verflechtungsgeschichte* fragt nach tatsächlichen Beziehungen (Grewe, Geschichtsdidaktik postkolonial, S. 23–24). Popp fordert, die Kontakte zwischen Rom und dem Han-Reich nicht nur zu bestaunen, sondern nach ihrer Qualität und Bedeutung für beide Seiten zu fragen (Popp, Globalgeschichte, S. 170). K3 prüft deshalb in jedem Porträt ausdrücklich die Verbindung zu Rom.
 
 ## Bezugsgröße: das Imperium Romanum
 
@@ -35,7 +48,7 @@ In der Doppelstunde dient Rom als *vertraute Folie*. Es soll aber nicht zum Maß
 
 ## Die sechs Vergleichsreiche
 
-Die ausführlichen Porträts (V1–V5) stehen in den Schriftrollen der Reiche. Hier die Steckbriefe und die didaktischen Pointen.
+Die ausführlichen Porträts (K1–K5) stehen in den Schriftrollen der Reiche. Hier die Steckbriefe und die didaktischen Pointen.
 
 ### Han-Reich (206 v. Chr.–220 n. Chr.)
 
@@ -87,7 +100,7 @@ Das bekannteste Bild stammt aus dem *Shiji* Sima Qians, also von ihren Gegnern �
 
 ## Synopse (Erwartungshorizont für M1 und M2)
 
-| | V1 Aufstieg/Raum | V2 Herrschaft/Gesellschaft | V3 Nachbarn/Verbindung zu Rom | V4 Zerfall | V5 Religion/Weltbild/Erbe |
+| | K1 Aufstieg/Raum | K2 Herrschaft/Gesellschaft | K3 Nachbarn/Verbindung zu Rom | K4 Zerfall | K5 Religion/Weltbild/Erbe |
 |---|---|---|---|---|---|
 | **Rom** | Stadtstaat → Mittelmeerreich, max. 117 | Kaiser, Senat, Bürger, Versklavte | Germanen, Parther, Handel bis Indien | innere Krisen + Völkerwanderung, 476 | Götter, Christentum, „orbis terrarum“ |
 | **Han** | Kaiser Wu: Korea bis Tarimbecken | Kaiser, Beamte, Bauernfamilien | Xiongnu, Rom nur indirekt (Gan Ying 97) | Hofkämpfe, Gelbe Turbane, 220 | Ahnen, Konfuzius, Buddhismus, „Mitte“ |

@@ -4880,11 +4880,12 @@
   function lehrerReiterBauen(lh, ordner) {
     var tabs = $('#ltabs'), panels = $('#lpanels'); tabs.innerHTML = ''; panels.innerHTML = '';
     $('#lquelle').textContent = ordner + lh.ordner + '*.md';
-    lh.reiter.forEach(function (r, i) {
+    var ablauf = window.CG && CG.tafelbild && CG.tafelbild.ablauf;   // Reiter „Stundenablauf“: füllt js/ablauf.js
+    (ablauf ? [{ id: 'ablauf', titel: 'Stundenablauf' }] : []).concat(lh.reiter).forEach(function (r, i) {
       var t = el('button', null, r.titel); t.type = 'button'; t.setAttribute('role', 'tab'); t.id = 'lt-' + r.id;
       t.setAttribute('aria-controls', 'lp-' + r.id); t.setAttribute('aria-selected', i === 0); t.tabIndex = i === 0 ? 0 : -1; tabs.appendChild(t);
       var p = el('section', 'lpanel'); p.setAttribute('role', 'tabpanel'); p.id = 'lp-' + r.id; p.setAttribute('aria-labelledby', t.id);
-      p.setAttribute('data-md', ordner + lh.ordner + r.datei); p.hidden = i > 0; p.appendChild(el('p', 'hint', 'Wird geladen …')); panels.appendChild(p);
+      if (r.datei) p.setAttribute('data-md', ordner + lh.ordner + r.datei); p.hidden = i > 0; p.appendChild(el('p', 'hint', 'Wird geladen …')); panels.appendChild(p);
     });
     LEHRER_GELADEN = false;
     var ltabs = Array.prototype.slice.call(document.querySelectorAll('.ltabs [role="tab"]'));

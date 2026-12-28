@@ -439,8 +439,8 @@ with sync_playwright() as p:
     W.click('.cg-gr-svorschlag')
     check('Vorschlag: Ladefenster mit Auswahl', warte(W, "/Vorschlag laden/.test((document.querySelector('.cg-gr-import') || {textContent: ''}).textContent)"))
     W.click('.cg-gr-importladen')
-    check('Vorschlag geladen: sechs Tische, Arbeitszeit 26 min, danach der Überblick',
-          warte(W, WG + ".gruppen.map(x => x.name).join() === 'Tisch 1,Tisch 2,Tisch 3,Tisch 4,Tisch 5,Tisch 6' && " + WG + ".plan.minuten === 26 && document.querySelectorAll('.cg-gr-ppunkt').length === 4"))
+    check('Vorschlag geladen: sechs Tische, Arbeitszeit 24 min, danach der Überblick',
+          warte(W, WG + ".gruppen.map(x => x.name).join() === 'Tisch 1,Tisch 2,Tisch 3,Tisch 4,Tisch 5,Tisch 6' && " + WG + ".plan.minuten === 24 && document.querySelectorAll('.cg-gr-ppunkt').length === 4"))
     W.click('.cg-gr-neubeginn')
     check('„Anders beginnen“ führt zurück zur Startauswahl', warte(W, "document.querySelectorAll('.cg-gr-skarte').length === 4"))
     W.evaluate("""t => { const dt = new DataTransfer(); dt.items.add(new File([t], 'vorbereitung.json', { type: 'application/json' }));

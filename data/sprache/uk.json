@@ -108,6 +108,10 @@
   "⚔ {0}": "⚔ {0}"
  },
  "texte": {
+  "Liguria (zu Gallia cisalpina)": "Лігурія (у складі Цізальпійської Галлії)",
+  "Alpentäler nördlich der Poebene (zu Italien)": "Альпійські долини на північ від Паданської рівнини (у складі Італії)",
+  "Tripolitanien (Hinterland)": "Триполітанія (внутрішні райони)",
+  "Creta et Cyrenaica (Hinterland und Marmarica)": "Крит і Киренаїка (внутрішні райони й Мармарика)",
   "Römisches Reich": "Римська імперія",
   "Han-Reich": "Імперія Хань",
   "Sasanidenreich": "Держава Сасанідів",
@@ -851,6 +855,7 @@
   "Persis (Stammland)": "Персида (рідні землі)",
   "Ost-Iran": "Східний Іран",
   "Armenien (Einfluss)": "Вірменія (вплив)",
+  "Gebiet der Westlichen Satrapen (Abhängigkeit umstritten)": "Землі Західних сатрапів (залежність спірна)",
   "Kuschanschahr (Baktrien)": "Кушаншахр (Бактрія)",
   "Gangesebene": "Гангська рівнина",
   "Malwa und Gujarat": "Мальва і Гуджарат",

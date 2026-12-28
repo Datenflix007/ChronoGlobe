@@ -21,9 +21,9 @@ Für jedes Kompetenzfeld: welche Voraussetzungen die SuS mitbringen, was in der 
 
 | | |
 |---|---|
-| Voraussetzung | Einfache W-Fragen an Quellen und Karten stellen (Std. 1–6). Unterschied zwischen Frage und Behauptung. |
-| Schulung | Aus den fünf Quizfragen zu Rom gemeinsam fünf *übertragbare* Vergleichsfragen ableiten. Nach dem Einblenden der anderen Reiche eigene Fragen äußern („Kannten sie sich?“). |
-| Indikator | SuS formulieren mindestens eine Vergleichsfrage, die nicht nur für Rom gilt. Rückfragen an Präsentationen sind sachbezogen. |
+| Voraussetzung | Einfache W-Fragen an Quellen und Karten stellen (Std. 1–10). Unterschied zwischen Frage und Behauptung. |
+| Schulung | Aus der Quelle M0 und der Lücke auf dem Globus eigene Fragen entwickeln („Wer lebte dazwischen?“, „Wer verdiente daran?“) und im Fragespeicher festhalten. |
+| Indikator | SuS formulieren mindestens eine Frage, die nach dem Raum zwischen Rom und China oder nach den Händlern fragt. Rückfragen an Präsentationen sind sachbezogen. |
 
 ### Historische Methodenkompetenz (Re- und De-Konstruktion)
 
@@ -32,8 +32,8 @@ Für jedes Kompetenzfeld: welche Voraussetzungen die SuS mitbringen, was in der 
 | | |
 |---|---|
 | Voraussetzung | Geschichtskarte lesen (Titel, Legende, Zeitpunkt, Herrschaftsgebiet). Quelle und Darstellung unterscheiden. Informationen aus Sachtexten entnehmen. |
-| Schulung | Gezielte Informationsentnahme aus mehreren digitalen Darstellungsformen (Fläche, Zeitspur, Handelsnetz, Schriftrolle). Kennzeichnung von Rekonstruktionen. Verdichtung zu fünf Vignetten. |
-| Indikator | Vignetten enthalten zu jeder Kategorie mindestens eine korrekte Sachaussage. Mindestens eine Aussage wird als „rekonstruiert/unsicher“ markiert. |
+| Schulung | Gezielte Informationsentnahme aus mehreren digitalen Darstellungsformen (Fläche, Zeitspur, Handelsnetz, Schriftrolle). Kennzeichnung von Rekonstruktionen. Verdichtung eines Falls zu einer erzählten Vignette. |
+| Indikator | Die Vignette nennt Person oder Ort, Zeit und Ereignis richtig und verbindet sie mit Ware und Weg. Mindestens eine Aussage wird als „rekonstruiert/unsicher“ markiert. |
 
 ### Historische Orientierungskompetenz (Schwerpunkt)
 
@@ -41,9 +41,9 @@ Die Vorstellung „Rom war die Welt“ wird an neuem Wissen überprüft und erwe
 
 | | |
 |---|---|
-| Voraussetzung | Alltagsleben und Rollen der Römer mit der eigenen Lebenswelt verglichen (Std. 3). Bedeutung Roms für Europa eingeordnet (Std. 6). |
+| Voraussetzung | Alltagsleben und Rollen der Römer mit der eigenen Lebenswelt verglichen (Std. 4). Bedeutung Roms für Europa eingeordnet (Std. 9). |
 | Schulung | Revision des Präkonzepts (schriftliche Vermutung im Einstieg, Urteil im Exit-Ticket). Unterscheidung „Zentrum für wen?“. Einsicht, dass die eigene Raumperspektive die Geschichtserzählung prägt. |
-| Indikator | SuS begründen eine veränderte (oder bewusst beibehaltene) Position mit mindestens einem Argument aus den Präsentationen. Das Urteil im Exit-Ticket bezieht sich ausdrücklich auf die eigene Vermutung. |
+| Indikator | SuS begründen eine veränderte (oder bewusst beibehaltene) Position mit mindestens einem Argument aus dem Austausch. Das Urteil im Exit-Ticket bezieht sich ausdrücklich auf die eigene Vermutung. |
 
 ### Historische Sachkompetenz (Begriffs- und Strukturierungskompetenz)
 
@@ -52,7 +52,7 @@ Begriffe wie *Weltreich*, *Großmacht*, *Zentrum*, *Barbaren*, *Handel über Zwi
 | | |
 |---|---|
 | Voraussetzung | Fachbegriffe der Reihe (Provinz, Limes, Kaiser, Völkerwanderung, Staatsreligion). Zeitleiste lesen (v./n. Chr.). |
-| Schulung | Synchrone Einordnung mehrerer Reiche. Begriffsarbeit an „Zentrum“ und „Großmacht“. Kategoriengeleitetes Ordnen von Wissen. |
+| Schulung | Synchrone Einordnung mehrerer Reiche. Begriffsarbeit an „Zentrum“ und „Großmacht“. Unterscheidung von direktem und indirektem Kontakt. |
 | Indikator | Sachgerechtes Ausfüllen der eigenen Vignette, Einzeichnen des eigenen Reiches und der Seidenstraße auf der Karte. Sachgerechter Gebrauch von „gleichzeitig“ und „indirekt verbunden“. |
 
 ### Medienkompetenz
@@ -63,7 +63,7 @@ Allgemeine Medienbildung nach der KMK-Strategie „Bildung in der digitalen Welt
 |---|---|---|
 | 1 Suchen, Verarbeiten, Aufbewahren | Informationen auf vorgegebenen Seiten finden | Gezielte Navigation in Zeitleiste, Globus und Schriftrolle |
 | 2 Kommunizieren und Kooperieren | Tablet-Nutzung in Partnerarbeit | Gemeinsame Session mit Schülerrechten; die Gruppe stimmt ihre Navigation ab |
-| 3 Produzieren und Präsentieren | Kurzvortrag mit Bild | Vorstellung vom Platz aus, die Lehrkraft blendet das Reich am Beamer ein |
+| 3 Produzieren und Präsentieren | Kurzvortrag mit Bild | Vorstellung in der Reisegruppe, die Lehrkraft blendet das Reich am Beamer ein |
 | 4 Schützen und sicher Agieren | Regeln der Tablet-Nutzung | Beitritt per Code ohne Konto und ohne Namen (Datensparsamkeit thematisieren) |
 | 5 Problemlösen und Handeln | Grundbedienung bekannt | Bedienprobleme in der Gruppe lösen |
 | 6 Analysieren und Reflektieren | Karten sind „gemacht“ (Std. 1/2) | Rekonstruktion vs. Beleg. Globus statt Karte: Wer steht in der Mitte? Was blendet die Darstellung aus? |
@@ -98,7 +98,7 @@ Eine Vignette ist eine *Mini-Narration*: zwei bis drei Sätze, die eine historis
 |---|---|
 | Voraussetzung | Stichpunkte notieren. Kurze Vorträge (1–2 min) halten. |
 | Schulung | Formulieren mit Satzmustern („Um … n. Chr. …, weil …“). Zeigen und Sprechen koordinieren. Zeitvorgabe einhalten. |
-| Indikator | Jedes Kind nennt in der Präsentation den Kernsatz seiner Vignette. Die Gruppe braucht höchstens 2 min. |
+| Indikator | Jedes Kind stellt in der Reisegruppe seine Station mit mindestens vier Sätzen vor (etwa anderthalb Minuten). |
 
 ### Sozialkompetenz
 
@@ -116,6 +116,6 @@ Ausführliche Begründung im Reiter **Methodisch-didaktische Analyse**.
 
 | | |
 |---|---|
-| Voraussetzung | Fremdes und Vertrautes im Vergleich mit der eigenen Lebenswelt unterscheiden (Std. 3). Römisches Germanenbild kennen und als Fremdbild einordnen (Std. 4). |
+| Voraussetzung | Fremdes und Vertrautes im Vergleich mit der eigenen Lebenswelt unterscheiden (Std. 4). Römisches Germanenbild kennen und als Fremdbild einordnen (Std. 6). |
 | Schulung | Erkennen, dass auch andere Reiche sich als Mitte sahen. Hierarchien innerhalb der Reiche wahrnehmen. Abwertende Fremdbezeichnungen als Perspektive erkennen (Xiongnu im *Shiji* ↔ Germanen bei römischen Autoren). Fragen, wessen Stimme fehlt. |
 | Indikator | SuS beschreiben ein anderes Reich ohne wertende Zuschreibungen wie „primitiv“ oder „rückständig“. Sie benennen eine Parallele im Fremdbild und begründen ihr Urteil mit einem Kriterium. |

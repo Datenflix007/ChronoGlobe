@@ -101,7 +101,7 @@ def obergrenze(s):
 # Region einer Linie aus den Provinzflächen (data/reiche.json, Stand 150 n. Chr.): Name der Provinz -> Modellregion
 REGION_NACH_PROVINZ = [
     ('mauretanien', ('Mauretania',)),
-    ('nordafrika', ('Africa', 'Numidia', 'Tripolitanien', 'Cyrenaica (Kyrenaika)')),
+    ('nordafrika', ('Africa', 'Numidia', 'Tripolitanien', 'Cyrenaica (Kyrenaika)', 'Cyrenaica (Hinterland')),
     ('aegypten', ('Aegyptus',)),
     ('levant', ('Syria', 'Iudaea', 'Arabia', 'Palmyrene', 'Cyprus')),
     ('pontus_kaukasus', ('Pontus Polemoniacus',)),
@@ -112,7 +112,7 @@ REGION_NACH_PROVINZ = [
     ('germanien_raetien', ('Germania', 'Raetia', 'Noricum', 'Agri decumates', 'Alpenprovinzen', 'Ostalpen')),
     ('gallien', ('Gallia Narbonensis', 'Gallia Aquitania', 'Gallia Lugdunensis', 'Gallia Belgica')),
     ('hispanien', ('Hispania', 'Lusitania')),
-    ('italien', ('Italia', 'Sicilia', 'Sardinia', 'Gallia cisalpina')),
+    ('italien', ('Italia', 'Sicilia', 'Sardinia', 'Gallia cisalpina', 'Liguria', 'Alpentäler')),
 ]
 
 

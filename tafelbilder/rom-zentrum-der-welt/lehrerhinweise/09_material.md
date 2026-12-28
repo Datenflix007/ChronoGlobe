@@ -5,54 +5,58 @@
 | Material | Menge | Phase | Vorbereitung |
 |---|---|---|---|
 | **Technik** | | | |
-| ChronoGlobe (Anleitung im Reiter Freigabe-Drehbuch) | – | gesamte Stunde | Schriftrollen der sieben Reiche prüfen, Freigabe-Drehbuch mit zwei Geräten testen |
+| ChronoGlobe (Anleitung im Reiter Freigabe-Drehbuch) | – | gesamte Stunde | Schriftrollen der sechs Reiche prüfen, Freigabe-Drehbuch mit zwei Geräten testen |
 | Lehrerrechner mit Beamer | 1 | gesamte Stunde | Startseite von ChronoGlobe geöffnet |
 | Tablets | Klassensatz + 2 | ab Anmeldung | geladen, QR-Scanner getestet |
-| Kopfhörer (optional) | je Gruppe 1–2 | Erarbeitung | für die Hörproben in den Schriftrollen (Han, Gupta, Xiongnu, Rom-Bonus); ohne Kopfhörer Ton leise stellen |
+| Kopfhörer (optional) | je Gruppe 1–2 | Erarbeitung | für die Hörproben in den Schriftrollen (Han, Gupta, Xiongnu); ohne Kopfhörer Ton leise stellen |
 | **Druckmaterial** | | | |
-| M1 Arbeitsblatt mit Exit-Ticket | Klassensatz + 2 | Einstieg bis Urteil | doppelseitig |
-| M2 Vergleichsmatrix (Lösung) | 1 + Klassensatz | Sicherungscheck, Ende | A4 quer, ein Exemplar als Kontrollstreifen zerschneiden |
-| Umschläge mit Namen der Reiche | 6 | Arbeitsauftrag | auf die Gruppentische |
-| Wunschzettel zur Gruppenwahl | Klassensatz | Vorstunde | Gruppen vorab einteilen |
+| M0 Quelle: Plinius über die Seide | 1 (Beamer) | Einstieg | Folie oder Vorlesen |
+| M1 Arbeitsblatt mit Exit-Ticket | Klassensatz + 2 | Einstieg bis Exit-Ticket | doppelseitig |
+| M2 Die Stationen der Reise (Lösung) | 1 + Klassensatz | Sicherungscheck, Ende | A4 quer, ein Exemplar als Kontrollstreifen zerschneiden |
+| Umschläge mit Station und Nummernkarten 1–4 | 6 | Arbeitsauftrag | auf die Gruppentische |
+| Wunschzettel zur Gruppenwahl | Klassensatz | Stunde 10 | Gruppen vorab einteilen |
 | **Raum und Reserve** | | | |
 | Gruppentische | 6 à 4 Plätze | Erarbeitung | vorher umstellen |
 | Karten „Welt mit Rom/Chang’an in der Mitte“ | je 1 | didaktische Reserve | eigenes Material |
 | Plakat „Fragespeicher“ mit Karten und Klebeband | 1 | gesamte Stunde | vorab an die Wand hängen |
 | Offline-Lösung | – | bei Technikausfall | Screenshots als Folien, Vignettentexte als Ausdruck |
 
-## M1 – Arbeitsblatt (doppelseitig, hochkant)
+## M0 – Quelle für den Einstieg
 
-Das Arbeitsblatt folgt dem Stundenverlauf und beschränkt sich auf wenige Elemente. Ein Hinweis am Rand jedes Kastens zeigt, wann er bearbeitet wird.
+> „Nach der niedrigsten Rechnung nehmen Indien, die Serer und jene Halbinsel [Arabien] unserem Reich jedes Jahr 100 Millionen Sesterzen ab. So viel kosten uns der Luxus und die Frauen.“ (Plinius der Ältere, Naturgeschichte 12,84 [Übers. d. Verf.])
+
+*Serer:* So nannten die Römer die Menschen aus dem Land, aus dem die Seide kam. *Quellenkritik:* Teil einer Klage über Luxus, keine verlässliche Handelsstatistik.
+
+## M1 – Arbeitsblatt (doppelseitig, hochkant)
 
 **Vorderseite**
 
-- **Leitfrage:** Rom – Das Zentrum der Welt?
-- **Meine Vermutung** (Anfang der Stunde): „War Rom das Zentrum der Welt? Ich vermute, …“
-- **Gruppenarbeit** (Mitte der Stunde): Unser Reich: Han · Parther · Sasaniden · Kuschan · Gupta · Xiongnu. Vier Schritte: 1 *Aufteilen* (jedes Kind nimmt eine Zeile der Tabelle) – 2 *Lesen* (in der Schriftrolle, mit eigenen Worten schreiben) – 3 *Erklären* (Zeilen erzählen, Reich in die Karte malen) – 4 *Prüfen* (Kontrollstreifen, in Grün ergänzen).
-- **Karte: Unser Reich und die Seidenstraße.** Nur Rom um 117 n. Chr. ist schraffiert, Rom und Chang’an sind markiert, Wege sind nicht vorgegeben. In der Gruppe: das eigene Reich farbig einmalen (V1). Mit der Klasse: die Seidenstraße einzeichnen, Pfeile beschriften, was gewandert ist (V3). Ankreuzen: Unser Reich war größer als Rom · etwa so groß · kleiner.
-- **Exit-Ticket** (Ende der Stunde): „Mein Urteil: War Rom das Zentrum der Welt? Vergleiche mit deiner Vermutung und nenne einen Grund.“ Satzanfänge: „Rom war ein Zentrum für …, aber …“ · „Ich sehe es jetzt anders, weil …“ · „Ich bleibe dabei, weil …“
+- **Leitfrage** und **Meine Vermutung**.
+- **Meine Station:** Han · Xiongnu · Kuschan · Gupta/Barygaza · Parther · Sasaniden zum Ankreuzen, dazu **Meine Nummer** (1–4) und der Weg durch die Stunde: Allein → Gruppe → Prüfen → Reisegruppe. Arbeitsanweisungen stehen nicht auf dem Blatt, die Lehrkraft gibt sie Schritt für Schritt.
+- **Karte: Von China bis Rom.** Schematischer Entwurf von Felix Staacke. Rom um 100 n. Chr. ist schraffiert, Rom und sechs Orte der Reise sind markiert, Wege sind nicht vorgegeben. Die Legende zeigt nur die beiden Pfeile: dick = direkter Kontakt, gestrichelt = nur über andere. Mündlich ansagen: in der Gruppe das eigene Reich einmalen, in der Reisegruppe ein Stichwort je Station, an der Gelenkstelle die Pfeile.
+- **Exit-Ticket:** „Mein Urteil: War Rom das Zentrum der Welt? Begründe mit einem Fall.“
 
-**Rückseite: Unser Reich und Rom im Vergleich** (jedes Kind übernimmt eine Zeile, die Spalte Rom ist vorgegeben)
+**Rückseite: Unsere Station an der Seidenstraße** (jedes Kind schreibt zuerst allein die Zeile mit seiner Nummer und ergänzt die anderen, wenn die Gruppe erzählt)
 
-| Thema | In Rom | In unserem Reich |
+| Zeile | Leitfragen | Satzanfang |
 |---|---|---|
-| **V2 Herrscher:** Wer regierte? Wie nannte er sich? | Ein Kaiser, zum Beispiel Trajan. | … |
-| **V4 Ende:** Wann endete das Reich? Warum? | 476 n. Chr. im Westen: Streit im Inneren, Angriffe von außen. | … |
-| **V5 Glaube:** Woran glaubten die Menschen? | Erst viele Götter, zum Beispiel Jupiter. Später das Christentum. | … |
-| **V5 Mitte der Welt?** Sah sich das Reich als Mitte der Welt? | Ja. Ein Dichter schrieb: „Herrschaft ohne Ende“. | … |
+| **V1 Unser Fall** | Von wem oder wovon erzählt Vignette 1? Wann und wo? Was ist passiert? | „Um … reiste/lag/kam …“ |
+| **V2 Ware und Weg** | Was reiste hier durch? Womit? Woher und wohin? | „Durch unser Reich kam … von … nach …“ |
+| **V3 Unser Reich** | Wer herrschte? Wie nannte er sich? Wie lebten die Menschen? | „An der Spitze stand …“ |
+| **V4 Blick auf Rom** | Kannte unser Reich Rom: direkt, indirekt oder gar nicht? Was war hier die Mitte der Welt? | „Von hier aus gesehen war Rom …“ |
 
-## M2 – Vergleichsmatrix (Lösung zu M1)
+## M2 – Die Stationen der Reise (Lösung zu M1)
 
 Zeilen als Kontrollstreifen zerschneiden; am Ende als Klassensatz zum Abheften.
 
-| Reich | V1 Wie wurde das Reich groß? | V2 Wer herrschte? Wie lebten die Menschen? | V3 Mit wem kämpften und handelten sie? | V4 Warum und wann ging das Reich unter? | V5 Woran glaubten sie? Mitte der Welt? |
-|---|---|---|---|---|---|
-| **Rom** (753 v. Chr. (Sage) bis 476 n. Chr.) | Aus der Stadt Rom wurde ein Reich rund um das ganze Mittelmeer. Am größten war es 117 n. Chr. | Ein Kaiser herrschte. Es gab reiche Senatoren, einfache Bürger und sehr viele Sklaven. | Kriege mit Germanen und Parthern. Händler brachten Waren bis nach Indien. **Das ist Rom selbst.** | Streit im Inneren und die Völkerwanderung schwächten das Reich. 476 n. Chr. endete das Westreich. | Erst viele Götter, später das Christentum. Die Römer glaubten, ihr Reich sei die ganze Welt. |
-| **Han-Reich** (China, 206 v. Chr. bis 220 n. Chr.) | Kaiser Wu eroberte Land bis nach Korea und weit nach Westen. Es lebten fast so viele Menschen dort wie im Römischen Reich. | Der Kaiser hieß „Sohn des Himmels“. Beamte verwalteten das Land. Die meisten Menschen waren Bauern. | Viele Kriege mit den Xiongnu. Seide kam über Händler bis nach Rom. Ein Bote sollte nach Rom reisen, kehrte aber um. **Kontakt zu Rom: indirekt** | Streit am Kaiserhof und ein großer Bauernaufstand schwächten das Reich. 220 n. Chr. dankte der letzte Kaiser ab. | Man ehrte die Ahnen und die Lehren des Konfuzius. Später kam der Buddhismus. China sah sich als „Reich der Mitte“. |
-| **Partherreich** (heute Iran, Irak; um 247 v. Chr. bis 224 n. Chr.) | Reiterkrieger eroberten ein großes Reich. Es reichte vom Fluss Euphrat bis zum Fluss Indus. | Ein „König der Könige“ herrschte. Mächtige Adelsfamilien und kleinere Könige regierten mit. | Der stärkste Gegner Roms. 53 v. Chr. besiegten sie ein römisches Heer. Sie verdienten am Handel zwischen China und Rom. **Kontakt zu Rom: direkt** | Kriege gegen Rom und Streit um den Thron schwächten das Reich. 224 n. Chr. übernahmen die Sasaniden die Macht. | Viele Religionen gab es nebeneinander. Eigene Geschichtsbücher sind nicht erhalten. Wir kennen sie fast nur aus den Berichten ihrer Gegner. |
-| **Sasanidenreich** (heute Iran, Irak; 224 bis 651 n. Chr.) | Die Sasaniden besiegten die Parther. Ihr Reich reichte von Mesopotamien bis nach Zentralasien. | Ein Großkönig herrschte mit Priestern und Adligen. Die Menschen waren in feste Gruppen eingeteilt: Priester, Krieger, Schreiber und Bauern. | 400 Jahre lang Nachbar und Gegner Roms. 260 n. Chr. nahmen sie einen römischen Kaiser gefangen. Rom und Persien hießen „die zwei Augen der Welt“. **Kontakt zu Rom: direkt** | Ein langer Krieg gegen Ostrom machte das Reich schwach. Danach eroberten arabische Heere das Land. 651 n. Chr. endete das Reich. | Ihre Religion hatte Feuertempel (Zoroastrismus). Ihre Bauten und ihre Art zu herrschen nahmen später die arabischen Herrscher zum Vorbild. |
-| **Kuschanreich** (Afghanistan, Nordindien; um 50 bis 240 n. Chr.) | Ein Reitervolk zog aus dem heutigen China nach Westen. Sein Reich reichte von Afghanistan bis nach Nordindien. | Der König trug Titel aus vielen Ländern, sogar „Kaisar“, wie der römische Kaiser. | Ein Treffpunkt des Handels: An einem Ort fand man Glas aus Rom, Elfenbein aus Indien und Lackarbeiten aus China. Römisches Gold kam ins Land. **Kontakt zu Rom: indirekt** | Die Sasaniden eroberten den Westen des Reiches. Der Rest zerfiel in kleine Reiche (3. und 4. Jh. n. Chr.). | Man verehrte Götter aus Griechenland, Iran und Indien. Hier entstanden einige der ersten Buddha-Figuren in Menschengestalt. |
-| **Gupta-Reich** (Nordindien, um 320 bis 550 n. Chr.) | Von der Ebene am Fluss Ganges aus wurde es das stärkste Reich in Nordindien. | Ein Oberkönig herrschte über abhängige Fürsten. Jeder Mensch gehörte von Geburt an zu einer festen Gruppe (Kaste). | Handel über das Meer bis China und Persien. Ihre Goldmünze hieß „dinara“, nach der römischen Münze Denar. **Kontakt zu Rom: indirekt** | Reiterkrieger aus dem Nordwesten griffen an, und viele Fürsten machten sich selbstständig. Um 550 n. Chr. endete das Reich. | Man verehrte vor allem die Götter Vishnu und Shiva. Gelehrte rechneten mit den Ziffern, die wir heute noch benutzen. |
-| **Xiongnu** (heute Mongolei, um 209 v. Chr. bis 91 n. Chr.) | Viele Reiterstämme der Steppe schlossen sich zu einem großen Bund zusammen. | Ein Herrscher, der „Chanyu“, führte den Bund. Die meisten zogen mit ihren Herden umher. Eine eigene Schrift hatten sie nicht. | Krieg und Friedensverträge mit dem Han-Reich. In ihren Gräbern fand man Seide aus China und Stoffe aus dem Westen. **Kontakt zu Rom: keiner** | Streit um die Herrschaft spaltete den Bund. Um 90 n. Chr. besiegten Truppen des Han-Reiches die Xiongnu. | Sie verehrten Himmel, Sonne, Mond und die Ahnen. Ob die Hunnen von ihnen abstammen, weiß bis heute niemand sicher. |
+| Station | V1 Unser Fall | V2 Ware und Weg | V3 Unser Reich | V4 Blick auf Rom |
+|---|---|---|---|---|
+| 1 China: **Han-Reich** (206 v. Chr. bis 220 n. Chr.) | Zhang Qian soll Verbündete suchen. Die Xiongnu halten ihn über zehn Jahre fest. In Baktrien sieht er Waren aus China, die Händler über Indien gebracht haben. Nach 13 Jahren ist er zurück. | Seide geht nach Westen, von Händler zu Händler. 97 n. Chr. soll Gan Ying nach Rom reisen. Am Meer kehrt er um. | Der Kaiser heißt „Sohn des Himmels“. Beamte verwalten das Land. Die meisten Menschen sind Bauern. | **Kontakt: indirekt.** Man kennt Rom nur vom Hörensagen und nennt es „Daqin“. China sieht sich selbst als Mitte. |
+| 2 Steppe: **Xiongnu** (um 209 v. Chr. bis 91 n. Chr.) | In den Fürstengräbern von Noin-Ula liegen Seide aus China und Stoffe aus Zentral- und Westasien. | China liefert nach Verträgen Seide und Getreide, die Xiongnu verzichten auf Raubzüge. Sie reisen mit Pferden und Herden. | Ein Bund von Reitervölkern. An der Spitze steht der Chanyu. Eine eigene Schrift ist nicht überliefert. | **Kontakt: keiner bekannt.** Rom spielt keine Rolle. Wichtig ist der Kaiser von China, dem der Chanyu auf Augenhöhe schreibt. |
+| 3 Baktrien: **Kuschanreich** (um 50 bis 240 n. Chr.) | In Begram findet man zwei zugemauerte Räume mit Glas aus Rom, Elfenbein aus Indien und Lackarbeiten aus China. | Hier treffen sich die Wege aus China, Iran und Indien. Karawanen bringen Seide zum Hafen Barygaza. | Der König trägt Titel aus vielen Ländern, sogar „Kaisar“. Auf den Münzen stehen Götter aus Griechenland, Iran und Indien. | **Kontakt: indirekt.** Römische Waren und Gold kommen über Händler. Man kennt den Titel des Kaisers. |
+| 4 Indien: **Barygaza, später Gupta-Reich** (Fall: 1. Jh.; Gupta um 320 bis 550 n. Chr.) | Lotsen des Königs Nahapana führen Schiffe aus Ägypten durch Sandbänke in den Hafen. Um 400 erobern die Gupta die Küste. | Schiffe bringen Wein, Metalle, Korallen und Münzen. Sie nehmen Elfenbein, Baumwolle und Seide mit. | Die Gupta sind Oberkönige über abhängige Fürsten. Man wird in feste Gruppen hineingeboren. | **Kontakt: Händler aus dem römischen Ägypten kommen selbst (1. Jh.).** Zur Zeit der Gupta ist er nur noch indirekt. Die Goldmünze heißt *dinara* wie der Denar. |
+| 5 Iran: **Partherreich** (um 247 v. Chr. bis 224 n. Chr.) | Isidor von Charax schreibt eine Liste aller Stationen vom Euphrat bis nach Arachosien. | Karawanen ziehen von Station zu Station. Die Parther verdienen am Seidenhandel als Zwischenhändler. | Ein „König der Könige“ herrscht. Adelsfamilien und Unterkönige regieren mit. | **Kontakt: direkt.** Krieg (Carrhae 53 v. Chr.), Verträge und Handel. Rom muss sich die Welt mit den Parthern teilen. |
+| 6 Grenze: **Sasanidenreich** (224 bis 651 n. Chr.) | Nach dem Vertrag von 298 darf nur noch in Nisibis gehandelt werden. Um 552 bringen Mönche Eier von Seidenraupen nach Ostrom. | Seide kommt über persische Händler nach Westen. An der Grenze wird Zoll bezahlt. | Der Großkönig herrscht mit Adel, Beamten und Priestern über feste Stände. | **Kontakt: direkt.** 400 Jahre Nachbarn, Gegner und Vertragspartner. Ein Brief nennt Rom und Persien die „zwei Augen“ der Welt. |
+| **Ziel: Rom** | Die Seide ist durch viele Hände gegangen. | Plinius kennt nur den Preis und den Namen „Serer“. | Rom war ein großer Käufer am Ende des Weges. | Für die Römer war es die Mitte der Welt, für die Menschen an den Stationen meistens nicht. |
 
-**Wichtige Wörter:** *Steppe:* weites Grasland ohne Wald · *Ahnen:* die Vorfahren · *Adel:* mächtige Familien · *indirekter Kontakt:* Dinge kamen nur über andere Völker an.
+**Wichtige Wörter:** *Steppe:* weites Grasland ohne Wald · *Lotse:* führt Schiffe sicher in den Hafen · *Zwischenhändler:* kauft Waren und verkauft sie weiter · *indirekter Kontakt:* Waren und Nachrichten kamen nur über andere an.

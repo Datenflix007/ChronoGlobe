@@ -1,0 +1,66 @@
+/* ChronoGlobe · Stundenablauf (js/ablauf.js, nur Lehrkraft) */
+.cg-ablauf{position:fixed;right:16px;top:64px;z-index:40;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - var(--tlh,180px) - 96px);display:flex;flex-direction:column;gap:8px;
+  padding:12px 14px;background:rgba(16,26,39,.94);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px;line-height:1.4}
+.cg-ab-kopf{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}
+.cg-ab-gesamt{flex:1;text-align:right;font-variant-numeric:tabular-nums}
+.cg-ab-nr{white-space:nowrap}
+[data-ab][data-s="spaet"]{color:#f4b740}
+[data-ab][data-s="halt"]{color:var(--txt);font-weight:700}
+.cg-ab-ico{width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--mut);font-size:14px}
+.cg-ab-ico:hover{background:rgba(255,255,255,.1);color:var(--txt)}
+.cg-ab-titel{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.cg-ab-titel h2{margin:0;font-size:17px;line-height:1.25;letter-spacing:0;text-transform:none;color:var(--txt)}
+.cg-ab-uhr{font:800 24px/1 var(--ui);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cg-ab-uhr[data-s="knapp"],.cg-ab-suhr[data-s="knapp"]{color:#f4b740}
+.cg-ab-uhr[data-s="um"],.cg-ab-suhr[data-s="um"]{color:#ff8f82}
+.cg-ab-balken{display:flex;gap:2px;height:5px;flex:none}
+.cg-ab-balken i{flex:1 1 0;min-width:3px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
+.cg-ab-balken i.war{background:rgba(92,194,255,.5)}
+.cg-ab-balken u{display:block;height:100%;width:0;background:var(--acc)}
+.cg-ab-inhalt{overflow:auto;min-height:0;margin:0 -4px;padding:0 4px}
+.cg-ab-form{margin:0 0 6px;color:var(--mut);font-size:13px}
+.cg-ab-schritte{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.cg-ab-schritte li{display:flex;align-items:flex-start;gap:8px}
+.cg-ab-haken{flex:none;width:22px;height:22px;margin-top:7px;padding:0;border:1.5px solid rgba(255,255,255,.35);border-radius:6px;background:transparent;font:800 13px/1 var(--ui);color:#05213a}
+.cg-ab-schritte .fertig .cg-ab-haken{background:var(--acc);border-color:var(--acc)}
+.cg-ab-tun{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:7px 10px;text-align:left;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.07)}
+.cg-ab-tun:hover{background:rgba(255,255,255,.14)}
+.cg-ab-tun small{color:var(--mut);white-space:nowrap}
+.cg-ab-text{flex:1;padding:8px 0}
+.cg-ab-schritte .dran .cg-ab-tun{background:rgba(92,194,255,.24);border-color:rgba(92,194,255,.7);font-weight:650}
+.cg-ab-schritte .dran .cg-ab-text{font-weight:650}
+.cg-ab-schritte .fertig .cg-ab-text,.cg-ab-schritte .fertig:not(.laeuft) .cg-ab-tun{color:var(--mut)}
+.cg-ab-schritte .laeuft .cg-ab-tun{border-color:var(--acc)}
+.cg-ab-suhr{font-variant-numeric:tabular-nums}
+.cg-ab-kuerzen{margin:8px 0 0;padding:7px 10px;border-radius:9px;background:rgba(244,183,64,.14);color:#ffe2a0;font-size:13.5px}
+.cg-ab-sagen{margin-top:8px}
+.cg-ab-sagen summary{cursor:pointer;color:var(--mut);font-size:13.5px;padding:4px 0}
+.cg-ab-sagen p{margin:4px 0 6px}
+.cg-ab-fuss{display:flex;gap:6px;flex:none}
+.cg-ab-fuss button{min-height:38px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.07)}
+.cg-ab-fuss button:disabled{opacity:.4;cursor:default}
+.cg-ab-fuss .cg-ab-weiter{flex:1;font-weight:650}
+.cg-ab-fuss .cg-ab-prim{flex:1;background:var(--acc);border-color:var(--acc);color:#05213a;font-weight:700}
+.cg-ab-fuss .cg-ab-halt.an{background:#f4b740;border-color:#f4b740;color:#2d1e00}
+.cg-ab-letzte{flex:1;align-self:center;text-align:center;color:var(--mut)}
+/* Tafelbild mit Infokarten rechts ("infokarten": true): Karte links daneben, damit beide bedienbar bleiben */
+@media (min-width:761px){html:not(.ohne-infoband) .cg-ablauf{right:calc(28px + min(380px,34vw));width:min(320px,calc(100vw - 32px))}}
+
+/* Reiter in den Lehrerhinweisen */
+.cg-ab-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.cg-ab-zeile .prim{background:var(--acc);border-color:var(--acc);color:#05213a;font-weight:700}
+.cg-ab-stand{font-weight:650;font-variant-numeric:tabular-nums}
+.cg-ab-rahmen{overflow-x:auto}
+.cg-ab-plan{width:100%;border-collapse:collapse}
+.cg-ab-plan th,.cg-ab-plan td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+.cg-ab-plan ul{margin:0;padding-left:18px}
+.cg-ab-plan small{display:block;color:var(--mut)}
+.cg-ab-min{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cg-ab-plan .war{opacity:.55}
+.cg-ab-plan .ist td{background:rgba(92,194,255,.14)}
+.cg-ab-sprung{padding:0;border:0;background:none;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
+
+/* Handy und Tablet hochkant: Karte unten über der Zeitleiste, zugeklappt nur Phase und Uhr */
+@media (max-width:760px){
+  .cg-ablauf{right:10px;left:10px;width:auto;top:auto;bottom:calc(var(--tlh,140px) + 22px);max-height:46vh}
+}

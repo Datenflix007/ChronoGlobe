@@ -610,6 +610,316 @@
      "titel": "From the Mediterranean to India. Overland and maritime routes in the 1st/2nd cents. AD",
      "befund": "Kuschan zwischen Baktrien (Baktra), Kapisa und Gandhara (Taxila) bis in die Gangesebene; westlich davon das Indo-Parthische Reich in Arachosien und Drangiane. Stimmt mit dem Referenzumriss überein; Sogdien (Kangju) ist im Globus nicht als Reich dargestellt."
     }
+   ],
+   "korrekturen": [
+    {
+     "von": 30,
+     "bis": 127,
+     "grund": "Sogdien (Samarkand) und das Gebiet um Taschkent gehörten nicht zum Kuschanreich, sondern zu Kangju; die Grenze lag an der Mauer am Eisernen Tor bei Derbent (Abstract zu „The Iron Gates Wall near Derbent“, HAL/Isidore, online geprüft am 28.12.2026; ebenso Putzger S. 29 und der Befund zu Brill-Atlas S. 205). Linie entlang des Hissargebirges, eigene Rekonstruktion.",
+     "kurz": "Sogdien abgezogen (Grenze am Eisernen Tor, online geprüft)",
+     "minus": [
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          62,
+          38.9
+         ],
+         [
+          64.6,
+          38.35
+         ],
+         [
+          66.0,
+          38.15
+         ],
+         [
+          67.0,
+          38.25
+         ],
+         [
+          67.6,
+          38.75
+         ],
+         [
+          68.6,
+          39.05
+         ],
+         [
+          70.2,
+          39.25
+         ],
+         [
+          72.0,
+          39.45
+         ],
+         [
+          74.5,
+          39.9
+         ],
+         [
+          74.5,
+          43.5
+         ],
+         [
+          62,
+          43.5
+         ],
+         [
+          62,
+          38.9
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "von": 127,
+     "bis": 230,
+     "grund": "Gujarat und Malwa beherrschten die Westlichen Satrapen (Nahapana, Chastana und Nachfolger) mit eigener Münzprägung; ob sie von den Kuschan abhängig waren, ist umstritten (vgl. De Romanis 2025). Putzger S. 29 färbt das Gebiet als Kuschan. Der Globus zeigt es deshalb als Einflussgebiet statt als Kerngebiet.",
+     "kurz": "Gujarat/Malwa als Einflussgebiet (Westliche Satrapen)",
+     "minus": [
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          68.75,
+          23.4
+         ],
+         [
+          69.6,
+          24.25
+         ],
+         [
+          71.2,
+          24.75
+         ],
+         [
+          73.2,
+          24.7
+         ],
+         [
+          74.6,
+          24.9
+         ],
+         [
+          76.0,
+          24.75
+         ],
+         [
+          77.4,
+          24.4
+         ],
+         [
+          78.6,
+          23.4
+         ],
+         [
+          78.6,
+          19.0
+         ],
+         [
+          67.0,
+          19.0
+         ],
+         [
+          67.6,
+          22.8
+         ],
+         [
+          68.75,
+          23.4
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "von": 230,
+     "bis": 240,
+     "grund": "Sogdien (Samarkand) und das Gebiet um Taschkent gehörten nicht zum Kuschanreich, sondern zu Kangju; die Grenze lag an der Mauer am Eisernen Tor bei Derbent (Abstract zu „The Iron Gates Wall near Derbent“, HAL/Isidore, online geprüft am 28.12.2026; ebenso Putzger S. 29 und der Befund zu Brill-Atlas S. 205). Linie entlang des Hissargebirges, eigene Rekonstruktion.",
+     "kurz": "Sogdien abgezogen (Grenze am Eisernen Tor, online geprüft)",
+     "minus": [
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          62,
+          38.9
+         ],
+         [
+          64.6,
+          38.35
+         ],
+         [
+          66.0,
+          38.15
+         ],
+         [
+          67.0,
+          38.25
+         ],
+         [
+          67.6,
+          38.75
+         ],
+         [
+          68.6,
+          39.05
+         ],
+         [
+          70.2,
+          39.25
+         ],
+         [
+          72.0,
+          39.45
+         ],
+         [
+          74.5,
+          39.9
+         ],
+         [
+          74.5,
+          43.5
+         ],
+         [
+          62,
+          43.5
+         ],
+         [
+          62,
+          38.9
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "gupta": {
+   "pruefungen": [],
+   "korrekturen": [
+    {
+     "von": 320,
+     "bis": 550,
+     "grund": "Taxila und der westliche Punjab: Ende des 4. Jh. von den letzten Kuschan an die Kidariten, danach an die Alchon (Univ. Wien, Das Antlitz des Fremden, Vitrine 5, online geprüft am 28.12.2026). Südlich der Narmada unterwarf Samudragupta Könige nur vorübergehend und setzte sie wieder ein (Säuleninschrift von Allahabad, Fleet, CII 3, Nr. 1). Cliopatria rechnet beides als Reichsgebiet. Linien: eigene Rekonstruktion.",
+     "kurz": "Punjab westlich des Sutlej, Sindh und Dekkan abgezogen (online geprüft)",
+     "minus": [
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          60,
+          38
+         ],
+         [
+          75.6,
+          38
+         ],
+         [
+          75.3,
+          33.2
+         ],
+         [
+          74.4,
+          31.4
+         ],
+         [
+          73.0,
+          29.2
+         ],
+         [
+          71.6,
+          27.2
+         ],
+         [
+          70.4,
+          25.2
+         ],
+         [
+          69.2,
+          24.0
+         ],
+         [
+          68.0,
+          22.6
+         ],
+         [
+          60,
+          22.6
+         ],
+         [
+          60,
+          38
+         ]
+        ]
+       ]
+      },
+      {
+       "type": "Polygon",
+       "coordinates": [
+        [
+         [
+          66,
+          21.0
+         ],
+         [
+          73.2,
+          21.0
+         ],
+         [
+          75.5,
+          21.4
+         ],
+         [
+          79.0,
+          21.5
+         ],
+         [
+          82.0,
+          21.8
+         ],
+         [
+          84.5,
+          21.9
+         ],
+         [
+          86.2,
+          21.5
+         ],
+         [
+          87.4,
+          21.3
+         ],
+         [
+          90,
+          19
+         ],
+         [
+          90,
+          5
+         ],
+         [
+          66,
+          5
+         ],
+         [
+          66,
+          21.0
+         ]
+        ]
+       ]
+      }
+     ]
+    }
    ]
   }
  }

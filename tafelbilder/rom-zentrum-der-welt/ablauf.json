@@ -1,0 +1,166 @@
+{
+  "titel": "Doppelstunde „Rom – Zentrum der Welt?“ (90 Minuten)",
+  "phasen": [
+    {
+      "id": "vorher", "titel": "Vor der Stunde", "minuten": 0,
+      "schritte": [
+        { "text": "Gruppen vorbereiten: Vorschlag laden", "tun": [{ "art": "gruppen" }], "hinweis": "Sechs Tische von Han bis Sasaniden, je Tisch ist das Reich festgelegt." },
+        { "text": "Umschläge und Nummernkarten auf die Tische, M1 umgedreht" },
+        { "text": "Plakat „Fragespeicher“ aufhängen" }
+      ]
+    },
+    {
+      "id": "begruessung", "titel": "Begrüßung", "minuten": 2, "form": "Alle schauen nach vorn, Tablets liegen noch",
+      "schritte": [
+        { "text": "Startbild: Jahr 100, nur Rom und Han", "tun": [{ "art": "ansicht", "jahr": 100, "reiche": ["rom", "han"], "fokus": "eurasien" }] }
+      ]
+    },
+    {
+      "id": "einstieg", "titel": "Einstieg: Seide in Rom", "kurz": "Einstieg", "minuten": 7, "form": "Unterrichtsgespräch, dann allein",
+      "schritte": [
+        { "text": "M0 (Plinius) vorlesen" },
+        { "text": "Lücke zwischen Rom und China ansehen" },
+        { "text": "Leitfrage nennen, M1 umdrehen, Vermutung schreiben" },
+        { "text": "Zwei Kinder lesen vor, ohne Wertung" }
+      ],
+      "sagen": [
+        "Worüber ärgert er sich? Wem gibt er die Schuld?",
+        "Wo liegt das Seidenland? Wie kommt die Seide bis nach Rom?",
+        "Was liegt zwischen den beiden Farbflächen? Lebte da niemand?",
+        "Heute reisen wir den Weg der Seide entlang und fragen: War Rom das Zentrum der Welt?"
+      ]
+    },
+    {
+      "id": "anmeldung", "titel": "Anmeldung", "minuten": 3, "form": "Schritt für Schritt gemeinsam",
+      "schritte": [
+        { "text": "QR-Code zeigen", "tun": [{ "art": "qr" }] },
+        { "text": "Prüfen, ob alle Tablets verbunden sind" }
+      ],
+      "sagen": ["Kamera öffnen, Code scannen, Link antippen."]
+    },
+    {
+      "id": "ueberblick", "titel": "Überblick: Wer lebt dazwischen?", "kurz": "Überblick", "minuten": 6, "form": "Unterrichtsgespräch, alle sehen dasselbe",
+      "schritte": [
+        { "text": "Kuschan einblenden", "tun": [{ "art": "ansicht", "jahr": 100, "dazu": ["kusch"], "fokus": "eurasien" }] },
+        { "text": "Parther einblenden", "tun": [{ "art": "ansicht", "jahr": 100, "dazu": ["parth"], "fokus": "eurasien" }] },
+        { "text": "Xiongnu zeigen (Jahr 1)", "tun": [{ "art": "ansicht", "jahr": 1, "dazu": ["xiong"], "fokus": "eurasien" }] },
+        { "text": "Alle Reiche, Zeitleiste läuft durch", "tun": [{ "art": "ansicht", "reiche": "alle", "fokus": "eurasien" }, { "art": "zeitfahrt", "von": -200, "bis": 480, "sekunden": 60 }], "hinweis": "200 v. bis 480 n. Chr. in einer Minute. Noch einmal klicken hält an." },
+        { "text": "Fragen im Fragespeicher sammeln" }
+      ],
+      "sagen": ["Jetzt fülle ich die Lücke.", "Achtet darauf, wer zur gleichen Zeit lebt.", "Was fällt euch auf?", "Das ist eine echte Forscherfrage."],
+      "kuerzen": "Nur drei Fragen sammeln, den Rest nach der Stunde ergänzen."
+    },
+    {
+      "id": "auftrag", "titel": "Arbeitsauftrag", "minuten": 3, "form": "Lehrervortrag",
+      "schritte": [
+        { "text": "Gruppenwahl starten", "tun": [{ "art": "gruppenwahl" }] },
+        { "text": "Wahl beenden, Reiche auslosen", "tun": [{ "art": "auslosen" }], "hinweis": "Im Dashboard auslosen und „Bestätigen und allen zeigen“." },
+        { "text": "Schriftrolle einmal zeigen", "tun": [{ "art": "rolle", "reich": "han" }] },
+        { "text": "Nummern 1–4 verteilen, ein Kind wiederholt den Auftrag" }
+      ],
+      "sagen": [
+        "Jeder Tisch ist eine Station auf dem Weg der Seide.",
+        "Erst allein, dann in der Gruppe, dann mit den anderen Gruppen.",
+        "Deine Nummer ist deine Vignette und deine Zeile auf dem Arbeitsblatt."
+      ]
+    },
+    {
+      "id": "think", "titel": "Think: Material sichten", "kurz": "Think", "minuten": 12, "form": "Einzelarbeit, jedes Kind an seiner Vignette",
+      "schritte": [
+        { "text": "Tablets freigeben, Uhr auf 12 Minuten", "tun": [{ "art": "rechte", "werte": { "zeit": "selbst", "globus": "selbst", "reiche": "selbst", "routen": "selbst" } }, { "art": "uhr", "minuten": 12 }] },
+        { "text": "Leise herumgehen, einzeln helfen" },
+        { "text": "Zwei Minuten vorher ansagen" }
+      ],
+      "sagen": [
+        "Jetzt arbeitet jeder für sich. Lies deine Vignette und schreibe deine Zeile. Stichwörter reichen.",
+        "Welcher Satz beantwortet deine Frage?",
+        "Noch zwei Minuten. Schreib den wichtigsten Satz fertig."
+      ]
+    },
+    {
+      "id": "pair", "titel": "Pair: Austausch in der Gruppe", "kurz": "Pair", "minuten": 12, "form": "Gruppenarbeit am Tisch",
+      "schritte": [
+        { "text": "Uhr auf 12 Minuten", "tun": [{ "art": "uhr", "minuten": 12 }] },
+        { "text": "Nummer 1 erzählt", "minuten": 2 },
+        { "text": "Nummer 2 erzählt", "minuten": 2 },
+        { "text": "Nummer 3 erzählt", "minuten": 2 },
+        { "text": "Nummer 4 erzählt", "minuten": 2 },
+        { "text": "Reich einmalen, Station proben", "minuten": 4 }
+      ],
+      "sagen": [
+        "Erzählt euch, was ihr gefunden habt. Jeder hat zwei Minuten.",
+        "Malt euer Reich in die Karte.",
+        "Jeder von euch muss gleich die ganze Station erzählen können. Vier Sätze reichen."
+      ],
+      "kuerzen": "Reich nur umranden statt ausmalen."
+    },
+    {
+      "id": "check", "titel": "Sicherungscheck", "minuten": 4, "form": "Gruppenarbeit mit Kontrollstreifen",
+      "schritte": [
+        { "text": "Alle zurückholen, Pause auf den Tablets", "tun": [{ "art": "zurueckholen" }, { "art": "uhr-aus" }, { "art": "pause", "an": true }] },
+        { "text": "Kontrollstreifen austeilen" }
+      ],
+      "sagen": ["Legt die Tablets mit dem Bildschirm nach unten.", "Was fehlt, ergänzt ihr grün. Was nicht stimmt, streicht ihr durch."]
+    },
+    {
+      "id": "share", "titel": "Share: Reisegruppen", "kurz": "Share", "minuten": 18, "form": "Vier Reisegruppen nach Nummern, alle hören dieselbe Station",
+      "schritte": [
+        { "text": "Pause beenden, Reisegruppen bilden", "minuten": 2, "tun": [{ "art": "pause", "an": false }, { "art": "ansicht", "jahr": 100, "reiche": "alle", "fokus": "eurasien", "alle": true }] },
+        { "text": "China: Han", "minuten": 2.5, "tun": [{ "art": "ansicht", "jahr": 100, "reiche": "alle", "fokus": "china", "alle": true }] },
+        { "text": "Steppe: Xiongnu", "minuten": 2.5, "tun": [{ "art": "ansicht", "jahr": 1, "reiche": "alle", "fokus": { "lat": 46, "lng": 104, "alt": 1.1 }, "alle": true }] },
+        { "text": "Baktrien: Kuschan", "minuten": 2.5, "tun": [{ "art": "ansicht", "jahr": 150, "reiche": "alle", "fokus": "baktrien", "alle": true }] },
+        { "text": "Barygaza: Gupta", "minuten": 2.5, "tun": [{ "art": "ansicht", "jahr": 400, "reiche": "alle", "fokus": "barygaza", "alle": true }] },
+        { "text": "Persien: Parther", "minuten": 2.5, "tun": [{ "art": "ansicht", "jahr": 100, "reiche": "alle", "fokus": "persien", "alle": true }] },
+        { "text": "Persien: Sasaniden", "minuten": 2.5, "tun": [{ "art": "ansicht", "jahr": 300, "reiche": "alle", "fokus": "persien", "alle": true }] },
+        { "text": "Ankunft in Rom, zurück an den Tisch", "minuten": 1, "tun": [{ "art": "ansicht", "jahr": 100, "reiche": "alle", "fokus": "rom", "alle": true }] }
+      ],
+      "sagen": ["Alle mit der Nummer 1 treffen sich hier, alle mit der 2 dort.", "Wir reisen alle zusammen, von China nach Rom.", "Jetzt ist die Seide in Rom. Geht leise zurück an euren Tisch."],
+      "kuerzen": "Je Station nur den Fall und den Blick auf Rom erzählen lassen."
+    },
+    {
+      "id": "gelenk", "titel": "Gelenkstelle: Nachbarn, Handel, Weltbild", "kurz": "Gelenkstelle", "minuten": 9, "form": "Unterrichtsgespräch, jede Reichsgruppe kurz",
+      "schritte": [
+        { "text": "Ganze Route zeigen (Jahr 100)", "tun": [{ "art": "ansicht", "jahr": 100, "reiche": "alle", "fokus": "eurasien", "alle": true }] },
+        { "text": "Reichsgruppen nacheinander fragen (je 1 min)" },
+        { "text": "Pfeile in die Karte zeichnen" },
+        { "text": "Erwartete Antworten nachsehen", "tun": [{ "art": "hinweise", "reiter": "verlauf" }], "hinweis": "Öffnet den Verlaufsplan, die Tabelle steht unten. Nur auf deinem Bildschirm." }
+      ],
+      "sagen": [
+        "Zeigt auf die Karte: Wer waren eure Nachbarn?",
+        "Von wem habt ihr Waren bekommen? An wen habt ihr sie weitergegeben?",
+        "Stellt euch eine Weltkarte aus eurem Reich vor. Was wäre wohl in der Mitte? Warum glaubt ihr das?",
+        "Zeichnet Pfeile. Dick: Menschen trafen sich direkt. Gestrichelt: nur über andere.",
+        "Durch wie viele Hände ging die Seide?"
+      ],
+      "kuerzen": "Jede Gruppe beantwortet nur die Frage nach der Mitte."
+    },
+    {
+      "id": "reflexion", "titel": "Reflexion: War Rom das Zentrum?", "kurz": "Reflexion", "minuten": 9, "form": "Unterrichtsgespräch, die Tafel führt",
+      "schritte": [
+        { "text": "Eigene Vermutung vom Anfang lesen" },
+        { "text": "Zwei Spalten an der Tafel sammeln" },
+        { "text": "Blickwinkel wechseln: Chang’an, Begram" },
+        { "text": "Beispiel Fußballspiel" },
+        { "text": "Merksatz an die Tafel" }
+      ],
+      "sagen": [
+        "Wer denkt jetzt anders? Wer denkt noch genauso? Warum?",
+        "Was hätte ein Kind in Chang’an gesagt? Und ein Kind in Begram?",
+        "Warum fangen wir in der Schule wohl oft mit Rom an?",
+        "Schreibt die Zeitung der Gewinner dasselbe wie die der Verlierer?",
+        "Wer erzählt? Von wo aus? Wen könnte man noch fragen?"
+      ],
+      "kuerzen": "Fußballbeispiel weglassen, der Merksatz bleibt."
+    },
+    {
+      "id": "exit", "titel": "Exit-Ticket und Abschluss", "kurz": "Exit-Ticket", "minuten": 5, "form": "Einzelarbeit",
+      "schritte": [
+        { "text": "Eigenes Urteil schreiben" },
+        { "text": "M2 austeilen, Arbeitsblätter einsammeln" },
+        { "text": "Tafel und Fragespeicher fotografieren" },
+        { "text": "Session beenden", "tun": [{ "art": "beenden" }] }
+      ],
+      "sagen": ["Zwei Sätze reichen: Für wen war Rom ein Zentrum? Für wen nicht?"]
+    }
+  ]
+}

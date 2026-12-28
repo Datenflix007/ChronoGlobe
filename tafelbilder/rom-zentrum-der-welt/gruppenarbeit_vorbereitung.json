@@ -3,7 +3,7 @@
   "version": 1,
   "erstellt": "2026-12-17T12:00:00.000Z",
   "tafelbild": "rom-zentrum-der-welt",
-  "_hinweis": "Beispiel-Vorbereitung für die Gruppenarbeit der Doppelstunde (lehrerhinweise/06_verlaufsplan.md, Minute 22–50). Gruppen-Dashboard → Importieren. Sechs Gruppentische, je ein Reich (Regel „bekommt“, damit „Reiche auslosen“ die Umschläge aus der Vorbereitung trifft); die Tischnamen verraten das Reich nicht (Irritation in Minute 18–22). Arbeitszeit 26 min (Minute 24–50), Uhr startet beim Bestätigen der Zuweisung. Freigaben in der Erarbeitung wie im Freigabe-Drehbuch: Schriftrolle, Zeitriegel, Routen. Bei den Gruppen eingeblendet: Handel (Land, See, Gesandtschaften) und Orte. Jahre: Parther und Han 100, Kuschan 150 (Kanischka), Sasaniden 360 (Schapur II.), Gupta 400 (Chandragupta II.), Xiongnu 170 v. Chr. (größte Ausdehnung); fachlich von der Lehrkraft zu prüfen.",
+  "_hinweis": "Beispiel-Vorbereitung für die Gruppenarbeit der Doppelstunde (lehrerhinweise/06_verlaufsplan.md, Minute 18–45). Gruppen-Dashboard → Importieren. Sechs Gruppentische, je eine Station der Seidenstraße von Ost nach West (Regel „bekommt“, damit „Reiche auslosen“ die Umschläge aus der Vorbereitung trifft). Arbeitszeit 24 min (Minute 21–45), Uhr startet beim Bestätigen der Zuweisung. Freigaben in der Erarbeitung wie im Freigabe-Drehbuch: Schriftrolle, Zeitriegel, Routen. Bei den Gruppen eingeblendet: Handel (Land, See, Gesandtschaften) und Orte. Die Jahre passen zum Fall in Vignette 1: Han und Parther 100, Xiongnu 1 (Gräber von Noin-Ula, um Christi Geburt), Kuschan 150 (Kanischka), Gupta 400 (Barygaza seit Kurzem bei den Gupta; der Fall selbst spielt im 1. Jh.), Sasaniden 300 (kurz nach dem Vertrag von 298); fachlich von der Lehrkraft zu prüfen.",
   "gruppen": [
     {
       "id": "t1",
@@ -13,7 +13,7 @@
       "regel": {
         "nicht": false,
         "reiche": [
-          "parth"
+          "han"
         ]
       },
       "frei": [
@@ -30,7 +30,7 @@
       "regel": {
         "nicht": false,
         "reiche": [
-          "sasan"
+          "xiong"
         ]
       },
       "frei": [
@@ -81,7 +81,7 @@
       "regel": {
         "nicht": false,
         "reiche": [
-          "xiong"
+          "parth"
         ]
       },
       "frei": [
@@ -98,7 +98,7 @@
       "regel": {
         "nicht": false,
         "reiche": [
-          "han"
+          "sasan"
         ]
       },
       "frei": [
@@ -110,30 +110,35 @@
   ],
   "pool": [
     {
-      "reich": "parth",
+      "reich": "han",
       "jahr": 100,
       "niveau": null,
       "kamera": {
-        "lat": 33,
-        "lng": 53,
-        "alt": 1.0
+        "lat": 31,
+        "lng": 98,
+        "alt": 1.45
       },
       "routen": [
         {
           "id": "mittel",
-          "von": 3,
-          "bis": 6
+          "von": 7,
+          "bis": 16
+        },
+        {
+          "id": "sued",
+          "von": 31,
+          "bis": 39
         }
       ]
     },
     {
-      "reich": "sasan",
-      "jahr": 360,
+      "reich": "xiong",
+      "jahr": 1,
       "niveau": null,
       "kamera": {
-        "lat": 33,
-        "lng": 52,
-        "alt": 1.0
+        "lat": 46,
+        "lng": 104,
+        "alt": 1.2
       },
       "routen": []
     },
@@ -159,50 +164,57 @@
       "jahr": 400,
       "niveau": null,
       "kamera": {
-        "lat": 24,
-        "lng": 82,
+        "lat": 21,
+        "lng": 74,
         "alt": 1.0
       },
-      "routen": []
+      "routen": [
+        {
+          "id": "sued",
+          "von": 8,
+          "bis": 13
+        }
+      ]
     },
     {
-      "reich": "xiong",
-      "jahr": -170,
-      "niveau": null,
-      "kamera": {
-        "lat": 46,
-        "lng": 104,
-        "alt": 1.2
-      },
-      "routen": []
-    },
-    {
-      "reich": "han",
+      "reich": "parth",
       "jahr": 100,
       "niveau": null,
       "kamera": {
-        "lat": 31,
-        "lng": 98,
-        "alt": 1.45
+        "lat": 33,
+        "lng": 53,
+        "alt": 1.0
       },
       "routen": [
         {
           "id": "mittel",
-          "von": 7,
-          "bis": 16
-        },
+          "von": 3,
+          "bis": 6
+        }
+      ]
+    },
+    {
+      "reich": "sasan",
+      "jahr": 300,
+      "niveau": null,
+      "kamera": {
+        "lat": 33,
+        "lng": 52,
+        "alt": 1.0
+      },
+      "routen": [
         {
-          "id": "sued",
-          "von": 31,
-          "bis": 39
+          "id": "mittel",
+          "von": 1,
+          "bis": 6
         }
       ]
     }
   ],
   "plan": {
-    "minuten": 26,
+    "minuten": 24,
     "autostart": true,
-    "jeVignette": 5,
+    "jeVignette": 6,
     "ebenen": {
       "ansicht": "sat",
       "globus": {
@@ -229,7 +241,7 @@
     }
   },
   "ansicht": {
-    "jahr": 117,
+    "jahr": 100,
     "ansicht": "sat",
     "kamera": {
       "lat": 36,
@@ -275,7 +287,7 @@
       "geo": false
     },
     "handel": {
-      "on": false,
+      "on": true,
       "land": true,
       "see": true,
       "waren": true,

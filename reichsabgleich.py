@@ -14,6 +14,8 @@ Abgleich je Reich und Zeitabschnitt:
 3. Regionen, die in einem Abschnitt außerhalb von E liegen, fallen für diesen Abschnitt weg. Ausnahme (Vorlauf): Liegt das
    Erwerbsjahr der Region höchstens VORLAUF Jahre vor dem Referenzstand, der sie enthält, gilt schon ab dem Erwerbsjahr
    der Umriss dieses Stands (die Ereignisjahre im Build-Skript sind belegt, Cliopatria datiert gröber).
+   Vorrang hat ein aus einem gescannten Fachatlas georeferenzierter Umriss (kuratiert/atlas_umrisse.json), wenn es für den
+   Abschnitt einen gibt: Er ersetzt E innerhalb des Kartenfelds; außerhalb gilt weiter die Referenz (siehe _atlas_umriss).
 4. Abschnitte, in denen das Build-Skript keine Region des Reichs zeichnet, bleiben leer (andere Datei zuständig).
    Gibt es für einen Abschnitt keinen Referenzumriss, bleiben die Handflächen unverändert (Beleg sagt das).
 5. Regionen der Art „einfluss“ (Tribut, Protektorat) bleiben unverändert.
@@ -34,6 +36,7 @@ from shapely import set_precision, voronoi_polygons
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(HERE, 'kuratiert', 'reichsgrenzen_referenz.json')
 ATLAS = os.path.join(HERE, 'kuratiert', 'reichsgrenzen_atlas.json')
+ATLASKARTEN = os.path.join(HERE, 'kuratiert', 'atlas_umrisse.json')
 VORLAUF = 30        # Jahre: so weit darf ein Erwerbsjahr dem Referenzstand vorausgehen (siehe Vorlauf)
 FERN = 2.5          # Grad: Reste weiter weg werden eigene Fläche „Weitere Gebiete“
 MIN_FLAECHE = 0.01  # Grad²: kleinere Splitter verwerfen
@@ -44,6 +47,37 @@ WEITERE = 'Weitere Gebiete'
 
 _REF = None
 _ATLAS = None
+_KARTEN = None
+
+
+def atlaskarten():
+    """Georeferenzierte Umrisse aus gescannten Fachatlanten (Karten, Umrisse, Einflussgebiete, Teilung römischer Regionen)."""
+    global _KARTEN
+    if _KARTEN is None:
+        d = json.load(io.open(ATLASKARTEN, encoding='utf-8'))
+        for k in d['karten'].values(): k['g_feld'] = shape(k['feld']).buffer(0)
+        for u in d['umrisse'] + d['einfluss']: u['g'] = shape(u['geometry']).buffer(0)
+        for x in d['rom_teilung']:
+            for t in x['teile']: t['g'] = shape(t['geometry']).buffer(0)
+        _KARTEN = d
+    return _KARTEN
+
+
+def _atlas_umriss(reich, a, b, E):
+    """Umriss nach der Atlaskarte für den Abschnitt [a, b): im Kartenfeld nach der Karte, außerhalb nach der Referenz E.
+    Liefert (Fläche, Eintrag, außerhalb_ergänzt) oder None."""
+    d = atlaskarten()
+    u = next((u for u in d['umrisse'] if u['reich'] == reich and u['von'] <= a and u['bis'] >= b), None)
+    if u is None: return None
+    if not u['feld'] or E is None: return u['g'], u, False
+    aussen = _sauber(E.difference(d['karten'][u['karte']]['g_feld'].buffer(0.05)))
+    return (u['g'] if aussen is None else u['g'].union(aussen)), u, aussen is not None
+
+
+def beleg_karte(kid, art='Außengrenze'):
+    """Belegtext und Quellen-ID für eine georeferenzierte Atlaskarte."""
+    d = atlaskarten(); k = d['karten'][kid]
+    return k['quelle'], '%s: %s %s (georeferenziert, Lagefehler im Mittel etwa %d km)' % (art, d['quellen'][k['quelle']]['kurz'], k['karte'], k['lagefehler_median_km'])
 
 
 def _lade():
@@ -63,6 +97,12 @@ def _jahr(j): return '%d v. Chr.' % -j if j < 0 else '%d n. Chr.' % j
 
 
 def _spanne(a, b): return '%s–%s' % (_jahr(a), _jahr(b - 1))
+
+
+def _kid(info):
+    """Atlaseintrag eines Abschnitts (Karte und Zeitraum); Abschnitte verschiedener Karten werden nicht zusammengefasst."""
+    k = info.get('karte')
+    return (k[0]['karte'], k[0]['von']) if k else None
 
 
 def _polys(g):
@@ -147,6 +187,8 @@ def abgleichen(R, META, reiche, land=None, eigene_id='reiche-eigene-rekonstrukti
         for r in kern: jahre |= {max(r['von'], rv), min(ende(r), rb)}
         for st in stufen: jahre |= {st[0], st[1]}
         for k in atlas['reiche'].get(reich, {}).get('korrekturen', []): jahre |= {k['von'], k['bis']}
+        for u in atlaskarten()['umrisse']:
+            if u['reich'] == reich: jahre |= {u['von'], u['bis']}
         jahre = sorted(j for j in jahre if rv <= j <= rb)
         stuecke = []   # (schlüssel, name, g, a, b, beleg-info)
         for a, b in zip(jahre, jahre[1:]):
@@ -156,13 +198,15 @@ def abgleichen(R, META, reiche, land=None, eigene_id='reiche-eigene-rekonstrukti
             ss = st[3] if st else []
             ks = _korrekturen(atlas, reich, a, b)
             E = st[2] if st else None
+            karte = _atlas_umriss(reich, a, b, E)
+            if karte is not None: E = karte[0]
             for k in ks:
                 if E is None: continue
                 if k['g_plus'] is not None: E = E.union(k['g_plus'])
                 if k['g_minus'] is not None: E = E.difference(k['g_minus'])
             if E is not None and land is not None: E = E.intersection(land)
             E = _sauber(E) if E is not None else None
-            info = {'ref': [(s['gemeinwesen'], s['von'], s['bis']) for s in ss], 'korr': [k.get('kurz', k['grund']) for k in ks]}
+            info = {'ref': [(s['gemeinwesen'], s['von'], s['bis']) for s in ss], 'korr': [k.get('kurz', k['grund']) for k in ks], 'karte': karte and (karte[1], karte[2])}
             if E is None:
                 for r in akt: stuecke.append((('h', r['_i']), r, r['g'], a, b, dict(info, ohne=True)))
                 continue
@@ -171,7 +215,7 @@ def abgleichen(R, META, reiche, land=None, eigene_id='reiche-eigene-rekonstrukti
             # Vorlauf: Liegt das Erwerbsjahr einer Region (Ereignisjahr im Build-Skript) vor dem Referenzstand, der sie
             # enthält, gilt bis dahin der Umriss des nächsten Stands (höchstens VORLAUF Jahre später).
             vorlauf = []
-            for i, r in enumerate(akt):
+            for i, r in enumerate(akt if karte is None else []):   # Atlasumrisse sind selbst nach Jahren gestuft
                 nxt = next((x for x in stufen if x[0] >= b and x[0] - a <= VORLAUF and H[i].intersection(x[2]).area > 0.3), None)
                 if nxt is None: continue
                 fut = H[i].intersection(nxt[2])
@@ -206,11 +250,11 @@ def abgleichen(R, META, reiche, land=None, eigene_id='reiche-eigene-rekonstrukti
         stuecke.sort(key=lambda s: (s[0], s[3]))
         zus = []
         for s in stuecke:
-            if zus and zus[-1][0] == s[0] and zus[-1][4] == s[3] and _gleich(zus[-1][2], s[2]):
+            if zus and zus[-1][0] == s[0] and zus[-1][4] == s[3] and _kid(zus[-1][5]) == _kid(s[5]) and _gleich(zus[-1][2], s[2]):
                 z = zus[-1]
                 zus[-1] = (z[0], z[1], z[2], z[3], s[4], {'ref': z[5]['ref'] + [x for x in s[5]['ref'] if x not in z[5]['ref']],
                                                           'korr': z[5]['korr'] + [x for x in s[5]['korr'] if x not in z[5]['korr']],
-                                                          'ohne': z[5].get('ohne') and s[5].get('ohne'),
+                                                          'ohne': z[5].get('ohne') and s[5].get('ohne'), 'karte': z[5].get('karte'),
                                                           'vorlauf': z[5].get('vorlauf', []) + [x for x in s[5].get('vorlauf', []) if x not in z[5].get('vorlauf', [])]})
             else: zus.append(s)
         for key, r, g, a, b, info in zus:
@@ -234,6 +278,14 @@ def _beleg(atlas, reich, a, b, info, weitere, eigene_id, r_name=None):
     if info.get('ohne'):
         teile.append('Umriss von Hand (kein Referenzumriss)')
         ids.append(eigene_id)
+    elif info.get('karte'):
+        u, aussen = info['karte']
+        q, text = beleg_karte(u['karte'])
+        ids.append(q); teile += [text, u['zeitraum']]
+        if aussen or 'cliopatria-2025' in u.get('weitere_quellen', []):
+            ids.append('cliopatria-2025')
+            if aussen: teile.append('außerhalb der Karte: Cliopatria')
+        if not weitere: ids.append(eigene_id)
     else:
         namen = sorted({n for n, _, _ in info['ref']})
         v, w = min(x for _, x, _ in info['ref']), max(x for _, _, x in info['ref'])
@@ -251,7 +303,8 @@ def _beleg(atlas, reich, a, b, info, weitere, eigene_id, r_name=None):
         for k in [x.strip() for x in p['karte'].replace('S.', '').split(',')]:
             if k and k not in karten.setdefault(q, []): karten[q].append(k)
         if p['quelle'] not in ids: ids.append(p['quelle'])
-    teile.append(('geprüft: ' + '; '.join('%s S. %s' % (q, ', '.join(ks)) for q, ks in karten.items())) if karten else 'noch nicht am Atlas geprüft')
+    teile.append(('geprüft: ' + '; '.join('%s S. %s' % (q, ', '.join(ks)) for q, ks in karten.items())) if karten else ('' if info.get('karte') else 'noch nicht am Atlas geprüft'))
+    teile = [t for t in teile if t]
     return ids, ' · '.join(teile)
 
 
@@ -291,6 +344,12 @@ def weitere(reich):
             if folge and folge[-1]['bis'] >= s['von'] and _gleich(folge[-1]['g'], g, REF_ANTEIL * 2):
                 folge[-1]['bis'] = max(folge[-1]['bis'], s['bis']); continue
             folge.append({'g': g, 'von': s['von'], 'bis': s['bis'], 'stand': s['von']})
+        ku = next((u for u in atlaskarten()['umrisse'] if u['reich'] == reich and u.get('gebilde') == ss[0]['name']), None)
+        if ku is not None:   # Zeitraum der Atlaskarte ausschneiden und durch deren Umriss ersetzen
+            folge = [dict(f, von=x, bis=y) for f in folge for x, y in ((f['von'], min(f['bis'], ku['von'])), (max(f['von'], ku['bis']), f['bis'])) if y > x]
+            q, text = beleg_karte(ku['karte'], 'Umriss')
+            aus.append({'reich': reich, 'name': ss[0]['name'], 'g': ku['g'], 'von': ku['von'], 'bis': ku['bis'], 'art': 'kern', 'seite': None,
+                        'ton': nr % 6, 'source_ids': [q], 'beleg': ' · '.join([text, ku['zeitraum']])})
         for f in folge:
             if f['bis'] <= f['von']: continue
             aus.append({'reich': reich, 'name': ss[0]['name'], 'g': f['g'], 'von': f['von'], 'bis': f['bis'], 'art': 'kern', 'seite': None,

@@ -7,7 +7,7 @@
       "schriftrolle": true,
       "modus": "wiederholung",
       "titel": "",
-      "einleitung": "**Quick round: Rome in five stations.** Over the last lessons you travelled through the history of Rome, from its founding to the end of the Western Empire. Now you go over the route once more at top speed: each station stands for one lesson of our unit.\n\nSolve the tasks in pairs. How many stations can you manage in three minutes?\n\nHint: First look closely at the picture or the source. You can tap the red numbers in the picture.",
+      "einleitung": "**Quick round: Rome in five stations.** Over the last lessons you travelled through the history of Rome, from its founding to the end of the Western Empire. Today we finish Rome: you go over the route once more at top speed. In the next double lesson we travel on, along the Silk Road.\n\nSolve the tasks in pairs.\n\nHint: First look closely at the picture or the source. You can tap the red numbers in the picture.",
       "vignetten": [
         {
           "id": "rom-1",
@@ -964,8 +964,66 @@
       "schriftrolle": true,
       "modus": "vignetten",
       "titel": "",
-      "einleitung": "**Almost as big as Rome and with almost as many people.** Yet the two empires knew hardly anything about each other. Find out why!\n\n**How to split the work:** Vignette 2 → row “Ruler” · Vignette 4 → row “End” · Vignette 5 → rows “Faith” and “Centre of the world?”. Everyone reads vignette 1: afterwards you colour your empire on the map. Vignette 3 is the expert task: did your empire know Rome?\n\nThe small numbers in the text (¹ ²) lead to the references below each vignette.",
+      "einleitung": "**Almost as big as Rome and with almost as many people.** Yet the two empires knew hardly anything about each other. Find out why!\n\n**How you work:** Each of you takes a number: 1 “Our case” · 2 “Goods and routes” · 3 “Our empire” · 4 “View of Rome”. First read the vignette with your number **on your own** and write your row on the worksheet. Then tell each other in the group what you have found. Vignette 5 is for anyone who finishes early.\n\nThe small numbers in the text (¹ ²) lead to the references below each vignette.",
       "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "In 138 BC Emperor Wu sends an official to the west: Zhang Qian. He is to find the Yuezhi, a people who might help the Han against the Xiongnu. But the Xiongnu catch him. They hold him for more than ten years. He marries there and has a son.¹\n\nThen he escapes, and goes on westwards. In Bactria, in today’s Afghanistan, he is amazed: there are bamboo sticks and cloth from his home, China! Merchants had bought them in India.¹ So the goods were faster than the emperor’s envoy. Only after 13 years is Zhang Qian back to report what lies in the west.²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Think about it!",
+              "aufgaben": [
+                "The alliance with the Yuezhi never happened. Was the journey still a success? Give reasons."
+              ]
+            }
+          ],
+          "quellen": [
+            "Shiji 123, nach Hirth, Story of Chang K’ién.",
+            "Vgl. Hansen, Silk Road."
+          ],
+          "source_ids": [
+            "hirth1917",
+            "hansen2012"
+          ],
+          "id": "han-1",
+          "titel": "Zhang Qian: 13 years on the road"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "The most important neighbours were the Xiongnu, horse peoples from the steppe in the north. The emperor looked for allies against them. That is why the **envoy** Zhang Qian travelled far to the west from 138 BC. Later, trade routes grew up there that we call the “Silk Roads” today.¹\n\nSilk from China reached Rome. But it passed from hand to hand, through **middlemen** among the Parthians, the Kushans and in India.¹ In AD 97 a messenger of the Han general Ban Chao was even supposed to travel to “Daqin”, which was the Chinese name for the Roman Empire.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "A messenger is to travel to Daqin (AD 97)",
+              "text": "The Governor-General Ban Chao sent Gan Ying as an envoy to Daqin. He got as far as Tiaozhi. At the great sea he wanted to cross over. Then sailors from the western border of Anxi [Parthia] told him: “The sea is huge. With a good wind it takes three months to cross, with a bad wind it can take two years. That is why everyone who goes to sea takes food for three years. On the sea people become very homesick, and many die.” When Gan Ying heard this, he gave up.",
+              "nachweis": "Hou Hanshu 88 (Bericht über die Westgebiete, Abschnitt Anxi)²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Think about it!",
+              "aufgaben": [
+                "The sailors came from the Parthian Empire. The Parthians earned money from the silk trade.³ Why might they have frightened Gan Ying?"
+              ]
+            }
+          ],
+          "quellen": [
+            "Vgl. Hansen, Silk Road.",
+            "Hou Hanshu 88 [Übers. d. Verf.]; vgl. Hill, Jade Gate.",
+            "Vgl. Leslie/Gardiner, Roman Empire."
+          ],
+          "source_ids": [
+            "hansen2012",
+            "hill2009",
+            "leslie-gardiner1996"
+          ],
+          "id": "han-2",
+          "titel": "What passed through here?"
+        },
         {
           "bloecke": [
             {
@@ -976,6 +1034,152 @@
               "typ": "merke",
               "titel": "Almost as big as Rome",
               "text": "In AD 2, officials in the Han Empire counted just under 58 million people. For the Roman Empire, researchers estimate about 60 million.²"
+            },
+            {
+              "typ": "text",
+              "text": "At the top stood the emperor. He was regarded as the **“Son of Heaven”**. People believed that Heaven gives a good ruler the mandate to govern. If an emperor ruled badly, another family was allowed to take power.³\n\nThe empire was divided into districts. **Officials** paid by the state worked there. Many of them studied the teachings of Confucius, a Chinese teacher.³\n\nMost people were farming families. They paid taxes, worked for the state and served as soldiers. There were also unfree people. But they were much less important for the economy than the enslaved people in Roman Italy.²"
+            },
+            {
+              "typ": "einfach",
+              "frage": "What was the Han emperor called?",
+              "antworten": [
+                {
+                  "text": "“Son of Heaven”",
+                  "richtig": true
+                },
+                {
+                  "text": "“King of Kings”",
+                  "feedback": "That is what the rulers of the Parthians and Sasanians called themselves."
+                },
+                {
+                  "text": "“Chanyu”",
+                  "feedback": "That was the title of the ruler of the Xiongnu, the neighbours of the Han."
+                },
+                {
+                  "text": "“Pharaoh”",
+                  "feedback": "That is what the kings of ancient Egypt were called."
+                }
+              ],
+              "feedback": {
+                "falsch": "Not yet. Read the vignette again."
+              }
+            }
+          ],
+          "quellen": [
+            "Vgl. Lewis, Early Chinese Empires.",
+            "Vgl. Scheidel, Rome and China.",
+            "Vgl. Loewe, Government."
+          ],
+          "source_ids": [
+            "lewis2007",
+            "scheidel2009",
+            "loewe2006"
+          ],
+          "id": "han-3",
+          "titel": "The empire in brief"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "einfach",
+              "titel": "Connection to Rome?",
+              "frage": "Did the Han Empire have direct or indirect contact with Rome?",
+              "antworten": [
+                {
+                  "text": "Direct: there were wars, treaties or envoys between the two empires.",
+                  "feedback": "Gan Ying never arrived in Rome. Direct contact is not reliably documented."
+                },
+                {
+                  "text": "Indirect: goods and news arrived via other peoples and traders.",
+                  "richtig": true
+                },
+                {
+                  "text": "No connection at all.",
+                  "feedback": "Yes, there was a connection: Chinese silk reached Rome."
+                }
+              ],
+              "mischen": false,
+              "tipp": "Read the vignette again: did people from both empires meet, or did only goods arrive?",
+              "feedback": {
+                "richtig": "Correct! Enter that in your vignette 4.",
+                "falsch": "Not yet. Look at the trade routes and embassies on the globe."
+              },
+              "erklaerung": "There were no lasting direct relations between the Han Empire and Rome. Gan Ying turned back, and the “envoys” of 166 were probably merchants. Silk travelled west through middlemen. The Han knew Rome only by hearsay."
+            },
+            {
+              "typ": "text",
+              "text": "**Faith:** Many forms of belief existed side by side: the worship of **ancestors** (deceased forebears), the teachings of Confucius and Daoist ideas. In the 1st century AD **Buddhism** came to China via Central Asia.¹\n\n**Centre of the world?** Yes! China called itself *Zhongguo*, the “Middle Kingdom”. This meant the middle of everything that lies “under Heaven”. Other peoples were expected to bring gifts to the emperor as **tribute**. That was the view of the imperial court; the neighbours saw themselves differently.¹"
+            },
+            {
+              "typ": "quelle",
+              "titel": "How a Chinese history book describes the Romans",
+              "text": "The people there are all tall and upright. They resemble the people of the Middle Kingdom. That is why the country is called Daqin [“Great Qin”].",
+              "nachweis": "Hou Hanshu 88 (Abschnitt Daqin)²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Think about it!",
+              "aufgaben": [
+                "Who does the writer compare the Romans with?",
+                "What does that reveal about how he saw the world?"
+              ]
+            },
+            {
+              "typ": "merke",
+              "titel": "Who reports on this empire?",
+              "text": "Above all Chinese historians: Sima Qian wrote the *Shiji* around 90 BC; the *Hou Hanshu* tells of the later Han period. The Roman Pliny knew China only as the distant land of the “Seres”, where silk came from.³"
+            }
+          ],
+          "quellen": [
+            "Vgl. Lewis, Early Chinese Empires.",
+            "Hou Hanshu 88 [Übers. d. Verf.]; vgl. Hill, Jade Gate.",
+            "Plin. nat. 12,84."
+          ],
+          "source_ids": [
+            "hansen2012",
+            "hill2009",
+            "leslie-gardiner1996",
+            "lewis2007",
+            "plinius"
+          ],
+          "id": "han-4",
+          "titel": "Rome, seen from here"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "In the 2nd century AD several groups at the imperial court fought for power: the families of the empresses, the **eunuchs** (influential servants at court) and the officials. Rich landowners became more powerful, and many farmers became poor.¹\n\nIn AD 184 the rebellion of the “Yellow Turbans” began. To defeat it, army commanders were given a lot of power. In AD 220 the last Han emperor stepped down. After that China was divided (period of the Three Kingdoms).¹"
+            },
+            {
+              "typ": "merke",
+              "titel": "Comparison with Rome",
+              "text": "The Han Empire ended in AD 220, more than 250 years before the end of the Western Roman Empire (AD 476)."
+            },
+            {
+              "typ": "einfach",
+              "frage": "When did the Han Empire end?",
+              "antworten": [
+                {
+                  "text": "AD 220",
+                  "richtig": true
+                },
+                {
+                  "text": "AD 476",
+                  "feedback": "That is the end of the Western Roman Empire."
+                },
+                {
+                  "text": "AD 184",
+                  "feedback": "In this year the rebellion of the Yellow Turbans began. The empire lasted for several more decades after that."
+                },
+                {
+                  "text": "AD 9",
+                  "feedback": "At that time Wang Mang came to power. But the Han returned in AD 23."
+                }
+              ],
+              "feedback": {
+                "falsch": "Not yet. Read the vignette again."
+              }
             },
             {
               "typ": "bild",
@@ -1019,220 +1223,31 @@
                 {
                   "text": "For Emperor Wu, fast horses from the west were very valuable. What do you think he needed them for?",
                   "stern": true,
-                  "hilfe": "Think of the Xiongnu horsemen in the north (vignette 3)."
+                  "hilfe": "Think of the Xiongnu horsemen in the north (vignette 2)."
                 }
-              ]
-            }
-          ],
-          "quellen": [
-            "Vgl. Lewis, Early Chinese Empires.",
-            "Vgl. Scheidel, Rome and China."
-          ],
-          "source_ids": [
-            "lewis2007",
-            "scheidel2009"
-          ],
-          "id": "han-1",
-          "titel": "How did the empire grow?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "At the top stood the emperor. He was regarded as the **“Son of Heaven”**. People believed that Heaven gives a good ruler the mandate to govern. If an emperor ruled badly, another family was allowed to take power.¹\n\nThe empire was divided into districts. **Officials** paid by the state worked there. Many of them studied the teachings of Confucius, a Chinese teacher.¹\n\nMost people were farming families. They paid taxes, worked for the state and served as soldiers. There were also unfree people. But they were much less important for the economy than the enslaved people in Roman Italy.²"
-            },
-            {
-              "typ": "einfach",
-              "frage": "What was the Han emperor called?",
-              "antworten": [
-                {
-                  "text": "“Son of Heaven”",
-                  "richtig": true
-                },
-                {
-                  "text": "“King of Kings”",
-                  "feedback": "That is what the rulers of the Parthians and Sasanians called themselves."
-                },
-                {
-                  "text": "“Chanyu”",
-                  "feedback": "That was the title of the ruler of the Xiongnu, the neighbours of the Han."
-                },
-                {
-                  "text": "“Pharaoh”",
-                  "feedback": "That is what the kings of ancient Egypt were called."
-                }
-              ],
-              "feedback": {
-                "richtig": "Correct! You can write that in your row.",
-                "falsch": "Not yet. Read the vignette again."
-              },
-              "titel": "For your row “Ruler”"
-            }
-          ],
-          "quellen": [
-            "Vgl. Loewe, Government.",
-            "Vgl. Scheidel, Rome and China."
-          ],
-          "source_ids": [
-            "loewe2006",
-            "scheidel2009"
-          ],
-          "id": "han-2",
-          "titel": "Who ruled? How did people live?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "The most important neighbours were the Xiongnu, horse peoples from the steppe in the north. The emperor looked for allies against them. That is why the **envoy** Zhang Qian travelled far to the west from 138 BC. Later, trade routes grew up there that we call the “Silk Roads” today.¹\n\nSilk from China reached Rome. But it passed from hand to hand, through **middlemen** among the Parthians, the Kushans and in India.¹ In AD 97 a messenger of the Han general Ban Chao was even supposed to travel to “Daqin”, which was the Chinese name for the Roman Empire.²"
-            },
-            {
-              "typ": "quelle",
-              "titel": "A messenger is to travel to Daqin (AD 97)",
-              "text": "The Governor-General Ban Chao sent Gan Ying as an envoy to Daqin. He got as far as Tiaozhi. At the great sea he wanted to cross over. Then sailors from the western border of Anxi [Parthia] told him: “The sea is huge. With a good wind it takes three months to cross, with a bad wind it can take two years. That is why everyone who goes to sea takes food for three years. On the sea people become very homesick, and many die.” When Gan Ying heard this, he gave up.",
-              "nachweis": "Hou Hanshu 88 (Bericht über die Westgebiete, Abschnitt Anxi)²"
-            },
-            {
-              "typ": "aufgabe",
-              "titel": "Think about it!",
-              "aufgaben": [
-                "The sailors came from the Parthian Empire. The Parthians earned money from the silk trade.³ Why might they have frightened Gan Ying?"
-              ]
-            },
-            {
-              "typ": "einfach",
-              "titel": "Connection to Rome?",
-              "frage": "Did the Han Empire have direct or indirect contact with Rome?",
-              "antworten": [
-                {
-                  "text": "Direct: there were wars, treaties or envoys between the two empires.",
-                  "feedback": "Gan Ying never arrived in Rome. Direct contact is not reliably documented."
-                },
-                {
-                  "text": "Indirect: goods and news arrived via other peoples and traders.",
-                  "richtig": true
-                },
-                {
-                  "text": "No connection at all.",
-                  "feedback": "Yes, there was a connection: Chinese silk reached Rome."
-                }
-              ],
-              "mischen": false,
-              "tipp": "Read the vignette again: did people from both empires meet, or did only goods arrive?",
-              "feedback": {
-                "richtig": "Correct! Enter that in your vignette 3.",
-                "falsch": "Not yet. Look at the trade routes and embassies on the globe."
-              },
-              "erklaerung": "There were no lasting direct relations between the Han Empire and Rome. Gan Ying turned back, and the “envoys” of 166 were probably merchants. Silk travelled west through middlemen. The Han knew Rome only by hearsay."
-            }
-          ],
-          "quellen": [
-            "Vgl. Hansen, Silk Road.",
-            "Hou Hanshu 88 [Übers. d. Verf.]; vgl. Hill, Jade Gate.",
-            "Vgl. Leslie/Gardiner, Roman Empire."
-          ],
-          "source_ids": [
-            "hansen2012",
-            "hill2009",
-            "leslie-gardiner1996"
-          ],
-          "id": "han-3",
-          "titel": "Whom did they fight and trade with?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "In the 2nd century AD several groups at the imperial court fought for power: the families of the empresses, the **eunuchs** (influential servants at court) and the officials. Rich landowners became more powerful, and many farmers became poor.¹\n\nIn AD 184 the rebellion of the “Yellow Turbans” began. To defeat it, army commanders were given a lot of power. In AD 220 the last Han emperor stepped down. After that China was divided (period of the Three Kingdoms).¹"
-            },
-            {
-              "typ": "merke",
-              "titel": "Comparison with Rome",
-              "text": "The Han Empire ended in AD 220, more than 250 years before the end of the Western Roman Empire (AD 476)."
-            },
-            {
-              "typ": "einfach",
-              "frage": "When did the Han Empire end?",
-              "antworten": [
-                {
-                  "text": "AD 220",
-                  "richtig": true
-                },
-                {
-                  "text": "AD 476",
-                  "feedback": "That is the end of the Western Roman Empire."
-                },
-                {
-                  "text": "AD 184",
-                  "feedback": "In this year the rebellion of the Yellow Turbans began. The empire lasted for several more decades after that."
-                },
-                {
-                  "text": "AD 9",
-                  "feedback": "At that time Wang Mang came to power. But the Han returned in AD 23."
-                }
-              ],
-              "feedback": {
-                "richtig": "Correct! You can write that in your row.",
-                "falsch": "Not yet. Read the vignette again."
-              },
-              "titel": "For your row “End”"
-            }
-          ],
-          "quellen": [
-            "Vgl. Twitchett/Loewe, Cambridge History of China 1."
-          ],
-          "source_ids": [
-            "twitchett-loewe1986"
-          ],
-          "id": "han-4",
-          "titel": "Why and when did the empire fall?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "**Faith:** Many forms of belief existed side by side: the worship of **ancestors** (deceased forebears), the teachings of Confucius and Daoist ideas. In the 1st century AD **Buddhism** came to China via Central Asia.¹\n\n**Centre of the world?** Yes! China called itself *Zhongguo*, the “Middle Kingdom”. This meant the middle of everything that lies “under Heaven”. Other peoples were expected to bring gifts to the emperor as **tribute**. That was the view of the imperial court; the neighbours saw themselves differently.¹"
-            },
-            {
-              "typ": "quelle",
-              "titel": "How a Chinese history book describes the Romans",
-              "text": "The people there are all tall and upright. They resemble the people of the Middle Kingdom. That is why the country is called Daqin [“Great Qin”].",
-              "nachweis": "Hou Hanshu 88 (Abschnitt Daqin)²"
-            },
-            {
-              "typ": "aufgabe",
-              "titel": "Think about it!",
-              "aufgaben": [
-                "Who does the writer compare the Romans with?",
-                "What does that reveal about how he saw the world?"
               ]
             },
             {
               "typ": "audio",
               "src": "tafelbilder/rom-zentrum-der-welt/media/han_guqin.mp3",
               "titel": "Listen: the guqin",
-              "unterschrift": "The guqin is a zither with seven strings and one of the oldest instruments in China.³ The piece “Yangguan Sandie” is much younger than the Han period. Modern recording.",
+              "unterschrift": "The guqin is a zither with seven strings and one of the oldest instruments in China.² The piece “Yangguan Sandie” is much younger than the Han period. Modern recording.",
               "lizenz": "Spiel: CharlieHuang, Wikimedia Commons, CC BY-SA 3.0 (Ausschnitt)."
-            },
-            {
-              "typ": "merke",
-              "titel": "Who reports on this empire?",
-              "text": "Above all Chinese historians: Sima Qian wrote the *Shiji* around 90 BC; the *Hou Hanshu* tells of the later Han period. The Roman Pliny knew China only as the distant land of the “Seres”, where silk came from.⁴"
             }
           ],
           "quellen": [
-            "Vgl. Lewis, Early Chinese Empires.",
-            "Hou Hanshu 88 [Übers. d. Verf.]; vgl. Hill, Jade Gate.",
-            "Vgl. UNESCO, Guqin and its Music.",
-            "Plin. nat. 12,84."
+            "Vgl. Twitchett/Loewe, Cambridge History of China 1.",
+            "Vgl. UNESCO, Guqin and its Music."
           ],
           "source_ids": [
+            "twitchett-loewe1986",
             "lewis2007",
+            "scheidel2009",
             "hill2009",
             "plinius"
           ],
           "id": "han-5",
-          "titel": "What did they believe? Centre of the world?"
+          "titel": "Extra: What happened next"
         }
       ]
     },
@@ -1241,8 +1256,71 @@
       "schriftrolle": true,
       "modus": "vignetten",
       "titel": "",
-      "einleitung": "**They defeated a Roman army and left behind not a single history book of their own.** So who tells their story?\n\n**How to split the work:** Vignette 2 → row “Ruler” · Vignette 4 → row “End” · Vignette 5 → rows “Faith” and “Centre of the world?”. Everyone reads vignette 1: afterwards you colour your empire on the map. Vignette 3 is the expert task: did your empire know Rome?\n\nThe small numbers in the text (¹ ²) lead to the references below each vignette.",
+      "einleitung": "**They defeated a Roman army and left behind not a single history book of their own.** So who tells their story?\n\n**How you work:** Each of you takes a number: 1 “Our case” · 2 “Goods and routes” · 3 “Our empire” · 4 “View of Rome”. First read the vignette with your number **on your own** and write your row on the worksheet. Then tell each other in the group what you have found. Vignette 5 is for anyone who finishes early.\n\nThe small numbers in the text (¹ ²) lead to the references below each vignette.",
       "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Isidore comes from Charax on the Persian Gulf. Around the birth of Christ he writes a list. It names all the stations on the way through the Parthian Empire, from the river Euphrates to Arachosia in today’s Afghanistan.¹\n\nFor each section he notes how far it is and where there are villages, towns and stations.² Messengers, soldiers and merchants needed a road like this.¹"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Isidore describes one section",
+              "text": "Beyond lies Comisene, 58 schoinoi. There are eight villages there with stations, but no city. … Beyond lies Hyrcania, 60 schoinoi. There are eleven villages there with stations.",
+              "nachweis": "Isidor von Charax, Parthische Stationen 9–10 (gekürzt).²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Think about it!",
+              "aufgaben": [
+                "What does a merchant learn from Isidore’s list? What else would he like to know?"
+              ]
+            }
+          ],
+          "quellen": [
+            "Vgl. Encyclopaedia Iranica, Isidorus of Charax.",
+            "Isid. Char. 9–10, nach Schoff, Parthian Stations [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "iranica-isidor",
+            "schoff1914"
+          ],
+          "id": "parth-1",
+          "titel": "Isidore writes a list"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "For Rome, the Parthians were the only opponent of equal strength. In 53 BC the general Surena defeated the Roman army of Crassus at Carrhae. The Parthians captured the **standards**, the emblems of the Roman troops. Augustus got them back through negotiations in 20 BC.¹\n\nThe Parthians also earned money from long-distance trade as **middlemen**. A Chinese history book reports that Parthia wanted to prevent China and Rome from trading with each other directly.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Augustus tells the story in his Res Gestae (c. AD 14)",
+              "text": "I compelled the Parthians to return to me the spoils and standards of three Roman armies and to ask humbly for the friendship of the Roman people.",
+              "nachweis": "Augustus, Res gestae 29,2.³"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Think about it!",
+              "aufgaben": [
+                "Augustus got the standards back through negotiations, not through a war. How would a Parthian king have told the same story?"
+              ]
+            }
+          ],
+          "quellen": [
+            "Vgl. Winter/Dignas, Rom und das Perserreich.",
+            "Hou Hanshu 88, vgl. Hill, Jade Gate.",
+            "R. Gest. div. Aug. 29,2 [Übers. d. Verf.]."
+          ],
+          "source_ids": [
+            "winter-dignas2001",
+            "hill2009"
+          ],
+          "id": "parth-2",
+          "titel": "What passed through here?"
+        },
         {
           "bloecke": [
             {
@@ -1250,35 +1328,13 @@
               "text": "At first the Parthians were a group of Iranian horsemen. Under their leader Arsaces I they took over the province of Parthia, south-east of the Caspian Sea.¹\n\nKing Mithridates I (c. 171–132 BC) conquered Mesopotamia, the land on the Euphrates and Tigris. There Ctesiphon grew up, which later became the city of the kings.¹\n\nAt its largest, the empire stretched from the Euphrates to the edge of India. It lay exactly between Rome and the Han Empire."
             },
             {
-              "typ": "bild",
-              "src": "tafelbilder/rom-zentrum-der-welt/media/parth_reiter.jpg",
-              "alt": "Clay relief: a rider on a leaping horse turns round and draws a bow",
-              "titel": "The “Parthian shot”",
-              "unterschrift": "A rider turns round at full gallop and shoots his bow backwards. The Parthians were feared for their cavalry.² Clay relief, Palazzo Madama, Turin.",
-              "lizenz": "Foto: Jean Chardin, Wikimedia Commons, CC BY-SA 3.0."
-            },
-            {
               "typ": "details",
               "titel": "Find out more: why is this uncertain?",
               "text": "We do not know for sure exactly when the Parthians took over Parthia: around 247 or around 238 BC.¹"
-            }
-          ],
-          "quellen": [
-            "Vgl. Schippmann, Parthische Geschichte.",
-            "Vgl. Wiesehöfer, Persien."
-          ],
-          "source_ids": [
-            "schippmann1980",
-            "wiesehoefer1993"
-          ],
-          "id": "parth-1",
-          "titel": "How did the empire grow?"
-        },
-        {
-          "bloecke": [
+            },
             {
               "typ": "text",
-              "text": "The ruler called himself **“King of Kings”**. Under him, **sub-kings** and powerful noble families shared in ruling. So the empire was governed less from one centre than Rome or the Han Empire.¹\n\nVery different people lived in the empire: Greeks in their cities, Babylonians, Jewish communities and the Iranian nobility.¹"
+              "text": "The ruler called himself **“King of Kings”**. Under him, **sub-kings** and powerful noble families shared in ruling. So the empire was governed less from one centre than Rome or the Han Empire.²\n\nVery different people lived in the empire: Greeks in their cities, Babylonians, Jewish communities and the Iranian nobility.²"
             },
             {
               "typ": "bild",
@@ -1347,40 +1403,23 @@
                 }
               ],
               "feedback": {
-                "richtig": "Correct! You can write that in your row.",
                 "falsch": "Not yet. Read the vignette again."
-              },
-              "titel": "For your row “Ruler”"
+              }
             }
           ],
           "quellen": [
+            "Vgl. Schippmann, Parthische Geschichte.",
             "Vgl. Wiesehöfer, Persien."
           ],
           "source_ids": [
+            "schippmann1980",
             "wiesehoefer1993"
           ],
-          "id": "parth-2",
-          "titel": "Who ruled? How did people live?"
+          "id": "parth-3",
+          "titel": "The empire in brief"
         },
         {
           "bloecke": [
-            {
-              "typ": "text",
-              "text": "For Rome, the Parthians were the only opponent of equal strength. In 53 BC the general Surena defeated the Roman army of Crassus at Carrhae. The Parthians captured the **standards**, the emblems of the Roman troops. Augustus got them back through negotiations in 20 BC.¹\n\nThe Parthians also earned money from long-distance trade as **middlemen**. A Chinese history book reports that Parthia wanted to prevent China and Rome from trading with each other directly.²"
-            },
-            {
-              "typ": "quelle",
-              "titel": "Augustus tells the story in his Res Gestae (c. AD 14)",
-              "text": "I compelled the Parthians to return to me the spoils and standards of three Roman armies and to ask humbly for the friendship of the Roman people.",
-              "nachweis": "Augustus, Res gestae 29,2.³"
-            },
-            {
-              "typ": "aufgabe",
-              "titel": "Think about it!",
-              "aufgaben": [
-                "Augustus got the standards back through negotiations, not through a war. How would a Parthian king have told the same story?"
-              ]
-            },
             {
               "typ": "einfach",
               "titel": "Connection to Rome?",
@@ -1402,23 +1441,38 @@
               "mischen": false,
               "tipp": "Read the vignette again: did people from both empires meet, or did only goods arrive?",
               "feedback": {
-                "richtig": "Correct! Enter that in your vignette 3.",
+                "richtig": "Correct! Enter that in your vignette 4.",
                 "falsch": "Not yet. Look at the trade routes and embassies on the globe."
               },
               "erklaerung": "The Parthians had direct contact with Rome: through wars (Carrhae, Trajan’s campaign), negotiations (the standards) and the dispute over Armenia. At the same time they stood between Rome and China as middlemen."
+            },
+            {
+              "typ": "text",
+              "text": "**Faith:** Many religions existed side by side in the Parthian Empire: Iranian gods and Zoroastrian customs, Greek and Babylonian cults, and Judaism. The kings tolerated them.¹\n\n**Centre of the world?** We do not know for sure, because the Parthians’ own texts are missing. But the title “King of Kings” shows a great claim. And even a Roman historian admitted that Rome had to share the world with the Parthians:"
+            },
+            {
+              "typ": "quelle",
+              "titel": "A Roman historian from the time of Augustus",
+              "text": "The Parthians, who now hold rule over the East, as if they had divided the world with the Romans … The Romans attacked them three times, with their best generals and at the time of their greatest strength. Yet of all peoples, the Parthians alone were not only a match for them but even superior.",
+              "nachweis": "Pompeius Trogus, überliefert im Auszug des Justin, 41,1,1 und 41,1,7.²"
+            },
+            {
+              "typ": "merke",
+              "titel": "Who reports on this empire?",
+              "text": "No history writing by the Parthians themselves has survived. We know them from Greek, Roman and Chinese texts, that is, from the point of view of enemies and of people who lived far away. Coins add to this.¹ Think about it: whose voice is missing here?"
             }
           ],
           "quellen": [
-            "Vgl. Winter/Dignas, Rom und das Perserreich.",
-            "Hou Hanshu 88, vgl. Hill, Jade Gate.",
-            "R. Gest. div. Aug. 29,2 [Übers. d. Verf.]."
+            "Vgl. Wiesehöfer, Persien.",
+            "Iust. 41,1,1; 41,1,7 [Übers. d. Verf.]."
           ],
           "source_ids": [
             "winter-dignas2001",
-            "hill2009"
+            "hill2009",
+            "wiesehoefer1993"
           ],
-          "id": "parth-3",
-          "titel": "Whom did they fight and trade with?"
+          "id": "parth-4",
+          "titel": "Rome, seen from here"
         },
         {
           "bloecke": [
@@ -1448,48 +1502,28 @@
                 }
               ],
               "feedback": {
-                "richtig": "Correct! You can write that in your row.",
                 "falsch": "Not yet. Read the vignette again."
-              },
-              "titel": "For your row “End”"
+              }
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/parth_reiter.jpg",
+              "alt": "Clay relief: a rider on a leaping horse turns round and draws a bow",
+              "titel": "The “Parthian shot”",
+              "unterschrift": "A rider turns round at full gallop and shoots his bow backwards. The Parthians were feared for their cavalry.² Clay relief, Palazzo Madama, Turin.",
+              "lizenz": "Foto: Jean Chardin, Wikimedia Commons, CC BY-SA 3.0."
             }
           ],
           "quellen": [
-            "Vgl. Schippmann, Parthische Geschichte."
+            "Vgl. Schippmann, Parthische Geschichte.",
+            "Vgl. Wiesehöfer, Persien."
           ],
           "source_ids": [
-            "schippmann1980"
-          ],
-          "id": "parth-4",
-          "titel": "Why and when did the empire fall?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "**Faith:** Many religions existed side by side in the Parthian Empire: Iranian gods and Zoroastrian customs, Greek and Babylonian cults, and Judaism. The kings tolerated them.¹\n\n**Centre of the world?** We do not know for sure, because the Parthians’ own texts are missing. But the title “King of Kings” shows a great claim. And even a Roman historian admitted that Rome had to share the world with the Parthians:"
-            },
-            {
-              "typ": "quelle",
-              "titel": "A Roman historian from the time of Augustus",
-              "text": "The Parthians, who now hold rule over the East, as if they had divided the world with the Romans … The Romans attacked them three times, with their best generals and at the time of their greatest strength. Yet of all peoples, the Parthians alone were not only a match for them but even superior.",
-              "nachweis": "Pompeius Trogus, überliefert im Auszug des Justin, 41,1,1 und 41,1,7.²"
-            },
-            {
-              "typ": "merke",
-              "titel": "Who reports on this empire?",
-              "text": "No history writing by the Parthians themselves has survived. We know them from Greek, Roman and Chinese texts, that is, from the point of view of enemies and of people who lived far away. Coins add to this.¹ Think about it: whose voice is missing here?"
-            }
-          ],
-          "quellen": [
-            "Vgl. Wiesehöfer, Persien.",
-            "Iust. 41,1,1; 41,1,7 [Übers. d. Verf.]."
-          ],
-          "source_ids": [
+            "schippmann1980",
             "wiesehoefer1993"
           ],
           "id": "parth-5",
-          "titel": "What did they believe? Centre of the world?"
+          "titel": "Extra: What happened next"
         }
       ]
     },
@@ -1498,90 +1532,32 @@
       "schriftrolle": true,
       "modus": "vignetten",
       "titel": "",
-      "einleitung": "**A Persian Great King took a Roman emperor prisoner and had it carved into the rock.** Who was this king?\n\n**How to split the work:** Vignette 2 → row “Ruler” · Vignette 4 → row “End” · Vignette 5 → rows “Faith” and “Centre of the world?”. Everyone reads vignette 1: afterwards you colour your empire on the map. Vignette 3 is the expert task: did your empire know Rome?\n\nThe small numbers in the text (¹ ²) lead to the references below each vignette.",
+      "einleitung": "**A Persian Great King took a Roman emperor prisoner and had it carved into the rock.** Who was this king?\n\n**How you work:** Each of you takes a number: 1 “Our case” · 2 “Goods and routes” · 3 “Our empire” · 4 “View of Rome”. First read the vignette with your number **on your own** and write your row on the worksheet. Then tell each other in the group what you have found. Vignette 5 is for anyone who finishes early.\n\nThe small numbers in the text (¹ ²) lead to the references below each vignette.",
       "vignetten": [
         {
           "bloecke": [
             {
               "typ": "text",
-              "text": "Ardashir I came from Persis, the heartland of the old Persian Empire. In AD 224 he defeated the Parthians and founded the Sasanian Empire.¹\n\nHis son Shapur I enlarged the empire: eastwards as far as Bactria, where he took over territories of the Kushans, and westwards at Rome’s expense.¹ The empire included Mesopotamia and the Iranian plateau. The capital was Ctesiphon on the Tigris."
+              "text": "In AD 298 Rome has won a war against the Sasanians. The peace treaty says: merchants from both empires may now trade in only **one** city, Nisibis.¹ That way trade can be watched, and customs money comes in too.\n\nLater Nisibis belongs to the Sasanians. Anyone in the Eastern Roman Empire who wants silk has to buy it from Persians, even though the two empires are enemies.² Around 552 monks come to Emperor Justinian. They know how silk is made, and they bring him silkworm eggs. Now the Eastern Empire can make silk itself.²"
             },
             {
-              "typ": "details",
-              "titel": "Find out more: why is this uncertain?",
-              "text": "Ardashir ruled from 224 until 240 or 242, Shapur I until 270 or 272. The exact years are not certain. That is why books often give two numbers (e.g. 240/42).¹"
+              "typ": "aufgabe",
+              "titel": "Think about it!",
+              "aufgaben": [
+                "Why was this bad news for the Persian merchants?"
+              ]
             }
           ],
           "quellen": [
-            "Vgl. Schippmann, Sasanidisches Reich."
+            "Petr. Patr. frg. 14; vgl. Winter/Dignas, Rom und das Perserreich.",
+            "Prok. BG 4,17."
           ],
           "source_ids": [
-            "schippmann1990"
+            "winter-dignas2001",
+            "prokop"
           ],
           "id": "sasan-1",
-          "titel": "How did the empire grow?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "The ruler called himself **“King of Kings of Iran and non-Iran”**. The Sasanians ruled more strongly from the centre than the Parthians. The Great King relied on the high nobility, on officials and on Zoroastrian priests.¹\n\nSociety was imagined as divided into fixed **estates**: priests, warriors, scribes, and farmers and craftsmen.¹"
-            },
-            {
-              "typ": "quelle",
-              "titel": "Shapur I introduces himself (inscription, c. AD 262)",
-              "text": "I, the Mazda-worshipping lord Shapur, King of Kings of Iran and non-Iran, whose lineage is from the gods …",
-              "nachweis": "Inschrift Schapurs I. an der „Kaaba des Zarathustra“, § 1.²",
-              "autor": "King Shapur I himself. He had this text carved in stone, in three languages.",
-              "woerter": [
-                {
-                  "wort": "Mazda",
-                  "erklaerung": "Ahura Mazda, the highest god of the Zoroastrians"
-                },
-                {
-                  "wort": "non-Iran",
-                  "erklaerung": "the lands outside Iran that the king also wanted to rule"
-                }
-              ]
-            },
-            {
-              "typ": "einfach",
-              "frage": "What did the ruler of the Sasanians call himself?",
-              "antworten": [
-                {
-                  "text": "“King of Kings of Iran and non-Iran”",
-                  "richtig": true
-                },
-                {
-                  "text": "“Son of Heaven”",
-                  "feedback": "That was the title of the Han emperor in China."
-                },
-                {
-                  "text": "“Chanyu”",
-                  "feedback": "That was the title of the ruler of the Xiongnu."
-                },
-                {
-                  "text": "“Supreme King of Great Kings”",
-                  "feedback": "That is what the Gupta kings in India called themselves."
-                }
-              ],
-              "feedback": {
-                "richtig": "Correct! You can write that in your row.",
-                "falsch": "Not yet. Read the vignette again."
-              },
-              "titel": "For your row “Ruler”"
-            }
-          ],
-          "quellen": [
-            "Vgl. Daryaee, Sasanian Persia.",
-            "ŠKZ § 1, nach der englischen Übersetzung bei Sasanika (Daryaee) [Übers. d. Verf.]; vgl. Huyse, Inschrift Šābuhrs I."
-          ],
-          "source_ids": [
-            "daryaee2009",
-            "huyse1999"
-          ],
-          "id": "sasan-2",
-          "titel": "Who ruled? How did people live?"
+          "titel": "Nisibis: the city on the border"
         },
         {
           "bloecke": [
@@ -1644,7 +1620,96 @@
               "titel": "A Persian Great King writes to the emperor in Constantinople (AD 590)",
               "text": "God has arranged that the whole world should be lit by two eyes: by the empire of the Romans and by the empire of the Persians.",
               "nachweis": "Sinngemäß nach Theophylaktos Simokates, Historien 4,11,2. Der Brief ist viel später geschrieben, zur Zeit Ostroms.⁴"
+            }
+          ],
+          "quellen": [
+            "Vgl. Winter/Dignas, Rom und das Perserreich.",
+            "Vgl. Huyse, Inschrift Šābuhrs I.",
+            "Vgl. Canepa, Two Eyes.",
+            "Theophyl. Sim. 4,11,2, nach Whitby/Whitby, Theophylact Simocatta."
+          ],
+          "source_ids": [
+            "winter-dignas2001",
+            "huyse1999",
+            "canepa2009",
+            "whitby1986"
+          ],
+          "id": "sasan-2",
+          "titel": "What passed through here?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Ardashir I came from Persis, the heartland of the old Persian Empire. In AD 224 he defeated the Parthians and founded the Sasanian Empire.¹\n\nHis son Shapur I enlarged the empire: eastwards as far as Bactria, where he took over territories of the Kushans, and westwards at Rome’s expense.¹ The empire included Mesopotamia and the Iranian plateau. The capital was Ctesiphon on the Tigris."
             },
+            {
+              "typ": "details",
+              "titel": "Find out more: why is this uncertain?",
+              "text": "Ardashir ruled from 224 until 240 or 242, Shapur I until 270 or 272. The exact years are not certain. That is why books often give two numbers (e.g. 240/42).¹"
+            },
+            {
+              "typ": "text",
+              "text": "The ruler called himself **“King of Kings of Iran and non-Iran”**. The Sasanians ruled more strongly from the centre than the Parthians. The Great King relied on the high nobility, on officials and on Zoroastrian priests.²\n\nSociety was imagined as divided into fixed **estates**: priests, warriors, scribes, and farmers and craftsmen.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Shapur I introduces himself (inscription, c. AD 262)",
+              "text": "I, the Mazda-worshipping lord Shapur, King of Kings of Iran and non-Iran, whose lineage is from the gods …",
+              "nachweis": "Inschrift Schapurs I. an der „Kaaba des Zarathustra“, § 1.³",
+              "autor": "King Shapur I himself. He had this text carved in stone, in three languages.",
+              "woerter": [
+                {
+                  "wort": "Mazda",
+                  "erklaerung": "Ahura Mazda, the highest god of the Zoroastrians"
+                },
+                {
+                  "wort": "non-Iran",
+                  "erklaerung": "the lands outside Iran that the king also wanted to rule"
+                }
+              ]
+            },
+            {
+              "typ": "einfach",
+              "frage": "What did the ruler of the Sasanians call himself?",
+              "antworten": [
+                {
+                  "text": "“King of Kings of Iran and non-Iran”",
+                  "richtig": true
+                },
+                {
+                  "text": "“Son of Heaven”",
+                  "feedback": "That was the title of the Han emperor in China."
+                },
+                {
+                  "text": "“Chanyu”",
+                  "feedback": "That was the title of the ruler of the Xiongnu."
+                },
+                {
+                  "text": "“Supreme King of Great Kings”",
+                  "feedback": "That is what the Gupta kings in India called themselves."
+                }
+              ],
+              "feedback": {
+                "falsch": "Not yet. Read the vignette again."
+              }
+            }
+          ],
+          "quellen": [
+            "Vgl. Schippmann, Sasanidisches Reich.",
+            "Vgl. Daryaee, Sasanian Persia.",
+            "ŠKZ § 1, nach der englischen Übersetzung bei Sasanika (Daryaee) [Übers. d. Verf.]; vgl. Huyse, Inschrift Šābuhrs I."
+          ],
+          "source_ids": [
+            "schippmann1990",
+            "daryaee2009",
+            "huyse1999"
+          ],
+          "id": "sasan-3",
+          "titel": "The empire in brief"
+        },
+        {
+          "bloecke": [
             {
               "typ": "einfach",
               "titel": "Connection to Rome?",
@@ -1666,26 +1731,34 @@
               "mischen": false,
               "tipp": "Read the vignette again: did people from both empires meet, or did only goods arrive?",
               "feedback": {
-                "richtig": "Correct! Enter that in your vignette 3.",
+                "richtig": "Correct! Enter that in your vignette 4.",
                 "falsch": "Not yet. Look at the trade routes and embassies on the globe."
               },
               "erklaerung": "The Sasanians had direct contact with Rome: wars, treaties, embassies and trade at the border. One letter even speaks of Rome and Persia as the “two eyes” of the world."
+            },
+            {
+              "typ": "text",
+              "text": "**Faith:** The Sasanians promoted **Zoroastrianism**, an old Persian religion with **fire temples**. Christians, Jews, Manichaeans and Buddhists also lived in the empire. But at times they were persecuted.¹\n\n**Centre of the world?** A letter from a Great King speaks of the “two eyes” of the world: Rome and Persia (see vignette 2).² Here a source itself describes a world with two centres.\n\nLater, the Arab caliphs took the court culture and administration of the Sasanians as a model. The memory of the Persian kings lives on to this day in the *Shahnameh* (“Book of Kings”, c. 1000).¹"
+            },
+            {
+              "typ": "merke",
+              "titel": "Who reports on this empire?",
+              "text": "The Sasanians themselves, in rock reliefs and inscriptions. In addition there are Roman and Eastern Roman historians. Much later the Persian *Shahnameh* collected stories about the kings.¹"
             }
           ],
           "quellen": [
-            "Vgl. Winter/Dignas, Rom und das Perserreich.",
-            "Vgl. Huyse, Inschrift Šābuhrs I.",
-            "Vgl. Canepa, Two Eyes.",
+            "Vgl. Daryaee, Sasanian Persia.",
             "Theophyl. Sim. 4,11,2, nach Whitby/Whitby, Theophylact Simocatta."
           ],
           "source_ids": [
             "winter-dignas2001",
             "huyse1999",
             "canepa2009",
-            "whitby1986"
+            "whitby1986",
+            "daryaee2009"
           ],
-          "id": "sasan-3",
-          "titel": "Whom did they fight and trade with?"
+          "id": "sasan-4",
+          "titel": "Rome, seen from here"
         },
         {
           "bloecke": [
@@ -1720,26 +1793,8 @@
                 }
               ],
               "feedback": {
-                "richtig": "Correct! You can write that in your row.",
                 "falsch": "Not yet. Read the vignette again."
-              },
-              "titel": "For your row “End”"
-            }
-          ],
-          "quellen": [
-            "Vgl. Daryaee, Sasanian Persia."
-          ],
-          "source_ids": [
-            "daryaee2009"
-          ],
-          "id": "sasan-4",
-          "titel": "Why and when did the empire fall?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "**Faith:** The Sasanians promoted **Zoroastrianism**, an old Persian religion with **fire temples**. Christians, Jews, Manichaeans and Buddhists also lived in the empire. But at times they were persecuted.¹\n\n**Centre of the world?** A letter from a Great King speaks of the “two eyes” of the world: Rome and Persia (see vignette 3).² Here a source itself describes a world with two centres.\n\nLater, the Arab caliphs took the court culture and administration of the Sasanians as a model. The memory of the Persian kings lives on to this day in the *Shahnameh* (“Book of Kings”, c. 1000).¹"
+              }
             },
             {
               "typ": "beschriften",
@@ -1784,23 +1839,17 @@
               },
               "erklaerung": "On the front, the king with a crown that looks like a city wall. On the back, a fire altar with two guards. Fire was sacred in Zoroastrianism.",
               "lizenz": "Foto: Classical Numismatic Group, Wikimedia Commons, CC BY-SA 2.5."
-            },
-            {
-              "typ": "merke",
-              "titel": "Who reports on this empire?",
-              "text": "The Sasanians themselves, in rock reliefs and inscriptions. In addition there are Roman and Eastern Roman historians. Much later the Persian *Shahnameh* collected stories about the kings.¹"
             }
           ],
           "quellen": [
-            "Vgl. Daryaee, Sasanian Persia.",
-            "Theophyl. Sim. 4,11,2, nach Whitby/Whitby, Theophylact Simocatta."
+            "Vgl. Daryaee, Sasanian Persia."
           ],
           "source_ids": [
             "daryaee2009",
             "whitby1986"
           ],
           "id": "sasan-5",
-          "titel": "What did they believe? Centre of the world?"
+          "titel": "Extra: What happened next"
         }
       ]
     },
@@ -1809,8 +1858,67 @@
       "schriftrolle": true,
       "modus": "vignetten",
       "titel": "",
-      "einleitung": "**A king who called himself “Kaisar”, like the emperor in Rome.** Welcome to a crossroads of the ancient world!\n\n**How to split the work:** Vignette 2 → row “Ruler” · Vignette 4 → row “End” · Vignette 5 → rows “Faith” and “Centre of the world?”. Everyone reads vignette 1: afterwards you colour your empire on the map. Vignette 3 is the expert task: did your empire know Rome?\n\nThe small numbers in the text (¹ ²) lead to the references below each vignette.",
+      "einleitung": "**A king who called himself “Kaisar”, like the emperor in Rome.** Welcome to a crossroads of the ancient world!\n\n**How you work:** Each of you takes a number: 1 “Our case” · 2 “Goods and routes” · 3 “Our empire” · 4 “View of Rome”. First read the vignette with your number **on your own** and write your row on the worksheet. Then tell each other in the group what you have found. Vignette 5 is for anyone who finishes early.\n\nThe small numbers in the text (¹ ²) lead to the references below each vignette.",
       "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "In 1937 and 1939 archaeologists dig at Begram, north of Kabul in today’s Afghanistan. They open two walled-up rooms. Inside lies a treasure that nobody had noticed for almost 2,000 years.¹"
+            },
+            {
+              "typ": "text",
+              "text": "At Begram archaeologists found a large hoard: Roman glass, Indian ivory carvings and Chinese lacquerware, all in one place.¹ The find shows how trade connected the world. But it does not prove that Romans and Chinese met directly."
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Think about it!",
+              "aufgaben": [
+                "Who could the treasure have belonged to: a king or a merchant? Researchers do not agree. What speaks for each answer?"
+              ]
+            }
+          ],
+          "quellen": [
+            "Vgl. Morris, Begram Hoard."
+          ],
+          "source_ids": [
+            "morris2021"
+          ],
+          "id": "kusch-1",
+          "titel": "The treasure of Begram"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "The Kushan Empire lay on important routes between China, Iran and India.¹\n\nRoman gold came into the country through trade with India.²"
+            },
+            {
+              "typ": "quelle",
+              "titel": "A Greek handbook for seafarers (1st century AD)",
+              "text": "Far to the north lies a very large inland city called Thinai [in China]. From there raw silk, silk yarn and silk cloth are brought overland through Bactria to Barygaza [a port in western India] … But the country is not easy to reach. Only a few people come from there, and rarely.",
+              "nachweis": "Periplus Maris Erythraei 64.³"
+            },
+            {
+              "typ": "merke",
+              "titel": "On the globe",
+              "text": "Bactria was the heartland of the Kushans. Look for the route of silk on the globe: switch on the trade routes and follow it from China through Bactria to the coast of India."
+            }
+          ],
+          "quellen": [
+            "Vgl. Liu, Silk Road.",
+            "Vgl. McLaughlin, Distant East.",
+            "Peripl. M. Rubr. 64, nach Schoff, Periplus [Übers. d. Verf.]; vgl. Casson, Periplus."
+          ],
+          "source_ids": [
+            "liu2010",
+            "mclaughlin2010",
+            "schoff1912",
+            "casson1989"
+          ],
+          "id": "kusch-2",
+          "titel": "What passed through here?"
+        },
         {
           "bloecke": [
             {
@@ -1821,24 +1929,10 @@
               "typ": "details",
               "titel": "Find out more: why is this uncertain?",
               "text": "When Kanishka began to rule was disputed for a long time. Today many researchers follow the suggestion of the Indologist Harry Falk: around AD 127.²"
-            }
-          ],
-          "quellen": [
-            "Vgl. Mukherjee, Kuṣāṇa Empire.",
-            "Vgl. Falk, Era of the Kuṣāṇas."
-          ],
-          "source_ids": [
-            "mukherjee1988",
-            "falk2001"
-          ],
-          "id": "kusch-1",
-          "titel": "How did the empire grow?"
-        },
-        {
-          "bloecke": [
+            },
             {
               "typ": "text",
-              "text": "People with many languages, religions and scripts lived in the Kushan Empire. Kanishka had the **Bactrian** language used on coins and inscriptions. It was written in Greek letters.¹\n\nThe rulers bore titles from many directions. One inscription gives a Kushan ruler four titles at once: **Great King**, **King of Kings**, **Son of the Gods** and **Kaisar**.² The texts say little about the everyday life of ordinary people. We know more from excavations and works of art.¹"
+              "text": "People with many languages, religions and scripts lived in the Kushan Empire. Kanishka had the **Bactrian** language used on coins and inscriptions. It was written in Greek letters.¹\n\nThe rulers bore titles from many directions. One inscription gives a Kushan ruler four titles at once: **Great King**, **King of Kings**, **Son of the Gods** and **Kaisar**.³ The texts say little about the everyday life of ordinary people. We know more from excavations and works of art.¹"
             },
             {
               "typ": "zuordnen",
@@ -1871,31 +1965,18 @@
           ],
           "quellen": [
             "Vgl. Mukherjee, Kuṣāṇa Empire.",
+            "Vgl. Falk, Era of the Kuṣāṇas.",
             "Ara-Inschrift, vgl. Lüders, Inscription of Ara."
           ],
           "source_ids": [
-            "mukherjee1988"
+            "mukherjee1988",
+            "falk2001"
           ],
-          "id": "kusch-2",
-          "titel": "Who ruled? How did people live?"
+          "id": "kusch-3",
+          "titel": "The empire in brief"
         },
         {
           "bloecke": [
-            {
-              "typ": "text",
-              "text": "The Kushan Empire lay on important routes between China, Iran and India.¹\n\nAt Begram archaeologists found a large hoard: Roman glass, Indian ivory carvings and Chinese lacquerware, all in one place.² The find shows how trade connected the world. But it does not prove that Romans and Chinese met directly.\n\nRoman gold came into the country through trade with India.³"
-            },
-            {
-              "typ": "quelle",
-              "titel": "A Greek handbook for seafarers (1st century AD)",
-              "text": "Far to the north lies a very large inland city called Thinai [in China]. From there raw silk, silk yarn and silk cloth are brought overland through Bactria to Barygaza [a port in western India] … But the country is not easy to reach. Only a few people come from there, and rarely.",
-              "nachweis": "Periplus Maris Erythraei 64.⁴"
-            },
-            {
-              "typ": "merke",
-              "titel": "On the globe",
-              "text": "Bactria was the heartland of the Kushans. Look for the route of silk on the globe: switch on the trade routes and follow it from China through Bactria to the coast of India."
-            },
             {
               "typ": "einfach",
               "titel": "Connection to Rome?",
@@ -1917,26 +1998,33 @@
               "mischen": false,
               "tipp": "Read the vignette again: did people from both empires meet, or did only goods arrive?",
               "feedback": {
-                "richtig": "Correct! Enter that in your vignette 3.",
+                "richtig": "Correct! Enter that in your vignette 4.",
                 "falsch": "Not yet. Look at the trade routes and embassies on the globe."
               },
               "erklaerung": "The Kushan Empire was connected with Rome through trade: Roman glass, bronze and gold came into the country. That people from both empires met directly is not reliably documented."
+            },
+            {
+              "typ": "text",
+              "text": "**Faith:** On Kushan coins, gods from Greece, Iran and India appear side by side: Helios, Mithra, Nana, Shiva and even the Buddha.¹ In the region of **Gandhara** some of the earliest images of the Buddha in human form were made. Kushan monks brought Buddhist texts to China.¹\n\n**Centre of the world?** We do not know. But the many rulers’ titles from all directions show a great claim. The empire mattered above all because goods, gods and ideas from many directions came together here."
+            },
+            {
+              "typ": "merke",
+              "titel": "Who reports on this empire?",
+              "text": "The Kushans themselves, through coins and inscriptions. In addition there are Chinese reports and Greek texts such as the *Periplus*. Much of what we know comes only from excavations and art. That is why many dates are uncertain.¹"
             }
           ],
           "quellen": [
-            "Vgl. Liu, Silk Road.",
-            "Vgl. Morris, Begram Hoard.",
-            "Vgl. McLaughlin, Distant East.",
-            "Peripl. M. Rubr. 64, nach Schoff, Periplus [Übers. d. Verf.]; vgl. Casson, Periplus."
+            "Vgl. Mukherjee, Kuṣāṇa Empire."
           ],
           "source_ids": [
             "liu2010",
             "mclaughlin2010",
             "schoff1912",
-            "casson1989"
+            "casson1989",
+            "mukherjee1988"
           ],
-          "id": "kusch-3",
-          "titel": "Whom did they fight and trade with?"
+          "id": "kusch-4",
+          "titel": "Rome, seen from here"
         },
         {
           "bloecke": [
@@ -1971,26 +2059,8 @@
                 }
               ],
               "feedback": {
-                "richtig": "Correct! You can write that in your row.",
                 "falsch": "Not yet. Read the vignette again."
-              },
-              "titel": "For your row “End”"
-            }
-          ],
-          "quellen": [
-            "Vgl. Kulke, Indische Geschichte."
-          ],
-          "source_ids": [
-            "kulke2005"
-          ],
-          "id": "kusch-4",
-          "titel": "Why and when did the empire fall?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "**Faith:** On Kushan coins, gods from Greece, Iran and India appear side by side: Helios, Mithra, Nana, Shiva and even the Buddha.¹ In the region of **Gandhara** some of the earliest images of the Buddha in human form were made. Kushan monks brought Buddhist texts to China.¹\n\n**Centre of the world?** We do not know. But the many rulers’ titles from all directions show a great claim. The empire mattered above all because goods, gods and ideas from many directions came together here."
+              }
             },
             {
               "typ": "bild",
@@ -2025,21 +2095,17 @@
                   "text": "The inscription **ΒΟΔΔΟ** (“Boddo”) in Greek letters means “Buddha”."
                 }
               ]
-            },
-            {
-              "typ": "merke",
-              "titel": "Who reports on this empire?",
-              "text": "The Kushans themselves, through coins and inscriptions. In addition there are Chinese reports and Greek texts such as the *Periplus*. Much of what we know comes only from excavations and art. That is why many dates are uncertain.¹"
             }
           ],
           "quellen": [
-            "Vgl. Mukherjee, Kuṣāṇa Empire."
+            "Vgl. Kulke, Indische Geschichte."
           ],
           "source_ids": [
+            "kulke2005",
             "mukherjee1988"
           ],
           "id": "kusch-5",
-          "titel": "What did they believe? Centre of the world?"
+          "titel": "Extra: What happened next"
         }
       ]
     },
@@ -2048,37 +2114,79 @@
       "schriftrolle": true,
       "modus": "vignetten",
       "titel": "",
-      "einleitung": "**A king who makes music on his gold coins, and scholars whose way of calculating reaches all the way into your maths exercise book.** That is the Gupta Empire.\n\n**How to split the work:** Vignette 2 → row “Ruler” · Vignette 4 → row “End” · Vignette 5 → rows “Faith” and “Centre of the world?”. Everyone reads vignette 1: afterwards you colour your empire on the map. Vignette 3 is the expert task: did your empire know Rome?\n\nThe small numbers in the text (¹ ²) lead to the references below each vignette.",
+      "einleitung": "**A king who makes music on his gold coins, and scholars whose way of calculating reaches all the way into your maths exercise book.** That is the Gupta Empire.\n\n**How you work:** Each of you takes a number: 1 “Our case” · 2 “Goods and routes” · 3 “Our empire” · 4 “View of Rome”. First read the vignette with your number **on your own** and write your row on the worksheet. Then tell each other in the group what you have found. Vignette 5 is for anyone who finishes early.\n\nThe small numbers in the text (¹ ²) lead to the references below each vignette.",
       "vignetten": [
         {
           "bloecke": [
             {
               "typ": "text",
-              "text": "Around AD 320 King Chandragupta I began a calendar of his own. His son Samudragupta (c. 335–375) waged many wars. After that the Gupta family was the strongest power in northern India.¹\n\nA court poet wrote a song of praise for Samudragupta. It was carved into a much older stone pillar that stands today in Allahabad (Prayagraj). It lists defeated kings and rulers who had to pay **tribute**.²\n\nUnder Chandragupta II (c. 375–415) the empire was at its largest. Its centre was the plain along the river Ganges.¹"
+              "text": "Barygaza (today Bharuch) lies on the west coast of India. In the 1st century AD ships arrive here from Egypt, which is Roman at that time. They bring wine, metals, coral and coins. They take back ivory, cotton and silk from China.¹\n\nThe entrance is dangerous: sandbanks and strong tides. That is why the king has his own pilots.² This king is called Nahapana.³ The Gupta Empire does not exist yet. Only around 400 do the Gupta conquer the coast with the port.⁴"
+            },
+            {
+              "typ": "quelle",
+              "titel": "A Greek handbook for sailors (1st century AD)",
+              "text": "The entrance is difficult. So fishermen in the king’s service go out to meet the ships in large, well-manned boats and guide them to Barygaza.",
+              "nachweis": "Periplus Maris Erythraei 44 (gekürzt).²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Think about it!",
+              "aufgaben": [
+                "Why does a king pay pilots for foreign ships?"
+              ]
             }
           ],
           "quellen": [
-            "Vgl. Kulke/Rothermund, Geschichte Indiens.",
-            "Allahabad-Säuleninschrift, vgl. Fleet, Inscriptions of the Early Gupta Kings."
+            "Peripl. M. Rubr. 49, nach Schoff, Periplus; vgl. Casson, Periplus.",
+            "Peripl. M. Rubr. 44 und 46, nach Schoff, Periplus.",
+            "Vgl. De Romanis, Barygaza’s Trade.",
+            "Vgl. Kulke/Rothermund, Geschichte Indiens."
           ],
           "source_ids": [
-            "kulke-rothermund2006",
-            "fleet1888"
+            "schoff1912",
+            "casson1989",
+            "deromanis2025",
+            "kulke-rothermund2006"
           ],
           "id": "gupta-1",
-          "titel": "How did the empire grow?"
+          "titel": "Barygaza: the port with the pilots"
         },
         {
           "bloecke": [
             {
               "typ": "text",
-              "text": "The ruler called himself *maharajadhiraja*, **“Supreme King of Great Kings”**. He ruled directly only over the heartland on the Ganges. In other regions dependent princes ruled. They paid tribute and helped in war.¹\n\nSociety was divided into fixed groups into which people were born (*varna* and *jati*, later called “castes”).¹ The Chinese monk Faxian travelled through the country around AD 400 and wrote down what he saw:"
+              "text": "The Gupta Empire was part of a large trading network in the Indian Ocean. Goods went by sea to South-East Asia, China, Persia and the Eastern Roman world.¹\n\nAn exciting detail: in inscriptions the Gupta gold coin is called *dinara*. The word comes from the Latin *denarius*, a Roman coin.¹"
+            },
+            {
+              "typ": "merke",
+              "text": "Direct trade between Rome and India was strongest in the 1st and 2nd centuries. That was before the Gupta Empire existed. The Guptas lived at the time of late Rome. Check it on the timeline!",
+              "titel": "Watch the dates"
+            }
+          ],
+          "quellen": [
+            "Vgl. Thapar, Early India."
+          ],
+          "source_ids": [
+            "thapar2002"
+          ],
+          "id": "gupta-2",
+          "titel": "What passed through here?"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Around AD 320 King Chandragupta I began a calendar of his own. His son Samudragupta (c. 335–375) waged many wars. After that the Gupta family was the strongest power in northern India.¹\n\nA court poet wrote a song of praise for Samudragupta. It was carved into a much older stone pillar that stands today in Allahabad (Prayagraj). It lists defeated kings and rulers who had to pay **tribute**.²\n\nUnder Chandragupta II (c. 375–415) the empire was at its largest. Its centre was the plain along the river Ganges.¹"
+            },
+            {
+              "typ": "text",
+              "text": "The ruler called himself *maharajadhiraja*, **“Supreme King of Great Kings”**. He ruled directly only over the heartland on the Ganges. In other regions dependent princes ruled. They paid tribute and helped in war.³\n\nSociety was divided into fixed groups into which people were born (*varna* and *jati*, later called “castes”).³ The Chinese monk Faxian travelled through the country around AD 400 and wrote down what he saw:"
             },
             {
               "typ": "quelle",
               "titel": "A pilgrim from China reports (c. AD 400)",
               "text": "The people are numerous and happy. They do not have to register their households in lists. Only those who farm the king’s land hand over part of the harvest. … The king rules without executions; criminals only pay a fine. … The Chandalas are regarded as “wicked people” and live apart from the others. When they go through a city gate or into a market, they strike a piece of wood. That way people recognise them and keep out of their way.",
-              "nachweis": "Faxian, Bericht über die buddhistischen Reiche, Kap. 16.²",
+              "nachweis": "Faxian, Bericht über die buddhistischen Reiche, Kap. 16.⁴",
               "autor": "Faxian, a Buddhist monk from China. He travelled through India as a guest in order to collect holy scriptures.",
               "woerter": [
                 {
@@ -2116,34 +2224,27 @@
                 }
               ],
               "feedback": {
-                "richtig": "Correct! You can write that in your row.",
                 "falsch": "Not yet. Read the vignette again."
-              },
-              "titel": "For your row “Ruler”"
+              }
             }
           ],
           "quellen": [
+            "Vgl. Kulke/Rothermund, Geschichte Indiens.",
+            "Allahabad-Säuleninschrift, vgl. Fleet, Inscriptions of the Early Gupta Kings.",
             "Vgl. Kulke, Indische Geschichte.",
             "Faxian, Kap. 16, nach Legge, Faxian [Übers. d. Verf.]."
           ],
           "source_ids": [
+            "kulke-rothermund2006",
+            "fleet1888",
             "kulke2005",
             "legge1886"
           ],
-          "id": "gupta-2",
-          "titel": "Who ruled? How did people live?"
+          "id": "gupta-3",
+          "titel": "The empire in brief"
         },
         {
           "bloecke": [
-            {
-              "typ": "text",
-              "text": "The Gupta Empire was part of a large trading network in the Indian Ocean. Goods went by sea to South-East Asia, China, Persia and the Eastern Roman world.¹\n\nAn exciting detail: in inscriptions the Gupta gold coin is called *dinara*. The word comes from the Latin *denarius*, a Roman coin.¹"
-            },
-            {
-              "typ": "merke",
-              "text": "Direct trade between Rome and India was strongest in the 1st and 2nd centuries. That was before the Gupta Empire existed. The Guptas lived at the time of late Rome. Check it on the timeline!",
-              "titel": "Watch the dates"
-            },
             {
               "typ": "einfach",
               "titel": "Connection to Rome?",
@@ -2165,20 +2266,31 @@
               "mischen": false,
               "tipp": "Read the vignette again: did people from both empires meet, or did only goods arrive?",
               "feedback": {
-                "richtig": "Correct! Enter that in your vignette 3.",
+                "richtig": "Correct! Enter that in your vignette 4.",
                 "falsch": "Not yet. Look at the trade routes and embassies on the globe."
               },
               "erklaerung": "The Gupta Empire was connected with the Eastern Roman world through sea trade in the Indian Ocean. The word *dinara* is a reminder of Roman money. The connection ran through traders and goods."
+            },
+            {
+              "typ": "text",
+              "text": "**Faith:** The Gupta kings worshipped above all the gods **Vishnu** and **Shiva**. Buddhism and Jainism continued to exist.¹\n\nIn 499 the mathematician Aryabhata worked with the **place-value system**: the value of a digit depends on the position in which it stands. It came to Europe via Arab scholars. This gave rise to “our” numerals.¹\n\n**Centre of the world?** The kings had themselves celebrated as rulers over many kings (see vignette 3). But the name “golden age” was only given to the Gupta period by historians in the 39th and 20th centuries. It is a later interpretation.²"
+            },
+            {
+              "typ": "merke",
+              "titel": "Who reports on this empire?",
+              "text": "The Guptas themselves, for example with the inscription on the Allahabad pillar, written to praise the king. And the pilgrim Faxian, who wrote as a Buddhist. So both show a particular point of view."
             }
           ],
           "quellen": [
-            "Vgl. Thapar, Early India."
+            "Vgl. Thapar, Early India.",
+            "Vgl. Grewe, Geschichtsdidaktik postkolonial."
           ],
           "source_ids": [
-            "thapar2002"
+            "thapar2002",
+            "grewe2016"
           ],
-          "id": "gupta-3",
-          "titel": "Whom did they fight and trade with?"
+          "id": "gupta-4",
+          "titel": "Rome, seen from here"
         },
         {
           "bloecke": [
@@ -2213,28 +2325,8 @@
                 }
               ],
               "feedback": {
-                "richtig": "Correct! You can write that in your row.",
                 "falsch": "Not yet. Read the vignette again."
-              },
-              "titel": "For your row “End”"
-            }
-          ],
-          "quellen": [
-            "Vgl. Kulke, Indische Geschichte.",
-            "Vgl. Kim, Huns."
-          ],
-          "source_ids": [
-            "kulke2005",
-            "kim2013"
-          ],
-          "id": "gupta-4",
-          "titel": "Why and when did the empire fall?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "**Faith:** The Gupta kings worshipped above all the gods **Vishnu** and **Shiva**. Buddhism and Jainism continued to exist.¹\n\nIn 499 the mathematician Aryabhata worked with the **place-value system**: the value of a digit depends on the position in which it stands. It came to Europe via Arab scholars. This gave rise to “our” numerals.¹\n\n**Centre of the world?** The kings had themselves celebrated as rulers over many kings (see vignette 1). But the name “golden age” was only given to the Gupta period by historians in the 19th and 20th centuries. It is a later interpretation.²"
+              }
             },
             {
               "typ": "beschriften",
@@ -2281,23 +2373,20 @@
               "titel": "Listen: the veena",
               "unterschrift": "This is what a veena sounds like today. It looks different from the instrument on the coin. L. Ramakrishnan plays a raga (Kiravani). We do not know exactly what music sounded like at the Gupta court.",
               "lizenz": "Spiel: L. Ramakrishnan, Wikimedia Commons, CC0 (Ausschnitt)."
-            },
-            {
-              "typ": "merke",
-              "titel": "Who reports on this empire?",
-              "text": "The Guptas themselves, for example with the inscription on the Allahabad pillar, written to praise the king. And the pilgrim Faxian, who wrote as a Buddhist. So both show a particular point of view."
             }
           ],
           "quellen": [
-            "Vgl. Thapar, Early India.",
-            "Vgl. Grewe, Geschichtsdidaktik postkolonial."
+            "Vgl. Kulke, Indische Geschichte.",
+            "Vgl. Kim, Huns."
           ],
           "source_ids": [
+            "kulke2005",
+            "kim2013",
             "thapar2002",
             "grewe2016"
           ],
           "id": "gupta-5",
-          "titel": "What did they believe? Centre of the world?"
+          "titel": "Extra: What happened next"
         }
       ]
     },
@@ -2306,8 +2395,61 @@
       "schriftrolle": true,
       "modus": "vignetten",
       "titel": "",
-      "einleitung": "**No cities, no writing of their own, and yet they forced the emperor of China into treaties.** How did that work?\n\n**How to split the work:** Vignette 2 → row “Ruler” · Vignette 4 → row “End” · Vignette 5 → rows “Faith” and “Centre of the world?”. Everyone reads vignette 1: afterwards you colour your empire on the map. Vignette 3 is the expert task: did your empire know Rome?\n\nThe small numbers in the text (¹ ²) lead to the references below each vignette.",
+      "einleitung": "**No cities, no writing of their own, and yet they forced the emperor of China into treaties.** How did that work?\n\n**How you work:** Each of you takes a number: 1 “Our case” · 2 “Goods and routes” · 3 “Our empire” · 4 “View of Rome”. First read the vignette with your number **on your own** and write your row on the worksheet. Then tell each other in the group what you have found. Vignette 5 is for anyone who finishes early.\n\nThe small numbers in the text (¹ ²) lead to the references below each vignette.",
       "vignetten": [
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "Noin-Ula lies in the mountains of today’s Mongolia. There the Xiongnu buried powerful people.¹ They lived far away from Rome, from the ports and from the big cities. Even so, the graves held things from many countries."
+            },
+            {
+              "typ": "text",
+              "text": "In princely tombs at Noin-Ula (Mongolia) archaeologists found Chinese silk and textiles from Central and Western Asia. So the Xiongnu were themselves part of wide trading networks.¹"
+            },
+            {
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_noinula.jpg",
+              "alt": "Embroidered figures: two men in long robes, one raises his arm",
+              "titel": "A textile from a princely tomb",
+              "unterschrift": "Embroidery from a tomb at Noin-Ula (Mongolia). The men wear clothing from Central Asia. Researchers think the textile comes from Bactria.²",
+              "lizenz": "Wikimedia Commons, gemeinfrei."
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Think about it!",
+              "aufgaben": [
+                "The Xiongnu were herders and warriors. How could silk and cloth from distant countries have got into the grave? Find two possibilities."
+              ]
+            }
+          ],
+          "quellen": [
+            "Vgl. Brosseder/Miller, Xiongnu Archaeology.",
+            "Vgl. Yatsenko, Yuezhi on Bactrian Embroidery."
+          ],
+          "source_ids": [
+            "brosseder-miller2011"
+          ],
+          "id": "xiong-1",
+          "titel": "A prince’s grave in the steppe"
+        },
+        {
+          "bloecke": [
+            {
+              "typ": "text",
+              "text": "After Baideng the Han Empire made treaties with the Xiongnu (*heqin*). China delivered silk, grain and princesses for marriage. In return the Xiongnu gave up raiding.¹ From 133 BC Emperor Wu attacked the Xiongnu.¹"
+            }
+          ],
+          "quellen": [
+            "Vgl. Barfield, Perilous Frontier."
+          ],
+          "source_ids": [
+            "barfield1989",
+            "brosseder-miller2011"
+          ],
+          "id": "xiong-2",
+          "titel": "What passed through here?"
+        },
         {
           "bloecke": [
             {
@@ -2315,45 +2457,25 @@
               "text": "Around 209 BC Modu took power. He united many groups from the **steppe**, a vast grassland, into a confederation. Soon the Xiongnu dominated the steppes of today’s Mongolia and far beyond.¹\n\nIn 200 BC Modu even surrounded the Han emperor Gaozu at Baideng.¹"
             },
             {
-              "typ": "bild",
-              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_tiger.jpg",
-              "alt": "Reclining tiger made of gold, with holes for sewing it on",
-              "titel": "A tiger made of gold",
-              "unterschrift": "Xiongnu clothing ornament in the shape of a tiger (200–100 BC). Östasiatiska museet, Stockholm.",
-              "lizenz": "Foto: Daderot, Wikimedia Commons, CC0."
-            },
-            {
               "typ": "merke",
               "titel": "Check the map",
               "text": "A steppe empire had no fixed borders like Rome. The area on the globe is therefore only an approximate reconstruction."
-            }
-          ],
-          "quellen": [
-            "Vgl. Di Cosmo, Ancient China."
-          ],
-          "source_ids": [
-            "dicosmo2002"
-          ],
-          "id": "xiong-1",
-          "titel": "How did the empire grow?"
-        },
-        {
-          "bloecke": [
+            },
             {
               "typ": "text",
-              "text": "At the top stood the **Chanyu**, the supreme ruler. The confederation was held together by loyalty, kinship and the sharing out of booty and gifts.¹\n\nMost people lived from horses, sheep and cattle and moved around with their herds. But excavations also show settlements with farming.¹ No writing of their own has come down to us. What we read was written by their neighbours, the Han:"
+              "text": "At the top stood the **Chanyu**, the supreme ruler. The confederation was held together by loyalty, kinship and the sharing out of booty and gifts.²\n\nMost people lived from horses, sheep and cattle and moved around with their herds. But excavations also show settlements with farming.² No writing of their own has come down to us. What we read was written by their neighbours, the Han:"
             },
             {
               "typ": "quelle",
               "titel": "A Han historian (c. 90 BC)",
               "text": "They follow the water and the grass. They have no walled cities and no fixed fields. … They have no writing; they make agreements by word of mouth. … The strong eat the fattest and best food, the old eat what is left over. They honour the strong and despise the old and weak.",
-              "nachweis": "Sima Qian, Shiji 110.²"
+              "nachweis": "Sima Qian, Shiji 110.³"
             },
             {
               "typ": "quelle",
               "titel": "Objection! A defector answers a Han envoy",
               "text": "The envoy said: “Among the Xiongnu the old are despised.” Zhonghang Yue replied: “The Xiongnu live by fighting. The old and weak cannot fight. That is why they give the strong the best food. In this way the strong protect everyone, and fathers and sons stay alive for a long time. How can you say the Xiongnu do not respect the old?”",
-              "nachweis": "Sima Qian, Shiji 110.²"
+              "nachweis": "Sima Qian, Shiji 110.³"
             },
             {
               "typ": "aufgabe",
@@ -2389,37 +2511,25 @@
                 }
               ],
               "feedback": {
-                "richtig": "Correct! You can write that in your row.",
                 "falsch": "Not yet. Read the vignette again."
-              },
-              "titel": "For your row “Ruler”"
+              }
             }
           ],
           "quellen": [
+            "Vgl. Di Cosmo, Ancient China.",
             "Vgl. Brosseder/Miller, Xiongnu Archaeology.",
             "Shiji 110 [Übers. d. Verf.]; vgl. Watson, Records of the Grand Historian."
           ],
           "source_ids": [
+            "dicosmo2002",
             "brosseder-miller2011",
             "watson1993"
           ],
-          "id": "xiong-2",
-          "titel": "Who ruled? How did people live?"
+          "id": "xiong-3",
+          "titel": "The empire in brief"
         },
         {
           "bloecke": [
-            {
-              "typ": "text",
-              "text": "After Baideng the Han Empire made treaties with the Xiongnu (*heqin*). China delivered silk, grain and princesses for marriage. In return the Xiongnu gave up raiding.¹ From 133 BC Emperor Wu attacked the Xiongnu.¹\n\nIn princely tombs at Noin-Ula (Mongolia) archaeologists found Chinese silk and textiles from Central and Western Asia. So the Xiongnu were themselves part of wide trading networks.²"
-            },
-            {
-              "typ": "bild",
-              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_noinula.jpg",
-              "alt": "Embroidered figures: two men in long robes, one raises his arm",
-              "titel": "A textile from a princely tomb",
-              "unterschrift": "Embroidery from a tomb at Noin-Ula (Mongolia). The men wear clothing from Central Asia. Researchers think the textile comes from Bactria.³",
-              "lizenz": "Wikimedia Commons, gemeinfrei."
-            },
             {
               "typ": "wahrfalsch",
               "titel": "Connection to Rome?",
@@ -2443,20 +2553,51 @@
                 "richtig": "Correct!",
                 "falsch": "Read the paragraph about Noin-Ula again."
               },
-              "erklaerung": "No direct contact with Rome is known. But the finds show far-reaching connections to the west. Whether you tick “indirect” or “none” in vignette 3: what matters is that you give reasons."
+              "erklaerung": "No direct contact with Rome is known. But the finds show far-reaching connections to the west. Whether you tick “indirect” or “none” in vignette 4: what matters is that you give reasons."
+            },
+            {
+              "typ": "text",
+              "text": "**Faith:** The Xiongnu worshipped Heaven, the sun, the moon and their ancestors. The Chanyu was regarded as appointed by Heaven.¹\n\n**Centre of the world?** Read for yourselves how the emperor and the Chanyu wrote letters to each other:"
+            },
+            {
+              "typ": "quelle",
+              "titel": "Who is the greatest? Letters between the emperor and the Chanyu",
+              "text": "The emperor wrote on a wooden tablet one foot and one inch long: “The emperor respectfully asks the great Chanyu of the Xiongnu whether he is well.” The Chanyu replied on a longer tablet, one foot and two inches long, with a bigger seal: “The great Chanyu of the Xiongnu, born of Heaven and Earth and appointed by the sun and moon, respectfully asks the emperor of the Han whether he is well.” … In 162 BC Emperor Wen wrote: “North of the Great Wall, the land of the archers obeys the Chanyu. Within the Wall, I rule.”",
+              "nachweis": "Sima Qian, Shiji 110.²"
+            },
+            {
+              "typ": "aufgabe",
+              "titel": "Think about it!",
+              "aufgaben": [
+                "Why was the length of the wooden tablet important?",
+                "How many “centres of the world” are there in these letters?"
+              ]
+            },
+            {
+              "typ": "details",
+              "titel": "Find out more: what is disputed?",
+              "text": "Are the Huns, who appeared in Europe in the 4th century, descended from the Xiongnu? Some researchers think so, others doubt it.³ That is why ChronoGlobe shows the two separately."
+            },
+            {
+              "typ": "merke",
+              "titel": "Who reports on this empire?",
+              "text": "Almost only their enemies: Chinese historians such as Sima Qian. There are no texts by the Xiongnu themselves. That is why excavations are so important: graves and settlements tell us about their lives."
             }
           ],
           "quellen": [
-            "Vgl. Barfield, Perilous Frontier.",
-            "Vgl. Brosseder/Miller, Xiongnu Archaeology.",
-            "Vgl. Yatsenko, Yuezhi on Bactrian Embroidery."
+            "Vgl. Di Cosmo, Ancient China.",
+            "Shiji 110 [Übers. d. Verf.]; vgl. Watson, Records of the Grand Historian.",
+            "Vgl. Kim, Huns."
           ],
           "source_ids": [
             "barfield1989",
-            "brosseder-miller2011"
+            "brosseder-miller2011",
+            "dicosmo2002",
+            "watson1993",
+            "kim2013"
           ],
-          "id": "xiong-3",
-          "titel": "Whom did they fight and trade with?"
+          "id": "xiong-4",
+          "titel": "Rome, seen from here"
         },
         {
           "bloecke": [
@@ -2486,40 +2627,16 @@
                 }
               ],
               "feedback": {
-                "richtig": "Correct! You can write that in your row.",
                 "falsch": "Not yet. Read the vignette again."
-              },
-              "titel": "For your row “End”"
-            }
-          ],
-          "quellen": [
-            "Vgl. Di Cosmo, Ancient China."
-          ],
-          "source_ids": [
-            "dicosmo2002"
-          ],
-          "id": "xiong-4",
-          "titel": "Why and when did the empire fall?"
-        },
-        {
-          "bloecke": [
-            {
-              "typ": "text",
-              "text": "**Faith:** The Xiongnu worshipped Heaven, the sun, the moon and their ancestors. The Chanyu was regarded as appointed by Heaven.¹\n\n**Centre of the world?** Read for yourselves how the emperor and the Chanyu wrote letters to each other:"
+              }
             },
             {
-              "typ": "quelle",
-              "titel": "Who is the greatest? Letters between the emperor and the Chanyu",
-              "text": "The emperor wrote on a wooden tablet one foot and one inch long: “The emperor respectfully asks the great Chanyu of the Xiongnu whether he is well.” The Chanyu replied on a longer tablet, one foot and two inches long, with a bigger seal: “The great Chanyu of the Xiongnu, born of Heaven and Earth and appointed by the sun and moon, respectfully asks the emperor of the Han whether he is well.” … In 162 BC Emperor Wen wrote: “North of the Great Wall, the land of the archers obeys the Chanyu. Within the Wall, I rule.”",
-              "nachweis": "Sima Qian, Shiji 110.²"
-            },
-            {
-              "typ": "aufgabe",
-              "titel": "Think about it!",
-              "aufgaben": [
-                "Why was the length of the wooden tablet important?",
-                "How many “centres of the world” are there in these letters?"
-              ]
+              "typ": "bild",
+              "src": "tafelbilder/rom-zentrum-der-welt/media/xiong_tiger.jpg",
+              "alt": "Reclining tiger made of gold, with holes for sewing it on",
+              "titel": "A tiger made of gold",
+              "unterschrift": "Xiongnu clothing ornament in the shape of a tiger (200–100 BC). Östasiatiska museet, Stockholm.",
+              "lizenz": "Foto: Daderot, Wikimedia Commons, CC0."
             },
             {
               "typ": "audio",
@@ -2527,22 +2644,10 @@
               "titel": "Listen to the steppe: throat singing",
               "unterschrift": "Overtone singing from Tuva (southern Siberia): one person sings two notes at the same time. Modern recording. Nobody knows how the Xiongnu sang.",
               "lizenz": "Gesang: Giovanni Bortoluzzi, Wikimedia Commons, CC BY-SA 4.0."
-            },
-            {
-              "typ": "details",
-              "titel": "Find out more: what is disputed?",
-              "text": "Are the Huns, who appeared in Europe in the 4th century, descended from the Xiongnu? Some researchers think so, others doubt it.³ That is why ChronoGlobe shows the two separately."
-            },
-            {
-              "typ": "merke",
-              "titel": "Who reports on this empire?",
-              "text": "Almost only their enemies: Chinese historians such as Sima Qian. There are no texts by the Xiongnu themselves. That is why excavations are so important: graves and settlements tell us about their lives."
             }
           ],
           "quellen": [
-            "Vgl. Di Cosmo, Ancient China.",
-            "Shiji 110 [Übers. d. Verf.]; vgl. Watson, Records of the Grand Historian.",
-            "Vgl. Kim, Huns."
+            "Vgl. Di Cosmo, Ancient China."
           ],
           "source_ids": [
             "dicosmo2002",
@@ -2550,7 +2655,7 @@
             "kim2013"
           ],
           "id": "xiong-5",
-          "titel": "What did they believe? Centre of the world?"
+          "titel": "Extra: What happened next"
         }
       ]
     },
