@@ -25,11 +25,12 @@ L = Lehreransicht (die SuS folgen), **S** = selbst bedienen.
 |---|---|---|---|---|---|---|
 | 0–12 | Einstieg, Anmeldung | L | L | L | L | Startansicht nicht ändern: Jahr 100, Rom und Han, Handel an. QR-Code erst nach dem Einstieg. |
 | 12–21 | Überblick, Auftrag | L | L | L | L | Kuschan, Parther, Xiongnu nacheinander einblenden, dann alle; Zeitleiste langsam ziehen. |
-| 21–45 | Erarbeitung | **S** | **S** | **S** | **S** | Alle Reiche, Handel, Land/See und Gesandtschaften eingeblendet lassen. |
+| 21–33 | Think: Material sichten | **S** | **S** | **S** | **S** | Alle Reiche, Handel, Land/See und Gesandtschaften eingeblendet lassen. |
+| 33–45 | Pair: Austausch in der Gruppe | **S** | **S** | **S** | **S** | Alle zwei Minuten ein Zeichen, ab Minute 41 Karte und Probe. |
 | 45–49 | Sicherungscheck | L | L | L | L | Rechte auf L, „Alle zurück zu meiner Ansicht“. |
-| 49–70 | Reise entlang der Seidenstraße | L | L | L | L | „Fokus für alle“: China, Baktrien, Barygaza, Persien, Rom. Jahr je Station einstellen. |
-| 70–79 | Vernetzung prüfen | L | L | L | L | Ganze Route zeigen („Eurasien“), Gesandtschaften anklicken (Gan Ying 97). |
-| 79–90 | Urteil, Abschluss | L | L | L | L | Drei Stimmen, Urteil. Danach Session beenden. |
+| 49–67 | Share: Reisegruppen | L | L | L | L | „Fokus für alle“ alle 2,5 min: China, Steppe, Baktrien, Barygaza, Persien (zweimal), Rom. Jahr je Station einstellen. |
+| 67–76 | Gelenkstelle | L | L | L | L | Alle Reiche und ganze Route zeigen („Eurasien“), Jahr 100. Gan Ying (97) antippen. |
+| 76–90 | Reflexion, Exit-Ticket | L | L | L | L | Ansicht stehen lassen, die Tafel führt. Danach Session beenden. |
 
 ## Handgriffe Schritt für Schritt
 
@@ -53,10 +54,10 @@ L = Lehreransicht (die SuS folgen), **S** = selbst bedienen.
 - **„Alle einblenden“** und die Zeitleiste **langsam von 200 v. bis 480 n. Chr.** ziehen.
 - Einmal am Beamer zeigen, wie man ein Reich antippt und die Schriftrolle öffnet.
 
-### 21–45 min: Erarbeitung
+### 21–45 min: Think und Pair
 
 - Alle vier Rechte auf **selbst bedienen**. Alle Reiche, **„Handel“** mit Land- und Seewegen und **„Gesandtschaften“** bleiben eingeblendet.
-- Die Einleitung jeder Rolle sagt den Gruppen, wie sie sich aufteilen: Vignette 1 lesen alle, danach nimmt jedes Kind eine Zeile (V1 Fall, V2 Ware und Weg, V3 Reich, V4 Blick auf Rom). Vignette 5 ist Zusatz.
+- Die Einleitung jeder Rolle sagt den Gruppen, wie sie sich aufteilen: Jedes Kind liest **allein** die Vignette mit seiner Nummer (1 Fall, 2 Ware und Weg, 3 Reich, 4 Blick auf Rom), ab Minute 33 erzählen sie sich ihre Zeilen. Vignette 5 ist Zusatz.
 - Hörproben nur mit Kopfhörern oder leise.
 - Lenken mehrere Gruppen ab: alle Rechte kurz auf „Lehreransicht“ und „Alle zurück zu meiner Ansicht“.
 
@@ -64,16 +65,17 @@ L = Lehreransicht (die SuS folgen), **S** = selbst bedienen.
 
 - Alle Rechte auf **Lehreransicht**, **„Alle zurück zu meiner Ansicht“**. Tablets umdrehen.
 
-### 49–70 min: Reise entlang der Seidenstraße
+### 49–67 min: Share in Reisegruppen
 
+- Vier Reisegruppen nach Nummern (1–4). Alle hören gleichzeitig dieselbe Station, je zweieinhalb Minuten.
 - Mit **„Fokus für alle“** von Ost nach West: → China (Han, 100), Steppe (Xiongnu, Jahr 1, Kamera von Hand), → Baktrien (Kuschan, 150), → Barygaza (1. Jh. und 400), → Persien (Parther 100, Sasaniden 300), → Rom.
 - Mit dem **Leuchtstift** Stationen und Wege für alle markieren.
 
-### 70–79 min: Vernetzung prüfen
+### 67–76 min: Gelenkstelle
 
 - Fokus **Eurasien**, ganze Route zeigen. **Gesandtschaften** antippen: Gan Ying (97) kehrt am Meer um.
 
-### 79–90 min: Urteil und Abschluss
+### 76–90 min: Reflexion und Exit-Ticket
 
 - Alle Reiche im Jahr 100 zeigen. Optional Weltbild **„Welt nach Plinius“**.
 - Zum Schluss im Lehrermenü **„Session beenden“**. Das löscht die Session und trennt alle Geräte.

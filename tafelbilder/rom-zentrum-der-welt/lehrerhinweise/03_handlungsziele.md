@@ -1,6 +1,6 @@
 # Handlungsziele
 
-**Grobziel (Stundenziel):** Die SuS sollen in Gruppen mithilfe von ChronoGlobe je einen Fall aus einem Reich entlang der Seidenstraße untersuchen, ihn als Vignette auf einer gemeinsamen Reise von China nach Rom erzählen und aus den Fällen beurteilen, wie eng die Reiche verbunden waren und für wen Rom ein Zentrum war.
+**Grobziel (Stundenziel):** Die SuS sollen mithilfe von ChronoGlobe erst allein und dann in der Gruppe ein Reich entlang der Seidenstraße untersuchen, es in Reisegruppen als Station zwischen China und Rom vorstellen und aus den Fällen beurteilen, wie eng die Reiche verbunden waren und für wen Rom ein Zentrum war.
 
 **Feinziele:** Die SuS sollen …
 

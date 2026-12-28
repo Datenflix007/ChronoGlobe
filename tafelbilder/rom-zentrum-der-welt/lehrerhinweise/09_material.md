@@ -11,9 +11,9 @@
 | Kopfhörer (optional) | je Gruppe 1–2 | Erarbeitung | für die Hörproben in den Schriftrollen (Han, Gupta, Xiongnu); ohne Kopfhörer Ton leise stellen |
 | **Druckmaterial** | | | |
 | M0 Quelle: Plinius über die Seide | 1 (Beamer) | Einstieg | Folie oder Vorlesen |
-| M1 Arbeitsblatt mit Exit-Ticket | Klassensatz + 2 | Einstieg bis Urteil | doppelseitig |
+| M1 Arbeitsblatt mit Exit-Ticket | Klassensatz + 2 | Einstieg bis Exit-Ticket | doppelseitig |
 | M2 Die Stationen der Reise (Lösung) | 1 + Klassensatz | Sicherungscheck, Ende | A4 quer, ein Exemplar als Kontrollstreifen zerschneiden |
-| Umschläge mit den Stationen | 6 | Arbeitsauftrag | auf die Gruppentische |
+| Umschläge mit Station und Nummernkarten 1–4 | 6 | Arbeitsauftrag | auf die Gruppentische |
 | Wunschzettel zur Gruppenwahl | Klassensatz | Stunde 10 | Gruppen vorab einteilen |
 | **Raum und Reserve** | | | |
 | Gruppentische | 6 à 4 Plätze | Erarbeitung | vorher umstellen |
@@ -32,11 +32,11 @@
 **Vorderseite**
 
 - **Leitfrage** und **Meine Vermutung**.
-- **Gruppenarbeit:** Unsere Station: Han · Xiongnu · Kuschan · Gupta/Barygaza · Parther · Sasaniden. Vier Schritte: 1 *Fall lesen* – 2 *Schreiben* – 3 *Erzählen* – 4 *Prüfen* (in Grün ergänzen).
-- **Karte: Von China bis Rom.** Schematischer Entwurf von Felix Staacke. Rom um 100 n. Chr. ist schraffiert, Rom und sechs Orte der Reise sind markiert, Wege sind nicht vorgegeben. In der Gruppe das eigene Reich einmalen, auf der Reise zu jeder Station ein Stichwort, zu zweit Pfeile: dicke Linie = Menschen trafen sich direkt, gestrichelt = nur über andere.
+- **So arbeiten wir:** Unsere Station: Han · Xiongnu · Kuschan · Gupta/Barygaza · Parther · Sasaniden. Vier Schritte: A *Allein* (Vignette lesen, Zeile schreiben) – B *In der Gruppe* (erzählen, Reich einmalen) – C *Prüfen* (in Grün ergänzen) – D *Reisegruppe* (Station erzählen, zuhören).
+- **Karte: Von China bis Rom.** Schematischer Entwurf von Felix Staacke. Rom um 100 n. Chr. ist schraffiert, Rom und sechs Orte der Reise sind markiert, Wege sind nicht vorgegeben. In der Gruppe das eigene Reich einmalen, in der Reisegruppe zu jeder Station ein Stichwort, mit der Klasse Pfeile: dicke Linie = Menschen trafen sich direkt, gestrichelt = nur über andere.
 - **Exit-Ticket:** „Mein Urteil: War Rom das Zentrum der Welt? Vergleiche mit deiner Vermutung. Nenne einen Fall als Grund.“
 
-**Rückseite: Unsere Station an der Seidenstraße** (jedes Kind schreibt eine Zeile)
+**Rückseite: Unsere Station an der Seidenstraße** (jedes Kind schreibt zuerst allein die Zeile mit seiner Nummer und ergänzt die anderen, wenn die Gruppe erzählt)
 
 | Zeile | Leitfragen | Satzanfang |
 |---|---|---|

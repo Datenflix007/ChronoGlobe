@@ -54,6 +54,8 @@ Die Rom-Schriftrolle (Reiter „Wiederholung“) gehört in Stunde 10. In der Do
 - **Für wen nicht?** Das Han-Reich sah sich selbst als Mitte und kannte Rom nur vom Hörensagen. Für die Xiongnu zählte China. Parther und Sasaniden sahen sich als gleichrangig. In Begram und Barygaza kreuzten sich Wege, die auch ohne Rom wichtig waren.
 - **Wie verbunden?** Durch eine Kette von Zwischenhändlern. Direkte Kontakte gab es nur zwischen Nachbarn und auf dem Seeweg nach Indien.
 
+**Für den Alltag:** Die SuS fragen bei Nachrichten: Wer erzählt? Von wo aus? Wen könnte man noch fragen?
+
 Mindestniveau: eine Position mit einem Fall als Grund. Regelniveau: „Zentrum für wen?“ mit zwei Fällen. Erweitert: ein Maßstab (Größe, Handel, Selbstbild, Nachwirkung) wird genannt und angewandt.
 
 ## Annahmen zur Lerngruppe

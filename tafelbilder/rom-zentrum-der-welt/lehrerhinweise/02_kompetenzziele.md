@@ -43,7 +43,7 @@ Die Vorstellung „Rom war die Welt“ wird an neuem Wissen überprüft und erwe
 |---|---|
 | Voraussetzung | Alltagsleben und Rollen der Römer mit der eigenen Lebenswelt verglichen (Std. 4). Bedeutung Roms für Europa eingeordnet (Std. 9). |
 | Schulung | Revision des Präkonzepts (schriftliche Vermutung im Einstieg, Urteil im Exit-Ticket). Unterscheidung „Zentrum für wen?“. Einsicht, dass die eigene Raumperspektive die Geschichtserzählung prägt. |
-| Indikator | SuS begründen eine veränderte (oder bewusst beibehaltene) Position mit mindestens einem Argument aus den Präsentationen. Das Urteil im Exit-Ticket bezieht sich ausdrücklich auf die eigene Vermutung. |
+| Indikator | SuS begründen eine veränderte (oder bewusst beibehaltene) Position mit mindestens einem Argument aus dem Austausch. Das Urteil im Exit-Ticket bezieht sich ausdrücklich auf die eigene Vermutung. |
 
 ### Historische Sachkompetenz (Begriffs- und Strukturierungskompetenz)
 
@@ -63,7 +63,7 @@ Allgemeine Medienbildung nach der KMK-Strategie „Bildung in der digitalen Welt
 |---|---|---|
 | 1 Suchen, Verarbeiten, Aufbewahren | Informationen auf vorgegebenen Seiten finden | Gezielte Navigation in Zeitleiste, Globus und Schriftrolle |
 | 2 Kommunizieren und Kooperieren | Tablet-Nutzung in Partnerarbeit | Gemeinsame Session mit Schülerrechten; die Gruppe stimmt ihre Navigation ab |
-| 3 Produzieren und Präsentieren | Kurzvortrag mit Bild | Vorstellung vom Platz aus, die Lehrkraft blendet das Reich am Beamer ein |
+| 3 Produzieren und Präsentieren | Kurzvortrag mit Bild | Vorstellung in der Reisegruppe, die Lehrkraft blendet das Reich am Beamer ein |
 | 4 Schützen und sicher Agieren | Regeln der Tablet-Nutzung | Beitritt per Code ohne Konto und ohne Namen (Datensparsamkeit thematisieren) |
 | 5 Problemlösen und Handeln | Grundbedienung bekannt | Bedienprobleme in der Gruppe lösen |
 | 6 Analysieren und Reflektieren | Karten sind „gemacht“ (Std. 1/2) | Rekonstruktion vs. Beleg. Globus statt Karte: Wer steht in der Mitte? Was blendet die Darstellung aus? |
@@ -98,7 +98,7 @@ Eine Vignette ist eine *Mini-Narration*: zwei bis drei Sätze, die eine historis
 |---|---|
 | Voraussetzung | Stichpunkte notieren. Kurze Vorträge (1–2 min) halten. |
 | Schulung | Formulieren mit Satzmustern („Um … n. Chr. …, weil …“). Zeigen und Sprechen koordinieren. Zeitvorgabe einhalten. |
-| Indikator | Jedes Kind nennt in der Präsentation den Kernsatz seiner Vignette. Die Gruppe braucht höchstens 2 min. |
+| Indikator | Jedes Kind stellt in der Reisegruppe seine Station mit mindestens vier Sätzen vor (etwa anderthalb Minuten). |
 
 ### Sozialkompetenz
 
