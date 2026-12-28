@@ -33,7 +33,7 @@
 
 - **Leitfrage** und **Meine Vermutung**.
 - **Gruppenarbeit:** Unsere Station: Han · Xiongnu · Kuschan · Gupta/Barygaza · Parther · Sasaniden. Vier Schritte: 1 *Fall lesen* – 2 *Schreiben* – 3 *Erzählen* – 4 *Prüfen* (in Grün ergänzen).
-- **Karte: Von China bis Rom.** Rom um 100 n. Chr. ist schraffiert, Rom und sechs Orte der Reise sind markiert, Wege sind nicht vorgegeben. In der Gruppe das eigene Reich einmalen, auf der Reise zu jeder Station ein Stichwort, zu zweit Pfeile: dicke Linie = Menschen trafen sich direkt, gestrichelt = nur über andere.
+- **Karte: Von China bis Rom.** Schematischer Entwurf von Felix Staacke. Rom um 100 n. Chr. ist schraffiert, Rom und sechs Orte der Reise sind markiert, Wege sind nicht vorgegeben. In der Gruppe das eigene Reich einmalen, auf der Reise zu jeder Station ein Stichwort, zu zweit Pfeile: dicke Linie = Menschen trafen sich direkt, gestrichelt = nur über andere.
 - **Exit-Ticket:** „Mein Urteil: War Rom das Zentrum der Welt? Vergleiche mit deiner Vermutung. Nenne einen Fall als Grund.“
 
 **Rückseite: Unsere Station an der Seidenstraße** (jedes Kind schreibt eine Zeile)

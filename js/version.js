@@ -2,7 +2,7 @@
    Inhalts-Hashes der per fetch geladenen Dateien: cgUrl(u) hängt ?v=<hash> an, damit nach einem Deploy
    keine veralteten Dateien aus dem Browser-Cache kommen. sw.js nutzt dieselbe Liste. */
 self.CG_VERSION = {
-  stand: "e4e21407f6",
+  stand: "763cb0b1aa",
   dateien: {
     "css/editor.css": "feb00bdf56",
     "css/gruppen.css": "eae3b5b724",
@@ -230,11 +230,11 @@ self.CG_VERSION = {
     "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/02_kompetenzziele.md": "9dbab70ecf",
     "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/03_handlungsziele.md": "415d9c867f",
     "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/04_sachanalyse.md": "c5406efca4",
-    "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/05_methodisch_didaktische_analyse.md": "9b38a07bc1",
-    "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/06_verlaufsplan.md": "de4d75e77c",
+    "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/05_methodisch_didaktische_analyse.md": "14acfcd78d",
+    "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/06_verlaufsplan.md": "b8eede4f4e",
     "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/07_freigabe_drehbuch.md": "1db1d8645a",
     "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/08_irritationen.md": "e488c43514",
-    "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/09_material.md": "290a717473",
+    "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/09_material.md": "2550105282",
     "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/10_literatur.md": "b96df72291",
     "tafelbilder/rom-zentrum-der-welt/lehrerhinweise/README.md": "4675999bcf",
     "tafelbilder/rom-zentrum-der-welt/media/LIZENZEN.md": "4eaaebdc6f",

@@ -15,9 +15,9 @@ Interkulturelle Kompetenz meint hier zweierlei: Die SuS sollen Fremdes *wahrnehm
 Popp diagnostiziert im Normalcurriculum einen „methodologischen Nationalismus“. Weil der Unterricht über andere Weltregionen meist schweigt, füllen Lernende die Leerstellen mit ungeprüften Vorannahmen – „gefühlte Weltgeschichte“ (Popp, Globalgeschichte, S. 163–165). Daraus folgen vier Planungsentscheidungen:
 
 1. **Korrektiv statt Zusatzstoff.** Die Stunde verlässt das Lehrplanthema nicht, sondern blickt aus ihm heraus; die Leitfrage greift Lehrplanerwartung (5) auf.
-2. **Präkonzept sichtbar machen.** Die „gefühlte Weltgeschichte“ wird im Einstieg als schriftliche Vermutung auf M1 erhoben; am Ende steht das Urteil im Exit-Ticket auf derselben Seite.
+2. **Präkonzept sichtbar machen.** Die „gefühlte Weltgeschichte“ wird im Einstieg als schriftliche Vermutung auf M1 erhoben; am Ende steht das Urteil im Exit-Ticket auf demselben Arbeitsblatt.
 3. **Nach der Qualität der Kontakte fragen** (ebd., S. 170). Auf der Karte zur Seidenstraße zeichnen die SuS direkte Kontakte mit dicker und indirekte mit gestrichelter Linie ein. Ob ein Reich Rom direkt, indirekt oder gar nicht kannte, klärt jede Gruppe in V4.
-4. **Vignetten als Format:** kurze, anschauliche, fallbezogene Exkurse gegen eurozentrische Stereotype (ebd., S. 173). Vignette 1 jeder Schriftrolle erzählt deshalb *einen* Fall und keinen Überblick. Barygaza nennt Popp selbst als Beispiel. Die Reise der Seide greift ihren Vorschlag auf, Warenketten und Biografien zu nutzen (S. 172–173).
+4. **Vignetten als Format:** kurze, anschauliche, fallbezogene Exkurse gegen eurozentrische Stereotype (ebd., S. 173). Vignette 1 jeder Schriftrolle erzählt deshalb *einen* Fall und keinen Überblick. Barygaza nennt Popp selbst als Beispiel. Popp meint damit thematische Einzelfälle, keine Untersuchungskriterien. Im strengen Sinn ist deshalb nur V1 eine Vignette. V2 bis V4 sind Untersuchungsfragen, die für jedes Reich gleich lauten und den Fall einordnen. Die Reise der Seide greift ihren Vorschlag auf, Warenketten und Biografien zu nutzen (S. 172–173).
 
 ### Raum als Kategorie: Bernhards drei Leitlinien
 
