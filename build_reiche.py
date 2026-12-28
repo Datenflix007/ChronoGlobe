@@ -376,6 +376,9 @@ reg('maurya','Kalinga (Eroberung durch Ashoka)',kalinga,-261)
 reg('kusch','Baktrien',baktria,30,240)
 reg('kusch','Gandhara',gandhara,30)
 reg('kusch','Nordindien (Mathura)',kusch_ind,80,240)
+#  Gujarat und Malwa: eigene Herrscher (Westliche Satrapen), Abhängigkeit von den Kuschan umstritten; Umriss nach der
+#  Putzger-Karte S. 29, Abgrenzung wie in kuratiert/reichsgrenzen_atlas.json (kusch, Korrektur 127–230)
+reg('kusch','Gebiet der Westlichen Satrapen (Abhängigkeit umstritten)',box(66,19,79,25),127,230,art='einfluss')
 
 # ---- Gupta ----
 reg('gupta','Gangesebene',gupta_core,320)
@@ -453,6 +456,9 @@ for _t in _KARTEN['rom_teilung']:
                           beleg=_alt['beleg'] + ' · ' + _text + ', ' + _x['grund']))
         _i += 1
 #  Einflussgebiete: Umrisse nach den Atlaskarten; „Westliche Regionen“ bleiben in Ost und West geteilt
+_satr = next(r for r in R if r['reich'] == 'kusch' and r.get('art') == 'einfluss')
+_satr['g'] = next(u['g'] for u in _KARTEN['umrisse'] if u['reich'] == 'kusch').intersection(reichsabgleich._lade()[1]['reiche']['kusch']['korrekturen'][1]['g_minus'])
+_satr['source_ids'], _satr['beleg'] = ['scan-putzger1992', 'deromanis2025', 'reiche-eigene-rekonstruktion'], reichsabgleich.beleg_karte('p29', 'Umriss')[1] + ' · eigene Herrscher (Westliche Satrapen), Abhängigkeit von den Kuschan umstritten (vgl. De Romanis, Barygaza)'
 for _e in _KARTEN['einfluss']:
     _q, _text = reichsabgleich.beleg_karte(_e['karte'], 'Umriss')
     for r in R:

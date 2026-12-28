@@ -181,6 +181,13 @@ Geprüft am 11.12.2026 für Parther, Kuschan, Han, Xiongnu und Xianbei.
 
 - **Parther:** Brill S. 117, 129, 133 und 215. Die Ostausdehnung nach Margiane, Areia und Drangiane erst nach 160 v. Chr. (S. 133) passt zum Referenzumriss ab 164 v. Chr.
 - **Kuschan:** Brill S. 205. Baktrien bis Gandhara und Mathura stimmt.
+
+  Nachprüfung am 28.12.2026 (online, Belege in `data/sources.json`):
+  - **Sogdien** (Samarkand, Taschkent) ist für 30–127 und 230–240 abgezogen. Cliopatria zählte es mit; die Mauer am Eisernen Tor bei Derbent war die Grenze zu Kangju.
+  - **Gujarat und Malwa** (mit Barygaza und Ujjain) sind 127–230 Einflussgebiet statt Kerngebiet. Putzger S. 29 färbt sie als Kuschan. Dort regierten aber die Westlichen Satrapen mit eigenen Münzen; ihre Abhängigkeit ist umstritten.
+  - **Nicht geändert:** Die Rabatak-Inschrift beansprucht für Kanischka Städte bis Pataliputra und Campa. Der Atlas zeigt das nicht als Reichsgebiet.
+- **Gupta:** nicht am Atlas geprüft. Abgezogen sind seit dem 28.12.2026 der Punjab westlich des Sutlej und Sindh (Taxila ging Ende des 4. Jh. von den Kuschan an die Kidariten) sowie der Dekkan südlich der Narmada (Samudragupta setzte die besiegten Könige wieder ein). Die Linien sind eigene Rekonstruktion.
+- **Sasaniden 240–298:** Sogdien, Kuschanschahr und Peshawar beruhen auf der Liste Schapurs I. (Kaʿba-ye Zardoscht). Ob er alle diese Länder wirklich beherrschte, ist umstritten.
 - **Han:** Bis 30 n. Chr. seit dem 28.12.2026 nach Duby S. 220 (siehe oben), danach nach Cliopatria. Der Brill-Atlas deckt China nicht ab. Cliopatria datiert einige Erwerbungen später als die Ereignisjahre im Build-Skript:
   - Hexi-Korridor erst ab 110 statt 121 v. Chr.;
   - Yunnan erst ab 91 statt 109 v. Chr.;
