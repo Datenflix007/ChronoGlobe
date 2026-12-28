@@ -266,4 +266,4 @@ Daten: `weltbilder_plinius.py`, `weltbilder_ebstorf.py`; Belege aus den Volltext
 
 ## Reichsgrenzen mit Beleg (seit 11.12.2026)
 
-Römische Provinzen nach AWMC geodata (Barrington, ODbL) und Brill-Atlas S. 141/177; Außengrenzen der übrigen antiken Reiche nach Cliopatria v0.2.2 (CC BY 4.0), geprüft und korrigiert am Brill-Atlas zum Neuen Pauly (2010). Ausführlich: `docs/REICHSGRENZEN.md`, Issue #20.
+Römische Provinzen nach AWMC geodata (Barrington, ODbL) und Brill-Atlas S. 141/177; Außengrenzen der übrigen antiken Reiche nach Cliopatria v0.2.2 (CC BY 4.0), geprüft und korrigiert am Brill-Atlas zum Neuen Pauly (2010). Für Seleukiden, Ptolemäer, Maurya, Parther, Sasaniden, Han, Kuschan, Xiongnu und Griechisch-Baktrien gelten in einzelnen Zeiträumen aus Atlaskarten georeferenzierte Umrisse (Putzger 1992, Duby 1987, Bryce 2016; `kuratiert/atlas_umrisse.json`). Ausführlich: `docs/REICHSGRENZEN.md`, Issue #20.

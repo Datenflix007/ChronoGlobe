@@ -3920,6 +3920,120 @@
       "authors": ["Anne-Maria Wittke", "Eckart Olshausen", "Richard Szydlak"]
     },
     {
+      "institution": "Cornelsen",
+      "publication_year": 1992,
+      "version": "102. Auflage, Berlin 1992, ISBN 3-464-00176-8",
+      "description": "Schulatlas zur Weltgeschichte; hier genutzt für die Diadochenreiche, die Erwerbsstufen des Römischen Reichs und die gleichzeitigen Reiche Rom, Parther, Kuschan, Xiongnu und Han.",
+      "historical_period": {
+        "start": -3000,
+        "end": 1992,
+        "description": "Altertum bis Gegenwart"
+      },
+      "geographic_scope": ["Welt"],
+      "categories": ["reiche_grenzen", "fachliteratur_forschung"],
+      "primary_category": "reiche_grenzen",
+      "source_type": "historical_atlas",
+      "usage_status": "scientific_basis",
+      "status_basis": "Grundlage für Reichsgrenzen: Die genannten Karten wurden aus eigenem Scan (ThULB Jena, 16.12.2026) über Passpunkte georeferenziert; übernommen sind nur die Verläufe der Reichsgrenzen, nicht das Kartenbild. Scans liegen nur lokal vor (nicht im Repository). Verwendete Karten: S. 14 „Karte II: Diadochenreiche um 301 v. Chr. nach der Schlacht bei Ipsos“ (Lagefehler im Mittel etwa 12 km); S. 15 „Karte III: Diadochenreiche um 200 v. Chr.“ (Lagefehler im Mittel etwa 12 km); S. 24 „Das Römische Weltreich von 200 v. Chr. bis 117 n. Chr.“ (Lagefehler im Mittel etwa 14 km); S. 29 „Karte I: Weltreiche in römischer Zeit“ (Lagefehler im Mittel etwa 22 km).",
+      "doi": null,
+      "dataset_url": null,
+      "canonical_url": null,
+      "license": {
+        "name": "urheberrechtlich geschützt",
+        "url": null,
+        "note": ""
+      },
+      "local_files": [
+        { "path": "kuratiert/atlas_umrisse.json", "role": "georeferenzierte Umrisse, Passpunktzahl und Lagefehler je Karte" },
+        { "path": "data/reiche.json", "role": "beleg und source_ids je Fläche" }
+      ],
+      "used_by_layers": [
+        { "id": "reiche", "label": "Reichsflächen", "description": "Außengrenzen je Zeitraum" }
+      ],
+      "modifications": ["Georeferenzierung über Passpunkte (flächentreue Azimutalprojektion mit angepasster Mitte)", "Küstenlinie durch data/land.json ersetzt", "Anlegen an Flüsse und Gebirgskämme sowie Auflösung von Überlappungen (build_grenzen.py)"],
+      "limitations": ["Schulatlas mit vereinfachten Grenzen.", "Karte S. 29 ist undatiert und im Maßstab 1:80 Mio.; der Gültigkeitszeitraum ist eine Annahme."],
+      "citation": "F. W. Putzger, Historischer Weltatlas, hg. von Walter Leisering, 102. Aufl., Berlin: Cornelsen 1992.",
+      "id": "scan-putzger1992",
+      "title": "Historischer Weltatlas (Putzger)",
+      "authors": ["F. W. Putzger", "Walter Leisering (Hg.)"]
+    },
+    {
+      "institution": "Larousse",
+      "publication_year": 1987,
+      "version": "Ausgabe © Larousse 1987, ISBN 2-03-521214-7; das Jahr des gescannten Drucks ist nicht eindeutig",
+      "description": "Historischer Weltatlas in 334 Karten; hier genutzt für das Han-Reich und das Sasanidenreich.",
+      "historical_period": {
+        "start": -3000,
+        "end": 1987,
+        "description": "Vorgeschichte bis Gegenwart"
+      },
+      "geographic_scope": ["Welt"],
+      "categories": ["reiche_grenzen", "fachliteratur_forschung"],
+      "primary_category": "reiche_grenzen",
+      "source_type": "historical_atlas",
+      "usage_status": "scientific_basis",
+      "status_basis": "Grundlage für Reichsgrenzen: Die genannten Karten wurden aus eigenem Scan (ThULB Jena, 16.12.2026) über Passpunkte georeferenziert; übernommen sind nur die Verläufe der Reichsgrenzen, nicht das Kartenbild. Scans liegen nur lokal vor (nicht im Repository). Verwendete Karten: S. 220 „La Chine des Han“ (Lagefehler im Mittel etwa 30 km); S. 194 „L’Iran à l’époque sassanide (extension maximale)“ (Lagefehler im Mittel etwa 23 km).",
+      "doi": null,
+      "dataset_url": null,
+      "canonical_url": null,
+      "license": {
+        "name": "urheberrechtlich geschützt",
+        "url": null,
+        "note": ""
+      },
+      "local_files": [
+        { "path": "kuratiert/atlas_umrisse.json", "role": "georeferenzierte Umrisse, Passpunktzahl und Lagefehler je Karte" },
+        { "path": "data/reiche.json", "role": "beleg und source_ids je Fläche" }
+      ],
+      "used_by_layers": [
+        { "id": "reiche", "label": "Reichsflächen", "description": "Außengrenzen je Zeitraum" }
+      ],
+      "modifications": ["Georeferenzierung über Passpunkte (flächentreue Azimutalprojektion mit angepasster Mitte)", "Küstenlinie durch data/land.json ersetzt", "Anlegen an Flüsse und Gebirgskämme sowie Auflösung von Überlappungen (build_grenzen.py)"],
+      "limitations": ["Karte S. 194 zeigt die größte Ausdehnung ohne Jahr; der Gültigkeitszeitraum ist aus dem Kartentext erschlossen.", "Seitenzahlen 194 und 220 sind im Scan abgeschnitten und aus den Kartenverweisen des Bandes erschlossen."],
+      "citation": "Georges Duby (Hg.), Atlas historique. L’histoire du monde en 334 cartes, Paris: Larousse 1987.",
+      "id": "scan-duby1987",
+      "title": "Atlas historique. L’histoire du monde en 334 cartes",
+      "authors": ["Georges Duby (Hg.)"]
+    },
+    {
+      "institution": "Routledge",
+      "publication_year": 2016,
+      "version": "London/New York 2016, ISBN 978-0-415-50800-1",
+      "description": "Fachatlas zum Alten Orient von der Vorgeschichte bis in die römische Kaiserzeit; hier genutzt für Seleukiden, Ptolemäer, Maurya, Parther und Sasaniden.",
+      "historical_period": {
+        "start": -10000,
+        "end": 300,
+        "description": "Vorgeschichte bis 3. Jh. n. Chr."
+      },
+      "geographic_scope": ["Vorderer Orient", "Iran", "Zentralasien"],
+      "categories": ["reiche_grenzen", "fachliteratur_forschung"],
+      "primary_category": "reiche_grenzen",
+      "source_type": "historical_atlas",
+      "usage_status": "scientific_basis",
+      "status_basis": "Grundlage für Reichsgrenzen: Die genannten Karten wurden aus eigenem Scan (ThULB Jena, 16.12.2026) über Passpunkte georeferenziert; übernommen sind nur die Verläufe der Reichsgrenzen, nicht das Kartenbild. Scans liegen nur lokal vor (nicht im Repository). Verwendete Karten: S. 246 f. „The Seleucid and Ptolemaic empires c. 260 BC“ (Lagefehler im Mittel etwa 54 km); S. 270 „The Parthian empire (early 2nd cent. AD)“ (Lagefehler im Mittel etwa 7 km); S. 280 f. „The Sasanian empire (mid 3rd cent. AD)“ (Lagefehler im Mittel etwa 16 km).",
+      "doi": null,
+      "dataset_url": null,
+      "canonical_url": null,
+      "license": {
+        "name": "urheberrechtlich geschützt",
+        "url": null,
+        "note": ""
+      },
+      "local_files": [
+        { "path": "kuratiert/atlas_umrisse.json", "role": "georeferenzierte Umrisse, Passpunktzahl und Lagefehler je Karte" },
+        { "path": "data/reiche.json", "role": "beleg und source_ids je Fläche" }
+      ],
+      "used_by_layers": [
+        { "id": "reiche", "label": "Reichsflächen", "description": "Außengrenzen je Zeitraum" }
+      ],
+      "modifications": ["Georeferenzierung über Passpunkte (flächentreue Azimutalprojektion mit angepasster Mitte)", "Küstenlinie durch data/land.json ersetzt", "Anlegen an Flüsse und Gebirgskämme sowie Auflösung von Überlappungen (build_grenzen.py)"],
+      "limitations": ["Grenzen auf den Karten weich verlaufend gezeichnet, also bewusst ungefähr."],
+      "citation": "Trevor Bryce/Jessie Birkett-Rees, Atlas of the Ancient Near East. From Prehistoric Times to the Roman Imperial Period, London/New York: Routledge 2016.",
+      "id": "scan-bryce2016",
+      "title": "Atlas of the Ancient Near East",
+      "authors": ["Trevor Bryce", "Jessie Birkett-Rees"]
+    },
+    {
       "institution": "Seshat Global History Databank",
       "publication_year": 2025,
       "version": "Daten: Release v0.2.2 (Commit 04b4e06)",

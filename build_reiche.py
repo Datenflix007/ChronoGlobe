@@ -442,6 +442,23 @@ R = [r for r in R if not (r['reich'] == 'rom' and r.get('art', 'kern') == 'kern'
 for _r in _ROM:
     R.append({'reich': 'rom', 'name': _r['name'], 'g': shape(_r['geometry']).buffer(0), 'von': _r['von'],
               'bis': _r['bis'], 'art': 'kern', 'seite': _r['seite'], 'source_ids': _r['source_ids'], 'beleg': _r['beleg']})
+#  Drei römische Regionen nach den Erwerbsstufen der Putzger-Karte S. 24 zeitlich geteilt (kuratiert/atlas_umrisse.json)
+_KARTEN = reichsabgleich.atlaskarten()
+for _t in _KARTEN['rom_teilung']:
+    _i = next(i for i, r in enumerate(R) if r['reich'] == 'rom' and r['name'] == _t['region'])
+    _alt = R.pop(_i)
+    _q, _text = reichsabgleich.beleg_karte(_t['karte'], 'Teilung nach Erwerbsstufen')
+    for _x in _t['teile']:
+        R.insert(_i, dict(_alt, name=_x['name'], von=_x['von'], g=_x['g'], source_ids=_alt['source_ids'] + [_q],
+                          beleg=_alt['beleg'] + ' · ' + _text + ', ' + _x['grund']))
+        _i += 1
+#  Einflussgebiete: Umrisse nach den Atlaskarten; „Westliche Regionen“ bleiben in Ost und West geteilt
+for _e in _KARTEN['einfluss']:
+    _q, _text = reichsabgleich.beleg_karte(_e['karte'], 'Umriss')
+    for r in R:
+        if r['reich'] != _e['reich'] or r.get('art') != 'einfluss' or not r['name'].startswith(_e['name']): continue
+        r['g'] = _e['g'].intersection(box(84, 30, 100, 50) if r['name'].endswith('(Osten)') else box(60, 30, 84, 50)) if r['reich'] == 'han' else _e['g']
+        r['source_ids'], r['beleg'] = [_q, 'reiche-eigene-rekonstruktion'], _text + ' · ' + _e['zeitraum']
 #  Rom ist ausgenommen: Seine Regionen kommen provinzweise aus AWMC/Barrington und dem Brill-Atlas (siehe oben).
 ABGLEICH_OHNE = {'rom'}
 R = reichsabgleich.abgleichen(R, META, [r for r in ORDER if r in reichsabgleich.referenz_reiche() and r not in ABGLEICH_OHNE], land=LAND)

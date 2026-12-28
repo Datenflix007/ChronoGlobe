@@ -26,7 +26,7 @@ Daten ändert durch Rundung und Vereinfachung noch Kleinigkeiten.
 """
 import io, json, os, sys
 from shapely import set_precision
-from shapely.geometry import LineString, MultiPolygon, Polygon, mapping, shape
+from shapely.geometry import box, LineString, MultiPolygon, Polygon, mapping, shape
 from shapely.geometry.polygon import orient
 from shapely.ops import split, substring, unary_union
 from shapely.strtree import STRtree
@@ -254,6 +254,8 @@ def main():
     baum2 = STRtree([x['g'] for x in fl])
     zusatz = [[] for _ in fl]
     for i, F in enumerate(fl):
+        # nur die Küste im Umfeld von F: gleiches Ergebnis, aber viel schneller als der Schnitt mit der ganzen Welt
+        land_F = None if F['g'].is_empty else land.intersection(box(*F['g'].bounds).buffer(2 * LUECKE, join_style='mitre'))
         for j in baum2.query(F['g'].buffer(LUECKE)):
             j = int(j)
             if j <= i: continue
@@ -262,7 +264,7 @@ def main():
             j_ = ueberlappung_jahre(F, O)
             f_ok, o_ok = j_ >= 0.5 * (F['bis'] - F['von']), j_ >= 0.5 * (O['bis'] - O['von'])
             if not (f_ok or o_ok): continue
-            a, b = luecke_teilen(F['g'], O['g'], land)
+            a, b = luecke_teilen(F['g'], O['g'], land_F)
             if a is None: continue
             if f_ok and o_ok: zusatz[i].append(a); zusatz[j].append(b)
             elif f_ok: zusatz[i].append(unary_union([a, b]))

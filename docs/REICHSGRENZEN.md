@@ -1,6 +1,6 @@
 # Reichsgrenzen: Referenzdaten, Atlasprüfung, Belege
 
-Stand: 11.12.2026 (Rom neu, Seidenstraße geprüft) · Issue #20 · Branch `daten/atlas-reichsgrenzen-re`
+Stand: 28.12.2026 (Umrisse aus gescannten Atlanten) · Issue #20 · Branch `daten/atlaskarten-rom-seidenstrasse`
 
 ## Worum es geht
 
@@ -19,9 +19,12 @@ Die benannten Regionen (Provinzen, Erwerbungen) mit Erwerbs- und Verlustjahr ble
 | `tools/reichsgrenzen_referenz.py` | wählt die Cliopatria-Gebilde je ChronoGlobe-Reich aus (Tabelle `REFERENZ`), vereinfacht sie (0,03°) und schreibt `kuratiert/reichsgrenzen_referenz.json` |
 | `kuratiert/reichsgrenzen_referenz.json` | Referenzumrisse (Auszug aus Cliopatria, CC BY 4.0) |
 | `kuratiert/reichsgrenzen_atlas.json` | Atlasprüfung: je Reich `pruefungen` (Zeitraum, Karte, Befund) und `korrekturen` (`plus`/`minus` als GeoJSON, Zeitraum, Grund) |
+| `kuratiert/atlas_umrisse.json` | aus gescannten Atlanten georeferenzierte Umrisse: Karten (Quelle, Seite, Passpunkte, Lagefehler), Umrisse je Reich und Zeitraum, Einflussgebiete, Teilung römischer Regionen |
+| `tools/atlas_karten/` | Digitalisierung der Atlaskarten (Ablauf siehe unten) |
 | `reichsabgleich.py` | Abgleich (von `build_reiche.py` aufgerufen) |
 | `rohdaten/cliopatria/` | nur lokal (`.gitignore`): `cliopatria.geojson` aus Release v0.2.2 |
 | `tools/rom_provinzen.py` | zeichnet die römischen Regionen aus AWMC-Daten und Brill-Atlas S. 141/177 → `kuratiert/rom_regionen.json` (ODbL) |
+| `rohdaten/atlaskarten/` | nur lokal: Scans der Kartenseiten und Zwischenstände |
 | `rohdaten/awmc/` | nur lokal: `Cultural-Data/political_shading/roman_empire_*` aus github.com/AWMC/geodata (Commit 7ecf8bc) |
 
 Die Atlas-PDF liegt nur lokal beim Autor und nicht im Repository.
@@ -40,6 +43,112 @@ Für jedes Reich und jeden Zeitabschnitt:
 6. **Zusammenfassen:** Gleiche Flächen in aufeinanderfolgenden Abschnitten werden zusammengefasst (Unterschied unter 0,05 Grad² oder 6 %).
 
 Danach laufen wie bisher die Überlappungsauflösung in `build_reiche.py` und `build_grenzen.py`.
+
+## Umrisse aus gescannten Atlanten
+
+Für die Karten zu Rom und zur Seidenstraße aus Putzger 1992, Duby 1987 und Bryce 2016 (Zotero: ChronoGlobe / Historische Atlanten; die Quellen-IDs in `data/sources.json` entsprechen dort dem Feld „ChronoGlobe-ID“) sind die Reichsgrenzen direkt von der Karte abgegriffen. Sie ersetzen Cliopatria für den Zeitraum, den die Karte abdeckt.
+
+**Übernommen sind nur die Grenzverläufe**, nicht das Kartenbild. Küsten kommen immer aus `data/land.json`.
+
+### Karten und Lagefehler
+
+Der Lagefehler ist eine Auslassprobe: Jeder Passpunkt (antiker Ort mit bekannter Lage) wird einmal weggelassen und aus den übrigen berechnet. Er beschreibt die Genauigkeit der Karte samt Scan, nicht die historische Sicherheit der Grenze.
+
+| Karte | Stand der Karte | Passpunkte | Lagefehler Median | Lagefehler RMS |
+|---|---|---|---|---|
+| Putzger, S. 29: Karte I: Weltreiche in römischer Zeit | undatiert (römische Zeit) | 18 | 22 km | 31 km |
+| Putzger, S. 14: Karte II: Diadochenreiche um 301 v. Chr. nach der Schlacht bei Ipsos | 301 v. Chr. | 30 | 12 km | 16 km |
+| Putzger, S. 15: Karte III: Diadochenreiche um 200 v. Chr. | um 200 v. Chr. | 31 | 12 km | 16 km |
+| Putzger, S. 24: Das Römische Weltreich von 200 v. Chr. bis 117 n. Chr. | 200 v. Chr. bis 117 n. Chr. in fünf Stufen | 42 | 14 km | 17 km |
+| Duby, Atlas historique, S. 220: La Chine des Han | 206 v. Chr., Eroberungen bis 8 n. Chr., Protektorat 73–94 | 15 | 30 km | 51 km |
+| Duby, Atlas historique, S. 194: L’Iran à l’époque sassanide (extension maximale) | größte Ausdehnung, ohne Jahr | 25 | 23 km | 33 km |
+| Bryce, S. 246 f.: The Seleucid and Ptolemaic empires c. 260 BC | um 260 v. Chr. | 29 | 54 km | 80 km |
+| Bryce, S. 270: The Parthian empire (early 2nd cent. AD) | frühes 2. Jh. n. Chr. | 29 | 7 km | 12 km |
+| Bryce, S. 280 f.: The Sasanian empire (mid 3rd cent. AD) | Mitte 3. Jh. n. Chr. | 34 | 16 km | 25 km |
+
+Bei Bryce S. 246 f. gilt der höhere Wert für die rechte Buchseite, die nur zehn Passpunkte hat (linke Seite: 11 km). Weggelassen sind Passpunkte, die der Atlas selbst deutlich versetzt zeichnet, z. B. Hekatompylos bei Putzger (rund 100 km) und Dunhuang bei Duby (rund 250 km).
+
+### Zeiträume
+
+Eine Karte zeigt einen Stand, der Globus braucht Spannen. Was über den Stand der Karte hinausgeht, ist eine Annahme und steht im Beleg der Fläche.
+
+| Reich | Zeitraum | Karte | Begründung |
+|---|---|---|---|
+| Seleukiden | 300 v. Chr. bis 281 v. Chr. | Putzger S. 14 | Karte 301 v. Chr.; gilt bis zur Schlacht bei Kurupedion 281 v. Chr. |
+| Maurya | 300 v. Chr. bis 280 v. Chr. | Putzger S. 14 | Grenze nach dem Vertrag von 304 v. Chr. |
+| Ptolemäer | 300 v. Chr. bis 280 v. Chr. | Putzger S. 14 | Karte 301 v. Chr.; gilt bis zum Anschluss an die Karte um 260 v. Chr. |
+| Seleukiden | 280 v. Chr. bis 247 v. Chr. | Bryce S. 246 f. | Karte um 260 v. Chr.; gilt ab dem Gewinn Kleinasiens 281 v. Chr. bis zum Abfall Parthiens um 247 v. Chr. |
+| Ptolemäer | 280 v. Chr. bis 246 v. Chr. | Bryce S. 246 f. | Karte um 260 v. Chr.; gilt bis zum Dritten Syrischen Krieg 246 v. Chr. |
+| Maurya | 280 v. Chr. bis 232 v. Chr. | Bryce S. 246 f. | Karte um 260 v. Chr.; gilt bis zum Tod Ashokas um 232 v. Chr. |
+| Seleukiden | 200 v. Chr. bis 188 v. Chr. | Putzger S. 15 | Karte um 200 v. Chr.; gilt bis zum Frieden von Apameia 188 v. Chr. |
+| Seleukiden | 188 v. Chr. bis 171 v. Chr. | Putzger S. 15 | Karte um 200 v. Chr., ohne das im Frieden von Apameia 188 v. Chr. abgetretene Kleinasien (Schnittlinie am Tauros vereinfacht); Endjahr wie bei den Parthern (Annahme) |
+| Ptolemäer | 200 v. Chr. bis 96 v. Chr. | Putzger S. 15 | Karte um 200 v. Chr.; gilt bis zum Verlust der Kyrenaika 96 v. Chr. (Annahme: Umfang unverändert) |
+| Parther | 200 v. Chr. bis 171 v. Chr. | Putzger S. 15 | Karte um 200 v. Chr.; gilt bis zum Regierungsantritt Mithradates’ I. um 171 v. Chr. |
+| Griechisch-Baktrien | 200 v. Chr. bis 171 v. Chr. | Putzger S. 15 | Karte um 200 v. Chr.; Endjahr ist eine Annahme |
+| Parther | 100 n. Chr. bis 165 n. Chr. | Bryce S. 270 | Karte frühes 2. Jh. n. Chr.; gilt bis zum Partherkrieg des Lucius Verus (Annahme) |
+| Sasaniden | 240 n. Chr. bis 298 n. Chr. | Bryce S. 280 f. | Karte Mitte 3. Jh. n. Chr.; gilt bis zum Frieden von Nisibis 298 n. Chr. (Annahme) |
+| Sasaniden | 570 n. Chr. bis 602 n. Chr. | Duby, Atlas historique S. 194 | Karte größte Ausdehnung ohne Jahr; nach dem Kartentext angesetzt ab 570 n. Chr. (Eingriff im Jemen, Sieg über die Hephthaliten) bis zum Krieg von 602 |
+| Han | 206 v. Chr. bis 127 v. Chr. | Duby, Atlas historique S. 220 | Karte: Reich 206 v. Chr. und Eroberungen bis 8 n. Chr. |
+| Han | 127 v. Chr. bis 121 v. Chr. | Duby, Atlas historique S. 220 | Karte: Reich 206 v. Chr. und Eroberungen bis 8 n. Chr.; Zwischenstufen nach den Erwerbsjahren (Duby S. 220: Nanyue 111, Lelang 108/107 v. Chr.; übrige nach den Ereignisdaten) |
+| Han | 121 v. Chr. bis 111 v. Chr. | Duby, Atlas historique S. 220 | Karte: Reich 206 v. Chr. und Eroberungen bis 8 n. Chr.; Zwischenstufen nach den Erwerbsjahren (Duby S. 220: Nanyue 111, Lelang 108/107 v. Chr.; übrige nach den Ereignisdaten) |
+| Han | 111 v. Chr. bis 110 v. Chr. | Duby, Atlas historique S. 220 | Karte: Reich 206 v. Chr. und Eroberungen bis 8 n. Chr.; Zwischenstufen nach den Erwerbsjahren (Duby S. 220: Nanyue 111, Lelang 108/107 v. Chr.; übrige nach den Ereignisdaten) |
+| Han | 110 v. Chr. bis 109 v. Chr. | Duby, Atlas historique S. 220 | Karte: Reich 206 v. Chr. und Eroberungen bis 8 n. Chr.; Zwischenstufen nach den Erwerbsjahren (Duby S. 220: Nanyue 111, Lelang 108/107 v. Chr.; übrige nach den Ereignisdaten) |
+| Han | 109 v. Chr. bis 108 v. Chr. | Duby, Atlas historique S. 220 | Karte: Reich 206 v. Chr. und Eroberungen bis 8 n. Chr.; Zwischenstufen nach den Erwerbsjahren (Duby S. 220: Nanyue 111, Lelang 108/107 v. Chr.; übrige nach den Ereignisdaten) |
+| Han | 108 v. Chr. bis 30 n. Chr. | Duby, Atlas historique S. 220 | Karte: Reich 206 v. Chr. und Eroberungen bis 8 n. Chr.; Zwischenstufen nach den Erwerbsjahren (Duby S. 220: Nanyue 111, Lelang 108/107 v. Chr.; übrige nach den Ereignisdaten); bis 30 n. Chr. fortgeschrieben (Annahme) |
+| Kuschan | 127 n. Chr. bis 230 n. Chr. | Putzger S. 29 | Karte ohne Jahr; angesetzt auf die Zeit von Kanischka (um 127) bis zum Vordringen der Sasaniden um 230 n. Chr. (Annahme) |
+| Xiongnu | 60 v. Chr. bis 48 n. Chr. | Putzger S. 29 | Karte ohne Jahr; angesetzt auf die Zeit zwischen dem Han-Protektorat im Tarimbecken (60 v. Chr.) und der Teilung der Xiongnu 48 n. Chr. (Annahme) |
+
+### Bewusste Abweichungen von der Karte
+
+- **Seleukiden, 300 v. Chr.:** Ohne das 304 v. Chr. an Sandrakottos (Maurya) abgetretene Gebiet (rote Linie der Karte). Hell getönte Einflussgebiete (Armenien, Atropatene, Kappadokien) sind nicht übernommen.
+- **Maurya, 300 v. Chr.:** Nur die Westgrenze (rote Linie) stammt aus der Karte, der Rest aus Cliopatria.
+- **Ptolemäer, 300 v. Chr.:** Abweichung vom Atlas: Putzger färbt auch das ebene Kilikien ptolemäisch. Bryce (S. 244, Lage nach Ipsos 301 v. Chr.) zeigt Kilikien nicht als ptolemäisch; es ist deshalb weggelassen. Zypern ist nach Putzger übernommen, Bryce S. 244 lässt es ebenfalls frei.
+- **Seleukiden, 280 v. Chr.:** Kappadokien wird nach dem Brill-Atlas (S. 115, 117) weiterhin abgezogen, obwohl Bryce es seleukidisch färbt.
+- **Griechisch-Baktrien, 200 v. Chr.:** Nur der dunkel getönte Kernraum. Die hellen Stufen (Arachosien, Gedrosien, Indusland) meinen laut Legende das 2.–1. Jh. v. Chr.
+- **Sasaniden, 240 n. Chr.:** Nordmesopotamien (Nisibis, Edessa) färbt Bryce sasanidisch; ChronoGlobe zeigt es bis 363 n. Chr. römisch (AWMC/Barrington), Rom hat bei Überlappung Vorrang.
+- **Sasaniden, 570 n. Chr.:** Das schraffierte, zwischen Sasaniden und Byzanz umstrittene Gebiet (Armenien, Nordmesopotamien) ist nicht übernommen. Der Jemen liegt außerhalb der Karte.
+- **Han, 127 v. Chr.:** Ordos-Bogen (innerhalb der auf der Karte gezeichneten Mauer) und Hexi-Korridor ergänzt (der Hexi-Korridor zusätzlich nach Cliopatria): Duby lässt den Ordos-Bogen ohne Farbe und färbt den Hexi-Korridor wie das spätere Protektorat; die Kommandanturen dort sind für die Zeit ab 127 bzw. 121 v. Chr. ergänzt.
+- **Xiongnu, 60 v. Chr.:** Nur die volle Fläche. Die mit den Xianbei und den Han schraffierten Randzonen sind nicht übernommen.
+- **Rangfolge bei Widersprüchen:** Korrekturen nach dem Brill-Atlas gelten weiter und gehen den Schulatlanten vor. Rom bleibt bei AWMC/Barrington.
+
+### Ergebnis
+
+Nach dem Lauf der gesamten Build-Kette stimmen die Flächen auf dem Globus zu 94–100 % (IoU) mit den Atlasumrissen überein. Ausnahme: Seleukiden 188–171 v. Chr. (83 %), weil dort Karmanien und Gedrosien nach dem Brill-Atlas abgezogen sind.
+
+### Rom: Gegenprobe an Putzger S. 24
+
+| Stichjahr | Übereinstimmung (IoU) vor der Änderung |
+|---|---|
+| 200 v. Chr. | 0,64 |
+| 133 v. Chr. | 0,64 |
+| 44 v. Chr. | 0,72 |
+| 14 n. Chr. | 0,83 |
+| 113 n. Chr. | 0,81 |
+
+Die Werte für die Kaiserzeit sind eher zu niedrig: Die hellgelbe Stufe der Karte lässt sich am Rand schlecht vom Papierton trennen. Daraus übernommen:
+
+- **Gallia cisalpina** geteilt: Ligurien erst ab 154 v. Chr., Alpentäler erst ab 15 v. Chr.
+- **Tripolitanien und Kyrenaika** geteilt: Küste ab 46 bzw. 74 v. Chr., Hinterland erst ab 20 v. Chr. Das Jahr steht auf der Karte nur bei der Kyrenaika; für Tripolitanien ist es übertragen.
+
+Nicht übernommen, weil Brill S. 141 bzw. AWMC widersprechen:
+
+- Nordwesten Hispaniens bei Putzger schon bis 133 v. Chr. römisch, bei uns ab 61 bzw. 19 v. Chr.
+- Phrygien bei Putzger erst bis 44 v. Chr. römisch, bei uns mit Asia ab 133 v. Chr.
+- Lykaonien bei Putzger bis 44 v. Chr. römisch, bei uns mit Galatia ab 25 v. Chr.
+
+### Ablauf der Digitalisierung
+
+```
+# Kartenseiten als JPEG nach rohdaten/atlaskarten/seiten/ (pdftoppm -r 300), reiche_alt.json nach arbeit/
+cd tools/atlas_karten
+python ausschneiden.py    # Karten aus den Buchseiten
+python kontrolle.py       # Küste über die Karte legen (Sichtprüfung der Georeferenz)
+python flaechen.py        # Reichsflächen nach Farbe abgreifen
+python reichskarten.py    # bereinigen, bis zur Küste auffüllen
+python schreiben.py       # kuratiert/atlas_umrisse.json
+```
+
+Passpunkte und Farbproben stehen in `passpunkte.py` und `flaechen.py`. `build_grenzen.py` legt Grenzen danach noch an nahe Flüsse und Gebirgskämme an (bis 0,35°).
 
 ## Rom: Provinzen nach AWMC/Barrington und Brill-Atlas
 
@@ -72,7 +181,7 @@ Geprüft am 11.12.2026 für Parther, Kuschan, Han, Xiongnu und Xianbei.
 
 - **Parther:** Brill S. 117, 129, 133 und 215. Die Ostausdehnung nach Margiane, Areia und Drangiane erst nach 160 v. Chr. (S. 133) passt zum Referenzumriss ab 164 v. Chr.
 - **Kuschan:** Brill S. 205. Baktrien bis Gandhara und Mathura stimmt.
-- **Han:** Kein Fachatlas zur Hand; der Brill-Atlas deckt China nicht ab. Cliopatria datiert einige Erwerbungen später als die Ereignisjahre im Build-Skript:
+- **Han:** Bis 30 n. Chr. seit dem 28.12.2026 nach Duby S. 220 (siehe oben), danach nach Cliopatria. Der Brill-Atlas deckt China nicht ab. Cliopatria datiert einige Erwerbungen später als die Ereignisjahre im Build-Skript:
   - Hexi-Korridor erst ab 110 statt 121 v. Chr.;
   - Yunnan erst ab 91 statt 109 v. Chr.;
   - Korea erst ab 91 statt 108 v. Chr.
@@ -120,7 +229,7 @@ Geprüft: Rom (S. 141, 177; siehe oben), Seleukiden, Ptolemäer, Parther (auch S
 | Ptolemäer | 58–44 v. Chr. | Zypern abgezogen (römisch) | Kommentar S. 120 |
 | Ptolemäer | 43–31 v. Chr. | Zypern ergänzt (Kleopatra VII.) | S. 120, Karte C |
 
-Noch nicht am Atlas geprüft (abgeglichen mit Cliopatria, Beleg sagt „noch nicht am Atlas geprüft“): Han, Xiongnu, Xianbei, Maurya, Gupta, Hunnen, Angelsachsen, Osmanen um 1400. Für China und Südasien deckt der Brill-Atlas diese Reiche nicht ab. Vorgesehen sind Tan Qixiang (Hg.), *Zhongguo lishi ditu ji* (1982–1988), und Schwartzberg (Hg.), *A Historical Atlas of South Asia* (1978/1992, online bei der Digital South Asia Library).
+Noch nicht am Atlas geprüft (abgeglichen mit Cliopatria, Beleg sagt „noch nicht am Atlas geprüft“): Han ab 30 n. Chr., Xiongnu vor 60 v. Chr. und nach 48 n. Chr., Xianbei, Maurya ab 232 v. Chr., Gupta, Hunnen, Angelsachsen, Osmanen um 1400. Für China und Südasien deckt der Brill-Atlas diese Reiche nicht ab. Vorgesehen sind Tan Qixiang (Hg.), *Zhongguo lishi ditu ji* (1982–1988), und Schwartzberg (Hg.), *A Historical Atlas of South Asia* (1978/1992, online bei der Digital South Asia Library).
 
 Ebenfalls offen: `data/fruehe_reiche.json` (Brill-Atlas S. 10–59, 86f., 104f., 112f.) und `data/mittelalter_reiche.json` (Byzanz: S. 236–253; sonst Kennedy, *An Historical Atlas of Islam*, 2002).
 
