@@ -20,6 +20,7 @@
   },
   "hauptreiche": ["rom", "han"],
   "gruppenarbeit": "gruppenarbeit_vorbereitung.json",
+  "ablauf": "ablauf.json",
   "reiche": {
     "verfuegbar": "alle",
     "aktiv": [

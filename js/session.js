@@ -500,11 +500,13 @@
     });
     bOffen.title = 'Gesperrt: Niemand kann neu beitreten; wer schon dabei ist, bleibt verbunden.';
     r2.appendChild(bOffen);
-    r2.appendChild(knopf('Session beenden', function () {
-      if (!window.confirm('Session ' + SITZ.code + ' beenden? Sie wird sofort gelöscht; alle Geräte werden getrennt.')) return;
-      WEG.beenden(SITZ.code, SITZ.token).then(function () { S.vergessen(SITZ.code); if (window.CGGruppen) CGGruppen.schluesselVergessen(SITZ.code); location.href = 'index.html'; });
-    }, 'warn'));
+    function beenden() {
+      if (!window.confirm('Session ' + SITZ.code + ' beenden? Sie wird sofort gelöscht; alle Geräte werden getrennt.')) return false;
+      return WEG.beenden(SITZ.code, SITZ.token).then(function () { S.vergessen(SITZ.code); if (window.CGGruppen) CGGruppen.schluesselVergessen(SITZ.code); location.href = 'index.html'; });
+    }
+    r2.appendChild(knopf('Session beenden', beenden, 'warn'));
     sec.appendChild(r2);
+    var ablaufOrt = el('div'); ablaufOrt.id = 'cgAblaufOrt'; sec.appendChild(ablaufOrt);   // Knopf „Stundenablauf“ (js/ablauf.js)
     var gruppenOrt = el('div', 'cg-gr-menue'); gruppenOrt.id = 'cgGruppenOrt'; sec.appendChild(gruppenOrt);
 
     sec.appendChild(el('h3', 'cg-h3', 'Fokus für alle'));
@@ -513,11 +515,25 @@
       fr.appendChild(knopf(f.name, function () {
         var t = Object.assign({}, f.filter || {}); t.kamera = { lat: f.lat, lng: f.lng, alt: f.alt === 'standard' || f.alt == null ? CGL.homeAlt() : f.alt };
         if (f.jahr != null) t.jahr = f.jahr;
-        CGL.setState(t, { dauer: 1400 });
-        ankerHinweis(L);
-        setTimeout(function () { S.senden('fokus'); }, 1450);
+        fokusFuerAlle(t);
       }));
     });
+    function fokusFuerAlle(t) {
+      CGL.setState(t, { dauer: 1400 });
+      ankerHinweis(L);
+      setTimeout(function () { S.senden('fokus'); }, 1450);
+    }
+    // Handgriffe für den Stundenablauf (js/ablauf.js): dieselben Funktionen wie die Knöpfe im Lehrermenü
+    S.moderation = {
+      qr: function () { qrFenster(); return true; }, beenden: beenden, fokus: fokusFuerAlle,
+      rechte: function (werte) {
+        Object.keys(werte).forEach(function (k) { if (k in RECHTE_STANDARD) L.rechte[k] = werte[k] === 'selbst' ? 'selbst' : 'lehrer'; });
+        var soll = Object.assign({}, L.rechte); lehrerKontrollen(L);
+        return S.rechteSenden().then(function () { return gleich(L.rechte, soll); });
+      },
+      zurueckholen: function () { return S.alleEntziehen(); },
+      gruppen: function () { if (!L.gruppen) throw new Error('Die Gruppenphase ist nicht verfügbar.'); return L.gruppen.steuern; }
+    };
     fr.appendChild(knopf('Aktuelle Ansicht für alle', function () { S.senden('fokus'); ankerHinweis(L); }, 'prim'));
     sec.appendChild(fr);
     sec.appendChild(knopf('Alle zurück zu meiner Ansicht', function () { S.senden('zurueck'); ankerHinweis(L); }, 'voll'));
@@ -587,7 +603,7 @@
       b.addEventListener('click', function () { fn(b); });
       return b;
     }
-    var stopp = knopf('cg-stopp', 'Alle Rechte entziehen', 'Stopp', 'Sofort alle Schülerrechte und freigegebenen Menüs entziehen; alle sehen wieder deine Ansicht.', alleEntziehen);
+    var stopp = knopf('cg-stopp', 'Alle Rechte entziehen', 'Stopp', 'Sofort alle Schülerrechte und freigegebenen Menüs entziehen; alle sehen wieder deine Ansicht.', function (b) { alleEntziehen(b); });
     var zumir = knopf('cg-zumir', 'Alle zu mir', 'Zu mir', 'Alle Geräte sofort zu deiner Ansicht holen (Karte, Jahr, Fenster). Die Rechte bleiben.', function () { S.senden('zurueck'); if (!ankerHinweis(L)) meldung('Alle sehen jetzt deine Ansicht.'); });
     ort.insertBefore(zumir, ort.firstChild); ort.insertBefore(stopp, zumir);
     function meldung(text) {
@@ -598,11 +614,16 @@
     /* Erst die Rechte, dann die Schüleransicht getrennt: Ältere Datenbanken kennen p_schueler_ui nicht, die Rechte
        kommen so trotzdem an. Zuletzt „zurueck“, wenn die Rechte gespeichert sind. Spuren und Infokarten sind
        Anzeige-Einstellungen und bleiben. */
+    // Stundenablauf: zusätzlich die Verankerung der Gruppen lösen, sonst folgt der Globus der Lehrkraft nicht
+    S.alleEntziehen = function () {
+      return (L.gruppen && L.gruppen.verankert() ? L.gruppen.steuern.verankern(false) : Promise.resolve(true))
+        .then(function (ok) { return ok ? alleEntziehen(stopp) : false; });
+    };
     function alleEntziehen(b) {
       b.disabled = true;
       if (L.gruppen) L.gruppen.rechteEntzogen();
       L.rechte = Object.assign({}, RECHTE_STANDARD); lehrerKontrollen(L);
-      S.rechteSenden().then(function () {
+      return S.rechteSenden().then(function () {
         if (!(L.ui.reiche || L.ui.ebenen || L.ui.suche)) return;
         L.ui.reiche = L.ui.ebenen = L.ui.suche = false; lehrerKontrollen(L);
         return S.rechteSenden(true);
@@ -610,6 +631,7 @@
         S.senden('zurueck'); b.disabled = false;
         var ok = gleich(L.rechte, Object.assign({}, L.rechte, RECHTE_STANDARD)) && !(L.ui.reiche || L.ui.ebenen || L.ui.suche);
         meldung(ok ? 'Alle Rechte entzogen. Alle sehen deine Ansicht.' : 'Nicht alles wurde übertragen. Bitte das Lehrermenü prüfen.');
+        return ok;
       });
     }
   }

@@ -32,6 +32,21 @@ L = Lehreransicht (die SuS folgen), **S** = selbst bedienen.
 | 67–76 | Gelenkstelle | L | L | L | L | Alle Reiche und ganze Route zeigen („Eurasien“), Jahr 100. Gan Ying (97) antippen. |
 | 76–90 | Reflexion, Exit-Ticket | L | L | L | L | Ansicht stehen lassen, die Tafel führt. Danach Session beenden. |
 
+## Mit dem Stundenablauf durch die Stunde
+
+In der Live-Session steht rechts auf dem Globus die Karte **„Stundenablauf“**. Sie führt durch alle Phasen, die Handgriffe aus diesem Drehbuch sind dort Knöpfe.
+
+1. Vor der Stunde in der Karte **„Gruppen vorbereiten: Vorschlag laden“** anklicken und den Vorschlag übernehmen.
+2. Mit dem Gong auf **„Stunde beginnen“**. Die Uhr läuft durch und zeigt, ob du im Plan bist.
+3. Der nächste Handgriff ist blau. Ein Klick löst ihn aus und hakt ihn ab (QR-Code, Reiche, Gruppenwahl, Auslosen, Rechte, Schüleruhr, Pause, Stationen der Reise).
+4. **„Weiter: …“** schaltet zur nächsten Phase. Von allein schaltet nichts weiter.
+5. Bist du mindestens eine Minute hinter dem Plan, erscheint bei manchen Phasen ein Vorschlag zum Kürzen.
+6. **❚❚** hält nur die Ablauf-Uhr an, zum Beispiel bei einer Durchsage. Die Pause auf den Tablets ist ein eigener Knopf.
+
+Schülergeräte und Präsentationsfenster zeigen die Karte nicht. Wer den eigenen Bildschirm spiegelt, klappt sie mit ▴ zu, dann stehen dort nur Phase und Uhr. Sätze zum Vorlesen liegen eingeklappt unter **„Das kannst du sagen“**. Nach einem Neuladen im selben Browser läuft die Uhr weiter; auf einem anderen Gerät beginnt der Ablauf von vorn.
+
+Alle Handgriffe gehen auch ohne die Karte:
+
 ## Handgriffe Schritt für Schritt
 
 ### Vor der Stunde
@@ -101,7 +116,7 @@ Die Gruppenarbeit ist als Datei vorbereitet: `tafelbilder/rom-zentrum-der-welt/g
 
 - **Gruppen:** sechs Gruppentische, „Tisch 1“ bis „Tisch 6“.
 - **Reiche** von Ost nach West wie auf der Reise: Tisch 1 Han (100), Tisch 2 Xiongnu (1), Tisch 3 Kuschan (150), Tisch 4 Gupta mit Barygaza (400), Tisch 5 Parther (100), Tisch 6 Sasaniden (300). Je Tisch legt eine Regel das Reich fest, „Reiche auslosen“ ergibt also genau die Umschläge.
-- **Arbeitsphase:** 24 Minuten (Minute 21–45), die Uhr startet beim Bestätigen der Zuweisung; Erwartungshorizont 6 Minuten je Vignette.
+- **Arbeitsphase:** 24 Minuten (Minute 21–45), die Uhr startet beim Bestätigen der Zuweisung (der Stundenablauf stellt sie danach für Think und Pair auf je 12 Minuten); Erwartungshorizont 6 Minuten je Vignette.
 - **Freigaben** während der Erarbeitung: Schriftrolle öffnen, Zeitriegel, Routen und Orte. Eingeblendet: Handel (Land, See, Gesandtschaften) und Orte.
 - **Ablauf:** Gruppenwahl am Ende von Stunde 10 oder in Minute 18; „Wahl beenden“, „Reiche auslosen“, „Bestätigen und allen zeigen“. Für den Sicherungscheck in Minute 45 **Pause** drücken.
 - Die Jahre passen zum Fall in Vignette 1 und sind vor der Stunde fachlich zu prüfen.

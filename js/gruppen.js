@@ -559,6 +559,29 @@
       if (g.gruppen.some(function (x) { return x.frei && x.frei.length; })) p.gruppen = g.gruppen.map(function (x) { var k = Object.assign({}, x); delete k.frei; return k; });
       if (Object.keys(p).length) setzen(p);
     } };
+    // Handgriffe für den Stundenablauf (js/ablauf.js). Ergebnis: true oder Promise(true) = erledigt, false = noch nicht.
+    function bereit() { if (tot) throw new Error('Die Gruppenphase ist nicht verfügbar (Datenbank aktualisieren).'); }
+    API.steuern = {
+      dashboard: function () { bereit(); oeffnen(); return true; },
+      wahl: function () {
+        bereit();
+        if (g.phase === 'wahl') { oeffnen('lauf'); return true; }
+        if (g.phase === 'zugewiesen') { oeffnen('lauf'); toast('Die Reiche sind schon zugewiesen. Neu wählen: unten „Gruppenwahl erneut öffnen“.'); return true; }
+        var tb = global.CG && CG.tafelbild;
+        if (!g.gruppen.length && tb && tb.gruppenarbeit) { oeffnen('start'); toast('Lade zuerst den Vorschlag für dieses Tafelbild, dann starte die Gruppenwahl.'); return false; }
+        oeffnen('wahl'); starten(); return true;
+      },
+      auslosen: function () {
+        bereit();
+        if (g.phase === 'aus') { toast('Starte zuerst die Gruppenwahl.'); return false; }
+        if (g.phase !== 'wahl') { oeffnen('lauf'); return true; }
+        return setzen({ phase: 'geschlossen' }, { warten: true }).then(function (ok) { if (ok) oeffnen('lauf'); return ok; });
+      },
+      verankern: function (v) { bereit(); return setzen({ verankert: !!v }, { warten: true }); },
+      uhr: function (min) { bereit(); return uhrStellen(min); },
+      uhrAus: function () { bereit(); return uhr() ? steuern({ art: 'uhr', befehl: 'aus' }) : true; },
+      pause: function (an) { bereit(); return steuern({ art: 'pause', an: !!an }); }
+    };
     var SCHRITTE = [
       ['gruppen', 'Gruppen', 'Wie viele Gruppen gibt es?', 'Lege die Gruppen an. Niveau und Maximalgröße sind freiwillig. Du kannst auch gleich weitergehen: Dann werden nummerierte Gruppen angelegt.'],
       ['reiche', 'Reiche', 'Welche Reiche werden verteilt?', 'Hake die Reiche an, die in den Topf kommen. Das geht auch später, bis du die Reiche zuweist.'],

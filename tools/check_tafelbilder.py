@@ -4,7 +4,7 @@
     python tools/check_tafelbilder.py
 
 Geprüft werden Pflichtfelder und Typen, id = Ordnername, Startansicht, Zeitraum (ohne Jahr 0), Reiche (gegen
-data/reiche.json), Ebenen, Fokuspunkte, Lehrerhinweise und alle referenzierten Dateien (Vorschaubild, Markdown,
+data/reiche.json), Ebenen, Fokuspunkte, Stundenablauf, Lehrerhinweise und alle referenzierten Dateien (Vorschaubild, Markdown,
 Daten-Overlays, die gültiges JSON sein müssen). Ordner, die mit „_“ beginnen (z. B. _vorlage), werden als Vorlage
 nur auf gültiges JSON geprüft. Rückgabewert 1 bei Fehlern – nach jeder Kernänderung ausführen (docs/REGELN.md).
 """
@@ -34,6 +34,43 @@ def W(tb, msg): warnungen.append('%s: %s' % (tb, msg))
 
 def lade(p):
     with io.open(p, encoding='utf-8') as f: return json.load(f)
+
+
+# Handgriffe des Stundenablaufs (js/ablauf.js → TUN)
+ABLAUF_ART = {'ansicht', 'zeitfahrt', 'rolle', 'hinweise', 'qr', 'rechte', 'zurueckholen', 'gruppen', 'gruppenwahl', 'auslosen', 'uhr', 'uhr-aus', 'pause', 'beenden'}
+
+
+def ablauf_pruefen(tid, t, d, reiche):
+    def f(msg): F(tid, 'ablauf: ' + msg)
+    def zahl(x): return isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0
+    fokus = {x.get('id') for x in t.get('fokuspunkte', [])}
+    reiter = {x.get('id') for x in (t.get('lehrerhinweise') or {}).get('reiter', [])} | {'ablauf'}
+    pids = [p.get('id') for p in d['phasen']]
+    if not pids or None in pids or len(pids) != len(set(pids)): f('jede Phase braucht eine eigene id')
+    for p in d['phasen']:
+        wo = 'Phase „%s“' % p.get('id')
+        if not p.get('titel') or not zahl(p.get('minuten')): f('%s: titel und minuten (Zahl) fehlen' % wo)
+        if not p.get('schritte'): f('%s: schritte fehlen' % wo)
+        summe = 0
+        for s in p.get('schritte', []):
+            if not s.get('text'): f('%s: Schritt ohne text' % wo)
+            if 'minuten' in s:
+                if zahl(s['minuten']): summe += s['minuten']
+                else: f('%s: schritte.minuten muss eine Zahl sein' % wo)
+            for a in s.get('tun', []):
+                art = a.get('art')
+                if art not in ABLAUF_ART: f('%s: unbekannte art „%s“' % (wo, art)); continue
+                rs = a.get('reiche')
+                for r in (rs if isinstance(rs, list) else []) + a.get('dazu', []) + ([a.get('reich')] if art == 'rolle' else []):
+                    if r not in reiche: f('%s: unbekanntes Reich „%s“' % (wo, r))
+                if isinstance(rs, str) and rs != 'alle': f('%s: reiche ist eine Liste oder "alle"' % wo)
+                if isinstance(a.get('fokus'), str) and a['fokus'] not in fokus: f('%s: unbekannter Fokuspunkt „%s“' % (wo, a['fokus']))
+                for k in ('jahr', 'von', 'bis'):
+                    if k in a and not jahr_ok(a[k]): f('%s: %s ist kein gültiges Jahr' % (wo, k))
+                if art == 'zeitfahrt' and not ('von' in a and 'bis' in a): f('%s: zeitfahrt braucht von und bis' % wo)
+                if art == 'uhr' and not a.get('minuten'): f('%s: uhr braucht minuten' % wo)
+                if art == 'hinweise' and a.get('reiter', 'ablauf') not in reiter: f('%s: unbekannter Reiter „%s“' % (wo, a.get('reiter')))
+        if summe > p.get('minuten', 0): W(tid, 'ablauf: %s: Schritte dauern zusammen länger (%s min) als die Phase' % (wo, summe))
 
 
 def jahr_ok(j): return isinstance(j, int) and j != 0 and -5000 < j < 3000
@@ -139,6 +176,13 @@ for tid in ids:
                     u = lade(up)
                     if not isinstance(u.get('texte', {}), dict) or not isinstance(u.get('muster', {}), dict): F(tid, '%s: „texte“ und „muster“ müssen Objekte sein' % datei)
                 except Exception as ex: F(tid, 'Übersetzung %s ist kein gültiges JSON: %s' % (datei, ex))
+    ab = t.get('ablauf')   # Stundenablauf für die Lehrkraft (js/ablauf.js)
+    if ab is not None:
+        ap = os.path.join(ordner, ab) if isinstance(ab, str) else ''
+        if not os.path.isfile(ap): F(tid, 'ablauf: Datei fehlt: %s' % ab)
+        else:
+            try: ablauf_pruefen(tid, t, lade(ap), reiche)
+            except Exception as ex: F(tid, 'ablauf %s ist ungültig: %s' % (ab, ex))
     lh = t.get('lehrerhinweise')
     if lh is not None:
         if not isinstance(lh, dict) or not isinstance(lh.get('reiter'), list): F(tid, 'lehrerhinweise: {ordner, reiter: [...]}')

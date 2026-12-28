@@ -40,11 +40,25 @@ Ein Tafelbild ist ein Ordner `tafelbilder/<id>/`. Er legt fest, was vom Kern (Gl
 | `lehrerhinweise` | nein | `{ ordner, reiter: [{ id, titel, datei }] }`; fehlt das Feld, gibt es keinen Knopf „Lehrerhinweise“ |
 | `hauptreiche` | nein | `["rom", "han"]`: Rom und Han als hervorgehobene Hauptreiche (eigene Schalter oben im Menü, breite Spuren in der Zeitleiste, große Infokarten, Linien vom Menü zum Reich beim Start). Fehlt das Feld, sind beide gewöhnliche Reiche wie alle anderen (so auch im freien Modus). Gesetzt in „Rom – Zentrum der Welt?“ und „Aufbruch aus Europa?“. |
 | `gruppenarbeit` | nein | Dateiname im Tafelbild-Ordner, z. B. `"gruppenarbeit_vorbereitung.json"`: vorbereitete Gruppenarbeit im Format von „Exportieren“ im Gruppen-Dashboard (`format: "chronoglobe-unterricht"`). Das Dashboard bietet sie beim Öffnen als „Vorschlag für dieses Tafelbild“ an. |
+| `ablauf` | nein | Dateiname im Tafelbild-Ordner, z. B. `"ablauf.json"`: Stundenablauf mit Uhr und Handgriffen für die Lehrkraft, siehe „Stundenablauf“ |
 | `netze_verfuegbar` | nein | Liste von Netz-ids (`data/netze/index.json`), z. B. `["kabel"]`: Nur diese Netze stehen im Menü „Handels- und Verkehrsnetze“. Dafür muss `ebenen.verfuegbar` `"netze"` enthalten. |
 | `schueler_ui` | nein | Voreinstellung „Schüleransicht anpassen“ für Live-Sessions, z. B. `{ "ebenen": true, "infokarten": false }`. Schlüssel: `reiche`, `ebenen`, `suche` (Standard `false`), `spuren`, `infokarten` (Standard `true`); siehe `docs/ARCHITEKTUR.md` |
 | `infokarten` | nein | `true` zeigt rechts das Infoband mit den Infokarten der Reiche. Standard in Tafelbildern: aus (nur im freien Modus sichtbar), damit der Globus im Mittelpunkt steht. |
 | `uebersetzung` | nein | Wörterbuch für Texte dieses Tafelbilds, z. B. `{ "en": "sprache.en.json", "fr": "sprache.fr.json", "fa": "sprache.fa.json" }`; siehe `docs/SPRACHEN.md` |
 | `daten` | nein | Daten-Overlays, siehe unten |
+
+**Stundenablauf** (`ablauf.json`, Umsetzung `js/ablauf.js`)
+
+```json
+{ "titel": "Doppelstunde (90 Minuten)", "phasen": [
+  { "id": "check", "titel": "Sicherungscheck", "kurz": "Check", "minuten": 4, "form": "Gruppenarbeit",
+    "schritte": [ { "text": "Alle zurückholen", "minuten": 1, "tun": [{ "art": "zurueckholen" }] }, { "text": "Streifen austeilen" } ],
+    "sagen": ["Satz zum Vorlesen"], "kuerzen": "Vorschlag, wenn die Zeit knapp wird" } ] }
+```
+
+- Ein Schritt ohne `tun` wird nur abgehakt. `minuten` am Schritt startet eine eigene kleine Uhr. `minuten: 0` an der ersten Phase: Vorbereitung vor Beginn der Uhr.
+- `art` in `tun`, auch ohne Live-Session: `ansicht` (`jahr`, `fokus` als id oder `{lat, lng, alt}`, `reiche` als Liste oder `"alle"`, `dazu` als Liste, `zustand` als Teilzustand; `alle: true` = „Fokus für alle“), `zeitfahrt` (`von`, `bis`, `sekunden`), `rolle` (`reich`, `vignette`), `hinweise` (`reiter`)
+- nur in einer Live-Session: `qr`, `rechte` (`werte`: `{ "globus": "selbst" }`), `zurueckholen` (alle Rechte entziehen, Verankerung lösen), `gruppen` (Dashboard), `gruppenwahl`, `auslosen`, `uhr` (`minuten`), `uhr-aus`, `pause` (`an`), `beenden`
 
 **Ebenen**
 

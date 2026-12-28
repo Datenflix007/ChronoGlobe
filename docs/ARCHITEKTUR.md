@@ -334,6 +334,15 @@ Schreibtest.
 - Zustände, die von der Lehrkraft kommen (`quelle: 'lehrer'`), sind davon ausgenommen.
 - `DARF('ui:<teil>')` fragt die Schüleransicht ab (z. B. ob die Suche auf dem Schülergerät Reiche einblenden darf).
 
+### Stundenablauf (`js/ablauf.js`)
+
+Karte „Stundenablauf“ in der Lehreransicht und erster Reiter der Lehrerhinweise, wenn das Tafelbild ein Feld `ablauf` hat.
+
+- **Kein eigener Weg zur Klasse:** Handgriffe rufen `CGSession.moderation` (`js/session.js`) und `L.gruppen.steuern` (`js/gruppen.js`) auf, also dieselben Funktionen wie die Knöpfe im Lehrermenü. Ansichten laufen über `setState`.
+- **Nie bei Schüler:innen:** Uhr, Phase und Häkchen stehen bewusst nicht in `getState`. Schülergeräte und Präsentationsfenster bauen nichts auf. Der Stand liegt im `localStorage` unter `cg.ablauf.<Code oder Tafelbild-id>`.
+- **Zwei Uhren:** Die Ablauf-Uhr sieht nur die Lehrkraft. Die Uhr auf den Schülergeräten ist weiterhin die der Unterrichtssteuerung.
+- Tests: `node tests/ablauf.test.js`, `python tests/test_ablauf.py`.
+
 ### Schüleransicht anpassen (`schueler_ui`)
 
 Im Lehrermenü legt die Lehrkraft fest, welche Bedienelemente die Schüler:innen sehen. Damit lässt sich die Schüleransicht auf den Unterrichtsbedarf zuschneiden.

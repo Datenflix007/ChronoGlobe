@@ -49,6 +49,9 @@ jobs:
       - name: Zuweisung der Reiche (Gruppenphase)
         run: node tests/gruppen.test.js
 
+      - name: Stundenablauf (Zeitrechnung)
+        run: node tests/ablauf.test.js
+
       - name: Ort & Zeit (Wissensgraph-Pipeline, ohne Netz)
         run: node tests/wissensgraph.test.js
 
@@ -69,6 +72,8 @@ jobs:
             test: tests/test_session.py
           - name: Gruppenphase
             test: tests/test_gruppen.py
+          - name: Stundenablauf
+            test: tests/test_ablauf.py
           - name: Content-Security-Policy
             test: tests/test_csp.py
           - name: Editor

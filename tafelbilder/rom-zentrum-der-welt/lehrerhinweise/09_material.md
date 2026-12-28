@@ -32,9 +32,9 @@
 **Vorderseite**
 
 - **Leitfrage** und **Meine Vermutung**.
-- **So arbeiten wir:** Unsere Station: Han · Xiongnu · Kuschan · Gupta/Barygaza · Parther · Sasaniden. Vier Schritte: A *Allein* (Vignette lesen, Zeile schreiben) – B *In der Gruppe* (erzählen, Reich einmalen) – C *Prüfen* (in Grün ergänzen) – D *Reisegruppe* (Station erzählen, zuhören).
-- **Karte: Von China bis Rom.** Schematischer Entwurf von Felix Staacke. Rom um 100 n. Chr. ist schraffiert, Rom und sechs Orte der Reise sind markiert, Wege sind nicht vorgegeben. In der Gruppe das eigene Reich einmalen, in der Reisegruppe zu jeder Station ein Stichwort, mit der Klasse Pfeile: dicke Linie = Menschen trafen sich direkt, gestrichelt = nur über andere.
-- **Exit-Ticket:** „Mein Urteil: War Rom das Zentrum der Welt? Vergleiche mit deiner Vermutung. Nenne einen Fall als Grund.“
+- **Meine Station:** Han · Xiongnu · Kuschan · Gupta/Barygaza · Parther · Sasaniden zum Ankreuzen, dazu **Meine Nummer** (1–4) und der Weg durch die Stunde: Allein → Gruppe → Prüfen → Reisegruppe. Arbeitsanweisungen stehen nicht auf dem Blatt, die Lehrkraft gibt sie Schritt für Schritt.
+- **Karte: Von China bis Rom.** Schematischer Entwurf von Felix Staacke. Rom um 100 n. Chr. ist schraffiert, Rom und sechs Orte der Reise sind markiert, Wege sind nicht vorgegeben. Die Legende zeigt nur die beiden Pfeile: dick = direkter Kontakt, gestrichelt = nur über andere. Mündlich ansagen: in der Gruppe das eigene Reich einmalen, in der Reisegruppe ein Stichwort je Station, an der Gelenkstelle die Pfeile.
+- **Exit-Ticket:** „Mein Urteil: War Rom das Zentrum der Welt? Begründe mit einem Fall.“
 
 **Rückseite: Unsere Station an der Seidenstraße** (jedes Kind schreibt zuerst allein die Zeile mit seiner Nummer und ergänzt die anderen, wenn die Gruppe erzählt)
 
