@@ -5,58 +5,99 @@
 <script src="js/csp.js?v=e1d3f2b65f"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101a27">
-<title>Datensätze, Literatur &amp; Quellen · ChronoGlobe</title>
-<meta name="description" content="Verwendete Datensätze, Literatur, Quellen und wissenschaftliche Grenzen von ChronoGlobe.">
+<title>Datengrundlage und Methodik · ChronoGlobe</title>
+<meta name="description" content="Datensätze, Literatur, Quellen, Methodik und Grenzen der Darstellung von ChronoGlobe.">
 <link rel="icon" href="img/icons/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/quellen.css?v=c09d90a377">
-<script src="js/version.js?v=d5c18ff926"></script>
+<link rel="stylesheet" href="css/grund.css?v=8c69b84ede">
+<link rel="stylesheet" href="css/quellen.css?v=ef3bfa8d47">
+<script src="js/version.js?v=46cdc44bf8"></script>
 <script src="js/offline.js?v=3eb48b4f90"></script>
-<script src="js/quellen.js?v=2f15678069" defer></script>
+<script src="js/quellen.js?v=1cda534720" defer></script>
 </head>
 <body>
-<div class="sterne" aria-hidden="true"></div>
-
-<header class="seitenkopf">
-  <a class="marke" href="index.html" aria-label="Zur ChronoGlobe-Startseite">
-    <img class="logo" src="img/icons/favicon.png" alt="" width="56" height="56">
-    <span class="marke-name">ChronoGlobe</span>
-  </a>
-  <nav class="kopfnav" aria-label="Hauptnavigation">
-    <a class="knopf glas" href="index.html"><span aria-hidden="true">←</span> Startseite</a>
-    <a class="knopf prim" href="app.html?modus=frei">Globus öffnen <span aria-hidden="true">→</span></a>
-  </nav>
+<header class="seitenkopf dunkel">
+  <div class="kopf-innen">
+    <a class="marke" href="index.html" aria-label="Zur ChronoGlobe-Startseite">
+      <img class="logo" src="img/icons/favicon.png" alt="" width="40" height="40">
+      <span class="marke-name">ChronoGlobe</span>
+    </a>
+    <nav class="kopfnav" aria-label="Hauptnavigation">
+      <a href="index.html">Startseite</a>
+      <a href="anleitung.html">Hinweise für Lehrkräfte</a>
+      <a href="app.html?modus=frei">Globus öffnen</a>
+    </nav>
+  </div>
 </header>
 
 <main>
   <section class="einstieg" aria-labelledby="seitentitel">
-    <p class="eyebrow">Transparenz zur Datengrundlage</p>
-    <h1 id="seitentitel">Datensätze, Literatur <span class="verlauf">und Quellen</span></h1>
-    <p class="lead">ChronoGlobe verbindet nachweislich eingebundene Forschungsdaten mit eigenen, ausdrücklich als solchen markierten didaktischen Rekonstruktionen. Dieses Register trennt beides von Literatur und nur recherchierten Projekten.</p>
-    <p class="stand" id="registerStand" hidden></p>
-    <p class="hinweis">Historische Grenzen, Verkehrswege und Datierungen können je nach Quellenlage, Forschungsstand und didaktischer Darstellung vereinfacht, rekonstruiert oder umstritten sein. Ein Status beschreibt die technische Einbindung im Repository – nicht die vollständige historische Gewissheit.</p>
+    <h1 id="seitentitel">Datengrundlage und Methodik</h1>
+    <p class="lead">Diese Seite dokumentiert, auf welchen Datensätzen, welcher Literatur und welchen Quellen ChronoGlobe beruht, wie sie bearbeitet wurden und wo die Darstellung vereinfacht. <span class="kritisch">Kritische Anmerkungen sind so markiert.</span></p>
+    <nav class="inhalt" aria-label="Auf dieser Seite">
+      <a href="#methodik">Methodik</a>
+      <a href="#ebenen">Grundlage der einzelnen Ebenen</a>
+      <a href="#grenzen">Grenzen der Darstellung</a>
+      <a href="#register">Quellenregister</a>
+    </nav>
   </section>
 
-  <section class="legende bereich" aria-labelledby="statusTitel">
-    <div>
-      <p class="eyebrow">Einordnung</p>
-      <h2 id="statusTitel">Was der Status bedeutet</h2>
+  <section class="bereich" id="methodik" aria-labelledby="hMethodik">
+    <h2 id="hMethodik">Methodik</h2>
+    <ol class="schritte">
+      <li><h3>Auswahl</h3><p>Bevorzugt werden veröffentlichte Forschungsdaten mit offener Lizenz. Jeder Datensatz wird auf Herkunft, Zeitbezug und Nutzungsrechte geprüft. Was nicht übernommen wurde, steht mit dem Status „Recherchiert“ im Register.</p></li>
+      <li><h3>Aufbereitung</h3><p>Skripte lesen die Daten ein, vereinfachen die Geometrien für die Darstellung im Browser und vereinheitlichen Namen und Jahresangaben. Die Skripte liegen im Repository. Eingriffe stehen beim jeweiligen Registereintrag unter „Bearbeitung in ChronoGlobe“.</p></li>
+      <li><h3>Abgleich mit Fachatlanten</h3><p>Soweit passende Karten vorlagen, wurden die Grenzen der antiken Reiche mit historischen Atlanten verglichen und bei Abweichungen korrigiert. Gescannte Karten sind über Orte mit bekannter Lage eingepasst. Der mittlere Lagefehler (Median) liegt je nach Karte zwischen 7 und 54 Kilometern. Er beschreibt die Genauigkeit der Karte, nicht die Sicherheit der historischen Grenze.</p></li>
+      <li><h3>Zeitliche Einordnung</h3><p>Karten zeigen einen Zeitpunkt, der Globus braucht Zeitspannen. Wie lange ein Kartenstand gilt, richtet sich nach datierten Ereignissen wie Friedensschlüssen oder Eroberungen. Wo ein solcher Anhaltspunkt fehlt, ist die Spanne eine Annahme.</p></li>
+      <li><h3>Texte und Belege</h3><p>Für jeden Schülertext sind mindestens zwei unabhängige Fachtitel vorgesehen. Sachaussagen tragen Anmerkungen mit Seitenangabe. Strittige Deutungen werden als solche benannt, erfundene Rahmenerzählungen sind gekennzeichnet.</p></li>
+    </ol>
+  </section>
+
+  <section class="bereich" id="ebenen" aria-labelledby="hEbenen">
+    <h2 id="hEbenen">Grundlage der einzelnen Ebenen</h2>
+    <div class="tabelle" tabindex="0" role="region" aria-labelledby="hEbenen">
+      <table>
+        <thead><tr><th scope="col">Ebene</th><th scope="col">Grundlage</th><th scope="col" class="kritisch">Kritische Anmerkung</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Römisches Reich</th><td>Geodaten des Ancient World Mapping Center nach dem Barrington Atlas, Erwerbungen nach Brill’s Historical Atlas</td><td class="kritisch">Provinzgrenzen um 200 n. Chr., spätere Neuordnungen innerhalb des Reichs fehlen</td></tr>
+          <tr><th scope="row">Weitere antike Reiche</th><td>Cliopatria, für einzelne Zeiträume Umrisse aus Putzger, Duby und Bryce, geprüft am Brill-Atlas</td><td class="kritisch">Nicht für jedes Reich lag eine Atlaskarte vor</td></tr>
+          <tr><th scope="row">Frühe Hochkulturen und Mittelalter</th><td>Eigene, grob angelegte Umrisse</td><td class="kritisch">Prüfung an Fachatlanten steht noch aus</td></tr>
+          <tr><th scope="row">Kolonialreiche und Staaten seit 1453</th><td>Eigene Zusammenstellung auf Basis heutiger Staatsgrenzen</td><td class="kritisch">Zeigt die Zugehörigkeit, nicht den historischen Grenzverlauf</td></tr>
+          <tr><th scope="row">Römerstraßen</th><td>Itiner-e</td><td class="kritisch">Auswahl der Hauptstraßen; die zeitliche Einblendung ist ein eigenes Modell</td></tr>
+          <tr><th scope="row">Seidenstraße der Han und der Tang</th><td>Datensätze in China Scientific Data, 2018</td><td class="kritisch">Rekonstruierte Linien; für die Tang nur Ost- und Mittelabschnitt</td></tr>
+          <tr><th scope="row">Antiker Schiffsverkehr</th><td>ORBIS, Stanford</td><td class="kritisch">Ohne Jahresangaben; eine Strecke erscheint, solange beide Häfen römisch sind</td></tr>
+          <tr><th scope="row">Antiker Handel</th><td>Eigene Zusammenstellung nach antiken Quellen und Literatur</td><td class="kritisch">Schematische Linien, keine vermessenen Wege</td></tr>
+          <tr><th scope="row">Fahrten Zheng Hes</th><td>Eigene Zusammenstellung nach Quellen und Literatur</td><td class="kritisch">Keine nautisch genauen Routen</td></tr>
+          <tr><th scope="row">Seekabel</th><td>Eigene Auswahl von Schlüsselkabeln, OpenStreetMap, Wikidata</td><td class="kritisch">Nicht vollständig; viele Verläufe schematisch</td></tr>
+        </tbody>
+      </table>
     </div>
-    <ul class="status-legende">
-      <li><span class="status status-used">Verwendet</span><span>nachweislich in einer lokalen Ebene oder einem Bildbestand eingebunden</span></li>
-      <li><span class="status status-partially_used">Teilweise verwendet</span><span>nur ausgewählte Daten oder abgeleitete Geometrien übernommen</span></li>
-      <li><span class="status status-scientific_basis">Wissenschaftliche Grundlage</span><span>für Kontext, Interpretation oder eigene Rekonstruktion dokumentiert</span></li>
-      <li><span class="status status-researched">Recherchiert</span><span>geprüft, aber nicht nachweislich integriert</span></li>
-    </ul>
   </section>
 
-  <section class="filterbereich bereich" aria-labelledby="registerTitel">
+  <section class="bereich" id="grenzen" aria-labelledby="hGrenzen">
+    <h2 id="hGrenzen">Grenzen der Darstellung</h2>
+    <div class="fliess kritisch">
+      <p>Eine Linie auf der Karte wirkt eindeutiger, als es die Überlieferung meist erlaubt. Herrschaft endete in vielen Regionen nicht an einer festen Grenze, sondern nahm allmählich ab. Flächen und Wege sind deshalb als Annäherung zu lesen.</p>
+      <p>Der Status im Register beschreibt, wie ein Titel in ChronoGlobe eingebunden ist. Er bewertet weder die Qualität einer Quelle noch die Sicherheit einer Aussage. Bekannte Unsicherheiten stehen beim jeweiligen Eintrag.</p>
+      <p>Satellitenbilder und Küstenlinien zeigen den heutigen Zustand. Frühere Küsten, Flussläufe und Landschaften können davon abweichen.</p>
+      <p>Frei zugängliche Veröffentlichungen dürfen nicht automatisch weitergegeben werden. Die Lizenz ist bei jedem Eintrag genannt.</p>
+    </div>
+  </section>
+
+  <section class="filterbereich bereich" id="register" aria-labelledby="registerTitel">
     <div class="register-kopf">
       <div>
-        <p class="eyebrow">Register</p>
-        <h2 id="registerTitel">Datensätze, Literatur und Quellen</h2>
+        <h2 id="registerTitel">Quellenregister</h2>
+        <p class="stand" id="registerStand" hidden></p>
       </div>
       <output id="treffer" aria-live="polite">Einträge werden geladen …</output>
     </div>
+
+    <dl class="status-legende">
+      <div><dt class="status status-used">Verwendet</dt><dd>in einer Ebene oder einem Bildbestand eingebunden</dd></div>
+      <div><dt class="status status-partially_used">Teilweise verwendet</dt><dd>ausgewählte Daten oder abgeleitete Geometrien übernommen</dd></div>
+      <div><dt class="status status-scientific_basis">Wissenschaftliche Grundlage</dt><dd>Grundlage für Texte, Einordnung oder eigene Rekonstruktion</dd></div>
+      <div><dt class="status status-researched">Recherchiert</dt><dd>geprüft, aber nicht eingebunden</dd></div>
+    </dl>
 
     <div class="filterleiste" aria-label="Quellen filtern">
       <label class="suche" for="quellenSuche">
@@ -82,26 +123,12 @@
 
   <p id="quelleFehler" class="fehler" role="alert" hidden></p>
   <section id="quellenListe" class="quellenliste" aria-live="polite" aria-busy="true"></section>
-
-  <section class="zwei-spalten" aria-label="Wissenschaftliche Hinweise">
-    <article class="bereich erklaerung">
-      <p class="eyebrow">Lesart</p>
-      <h2>Von der Quelle zur Ebene</h2>
-      <p>Jeder Eintrag nennt, wenn vorhanden, die verwendeten lokalen Dateien, die sichtbare Ebene sowie Bearbeitungen wie Vereinfachung oder räumliche Zeitmodelle. Damit bleibt erkennbar, welche Geometrie importiert wurde und wo ChronoGlobe eine didaktische Darstellung ergänzt.</p>
-      <p>IDs aus <code>data/literatur.json</code> und den Fußnoten der Schülertexte werden gegen dieses Register geprüft. Weitere Datenzuordnungen stehen direkt an den jeweiligen Registereinträgen.</p>
-    </article>
-    <article class="bereich erklaerung">
-      <p class="eyebrow">Grenzen der Darstellung</p>
-      <h2>Wissenschaftliche Rekonstruktion</h2>
-      <p>Eine Quellenangabe ist keine Zusage, dass jeder Verlauf oder jedes Datum exakt belegt ist. Vor allem Grenzen, Handelslinien und Sichtbarkeitszeiten können zusammengefasst, räumlich vereinfacht oder als Szenario modelliert sein.</p>
-      <p>Freie Zugänglichkeit einer Publikation bedeutet zudem nicht automatisch, dass zugehörige GIS-Daten frei weitergegeben werden dürfen. Die konkrete Lizenz und bekannte Einschränkungen stehen deshalb bei jedem Eintrag.</p>
-    </article>
-  </section>
 </main>
 
 <footer class="fuss">
-  <span>ChronoGlobe · ein Projekt von Felix Staacke</span>
+  <span>ChronoGlobe, ein Projekt von Felix Staacke</span>
   <a href="index.html">Startseite</a>
+  <a href="anleitung.html">Hinweise für Lehrkräfte</a>
   <a href="lehrkraft.html">Lehrkraft-Ansicht der Schülertexte</a>
   <a href="LIZENZEN.txt">Lizenzen der Drittkomponenten</a>
   <a href="app.html?modus=frei#hilfe">Hinweise &amp; Lizenzen</a>

@@ -110,7 +110,7 @@
     const head = element('div', 'quelle-kopf');
     const titleBox = element('div');
     titleBox.append(element('h3', '', source.title || source.id));
-    const authorLine = [list(source.authors).join(', '), source.publication_year].filter(Boolean).join(' · ');
+    const authorLine = [list(source.authors).join(', '), source.publication_year].filter(Boolean).join(', ');
     if (authorLine) titleBox.append(element('p', 'autor', authorLine));
     head.append(titleBox);
     head.append(element('span', `status status-${source.usage_status}`, statusLabels[source.usage_status] || source.usage_status));
@@ -124,6 +124,16 @@
     card.append(badges);
 
     if (source.description) card.append(element('p', 'beschreibung', source.description));
+
+    // Kritische Anmerkungen stehen offen und hervorgehoben, nicht erst im aufgeklappten Nachweis
+    if (list(source.limitations).length) {
+      const note = element('div', 'anmerkung kritisch');
+      note.append(element('strong', '', 'Kritische Anmerkung'));
+      const ul = element('ul');
+      list(source.limitations).forEach((text) => ul.append(element('li', '', text)));
+      note.append(ul);
+      card.append(note);
+    }
 
     const meta = element('dl', 'metadaten');
     const period = source.historical_period || {};
@@ -170,7 +180,7 @@
       if (licenceLink) paragraph.append(licenceLink);
       else if (source.license.name) paragraph.textContent = source.license.name;
       if (source.license.note) {
-        paragraph.append(document.createTextNode(`${source.license.name ? ' — ' : ''}${source.license.note}`));
+        paragraph.append(document.createTextNode(`${source.license.name ? '. ' : ''}${source.license.note}`));
       }
       block.append(paragraph);
       detailContent.append(block);
@@ -179,11 +189,10 @@
     appendDetailList(detailContent, 'Lokale Dateien und Rolle', source.local_files, (file) => {
       const fragment = document.createDocumentFragment();
       fragment.append(element('span', 'dateipfad', file.path || 'ohne Pfadangabe'));
-      if (file.role) fragment.append(document.createTextNode(` — ${file.role}`));
+      if (file.role) fragment.append(document.createTextNode(`: ${file.role}`));
       return fragment;
     });
     appendDetailList(detailContent, 'Bearbeitung in ChronoGlobe', source.modifications);
-    appendDetailList(detailContent, 'Grenzen und Unsicherheiten', source.limitations);
 
     if (detailContent.children.length) {
       details.append(detailContent);
@@ -247,7 +256,7 @@
     const box = document.getElementById('registerStand');
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(stand || '');
     if (!box || !match) return;
-    box.textContent = `Stand des Registers: ${Number(match[3])}.${Number(match[2])}.${match[1]} · ${list(state.registry.sources).length} Einträge`;
+    box.textContent = `Stand des Registers: ${Number(match[3])}.${Number(match[2])}.${match[1]}`;
     box.hidden = false;
   }
 

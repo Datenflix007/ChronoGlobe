@@ -10,23 +10,24 @@
   function artVon(t) { return t.art || 'erkunden'; }
   function klassenText(k) { return k.length > 2 && k[k.length - 1] - k[0] === k.length - 1 ? k[0] + ' bis ' + k[k.length - 1] : k.join('/'); }
   function karte(t, bezuege) {
-    var a = el('a', 'karte'), art = el('span', 'marke-art ' + artVon(t), ART[artVon(t)]);
+    var a = el('a', 'karte'), r = el('span', 'bildrahmen'), tx = el('div', 'ktext'), d = el('div', 'kdaten');
     a.href = t.ziel || 'app.html?tafelbild=' + encodeURIComponent(t.id);
-    if (t.vorschaubild) {
-      var r = el('span', 'bildrahmen'), img = el('img'); img.src = t.ordner + t.vorschaubild; img.alt = ''; img.loading = 'lazy';
-      r.appendChild(img); r.appendChild(art); a.appendChild(r);
-    } else a.appendChild(art);
-    var tx = el('div', 'ktext'); tx.appendChild(el('b', null, t.titel));
-    // Mit Filter: passende Lernbereiche; ohne: je Fach eine Zeile mit allen Klassen
-    if (bezuege) bezuege.forEach(function (b) { tx.appendChild(el('span', 'bezug', b.lb.fach + ' · Klasse ' + b.klassen.join('/') + ' · ' + b.lb.titel)); });
-    else {
-      var kl = {}; (t.bezuege || []).forEach(function (b) { var k = kl[b.lb.fach] = kl[b.lb.fach] || {}; b.klassen.forEach(function (x) { k[x] = 1; }); });
-      Object.keys(kl).forEach(function (x) { tx.appendChild(el('span', 'bezug', x + ' · Klasse ' + klassenText(Object.keys(kl[x])))); });
-    }
+    if (t.vorschaubild) { var img = el('img'); img.src = t.ordner + t.vorschaubild; img.alt = ''; img.loading = 'lazy'; r.appendChild(img); }
+    tx.appendChild(el('b', null, t.titel));
     if (t.beschreibung) tx.appendChild(el('span', null, t.beschreibung));
     if (t.quelle) tx.appendChild(el('span', null, 'Quelle: ' + t.quelle + (t.lizenz ? ' (' + t.lizenz + ')' : '')));
-    a.appendChild(tx); return a;
+    d.appendChild(el('span', 'marke-art ' + artVon(t), ART[artVon(t)]));
+    if (t.zeitraum) d.appendChild(el('span', null, spanne(t.zeitraum)));
+    // Mit Filter: passende Lernbereiche; ohne: je Fach eine Zeile mit allen Klassen
+    if (bezuege) bezuege.forEach(function (b) { d.appendChild(el('span', 'bezug', b.lb.fach + ', Klasse ' + klassenText(b.klassen) + ': ' + b.lb.titel)); });
+    else {
+      var kl = {}; (t.bezuege || []).forEach(function (b) { var k = kl[b.lb.fach] = kl[b.lb.fach] || {}; b.klassen.forEach(function (x) { k[x] = 1; }); });
+      Object.keys(kl).forEach(function (x) { d.appendChild(el('span', 'bezug', x + ', Klasse ' + klassenText(Object.keys(kl[x])))); });
+    }
+    a.appendChild(r); a.appendChild(tx); a.appendChild(d); return a;
   }
+  function jahr(j) { return j < 0 ? -j + ' v. Chr.' : j < 1000 ? j + ' n. Chr.' : String(j); }
+  function spanne(z) { return jahr(z.von) + ' bis ' + (z.bis >= new Date().getFullYear() - 1 ? 'heute' : jahr(z.bis)); }
 
   /* Lehrplan (data/lehrplan/): Ein Bezug zählt nur in Klassen, für die der Plan im laufenden Schuljahr gilt. */
   function schuljahr(d) { var j = d.getFullYear() - (d.getMonth() < 7 ? 1 : 0); return j + '/' + ('0' + (j + 1) % 100).slice(-2); }

@@ -86,14 +86,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .galerie option:disabled{color:#66758a}
 .finder-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:30px}
 .finder-status p{margin:0}
-.bildrahmen{position:relative;display:block}
-.marke-art{position:absolute;left:10px;bottom:10px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.4;color:#05213a;background:var(--acc)}
-.marke-art.erkunden{background:#9be3c0;color:#06301c}
-.marke-art.bild{background:#e8d5a3;color:#33260a}
-.karte>.marke-art{position:static;align-self:flex-start;margin:10px 12px 0}
-.ktext .bezug{color:#9cc8ff;font-size:12.5px}
+/* Materialien als Liste: Bild, Text, Angaben */
+#galerie{display:block}
+#galerie .karte{display:grid;grid-template-columns:210px minmax(0,1fr) 250px;gap:6px 28px;align-items:start;padding:18px 10px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;overflow:visible;transition:background .15s}
+#galerie .karte:hover{transform:none;background:rgba(92,194,255,.07)}
+#galerie .karte:hover b{color:var(--acc)}
+#galerie .karte img{border-radius:8px}
+#galerie .ktext{padding:0;gap:6px;max-width:66ch}
+#galerie .ktext b{font-size:19px;line-height:1.25}
+#galerie .ktext span{font-size:15px;color:#c4d2e2;line-height:1.5}
+.kdaten{display:flex;flex-direction:column;gap:5px;padding-top:3px;font-size:14px;line-height:1.4;color:var(--mut)}
+.marke-art{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--txt)}
+.marke-art::before{content:"";flex:none;width:12px;height:12px;border-radius:2px;background:#9be3c0}
+.marke-art.interaktiv::before{background:var(--acc)}
+.marke-art.bild::before{background:none;border:2px solid var(--mut)}
+@media (max-width:900px){#galerie .karte{grid-template-columns:150px minmax(0,1fr)}.kdaten{grid-column:2}}
+@media (max-width:620px){#galerie .karte{grid-template-columns:1fr;gap:12px;padding:18px 0}.kdaten{grid-column:1}}
 @media (max-width:900px){.finder-form{grid-template-columns:1fr 1fr}}
-#galerie{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 
 .raster{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;padding:16px;max-width:1180px;width:100%;margin:0 auto}
 .kachel{background:rgba(18,28,44,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px 22px 24px;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:transform .2s,border-color .2s;display:flex;flex-direction:column;gap:10px;min-width:0}
