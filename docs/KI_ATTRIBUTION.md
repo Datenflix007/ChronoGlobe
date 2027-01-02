@@ -18,7 +18,7 @@ python tools/ki_attribution.py einrichten
 python tools/ki_attribution.py status
 ```
 
-Setzt `user.name`, `user.email` und `core.hooksPath` nur in diesem Repository. Git überträgt diese Einstellungen nicht beim Klonen. In Claude Code erledigt das der `SessionStart`-Hook in `.claude/settings.json`.
+Setzt `user.name`, `user.email` und `core.hooksPath` nur in diesem Repository. Git überträgt diese Einstellungen nicht beim Klonen: Nach jedem Klonen einmal von Hand ausführen, auch in Cloud-Sitzungen. Das Repository enthält bewusst keine Dateien für einzelne KI-Werkzeuge (kein `.claude/`, `CLAUDE.md`, `AGENTS.md`; `.gitignore` hält sie draußen).
 
 ## Was geprüft wird
 
@@ -40,11 +40,11 @@ Die Hooks gelten für jeden Agenten, der `git commit` verwendet. Zusätzlich die
 
 | Agent | Einstellung |
 |---|---|
-| Claude Code | `.claude/settings.json` im Repository; für alle Projekte dasselbe unter `attribution` in `~/.claude/settings.json`: `"commit": ""`, `"pr": ""`, `"sessionUrl": false` |
+| Claude Code | `attribution` in `~/.claude/settings.json` auf dem eigenen Rechner: `"commit": ""`, `"pr": ""`, `"sessionUrl": false` |
 | Codex CLI | `~/.codex/config.toml`: `commit_attribution = ""` |
 | VS Code / GitHub Copilot | Einstellung `"git.addAICoAuthor": "off"` |
 | Cursor | Settings → Git & Pull Requests: Commit Attribution und PR Attribution aus; CLI: `attribution.attributeCommitsToAgent` und `attribution.attributePRsToAgent` auf `false` in `~/.cursor/cli-config.json` |
-| Gemini, Windsurf, Qwen, DeepSeek, Mistral, lokale Agenten | keine geprüfte Einstellung bekannt: `AGENTS.md` als Anweisung mitgeben, Hooks einschalten |
+| Gemini, Windsurf, Qwen, DeepSeek, Mistral, lokale Agenten | keine geprüfte Einstellung bekannt: diese Regeln im Auftrag mitgeben, Hooks einschalten |
 
 Stand: Januar 2027. Namen und Wirkung der Einstellungen ändern sich; maßgeblich sind die Hooks. Cloud-Agenten, die selbst auf GitHub committen (z. B. Copilot Coding Agent, Cursor Cloud Agents), verwenden eigene Konten und sind für dieses Repository nicht geeignet.
 
