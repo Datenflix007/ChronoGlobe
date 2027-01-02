@@ -8,6 +8,7 @@
 
   var ART = { interaktiv: 'Interaktives Tafelbild', erkunden: 'Karte zum Erkunden', bild: 'Statisches Bild' };
   function artVon(t) { return t.art || 'erkunden'; }
+  function klassenText(k) { return k.length > 2 && k[k.length - 1] - k[0] === k.length - 1 ? k[0] + ' bis ' + k[k.length - 1] : k.join('/'); }
   function karte(t, bezuege) {
     var a = el('a', 'karte'), art = el('span', 'marke-art ' + artVon(t), ART[artVon(t)]);
     a.href = t.ziel || 'app.html?tafelbild=' + encodeURIComponent(t.id);
@@ -16,7 +17,12 @@
       r.appendChild(img); r.appendChild(art); a.appendChild(r);
     } else a.appendChild(art);
     var tx = el('div', 'ktext'); tx.appendChild(el('b', null, t.titel));
-    (bezuege || []).forEach(function (b) { tx.appendChild(el('span', 'bezug', b.lb.fach + ' · Klasse ' + b.klassen.join('/') + ' · ' + b.lb.titel)); });
+    // Mit Filter: passende Lernbereiche; ohne: je Fach eine Zeile mit allen Klassen
+    if (bezuege) bezuege.forEach(function (b) { tx.appendChild(el('span', 'bezug', b.lb.fach + ' · Klasse ' + b.klassen.join('/') + ' · ' + b.lb.titel)); });
+    else {
+      var kl = {}; (t.bezuege || []).forEach(function (b) { var k = kl[b.lb.fach] = kl[b.lb.fach] || {}; b.klassen.forEach(function (x) { k[x] = 1; }); });
+      Object.keys(kl).forEach(function (x) { tx.appendChild(el('span', 'bezug', x + ' · Klasse ' + klassenText(Object.keys(kl[x])))); });
+    }
     if (t.beschreibung) tx.appendChild(el('span', null, t.beschreibung));
     if (t.quelle) tx.appendChild(el('span', null, 'Quelle: ' + t.quelle + (t.lizenz ? ' (' + t.lizenz + ')' : '')));
     a.appendChild(tx); return a;
@@ -84,8 +90,8 @@
     });
     function lesen() { var f = { text: $('#fText').value.trim() }; Object.keys(felder).forEach(function (k) { f[k] = felder[k].value; }); return f; }
     function zeigen() {
-      var f = lesen(), aktiv = Object.keys(f).some(function (k) { return f[k]; }), box = $('#fTreffer');
-      var treffer = aktiv ? alle.filter(function (t) { return passt(t, f); }) : [];
+      var f = lesen(), aktiv = Object.keys(f).some(function (k) { return f[k]; }), box = $('#galerie');
+      var treffer = aktiv ? alle.filter(function (t) { return passt(t, f); }) : alle;
       // Auswahlen, die mit den übrigen Filtern nichts mehr ergeben, sperren
       Object.keys(felder).forEach(function (k) {
         [].forEach.call(felder[k].options, function (o) {
@@ -94,8 +100,8 @@
           o.disabled = !alle.some(function (t) { return passt(t, g); });
         });
       });
-      box.innerHTML = ''; box.hidden = !treffer.length; $('#fLeeren').hidden = !aktiv;
-      treffer.forEach(function (t) { box.appendChild(karte(t, bezuegeVon(t, f))); });
+      box.innerHTML = ''; $('#fLeeren').hidden = !aktiv;
+      treffer.forEach(function (t) { box.appendChild(karte(t, f.fach || f.klasse || f.lehrplan ? bezuegeVon(t, f) : null)); });
       $('#fStatus').textContent = !aktiv ? alle.length + ' Materialien. Klassen nach dem Thüringer Lehrplan für das Gymnasium im Schuljahr ' + SJ + '.'
         : treffer.length === 1 ? '1 Material gefunden' : treffer.length ? treffer.length + ' Materialien gefunden' : 'Nichts gefunden. Versuche ein anderes Schlagwort oder weniger Filter.';
     }
@@ -110,7 +116,10 @@
         return Object.assign({}, m, { ordner: 'materialien/', vorschaubild: m.vorschaubild || m.datei, ziel: 'materialien/' + m.datei });
       }));
       lehrplanVerbinden(alle, r[0]); finderStarten(alle);
-    }).catch(function (e) { console.warn(e); $('#finder').hidden = true; });
+    }).catch(function (e) {   // ohne Lehrplandaten: Galerie ohne Filter
+      console.warn(e); $('#finderForm').hidden = true;
+      $('#galerie').innerHTML = ''; TB.forEach(function (t) { $('#galerie').appendChild(karte(t)); });
+    });
   }
 
   /* Galerie und Auswahl */
@@ -121,34 +130,27 @@
     }));
   }).then(function (liste) {
     TB = liste.filter(Boolean);
-    var g = $('#galerie'); g.innerHTML = '';
     TB.forEach(function (t) {
-      g.appendChild(karte(t));
       var o = el('option', null, t.titel); o.value = t.id; $('#tbWahl').appendChild(o);
     });
     finderLaden();
-    if (!TB.length) g.appendChild(el('p', 'klein', 'Noch keine Tafelbilder eingetragen (tafelbilder/index.json).'));
     return weltbilderZeigen();
   }).catch(function (e) { $('#galerie').innerHTML = ''; $('#galerie').appendChild(el('p', 'klein', 'Tafelbilder konnten nicht geladen werden: ' + e.message)); });
 
-  /* Bekannte Welt: jedes Weltbild (data/weltbilder/index.json) öffnet das Tafelbild,
-     das es zeigt (ebenen.aktiv.weltbild); ohne eigenes Tafelbild den freien Modus. */
+  /* Bekannte Welt: nur Weltbilder (data/weltbilder/index.json) ohne eigenes Tafelbild (ebenen.aktiv.weltbild).
+     Die übrigen stehen schon in der Galerie, Themenschwerpunkt „Weltbilder und Karten“. */
   var WB_ART = { text: 'Beschreibung', karte: 'Weltkarte' };
   function weltbilderZeigen() {
-    var w = $('#weltbilder');
     return json('data/weltbilder/index.json').then(function (ix) {
-      w.innerHTML = '';
       (ix.weltbilder || []).forEach(function (wb) {
-        var t = TB.filter(function (x) { return x.ebenen && x.ebenen.aktiv && x.ebenen.aktiv.weltbild === wb.id; })[0];
-        var a = el('a', 'karte'); a.href = t ? 'app.html?tafelbild=' + encodeURIComponent(t.id) : 'app.html?modus=frei';
-        if (t && t.vorschaubild) { var img = el('img'); img.src = t.ordner + t.vorschaubild; img.alt = ''; img.loading = 'lazy'; a.appendChild(img); }
-        var tx = el('div', 'ktext'); tx.appendChild(el('b', null, wb.titel));
+        if (TB.some(function (x) { return x.ebenen && x.ebenen.aktiv && x.ebenen.aktiv.weltbild === wb.id; })) return;
+        var a = el('a', 'karte'), tx = el('div', 'ktext'); a.href = 'app.html?modus=frei';
+        tx.appendChild(el('b', null, wb.titel));
         tx.appendChild(el('span', null, [wb.zeit, WB_ART[wb.art] || ''].filter(Boolean).join(' · ')));
-        if (!t) tx.appendChild(el('span', null, 'im freien Modus unter „Weltbilder“'));
-        a.appendChild(tx); w.appendChild(a);
+        tx.appendChild(el('span', null, 'im freien Modus unter „Weltbilder“'));
+        a.appendChild(tx); $('#weltbilder').appendChild(a); $('#bekannteWelt').hidden = false;
       });
-      if (!w.children.length) w.appendChild(el('p', 'klein', 'Noch keine Weltbilder vorhanden.'));
-    }).catch(function (e) { w.innerHTML = ''; w.appendChild(el('p', 'klein', 'Weltbilder konnten nicht geladen werden: ' + e.message)); });
+    }).catch(function (e) { console.warn(e); });
   }
 
   /* Sessions nur mit eingerichtetem Supabase (oder ?sync=lokal zum Testen) */

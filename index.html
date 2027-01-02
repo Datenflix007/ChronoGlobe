@@ -8,7 +8,7 @@
 <title>ChronoGlobe</title>
 <meta name="description" content="ChronoGlobe: interaktiver Globus mit Zeitleiste für den Geschichtsunterricht – frei nutzen, Tafelbilder ansehen oder als Live-Session mit der Klasse.">
 <link rel="icon" href="img/icons/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/landing.css?v=d35471ba8e">
+<link rel="stylesheet" href="css/landing.css?v=e54d993452">
 <script src="js/weiterleitung.js?v=d2b65b67b3"></script>
 </head>
 <body>
@@ -34,22 +34,6 @@
     </ul>
   </div>
 </header>
-
-<section class="finder" id="finder" role="search" aria-labelledby="hFinder">
-  <h2 id="hFinder">Passendes Material finden</h2>
-  <form id="finderForm" class="finder-form" autocomplete="off">
-    <label class="feld breit">Schlagwort
-      <input id="fText" type="search" placeholder="z. B. Seidenstraße, Internet, Mittelalter">
-    </label>
-    <label class="feld">Fach <select id="fFach"><option value="">alle Fächer</option></select></label>
-    <label class="feld">Klasse <select id="fKlasse"><option value="">alle Klassen</option></select></label>
-    <label class="feld">Thema im Lehrplan <select id="fLehrplan"><option value="">alle Lernbereiche</option></select></label>
-    <label class="feld">Themenschwerpunkt <select id="fThema"><option value="">alle Themen</option></select></label>
-    <label class="feld" id="fArtFeld" hidden>Materialart <select id="fArt"><option value="">alle Arten</option></select></label>
-  </form>
-  <div class="finder-status"><p id="fStatus" class="klein" role="status"></p><button id="fLeeren" class="knopf klein-knopf" type="reset" form="finderForm" hidden>Filter zurücksetzen</button></div>
-  <div id="fTreffer" class="karten" hidden></div>
-</section>
 
 <main class="raster" id="bereiche">
   <section class="kachel frei">
@@ -97,18 +81,26 @@
     <p class="hinweis-db" hidden>Live-Sessions sind auf dieser Seite noch nicht eingerichtet.</p>
   </section>
 
-
-  <section class="kachel weltbilder" aria-labelledby="hWeltbilder">
-    <h2 id="hWeltbilder">Bekannte Welt</h2>
-    <p class="art">nach Autoren und Karten</p>
-    <p>Wie stellten sich Menschen früher die Welt vor? Antike Beschreibungen und mittelalterliche Weltkarten, auf den Globus gelegt.</p>
-    <div id="weltbilder" class="karten" aria-live="polite"><p class="klein">Weltbilder werden geladen …</p></div>
+  <section class="kachel galerie" id="finder" role="search" aria-labelledby="hGalerie">
+    <h2 id="hGalerie">Materialien für den Unterricht</h2>
+    <form id="finderForm" class="finder-form" autocomplete="off">
+      <label class="feld breit">Schlagwort
+        <input id="fText" type="search" placeholder="z. B. Seidenstraße, Internet, Mittelalter">
+      </label>
+      <label class="feld">Fach <select id="fFach"><option value="">alle Fächer</option></select></label>
+      <label class="feld">Klasse <select id="fKlasse"><option value="">alle Klassen</option></select></label>
+      <label class="feld">Thema im Lehrplan <select id="fLehrplan"><option value="">alle Lernbereiche</option></select></label>
+      <label class="feld">Themenschwerpunkt <select id="fThema"><option value="">alle Themen</option></select></label>
+      <label class="feld" id="fArtFeld" hidden>Materialart <select id="fArt"><option value="">alle Arten</option></select></label>
+    </form>
+    <div class="finder-status"><p id="fStatus" class="klein" role="status"></p><button id="fLeeren" class="knopf klein-knopf" type="reset" form="finderForm" hidden>Filter zurücksetzen</button></div>
+    <div id="galerie" class="karten"><p class="klein">Materialien werden geladen …</p></div>
   </section>
 
-  <section class="kachel galerie" aria-labelledby="hGalerie">
-    <h2 id="hGalerie">Tafelbilder ansehen</h2>
-    <p class="art">Galerie</p>
-    <div id="galerie" class="karten" aria-live="polite"><p class="klein">Tafelbilder werden geladen …</p></div>
+  <section class="kachel weltbilder" id="bekannteWelt" aria-labelledby="hWeltbilder" hidden>
+    <h2 id="hWeltbilder">Bekannte Welt</h2>
+    <p class="art">nach Autoren und Karten</p>
+    <div id="weltbilder" class="karten"></div>
   </section>
 </main>
 
@@ -121,10 +113,10 @@
   <button id="offlineKnopf" class="knopf glas klein-knopf" type="button" hidden title="Lädt alle Daten in den Browser, damit der Globus auch bei schwachem WLAN läuft">Für den Unterricht offline speichern</button>
 </footer>
 
-<script src="js/version.js?v=e03b0dad4c"></script>
+<script src="js/version.js?v=d5c18ff926"></script>
 <script src="js/offline.js?v=3eb48b4f90"></script>
 <script src="js/session.js?v=3f01cd8894"></script>
-<script src="js/landing.js?v=f131d0d293"></script>
+<script src="js/landing.js?v=4051bff1f8"></script>
 <script src="vendor/globe.gl.min.js?v=c245d2f7cd" defer></script>
 <script src="js/landing-globus.js?v=2856a2def0" defer></script>
 </body>

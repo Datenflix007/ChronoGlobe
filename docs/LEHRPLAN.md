@@ -45,6 +45,6 @@ Die ersten beiden stehen als `art` in `tafelbild.json`. Statische Bilder kommen 
 { "id": "beispiel", "art": "bild", "titel": "…", "beschreibung": "…", "datei": "beispiel.jpg", "quelle": "…", "lizenz": "…", "unterricht": { "bezuege": [], "themen": [], "schlagwoerter": [] } }
 ```
 
-Sie erscheinen nur in der Suche, nicht in der Galerie oder bei den Live-Sessions.
+Sie erscheinen unter „Materialien für den Unterricht“, aber nicht bei den Live-Sessions.
 
 Prüfen: `python tools/check_tafelbilder.py` und `python tests/test_finder.py`.

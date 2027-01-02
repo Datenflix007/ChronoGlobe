@@ -2,12 +2,12 @@
    Inhalts-Hashes der per fetch geladenen Dateien: cgUrl(u) hängt ?v=<hash> an, damit nach einem Deploy
    keine veralteten Dateien aus dem Browser-Cache kommen. sw.js nutzt dieselbe Liste. */
 self.CG_VERSION = {
-  stand: "787bd05b31",
+  stand: "baa6bedb84",
   dateien: {
     "css/ablauf.css": "9d635d247d",
     "css/editor.css": "feb00bdf56",
     "css/gruppen.css": "eae3b5b724",
-    "css/landing.css": "d35471ba8e",
+    "css/landing.css": "e54d993452",
     "css/quellen.css": "c09d90a377",
     "css/style.css": "800e60276d",
     "css/wissensgraph.css": "a87c55aad4",
@@ -160,7 +160,7 @@ self.CG_VERSION = {
     "docs/HANDELSNETZE.md": "4fa54ff4fb",
     "docs/KABEL.md": "2acf642dfb",
     "docs/KI_ATTRIBUTION.md": "861da0941e",
-    "docs/LEHRPLAN.md": "93c2c8742e",
+    "docs/LEHRPLAN.md": "664646d3b8",
     "docs/REGELN.md": "616a7ace75",
     "docs/REICHSGRENZEN.md": "27693539cf",
     "docs/SETUP.md": "702cfe8814",
@@ -192,7 +192,7 @@ self.CG_VERSION = {
     "js/gruppen.js": "7b448ea184",
     "js/ki.js": "ffa9e0abb1",
     "js/landing-globus.js": "2856a2def0",
-    "js/landing.js": "f131d0d293",
+    "js/landing.js": "4051bff1f8",
     "js/lehrkraft.js": "3c6443d053",
     "js/markdown.js": "83d7c9416c",
     "js/meldung.js": "c60aa83105",
