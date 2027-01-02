@@ -26,6 +26,7 @@
    "uk": "Жодної держави",
    "ar": "إيقاف كل الإمبراطوريات"
   },
+  "ui.schuelertexte": {"en": "Texts for students", "fr": "Textes pour les élèves", "fa": "متن‌های دانش‌آموزان", "es": "Textos para el alumnado", "uk": "Тексти для учнів", "ar": "نصوص للتلاميذ"},
   "ui.ansicht": {
    "en": "View",
    "fr": "Affichage",

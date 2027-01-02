@@ -10,7 +10,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
 | **Tafelbild** | `tafelbilder/<id>/` (`tafelbild.json`, Vorschaubild, Lehrerhinweise, eigene Daten-Overlays) | nur dieses Tafelbild |
 | Register | `tafelbilder/index.json` | Galerie und Session-Erstellung |
 | Startseite | `index.html`, `js/landing.js`, `css/landing.css` | Moduswahl |
-| Editor | `editor.html`, `js/editor.js`, `js/themen.js`, `js/ki.js`, `css/editor.css`, `beitraege/` | Vorschläge als Pull Request |
+| Editor | `editor.html`, `js/editor.js`, `js/bestand.js`, `js/tafelbild-editor.js`, `js/textfeld.js`, `js/einreichen.js`, `js/themen.js`, `js/ki.js`, `css/editor.css`, `css/tafelbild-editor.css`, `beitraege/`, `serverless/` | Vorschläge als Pull Request |
 | Ort & Zeit (Wissensgraph-Pipeline) | `ort-und-zeit.html`, `js/wissensgraph.js`, `js/wissensgraph-seite.js`, `css/wissensgraph.css`, `tools/wissensgraph.js` | Themenebenen aus Wikidata und FactGrid |
 
 ## Regeln
@@ -37,6 +37,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
      - `python tools/sprache_fehlend.py <en|fr|fa|es|uk> --seite "app.html?tafelbild=<id>"` (fehlende Übersetzungen, `docs/SPRACHEN.md`)
      - `python tests/test_kabel_browser.py` (Unterseekabel, Tafelbild „Kommunikations-Entwicklung“; Daten: `docs/KABEL.md`)
      - `python tests/test_orbit_browser.py` (Satelliten und Rechenzentren, `build_satelliten.py`, `build_rechenzentren.py`; `docs/HANDELSNETZE.md`)
+     - `python tests/test_finder.py` (Suche und Filter auf der Startseite)
      - `python tests/test_csp.py` (bei neuen Skripten, Seiten oder externen Verbindungen)
      - `python tests/test_weltbilder.py` (Weltbilder, Schriftrolle, Hülle auf dem Globus)
      - `python tests/test_editor.py`, `node tests/ki.test.js` und `node tools/check_beitraege.js` (Editor, KI-Assistent, Themenebenen, Beiträge)
@@ -55,6 +56,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
 6. **Datenschutz:**
    - Freier Modus und Tafelbilder laden nichts von fremden Servern.
    - Supabase (`vendor/supabase.min.js`, `js/config.js`) wird nur in Session-Seiten nachgeladen.
+   - Die Annahmestelle für Vorschläge (`BEITRAG` in `js/csp.js`, Cloudflare Worker) ist nur auf `editor.html` erlaubt und wird erst beim Einreichen angesprochen.
    - Ausnahme „Ort & Zeit“ (`ort-und-zeit.html`): Nur diese Seite darf die Abfragedienste von Wikidata und FactGrid sowie die Ortssuche Nominatim (OpenStreetMap) erreichen, erst auf Knopfdruck. Ergebnisse kommen nur über den `localStorage` dieses Browsers auf den Globus (`docs/WISSENSGRAPH.md`).
    - Im Frontend steht nur der Publishable Key, nie ein Secret Key.
    - Die Content-Security-Policy (`js/csp.js`) erzwingt das. Keine Inline-Skripte, keine fremden Server.
@@ -71,6 +73,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
 
 - `ARCHITEKTUR.md`: Kern, Zustand, Modi, Synchronisierung, Rechte
 - `TAFELBILD_ERSTELLEN.md`: neues Tafelbild Schritt für Schritt
+- `LEHRPLAN.md`: Lernbereiche, Zuordnung von Materialien, Suche auf der Startseite
 - `KI_ATTRIBUTION.md`: Git-Identität, keine KI als Contributor, Hooks, Einstellungen für Coding-Agenten
 - `SETUP.md`: Supabase für Live-Sessions einrichten
 - `EDITOR.md`: Editor, Beiträge als Pull Request, Themenebenen (`data/ebenen/`)

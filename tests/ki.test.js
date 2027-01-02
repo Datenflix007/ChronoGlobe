@@ -16,6 +16,12 @@ check('1. Beispiel im Prompt ist selbst gültig', Themen.beitragPruefen(Object.a
 const pa = KI.prompt({ modus: 'aenderung', datensatz: 'Dakien 106' });
 check('1. Änderungs-Prompt nennt die Bereiche', pa.includes('"reich-gebiet"') && pa.includes('"art": "aenderung"'));
 
+const pk = KI.prompt({ modus: 'reiche', quelle: 'karte', reich: { id: 'rom', name: 'Römisches Reich', gebiete: [{ id: 7, datei: 'data/reiche.json', name: 'Dacia', von: 106, bis: 271 }] } });
+check('1. Reiche aus dem Atlas: Gebiete, Passpunkte, Anhang', pk.includes('7;data/reiche.json;Dacia;106;271') && pk.includes('Passpunkte') && pk.includes('siehe Anhang') && !pk.includes('"farbe": eine'));
+for (const k of ['BEISPIEL_REICHE', 'BEISPIEL_TAFELBILD']) check('1. ' + k + ' ist selbst gültig', KI.antwortLesen(JSON.stringify(KI[k])).fehler.length === 0, KI.antwortLesen(JSON.stringify(KI[k])).fehler);
+const gz = KI.antwortLesen(JSON.stringify(Object.assign({}, KI.BEISPIEL_REICHE, { vorschlag: { text: 'Neue Grenze im Norden', gebiete: [{ aktion: 'neu', name: 'X-Land', von: '27 v. Chr.', bis: 9999, ring: [[1, 2], [3, 4], [5, 1], [1, 2]] }] } })));
+check('1. Gebiete bereinigt: Jahr, „heute“, offener Ring', gz.fehler.length === 0 && gz.beitrag.vorschlag.gebiete[0].von === -27 && gz.beitrag.vorschlag.gebiete[0].bis === null && gz.beitrag.vorschlag.gebiete[0].ring.length === 3, gz.beitrag.vorschlag);
+
 // 2. Antwort lesen
 const antwort = 'Hier ist das Ergebnis:\n```json\n' + JSON.stringify(KI.BEISPIEL, null, 2) + '\n```\nViel Erfolg!';
 let r = KI.antwortLesen(antwort);

@@ -1,0 +1,46 @@
+/* ChronoGlobe · Grundlage für die Textseiten (quellen.html, anleitung.html): Schrift, Farben, Bedienelemente.
+   Gestaltung nach dem Kartenblatt eines Atlas: heller Bogen, feine Linien, Farben der Karte (Meer, Rom, Han).
+   Schriften: Alegreya und Alegreya Sans (Juan Pablo del Peral, Huerta Tipográfica), SIL Open Font License, schrift/OFL.txt */
+@font-face{font-family:"Alegreya";font-weight:800;font-display:swap;src:url(../schrift/alegreya-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya";font-weight:800;font-display:swap;src:url(../schrift/alegreya-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../schrift/alegreya-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../schrift/alegreya-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../schrift/alegreya-sans-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../schrift/alegreya-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --bogen:#e7eceb; --hell:#f6f8f7; --tinte:#14293a; --grau:#4b6070; --linie:#a9b8bc;
+  --meer:#1f5f80; --rom:#a93226; --han:#f0b840; --nacht:#08131f;
+  --titel:"Alegreya",Georgia,serif; --text:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+*,*::before,*::placeholder{font-variant-numeric:lining-nums!important}   /* auch nach font-Kurzschreibweise; sonst liest sich 5 000 wie Buchstaben */
+html{background:var(--nacht);overflow-x:hidden}
+html,body{margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--bogen);color:var(--tinte);font:400 18px/1.5 var(--text)}
+h1,h2,h3{font-family:var(--titel);font-weight:800;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--meer);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit}
+:is(button,input,select,a,summary):focus-visible{outline:3px solid var(--meer);outline-offset:2px}
+.dunkel :is(button,a):focus-visible{outline-color:var(--han)}
+[hidden]{display:none!important}
+code{font-size:.88em}
+/* Kritische Anmerkungen: wie mit dem Textmarker hervorgehoben */
+.kritisch{background:#f7e2a0;color:#2b220c}
+.kritisch a{color:#174a64}
+
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border:1px solid var(--tinte);border-radius:3px;background:transparent;color:var(--tinte);font-weight:700;text-decoration:none;cursor:pointer;align-self:flex-start}
+.knopf:hover{background:rgba(20,41,58,.08)}
+.knopf.prim{background:var(--tinte);color:var(--hell)}
+.knopf.prim:hover{background:var(--meer);border-color:var(--meer)}
+.knopf:disabled{opacity:.6;cursor:wait}
+.klein-knopf{padding:3px 10px;font-size:15.5px}
+.dunkel .knopf.prim{background:var(--han);border-color:var(--han);color:#22190a}
+.dunkel .knopf.prim:hover{background:#ffd06a}
+.feld{display:flex;flex-direction:column;gap:3px;font-size:16px;color:var(--grau);min-width:0}
+.feld select,.feld input{width:100%;height:44px;padding:6px 10px;border:1px solid var(--grau);border-radius:3px;background:var(--hell);font-size:17px;color:var(--tinte)}
+.feld input::placeholder{color:#677a88}
+option:disabled{color:#9aa7ae}
+.klein{font-size:16px;color:var(--grau)}
+.fuss{display:flex;flex-wrap:wrap;gap:6px 22px;max-width:1180px;width:100%;margin:0 auto;padding:20px 20px 34px;font-size:16px;color:var(--grau)}

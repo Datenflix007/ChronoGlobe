@@ -1,6 +1,10 @@
-# Claude Code: nur die gemeinsamen Einstellungen (docs/KI_ATTRIBUTION.md) gehören ins Repository
-.claude/*
-!.claude/settings.json
+# Anweisungen und Einstellungen für KI-Werkzeuge bleiben lokal (docs/KI_ATTRIBUTION.md)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+/context.md
+
 quellen/lokal/
 
 # Python-Zwischendateien
@@ -12,3 +16,4 @@ rohdaten/
 
 # Lokale Kopien der Wissensgraph-Pipeline (tools/wissensgraph.js)
 ausgabe/
+.wrangler/

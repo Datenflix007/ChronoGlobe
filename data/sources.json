@@ -242,7 +242,7 @@
         { "id": "reiche", "label": "Reichsflächen und Ereignisse", "description": "Globus, Karten und Zeitleiste" }
       ],
       "modifications": ["stark vereinfacht", "handgezeichnet"],
-      "limitations": ["Römische Provinzen, frühe und mittelalterliche Reiche: Umrisse noch von Hand, Prüfung offen (Issue #20).", "Nicht als digitaler Atlas missverstehen."],
+      "limitations": ["Frühe und mittelalterliche Reiche: Umrisse noch von Hand, Prüfung offen (Issue #20).", "Nicht als digitaler Atlas missverstehen."],
       "citation": "ChronoGlobe-Projekt, eigene handgezeichnete Rekonstruktionen; Herkunft einzelner Flächen noch nicht vollständig dokumentiert."
     },
     {

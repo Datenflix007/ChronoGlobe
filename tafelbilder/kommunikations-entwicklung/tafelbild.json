@@ -5,6 +5,16 @@
   "untertitel": "Seekabel, Satelliten und Rechenzentren von 1851 bis heute",
   "beschreibung": "Von der ersten Telegrafenleitung durch den Ärmelkanal über das erste Transatlantik-Telefonkabel und Sputnik bis zu den Glasfaserkabeln, Satellitenschwärmen und Rechenzentren des Internets: Wie Nachrichten immer schneller um die Welt kommen.",
   "vorschaubild": "vorschau.jpg",
+  "art": "erkunden",
+  "unterricht": {
+    "bezuege": [
+      { "lernbereich": "mbi-5-6", "geprueft": false },
+      { "lernbereich": "ge21-7-wirtschaft", "geprueft": false },
+      { "lernbereich": "ge26-7-4", "geprueft": false }
+    ],
+    "themen": ["Kommunikationsgeschichte"],
+    "schlagwoerter": ["Telegraf", "Telefon", "Internet", "Seekabel", "Glasfaser", "Satelliten", "Sputnik", "Rechenzentren", "Industrialisierung", "Technikgeschichte"]
+  },
   "infokarten": true,
   "zeitraum": {
     "von": 1850,

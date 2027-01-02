@@ -22,7 +22,8 @@
     var byN = {}; fussnoten.forEach(function (f) { byN[f.n] = f; });
     var genannt = {}, vorher = null;
     return order.map(function (n) {
-      var f = byN[n], L = lit[f.q], ort, titel, t;
+      var f = byN[n], L = f && lit[f.q], ort, titel, t;
+      if (f && f.frei) { vorher = null; return f.frei.replace(/\s*\.?\s*$/, '.'); }   // im Editor frei eingegebener Beleg (ohne literatur.json)
       if (!f || !L) return '[Fußnote ' + n + ' fehlt]';
       if (L.antik) { ort = f.s; vorher = f.q; return L.kurz + ' ' + ort + '.'; }
       ort = f.s === 'online' ? 'Abschn. „' + (f.abschnitt || '') + '“' : 'S. ' + f.s;
@@ -131,27 +132,35 @@
     }
     if (T.leitfrage) box.appendChild(el('p', 'tx-leitfrage', T.leitfrage));
 
+    if (T.abbildung) {
     var fig = el('figure', 'tx-fig'); fig.appendChild(skizze(T.abbildung.skizze, D));
     var cap = el('figcaption'); cap.appendChild(el('b', null, T.abbildung.titel + '. ')); cap.appendChild(document.createTextNode(T.abbildung.text + ' Lizenz: ' + T.abbildung.lizenz + '.'));
     fig.appendChild(cap); box.appendChild(fig);
+    }
 
+    if ((T.glossar || []).length) {
     var gl = el('div', 'tx-glossar'); gl.appendChild(el('div', 'tx-h', 'Glossar'));
     var gdl = el('dl'); T.glossar.forEach(function (g) { gdl.appendChild(el('dt', null, g.wort)); gdl.appendChild(el('dd', null, g.erklaerung)); });
     gl.appendChild(gdl); box.appendChild(gl);
+    }
 
-    T.quellenauszug.forEach(function (q) {
+    (T.quellenauszug || []).forEach(function (q) {
       var qa = el('div', 'tx-quelle'); qa.appendChild(el('div', 'tx-h', 'Quelle: ' + q.titel));
       qa.appendChild(el('blockquote', null, q.text)); qa.appendChild(el('p', 'tx-nachweis', q.nachweis));
       if (q.hinweis) qa.appendChild(el('p', 'tx-qhinweis', q.hinweis)); box.appendChild(qa);
     });
 
+    if (T.woher) {
     var wb = el('div', 'tx-woher'); wb.appendChild(el('div', 'tx-h', 'Woher wissen wir das?'));
     var p1 = el('p'); p1.appendChild(el('b', null, 'Quellen: ')); p1.appendChild(document.createTextNode(T.woher.quellen)); wb.appendChild(p1);
     var p2 = el('p'); p2.appendChild(el('b', null, 'Was wir nicht wissen: ')); p2.appendChild(document.createTextNode(T.woher.nichtwissen)); wb.appendChild(p2);
     box.appendChild(wb);
+    }
 
+    if ((T.auftraege || []).length) {
     var au = el('div', 'tx-auftraege'); au.appendChild(el('div', 'tx-h', 'Arbeitsaufträge'));
     var ol = el('ol'); T.auftraege.forEach(function (a) { ol.appendChild(el('li', null, a)); }); au.appendChild(ol); box.appendChild(au);
+    }
 
     var an = el('div', 'tx-anm'); an.appendChild(el('div', 'tx-h', 'Anmerkungen'));
     var aol = el('ol'); anmerkungen(T.fussnoten, nm.order, lit).forEach(function (t) { aol.appendChild(el('li', null, t)); });

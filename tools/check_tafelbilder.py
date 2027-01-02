@@ -36,6 +36,35 @@ def lade(p):
     with io.open(p, encoding='utf-8') as f: return json.load(f)
 
 
+# Lehrplan (data/lehrplan/) und weitere Materialien (materialien/index.json) für die Suche auf der Startseite
+LEHRPLAN = lade(os.path.join(ROOT, 'data', 'lehrplan', 'thueringen_gymnasium.json'))
+LERNBEREICHE = {b['id']: b for b in LEHRPLAN['lernbereiche']}
+
+
+def unterricht_pruefen(tid, u):
+    if not isinstance(u, dict): W(tid, 'unterricht fehlt: nur über Titel und Beschreibung auffindbar'); return
+    for b in u.get('bezuege', []):
+        lb = LERNBEREICHE.get(b.get('lernbereich'))
+        if not lb: F(tid, 'unterricht: unbekannter Lernbereich „%s“' % b.get('lernbereich')); continue
+        if not set(b.get('klassen', [])) <= set(lb['klassen']): F(tid, 'unterricht: klassen passen nicht zu „%s“' % lb['id'])
+    for k in ('themen', 'schlagwoerter'):
+        if not isinstance(u.get(k, []), list) or any(not isinstance(x, str) or not x for x in u.get(k, [])): F(tid, 'unterricht: %s ist eine Liste von Texten' % k)
+
+
+def lehrplan_pruefen():
+    if len(LERNBEREICHE) != len(LEHRPLAN['lernbereiche']): F('lehrplan', 'doppelte IDs')
+    for b in LEHRPLAN['lernbereiche']:
+        if b.get('plan') not in LEHRPLAN['plaene']: F('lehrplan', '%s: unbekannter Plan' % b['id'])
+        if not b.get('titel') or not b.get('klassen') or any(k not in range(5, 13) for k in b['klassen']): F('lehrplan', '%s: titel oder klassen ungültig' % b['id'])
+    for m in lade(os.path.join(ROOT, 'materialien', 'index.json'))['materialien']:
+        mid = 'materialien/%s' % m.get('id')
+        if m.get('art') != 'bild': F(mid, 'art muss „bild“ sein')
+        for k in ('titel', 'datei', 'quelle', 'lizenz'):
+            if not m.get(k): F(mid, '%s fehlt' % k)
+        if m.get('datei') and not os.path.isfile(os.path.join(ROOT, 'materialien', m['datei'])): F(mid, 'Datei fehlt: %s' % m['datei'])
+        unterricht_pruefen(mid, m.get('unterricht'))
+
+
 # Handgriffe des Stundenablaufs (js/ablauf.js → TUN)
 ABLAUF_ART = {'ansicht', 'zeitfahrt', 'rolle', 'hinweise', 'qr', 'rechte', 'zurueckholen', 'gruppen', 'gruppenwahl', 'auslosen', 'uhr', 'uhr-aus', 'pause', 'beenden'}
 
@@ -76,8 +105,28 @@ def ablauf_pruefen(tid, t, d, reiche):
 def jahr_ok(j): return isinstance(j, int) and j != 0 and -5000 < j < 3000
 
 
+lehrplan_pruefen()
 reiche = set(lade(os.path.join(ROOT, 'data', 'reiche.json'))['meta'].keys())
 reiche |= {'ming'}
+for _n in ('fruehe_reiche', 'mittelalter_reiche', 'kolonialreiche', 'neuzeit_reiche'): reiche |= set(lade(os.path.join(ROOT, 'data', _n + '.json'))['meta'])
+TEXTE = lade(os.path.join(ROOT, 'data', 'texte.json'))['texte']
+LITERATUR = {x['id'] for x in lade(os.path.join(ROOT, 'data', 'literatur.json'))['titel']}
+
+
+def texte_pruefen(wo, liste):
+    """Schülertexte (data/texte.json und tafelbilder/<id>/texte.json): Aufbau und Belegzeichen"""
+    for x in liste:
+        n = 'Schülertext „%s“' % x.get('id')
+        if not re.match(r'^[a-z0-9][a-z0-9-]{1,59}$', x.get('id') or ''): F(wo, n + ': ungültige id')
+        if not x.get('titel') or not x.get('niveaus') or set(x['niveaus']) - {'A', 'B', 'C'}: F(wo, n + ': titel und niveaus (A, B, C) fehlen'); continue
+        fn = {f.get('n') for f in x.get('fussnoten', [])}
+        for f in x.get('fussnoten', []):
+            if not f.get('frei') and f.get('q') not in LITERATUR: F(wo, '%s: Beleg %s ohne bekannten Titel' % (n, f.get('n')))
+        for niv, t in x['niveaus'].items():
+            for z in set(map(int, re.findall(r'\[(\d+)\]', t))) - fn: F(wo, '%s, Niveau %s: Belegzeichen [%d] ohne Beleg' % (n, niv, z))
+
+
+texte_pruefen('data/texte.json', TEXTE)
 
 try: index = lade(os.path.join(TB, 'index.json'))
 except Exception as e: print('FEHLER tafelbilder/index.json:', e); sys.exit(1)
@@ -103,6 +152,8 @@ for tid in ids:
         if k not in t: F(tid, 'Pflichtfeld „%s“ fehlt' % k)
         elif not isinstance(t[k], typ): F(tid, '„%s“ hat den falschen Typ' % k)
     if t.get('id') != tid: F(tid, 'id „%s“ passt nicht zum Ordnernamen' % t.get('id'))
+    if t.get('art') not in ('interaktiv', 'erkunden'): F(tid, 'art muss „interaktiv“ oder „erkunden“ sein')
+    unterricht_pruefen(tid, t.get('unterricht'))
     if isinstance(t.get('vorschaubild'), str) and not os.path.isfile(os.path.join(ordner, t['vorschaubild'])): F(tid, 'Vorschaubild fehlt: %s' % t['vorschaubild'])
     z = t.get('zeitraum') or {}
     if not (jahr_ok(z.get('von')) and jahr_ok(z.get('bis')) and z['von'] < z['bis']): F(tid, 'zeitraum.von/bis ungültig (ganze Jahre, kein Jahr 0, von < bis)')
@@ -176,6 +227,16 @@ for tid in ids:
                     u = lade(up)
                     if not isinstance(u.get('texte', {}), dict) or not isinstance(u.get('muster', {}), dict): F(tid, '%s: „texte“ und „muster“ müssen Objekte sein' % datei)
                 except Exception as ex: F(tid, 'Übersetzung %s ist kein gültiges JSON: %s' % (datei, ex))
+    # Schülertexte im Menü: aus data/texte.json oder aus dem Tafelbild selbst (daten.texte)
+    eigene = []
+    dt = (t.get('daten') or {}).get('texte')
+    if isinstance(dt, dict) and os.path.isfile(os.path.join(ordner, dt.get('datei') or '')):
+        eigene = lade(os.path.join(ordner, dt['datei'])).get('texte', []); texte_pruefen(tid, eigene)
+    sx = t.get('schuelertexte', [])
+    if not isinstance(sx, list): F(tid, 'schuelertexte: Liste von Text-ids')
+    else:
+        for x in sx:
+            if x not in {y.get('id') for y in TEXTE + eigene}: F(tid, 'schuelertexte: unbekannter Text „%s“' % x)
     ab = t.get('ablauf')   # Stundenablauf für die Lehrkraft (js/ablauf.js)
     if ab is not None:
         ap = os.path.join(ordner, ab) if isinstance(ab, str) else ''

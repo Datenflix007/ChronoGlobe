@@ -1,0 +1,29 @@
+/* ChronoGlobe · Schülertexte lesen und drucken (lehrkraft.html; Grundlage: css/grund.css, css/quellen.css) */
+:root{--acc:var(--meer);--mut:var(--grau);--line:var(--linie);--txt:var(--tinte)}   /* Namen, die js/texte.js erwartet */
+section.text{overflow-wrap:anywhere;padding:36px 0 44px;border-top:1px solid var(--linie);scroll-margin-top:10px}
+section.text h2::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.35em;border-radius:50%;background:var(--c);border:1px solid rgba(20,41,58,.45);vertical-align:.1em}
+.niv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 30px;align-items:start}
+.niv>div{min-width:0;padding:16px 18px;background:var(--hell);border:1px solid var(--linie);border-radius:3px}
+.niv h3{font-size:22px}
+.wz{font-size:16px;color:var(--grau)}
+.fassung{margin-top:10px}
+.herkunft{margin-top:8px}
+.fnz{font-size:.68em;line-height:0;color:var(--meer);font-weight:700}
+.fnz.folgt::before{content:",\2009"}
+.niv ol{margin:16px 0 0;padding:12px 0 0 20px;border-top:1px solid var(--linie);font-size:15.5px;line-height:1.35;color:var(--grau);overflow-wrap:anywhere}
+.tx-h{font-weight:700;margin:0 0 6px;color:var(--grau)}
+.tx-steckbrief,.tx-vignette,.tx-quelle,.tx-woher,.tx-glossar,.tx-auftraege,.tx-anm{margin:12px 0;padding:10px 12px;border:1px solid var(--linie);border-radius:3px;background:var(--hell)}
+.tx-steckbrief dl,.tx-glossar dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}
+.tx-steckbrief dt,.tx-glossar dt{font-weight:650} dd{margin:0}
+.tx-vignette{border-style:dashed} .tx-fiktion{color:#9a5b00;font-size:15.5px}
+.tx-leitfrage{font-weight:700;text-align:center;font-size:20px}
+.tx-fig{margin-left:0;margin-right:0} .tx-fig svg{overflow:hidden;width:100%;max-width:560px;height:auto;border:1px solid var(--linie);border-radius:3px;display:block}
+.tx-fig figcaption{font-size:15.5px;color:var(--grau)}
+.tx-quelle blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid #c9a227;font-family:var(--text)}
+.tx-nachweis,.tx-qhinweis{font-size:15.5px;color:var(--grau);margin:3px 0}
+.tx-anm li{font-size:15.5px;color:var(--grau)}
+.gemeinsam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ok{color:#1b6a35;font-weight:700} .lok{color:#8a4f00;font-weight:700}
+
+@media (max-width:900px){.niv,.gemeinsam{grid-template-columns:minmax(0,1fr)}}
+@media print{.seitenkopf,.inhalt{display:none!important} body{background:#fff} section.text{break-inside:avoid-page}}

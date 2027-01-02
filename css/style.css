@@ -907,6 +907,7 @@ code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px}
 .cg-schueler #btnLehrer,.cg-schueler #lmodal{display:none!important}
 /* Schüleransicht (schueler_ui): Menü nur mit freigeschalteter Reiche-Liste bzw. Ebenen-Schaltern, und nur diese Teile */
 .cg-schueler:not(.cg-menue) #panel{display:none!important}
+.cg-schueler:not(.cg-frei-routen) .ps-texte{display:none!important}
 .cg-schueler .ps-ansicht,.cg-schueler #tglRot,.cg-schueler #tglStandort{display:none!important}
 .cg-schueler:not(.cg-ui-reiche) .ps-reiche,.cg-schueler:not(.cg-ui-ebenen):not(.cg-frei-routen) .ps-ebenen{display:none!important}
 /* nur Recht „Routen, Orte …“: aus dem Abschnitt „Globus“ bleibt allein „Orte“ */

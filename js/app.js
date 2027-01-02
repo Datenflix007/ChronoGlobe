@@ -3565,17 +3565,18 @@
   }
   function openText(id, zurueck) {
     var T = textById(id); if (!T) return;
+    var NV = Object.keys(T.niveaus), niv = T.niveaus[TX_NIV] ? TX_NIV : NV[0];   // ein Text muss nicht alle Niveaus haben
     if (!darfLokal('routen')) return; INFO_NEU = { art: 'text', id: id, zurueck: zurueck && zurueck.art ? zurueck : null };
     showInfo(function (b) {
-      b.appendChild(el('div', 'tk tx-tk', 'Schülertext · ' + T.kurz));
+      b.appendChild(el('div', 'tk tx-tk', 'Schülertext' + (T.kurz ? ' · ' + T.kurz : '')));
       var h = el('h3', null, T.titel); h.id = 'tinfoTitle'; b.appendChild(h);
       var bar = el('div', 'tx-niv'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Niveau wählen');
       var inhalt = el('div', 'tx-inhalt');
-      ['A', 'B', 'C'].forEach(function (n) {
-        var x = el('button', n === TX_NIV ? 'on' : null, 'Niveau ' + n); x.type = 'button'; x.setAttribute('aria-pressed', n === TX_NIV);
+      ['A', 'B', 'C'].filter(function (n) { return T.niveaus[n]; }).forEach(function (n) {
+        var x = el('button', n === niv ? 'on' : null, 'Niveau ' + n); x.type = 'button'; x.setAttribute('aria-pressed', n === niv);
         x.title = { A: 'einfach (ca. 90 Wörter)', B: 'mittel (ca. 145 Wörter)', C: 'anspruchsvoll (ca. 200 Wörter)' }[n];
         x.addEventListener('click', function () {
-          TX_NIV = n; try { localStorage.setItem('tafelbild.niveau', n); } catch (e) {}
+          TX_NIV = niv = n; try { localStorage.setItem('tafelbild.niveau', n); } catch (e) {}
           zustandGemeldet();
           bar.querySelectorAll('button[aria-pressed]').forEach(function (y) { y.classList.toggle('on', y === x); y.setAttribute('aria-pressed', y === x); });
           zeichne();
@@ -3588,7 +3589,7 @@
         db.addEventListener('click', function () { infoOeffnen(zurueck); }); bar.appendChild(db);
       }
       b.appendChild(bar); b.appendChild(inhalt);
-      function zeichne() { inhalt.innerHTML = ''; Texte.render(inhalt, T, LIT, { land: LANDF, handel: HANDEL, zhenghe: ZHD }, { niveau: TX_NIV }); }
+      function zeichne() { inhalt.innerHTML = ''; Texte.render(inhalt, T, LIT, { land: LANDF, handel: HANDEL, zhenghe: ZHD }, { niveau: niv }); }
       zeichne();
       if (!LANDF) landLaden().then(function () { if (inhalt.isConnected) zeichne(); });   // Küsten der Textkarte kommen noch
     });
@@ -5365,6 +5366,9 @@
       b.addEventListener('click', function () { setState(fokusZustand(f), { dauer: 1400 }); });
       box.appendChild(b);
     });
+    // Schülertexte dieses Tafelbilds („schuelertexte“: Liste von ids) → Knöpfe im Menü
+    var tx = (tb.schuelertexte || []).map(textById).filter(Boolean), tbox = $('#txBtns'); tbox.innerHTML = ''; $('#txSec').hidden = !tx.length;
+    tx.forEach(function (T) { var b = el('button', 'small', T.titel); b.type = 'button'; b.dataset.text = T.id; b.addEventListener('click', function () { openText(T.id); }); tbox.appendChild(b); });
     // Lehrerhinweise nur mit Tafelbild
     if (tb.lehrerhinweise && tb.lehrerhinweise.reiter && tb.lehrerhinweise.reiter.length) lehrerReiterBauen(tb.lehrerhinweise, tb.ordner || '');
     else $('#btnLehrer').hidden = true;

@@ -62,10 +62,11 @@ def main():
             if x.get('fn'): benutzt.add(x['fn'])
         for n in fns:
             if n not in benutzt: fehler.append('%s: Fußnote %d wird nirgends verwendet' % (tid, n))
-        fach = {f['q'] for f in t['fussnoten'] if f['q'] in lit and not lit[f['q']].get('antik')}
+        fach = {f['q'] for f in t['fussnoten'] if f.get('q') in lit and not lit[f['q']].get('antik')}
         if len(fach) < 2: fehler.append('%s: nur %d Fachtitel (mind. 2)' % (tid, len(fach)))
         else: print('  %-14s Fachtitel: %s' % (tid, ', '.join(sorted(fach))))
         for f in t['fussnoten']:
+            if f.get('frei'): offen.append('%s Fn %d: frei eingegeben, von Hand prüfen: %s' % (tid, f['n'], f['frei'])); continue
             if f['q'] not in lit:
                 fehler.append('%s Fn %d: Titel %s fehlt in literatur.json' % (tid, f['n'], f['q'])); continue
             s, ordner = seiten(f['q'])

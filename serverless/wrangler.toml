@@ -1,0 +1,14 @@
+# Cloudflare Worker für Vorschläge von der Webseite. Einrichtung: docs/EDITOR.md
+name = "chronoglobe-beitrag"
+main = "beitrag-worker.mjs"
+compatibility_date = "2026-06-19"
+
+[vars]
+REPO = "Datenflix007/ChronoGlobe"
+ERLAUBT = "https://datenflix007.github.io"
+
+# Höchstens drei Vorschläge je Minute und Anschluss
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }

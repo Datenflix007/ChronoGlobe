@@ -1,5 +1,7 @@
 # Ein neues Tafelbild erstellen
 
+**Ohne Programmierkenntnisse:** `editor.html` → „Neues Thema“ (siehe `docs/EDITOR.md`). Diese Anleitung beschreibt den Weg von Hand und alle Felder.
+
 Ein Tafelbild ist ein Ordner `tafelbilder/<id>/`. Er legt fest, was vom Kern (Globus, Daten, Menü) zu sehen ist, wie das Tafelbild startet, und bringt eigene Inhalte mit. Den Kern ändert man dafür nicht.
 
 ## Schritt für Schritt
@@ -32,11 +34,14 @@ Ein Tafelbild ist ein Ordner `tafelbilder/<id>/`. Er legt fest, was vom Kern (Gl
 | `kopf`, `untertitel` | `untertitel` ja | Kopfzeile im Globus, z. B. „Digitales Tafelbild“ und die Leitfrage |
 | `beschreibung` | ja | ein bis zwei Sätze für die Galerie |
 | `vorschaubild` | ja | Dateiname im Ordner |
+| `art` | ja | `interaktiv` (Lernende bearbeiten darin Aufgaben) oder `erkunden` (ansehen und erkunden) |
+| `unterricht` | empfohlen | Suche auf der Startseite: `bezuege` (ids aus dem Lehrplan), `themen`, `schlagwoerter`, siehe `docs/LEHRPLAN.md` |
 | `zeitraum` | ja | `{ von, bis, epochen }` in historischen Jahren ohne Jahr 0 (−44 = 44 v. Chr.). Die Zeitleiste lässt nur diesen Bereich zu, und es werden nur Reiche geladen, die in diesen Zeitraum fallen. Beginnt er vor 300 v. Chr., erscheint links der Abschnitt „Frühe Hochkulturen“. |
 | `start` | ja | `{ jahr, ansicht: "sat" \| "schem", kamera: <Fokuspunkt-id> \| {lat, lng, alt}, drehen }` |
 | `reiche` | ja | `{ verfuegbar: "alle" \| [ids], aktiv: [ids] }`; IDs aus `data/reiche.json` → `meta` |
 | `ebenen` | ja | `{ verfuegbar: "alle" \| [ebenen], aktiv: { ebene: true/false } }`, siehe unten |
 | `fokuspunkte` | ja | Liste `{ id, name, knopf, lat, lng, alt, jahr?, filter? }` |
+| `schuelertexte` | nein | Liste von Text-ids, z. B. `["seidenstrasse", "seeweg"]`: Diese Schülertexte stehen im Menü als Knöpfe. Die Texte kommen aus `data/texte.json` oder aus einer eigenen Datei (`daten.texte`, `"art": "ergaenzen"`). |
 | `lehrerhinweise` | nein | `{ ordner, reiter: [{ id, titel, datei }] }`; fehlt das Feld, gibt es keinen Knopf „Lehrerhinweise“ |
 | `hauptreiche` | nein | `["rom", "han"]`: Rom und Han als hervorgehobene Hauptreiche (eigene Schalter oben im Menü, breite Spuren in der Zeitleiste, große Infokarten, Linien vom Menü zum Reich beim Start). Fehlt das Feld, sind beide gewöhnliche Reiche wie alle anderen (so auch im freien Modus). Gesetzt in „Rom – Zentrum der Welt?“ und „Aufbruch aus Europa?“. |
 | `gruppenarbeit` | nein | Dateiname im Tafelbild-Ordner, z. B. `"gruppenarbeit_vorbereitung.json"`: vorbereitete Gruppenarbeit im Format von „Exportieren“ im Gruppen-Dashboard (`format: "chronoglobe-unterricht"`). Das Dashboard bietet sie beim Öffnen als „Vorschlag für dieses Tafelbild“ an. |

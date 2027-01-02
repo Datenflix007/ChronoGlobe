@@ -45,6 +45,7 @@ SEITEN = [  # Seite, warten auf, Supabase erlaubt?
     ('app.html?session=TEST01&rolle=schueler&sync=lokal', None, True),
     ('index.html', None, True),
     ('quellen.html', None, False),
+    ('anleitung.html', None, False),
     ('lehrkraft.html', None, False),
     ('editor.html', None, False),
     ('ort-und-zeit.html', None, False),   # darf zusätzlich Wikidata und FactGrid (eigener Test: test_wissensgraph_browser.py)

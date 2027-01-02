@@ -78,6 +78,32 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 }
 @media (prefers-reduced-motion:reduce){.knopf.prim{animation:none}.held-globus{transition:none}.zeitreise-band.neu b{animation:none}}
 
+/* Suche und Filter über der Galerie */
+.finder-form{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end}
+.galerie .breit{grid-column:1/-1}
+.galerie .feld{min-width:0}
+.galerie .feld select,.galerie .feld input{height:46px}
+.galerie option:disabled{color:#66758a}
+.finder-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:30px}
+.finder-status p{margin:0}
+/* Materialien als Liste: Bild, Text, Angaben */
+#galerie{display:block}
+#galerie .karte{display:grid;grid-template-columns:210px minmax(0,1fr) 250px;gap:6px 28px;align-items:start;padding:18px 10px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;overflow:visible;transition:background .15s}
+#galerie .karte:hover{transform:none;background:rgba(92,194,255,.07)}
+#galerie .karte:hover b{color:var(--acc)}
+#galerie .karte img{border-radius:8px}
+#galerie .ktext{padding:0;gap:6px;max-width:66ch}
+#galerie .ktext b{font-size:19px;line-height:1.25}
+#galerie .ktext span{font-size:15px;color:#c4d2e2;line-height:1.5}
+.kdaten{display:flex;flex-direction:column;gap:5px;padding-top:3px;font-size:14px;line-height:1.4;color:var(--mut)}
+.marke-art{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--txt)}
+.marke-art::before{content:"";flex:none;width:12px;height:12px;border-radius:2px;background:#9be3c0}
+.marke-art.interaktiv::before{background:var(--acc)}
+.marke-art.bild::before{background:none;border:2px solid var(--mut)}
+@media (max-width:900px){#galerie .karte{grid-template-columns:150px minmax(0,1fr)}.kdaten{grid-column:2}}
+@media (max-width:620px){#galerie .karte{grid-template-columns:1fr;gap:12px;padding:18px 0}.kdaten{grid-column:1}}
+@media (max-width:900px){.finder-form{grid-template-columns:1fr 1fr}}
+
 .raster{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;padding:16px;max-width:1180px;width:100%;margin:0 auto}
 .kachel{background:rgba(18,28,44,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px 22px 24px;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:transform .2s,border-color .2s;display:flex;flex-direction:column;gap:10px;min-width:0}
 .kachel h2{margin:0;font-size:21px}
@@ -122,9 +148,15 @@ form,.nur-mit-db{display:flex;flex-direction:column;gap:10px}
 .fuss{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;padding:18px 16px 26px;font-size:13px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){.karte{transition:none}}
 
-.kachel:hover{transform:translateY(-3px);border-color:rgba(92,194,255,.35)}
+.kachel:not(.galerie):hover{transform:translateY(-3px);border-color:rgba(92,194,255,.35)}
 .kachel h2{font-size:23px}
 html{background:#04070d;overflow-x:hidden}
 body{background:transparent}
 @media (prefers-reduced-motion:reduce){.kachel{transition:none}.kachel:hover{transform:none}}
 @media (max-width:480px){.logo{width:62px;height:62px}.marke{gap:12px;margin-bottom:12px}.marke-name{font-size:29px;letter-spacing:.04em}}
+
+/* ---------- Bereiche fliegen herein (js/einblenden.js) ---------- */
+.einflug .held-text > *,.einflug .kachel{opacity:0}
+.einflug .held-text > .da,.einflug .kachel.da{opacity:1;animation:einflug .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--nr,0)*110ms)}
+@keyframes einflug{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@media print{.einflug .held-text > *,.einflug .kachel{opacity:1}}
