@@ -43,6 +43,9 @@ jobs:
       - name: Handels- und Verkehrsnetze
         run: node tests/netze.test.js
 
+      - name: Annahmestelle für Vorschläge
+        run: node tests/beitrag_worker.test.mjs
+
       - name: KI-Assistent und Import
         run: node tests/ki.test.js
 
@@ -80,6 +83,8 @@ jobs:
             test: tests/test_csp.py
           - name: Editor
             test: tests/test_editor.py
+          - name: Schülertexte bearbeiten und Einflug der Startseite
+            test: tests/test_texte_bearbeiten.py
           - name: Ort & Zeit
             test: tests/test_wissensgraph_browser.py
     name: ${{ matrix.name }}

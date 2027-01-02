@@ -1,6 +1,6 @@
 # Editor und Themenebenen
 
-Stand: 24.11.2026.
+Stand: 02.01.2027.
 
 ## Ziel
 
@@ -8,11 +8,48 @@ Nutzer:innen schlagen Änderungen und neue Ebenen vor, ohne Programmierkenntniss
 
 1. **Editor** (`editor.html`, `js/editor.js`): Formular und Zeichenkarte.
 2. **Beitrag** als JSON-Datei. Er wird im Browser als Entwurf gemerkt (`localStorage`).
-3. **Pull Request** über GitHubs Seite „Neue Datei“ mit fertigem Inhalt. Wer keine Schreibrechte hat, bekommt von GitHub automatisch eine Kopie (Fork) und einen Pull Request angeboten. Zu große Beiträge lädt man als Datei herunter und unter `beitraege/` hoch.
+3. **Einreichen mit einem Klick**, ohne GitHub-Konto, sobald die Annahmestelle eingerichtet ist (Abschnitt „Annahmestelle“). Dabei entstehen ein eigener Branch, ein Commit und ein Pull Request. Ohne Annahmestelle: **Pull Request** über GitHubs Seite „Neue Datei“ mit fertigem Inhalt. Wer keine Schreibrechte hat, bekommt von GitHub automatisch eine Kopie (Fork) und einen Pull Request angeboten. Zu große Beiträge lädt man als Datei herunter und unter `beitraege/` hoch.
 4. **Prüfung:** Die CI prüft das Format (`node tools/check_beitraege.js`). Das Projektteam prüft den Inhalt nach `docs/GRUNDREGELN.md`.
-5. **Übernahme** von Hand (siehe `beitraege/README.md`).
+5. **Übernahme:** Schülertexte und neue Ebenen stehen schon fertig im Pull Request und sind mit dem Merge übernommen. Alles andere setzt man von Hand um (siehe `beitraege/README.md`).
 
-Datenschutz: Der Editor lädt nur Dateien dieses Projekts und fragt keine Namen ab. GitHub öffnet sich erst auf Knopfdruck, mit dem eigenen Konto der Person. Die Content-Security-Policy gilt auch für `editor.html`.
+Datenschutz: Der Editor lädt nur Dateien dieses Projekts und fragt keine Namen ab. Gesendet wird erst auf Knopfdruck, an die Annahmestelle oder mit eigenem Konto an GitHub. Die Annahmestelle speichert nichts; Cloudflare verarbeitet wie jeder Server die IP-Adresse, auch für die Begrenzung auf drei Vorschläge je Minute. Vorschläge sind öffentlich sichtbar, darauf weisen die Formulare hin. Die Content-Security-Policy gilt auch für `editor.html`.
+
+## Schülertexte bearbeiten (`lehrkraft.html`, `js/textedit.js`)
+
+- „Text bearbeiten“ macht eine Fassung direkt auf der Seite beschreibbar. Belegziffern sind feste Marken; fehlt eine, erscheint ein Hinweis. Die Wortzahl wird mit der Vorgabe des Niveaus verglichen.
+- Unten sammelt eine Leiste alle Änderungen. „Ansehen und einreichen“ zeigt Gestrichenes und Neues und fragt nur, ob sich auch der Inhalt geändert hat und was besser wird. Ein Beleg ist nur bei inhaltlichen Änderungen nötig.
+- Der Entwurf bleibt im `localStorage`, bis er eingereicht oder verworfen ist.
+- Glossar, Aufträge und Quellenauszüge lassen sich hier noch nicht bearbeiten.
+
+## Annahmestelle: Vorschläge ohne GitHub-Konto
+
+Gleiches Muster wie beim AlltagsLabor:
+
+Seite → `serverless/beitrag-worker.mjs` (Cloudflare Worker, prüft mit `js/themen.js`) → `.github/workflows/beitrag.yml` → `tools/beitrag_uebernehmen.py` → Branch `beitrag/<nummer>`, Commit, Pull Request nach `main`.
+
+Nach `main` kommt nichts von selbst. Ab 30 offenen Vorschlägen nimmt der Workflow keine weiteren an. Die Commits tragen wie alle im Projekt den Namen von Felix Staacke (`docs/KI_ATTRIBUTION.md`); den Pull Request legt das GitHub-Konto `github-actions` an.
+
+### Einrichten (einmalig, erst wenn dieser Stand auf `main` ist)
+
+1. **GitHub, Repository → Settings → Actions → General:** ganz unten „Allow GitHub Actions to create and approve pull requests“ anhaken und speichern.
+2. **GitHub, eigenes Profil → Settings → Developer settings → Fine-grained tokens:** neues Token nur für das Repository `ChronoGlobe`, mit „Actions: Read and write“ und „Pull requests: Read-only“.
+3. **Auf dem eigenen Rechner** im Ordner `serverless/`:
+
+   ```
+   npx wrangler deploy
+   npx wrangler secret put GITHUB_TOKEN
+   ```
+
+   Beim zweiten Befehl das Token einfügen. Es gehört nur dorthin, nie in eine Datei oder einen Chat.
+4. Die Adresse, die der erste Befehl ausgibt (`https://chronoglobe-beitrag.….workers.dev/`), in `js/csp.js` bei `BEITRAG` eintragen, `python tools/version_setzen.py` ausführen und veröffentlichen.
+
+Läuft das Token ab, zeigt die Seite „Gerade nicht erreichbar“; die Entwürfe bleiben erhalten. Abschalten: `BEITRAG` wieder leeren.
+
+### Vorschläge prüfen
+
+- Jeder Pull Request zeigt alten und neuen Wortlaut, Begründung, Belege und Hinweise, etwa auf weggefallene Belege. „Merge“ nimmt ihn an, „Close“ lehnt ihn ab.
+- Die Prüfungen von `pruefen.yml` starten bei diesen Pull Requests eventuell erst nach einem Klick auf „Approve workflows to run“.
+- Mehrere angenommene Vorschläge können sich in `js/version.js` überschneiden. Dann den Branch mit `main` zusammenführen und `python tools/version_setzen.py` ausführen.
 
 ## Bedienung
 
@@ -90,23 +127,28 @@ Register `data/ebenen/index.json`:
   belege: [{ zitat, url? }],                                // mindestens einer
   ebene?: Themenebene,                                      // bei 'neue-ebene'
   ziel?: { bereich, datei, id, name },                      // bei 'aenderung'
-  vorschlag?: { text, felder?: { name?, von?, bis? }, geometrie?: { typ, koordinaten } } }
+  vorschlag?: { text, felder?: { name?, von?, bis? }, geometrie?: { typ, koordinaten },
+                sprachlich?: true,                          // nur Formulierung: kein Beleg nötig
+                texte?: [{ text, niveau, alt, neu }] } }    // neuer Wortlaut von Schülertexten
 ```
 
 ## Einstellungen
 
-- Ziel-Repository und Zweig: `REPO`, `ZWEIG` oben in `js/editor.js` (derzeit `Datenflix007/ChronoGlobe`, `main`).
+- Annahmestelle: `BEITRAG` in `js/csp.js`.
+- Ziel-Repository und Zweig für den Weg über GitHub: `REPO`, `ZWEIG` oben in `js/einreichen.js` (derzeit `Datenflix007/ChronoGlobe`, `main`).
 - Längengrenze für den PR-Link: `URL_GRENZE` in `js/themen.js`.
 
 ## Tests
 
 - `python tests/test_editor.py`: Startseite, Ebene anlegen, Kartenklick, Punkte ziehen, Rückgängig, KI-Assistent (Prompt, Antwort, `_editor`), CSV-Import, Prüfung, PR-Link, Vorschau auf dem Globus, Änderung an einem Reichsgebiet.
+- `python tests/test_texte_bearbeiten.py`: Schülertext ändern, Vergleich, Einreichen, Fehlerfälle, Einflug der Startseite.
+- `node tests/beitrag_worker.test.mjs`: Annahmestelle ohne Netz.
 - `node tests/ki.test.js`: Prompt, Einlesen fehlerhafter KI-Antworten, GeoJSON- und CSV-Import.
 - `node tools/check_beitraege.js`: alle Beiträge und übernommenen Ebenen.
 
 ## Nächste Schritte
 
-- **Übernahme automatisieren:** ein Skript, das eine geprüfte neue Ebene nach `data/ebenen/` kopiert und das Register schreibt.
+- **Glossar, Aufträge und Quellenauszüge** auf der Schülertext-Seite bearbeiten.
 - **Änderungen als Diff:** `vorschlag` direkt als Patch auf die Zieldatei, bei erzeugten Dateien auf die Eingabe des `build_*.py`.
 - **„Korrektur vorschlagen“** auch in den Infofenstern von Reichen, Routen und Orten (bisher nur bei Themenobjekten).
 - **Schriftrollen-Bausteine** im Editor bearbeiten (Format `docs/VIGNETTEN.md`), statt sie nur zu beschreiben.

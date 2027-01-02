@@ -1,5 +1,7 @@
 # Beiträge aus dem Editor
 
+Mit eingerichteter Annahmestelle (`docs/EDITOR.md`) landen hier nur Vorschläge, die man von Hand umsetzen muss. Schülertexte und neue Ebenen übernimmt `tools/beitrag_uebernehmen.py` direkt.
+
 Hier landen Vorschläge aus dem Editor (`editor.html`) als Pull Request: Korrekturen an Gebieten, Routen, Orten, Texten und Schriftrollen sowie neue Themenebenen.
 
 - Eine Datei pro Beitrag: `JJJJ-MM-TT-titel.json`, Format `chronoglobe-beitrag/1` (siehe `docs/EDITOR.md`).

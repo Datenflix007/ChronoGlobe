@@ -7,7 +7,6 @@
    nichts an eine KI und lädt nur Dateien dieses Projekts. */
 (function () {
   'use strict';
-  var REPO = 'Datenflix007/ChronoGlobe', ZWEIG = 'main';   // Ziel der Pull Requests
   var SPEICHER = 'cg.editor.entwurf', W = 960, H = 480;
   var DATEI = {
     'reich-gebiet': 'data/reiche.json', 'reich-ort': 'data/reiche.json', 'reich-ereignis': 'data/reiche.json',
@@ -153,7 +152,7 @@
   }
   function zielAnzeigen(fokus) {
     var b = E.ziel.bereich, sel = $('#zObjekt'), L = auswahl(b), such = UI.zSuche.toLowerCase();
-    $('#zObjektFeld').hidden = b === 'sonstiges';
+    $('#zObjektFeld').hidden = b === 'sonstiges'; $('#zTextHinweis').hidden = b !== 'text'; $('#zTextLink').href = 'lehrkraft.html' + (E.ziel.id ? '#' + E.ziel.id : '');
     sel.innerHTML = '';
     var gefiltert = L.filter(function (x) { return !such || (x.text + ' ' + (x.gruppe || '')).toLowerCase().indexOf(such) >= 0 || x.wert === E.ziel.id; });
     if (!L.length) sel.appendChild(el('option', null, b === 'ebene' ? 'noch keine Themenebenen übernommen' : '–')).value = '';
@@ -426,12 +425,16 @@
     fehler.forEach(function (f) { ul.appendChild(el('li', null, f)); });
     $('#pOk').hidden = !!fehler.length;
     $('#pJson').textContent = JSON.stringify(b, null, 2);
-    var a = $('#aGithub'), url = fehler.length ? null : Themen.githubAdresse(REPO, ZWEIG, b);
+    var a = $('#aGithub'), url = fehler.length ? null : Einreichen.github(b);
     a.classList.toggle('aus', !url); a.setAttribute('aria-disabled', String(!url));
     if (url) a.href = url; else a.removeAttribute('href');
     $('#aGithubHinweis').textContent = fehler.length ? 'Der Pull Request ist möglich, sobald die Punkte oben erledigt sind.'
       : url ? 'GitHub öffnet sich mit der fertigen Datei ' + Themen.dateiname(b) + '. Unten auf „Propose new file“ bzw. „Commit changes“ klicken, dann „Create pull request“.'
-      : 'Der Beitrag ist zu groß für einen Link. Bitte „Als Datei“ herunterladen und hier hochladen: ' + Themen.githubHochladen(REPO, ZWEIG);
+      : 'Der Beitrag ist zu groß für einen Link. Bitte „Als Datei“ herunterladen und hier hochladen: ' + Einreichen.hochladen();
+    // Mit Annahmestelle genügt ein Klick (js/einreichen.js); der Weg über GitHub mit eigenem Konto entfällt dann
+    var direkt = Einreichen.aktiv();
+    a.hidden = direkt; $('#aSenden').hidden = !direkt; $('#aSenden').disabled = !!fehler.length || UI.sendet; $('#aKonto').hidden = direkt;
+    if (direkt) $('#aGithubHinweis').textContent = fehler.length ? 'Einreichen kannst du, sobald die Punkte oben erledigt sind.' : 'Ein Klick genügt. Das Projektteam prüft deinen Vorschlag, bevor er auf dem Globus erscheint.';
     $('#aVorschau').hidden = E.art !== 'neue-ebene';
     var offenKi = E._ki ? E._ki.pruefen.filter(function (_, i) { return !(E._ki.erledigt || [])[i]; }).length : 0;
     var st = $('#status');
@@ -687,6 +690,12 @@
     });
     $('#kiAnhaengen').addEventListener('click', function () { kiUebernehmen(true); });
     // Datei-Auswahl
+    $('#aSenden').addEventListener('click', function () {
+      if (UI.sendet) return;
+      var b = beitrag(), st = $('#aStand'); UI.sendet = true; this.disabled = true; this.textContent = 'Wird gesendet …';
+      Einreichen.senden(b).then(function (nr) { Einreichen.bestaetigen(st, nr); }, function (e) { st.hidden = false; st.textContent = e.message; })
+        .then(function () { UI.sendet = false; $('#aSenden').textContent = 'Vorschlag einreichen'; ausgabe(); });
+    });
     $('#datei').addEventListener('change', function () {
       var f = this.files && this.files[0]; if (!f) return;
       if (f.size > 25e6) { toast('Die Datei ist größer als 25 MB.'); return; }

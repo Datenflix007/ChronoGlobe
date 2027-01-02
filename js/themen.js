@@ -14,7 +14,10 @@
        belege: [{ zitat, url? }],                                   // mindestens einer
        ebene?: Themenebene,                                         // art 'neue-ebene'
        ziel?: { bereich, datei, id, name },                         // art 'aenderung': was geändert werden soll
-       vorschlag?: { text, felder?: { name?, von?, bis? }, geometrie?: { typ, koordinaten } } } */
+       vorschlag?: { text, felder?: { name?, von?, bis? }, geometrie?: { typ, koordinaten },
+                     sprachlich?: true,                             // reine Formulierung: braucht keinen Beleg
+                     texte?: [{ text, niveau: 'A'|'B'|'C', alt, neu }] } }   // neuer Wortlaut von Schülertexten (lehrkraft.html)
+   Neue Ebenen und Schülertexte übernimmt tools/beitrag_uebernehmen.py direkt in die Daten, alles andere liegt als Datei in beitraege/. */
 (function (wurzel) {
   'use strict';
 
@@ -31,6 +34,13 @@
   function lngLat(p) { return Array.isArray(p) && p.length >= 2 && zahl(p[0]) && zahl(p[1]) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90; }
   function text(x, min) { return typeof x === 'string' && x.trim().length >= (min || 1); }
   function belegeOk(L) { return Array.isArray(L) && L.some(function (q) { return q && text(q.zitat, 5); }); }
+
+  /* Verweise nur mit http(s): verhindert javascript:-Adressen in fremden Beiträgen */
+  function verweiseOk(x) {
+    if (Array.isArray(x)) return x.every(verweiseOk);
+    if (!x || typeof x !== 'object') return true;
+    return Object.keys(x).every(function (k) { return k === 'url' ? x[k] == null || x[k] === '' || /^https?:\/\/[^\s"<>]+$/i.test(x[k]) : verweiseOk(x[k]); });
+  }
 
   function geometriePruefen(typ, k, wo, f) {
     if (typ === 'punkt') { if (!lngLat(k)) f.push(wo + ': Koordinaten [Länge, Breite] fehlen oder sind ungültig'); return; }
@@ -71,8 +81,10 @@
     if (!b || typeof b !== 'object') return ['kein Beitrag'];
     if (b.format !== 'chronoglobe-beitrag/1') f.push('format muss "chronoglobe-beitrag/1" sein');
     if (!text(b.titel, 5)) f.push('titel fehlt');
+    if (!verweiseOk(b)) f.push('url: Internetadressen müssen mit https:// beginnen');
     if (!text(b.begruendung, 20)) f.push('begruendung: bitte in ein, zwei Sätzen erklären, warum (mindestens 20 Zeichen)');
-    if (!belegeOk(b.belege)) f.push('belege: mindestens ein Beleg mit Zitat (Literatur, Quelle oder Datensatz)');
+    var nurSprache = b.art === 'aenderung' && b.vorschlag && b.vorschlag.sprachlich === true && Array.isArray(b.vorschlag.texte) && b.vorschlag.texte.length > 0;
+    if (!nurSprache && !belegeOk(b.belege)) f.push('belege: mindestens ein Beleg mit Zitat (Literatur, Quelle oder Datensatz)');
     if (b.art === 'neue-ebene') {
       ebenePruefen(b.ebene).forEach(function (x) { f.push('Ebene: ' + x); });
     } else if (b.art === 'aenderung') {
@@ -84,6 +96,16 @@
       var fe = v.felder || {};
       if (fe.von != null && !jahrOk(fe.von)) f.push('vorschlag.felder.von: ganze Jahreszahl');
       if (fe.bis != null && !jahrOk(fe.bis)) f.push('vorschlag.felder.bis: ganze Jahreszahl');
+      if (v.texte != null) {
+        if (!Array.isArray(v.texte) || !v.texte.length || v.texte.length > 20) f.push('vorschlag.texte: Liste mit 1 bis 20 geänderten Fassungen');
+        else v.texte.forEach(function (x, i) {
+          var wo = 'vorschlag.texte ' + (i + 1);
+          if (!x || !ID.test(x.text || '') || ['A', 'B', 'C'].indexOf(x.niveau) < 0) { f.push(wo + ': text oder niveau fehlt'); return; }
+          if (!text(x.alt, 1) || !text(x.neu, 20) || x.neu.length > 6000) f.push(wo + ': neuer Wortlaut fehlt oder ist zu lang');
+          else if (x.alt === x.neu) f.push(wo + ': keine Änderung');
+          else if (/[<>]/.test(x.neu)) f.push(wo + ': bitte ohne spitze Klammern');
+        });
+      }
       if (v.geometrie) geometriePruefen(v.geometrie.typ, v.geometrie.koordinaten, 'vorschlag.geometrie', f);
     } else f.push('art muss "neue-ebene" oder "aenderung" sein');
     return f;

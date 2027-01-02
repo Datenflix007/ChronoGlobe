@@ -3,7 +3,9 @@ html{scroll-behavior:smooth}
 .seitenkopf{background:var(--nacht);color:#f1f5f6}
 .kopf-innen{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
 .marke{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
-.logo{width:40px;height:40px;object-fit:contain}
+.logo{width:56px;height:56px;object-fit:contain;animation:neonLogo 2.6s ease-in-out infinite}
+@keyframes neonLogo{0%,100%{filter:drop-shadow(0 0 4px rgba(75,232,226,.45))}50%{filter:drop-shadow(0 0 12px rgba(75,232,226,.9))}}
+@media (prefers-reduced-motion:reduce){.logo{animation:none;filter:drop-shadow(0 0 7px rgba(75,232,226,.6))}}
 .marke-name{font:800 25px/1 var(--titel)}
 .kopfnav{display:flex;flex-wrap:wrap;gap:6px 22px}
 .kopfnav a{color:inherit}

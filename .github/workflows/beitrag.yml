@@ -1,0 +1,66 @@
+# Macht aus einem Vorschlag von der Webseite einen eigenen Branch mit Commit und Pull Request (docs/EDITOR.md).
+# Gestartet von serverless/beitrag-worker.mjs. Der Inhalt kommt von Unbekannten: Er gelangt nur über Umgebungsvariablen
+# in Dateien und wird nie als Befehl eingesetzt. Nach main kommt er erst, wenn ein Mensch den Pull Request annimmt.
+name: Vorschlag aufnehmen
+
+on:
+  workflow_dispatch:
+    inputs:
+      nummer:
+        description: Nummer des Vorschlags
+        required: true
+        type: string
+      beitrag:
+        description: Vorschlag als JSON
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: beitrag
+  cancel-in-progress: false
+
+jobs:
+  aufnehmen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NUMMER: ${{ inputs.nummer }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Nummer und Zahl offener Vorschläge prüfen
+        run: |
+          [[ "$NUMMER" =~ ^[a-z0-9]{6,20}$ ]] || { echo "Nummer ungültig"; exit 1; }
+          offen=$(gh pr list --state open --limit 100 --json headRefName --jq '[.[] | select(.headRefName | startswith("beitrag/"))] | length')
+          [ "$offen" -lt 30 ] || { echo "Zu viele offene Vorschläge ($offen). Bitte erst prüfen."; exit 1; }
+
+      - name: Vorschlag übernehmen und prüfen
+        env:
+          BEITRAG: ${{ inputs.beitrag }}
+        run: |
+          printf '%s' "$BEITRAG" > "$RUNNER_TEMP/beitrag.json"
+          python tools/beitrag_uebernehmen.py "$RUNNER_TEMP/beitrag.json" "$NUMMER" "$RUNNER_TEMP/pr.md" > "$RUNNER_TEMP/titel.txt"
+
+      - name: Branch, Commit und Pull Request
+        run: |
+          python tools/ki_attribution.py einrichten
+          git switch -c "beitrag/$NUMMER"
+          git add -A data beitraege js/version.js '*.html'
+          git commit -F "$RUNNER_TEMP/titel.txt"
+          git push origin "beitrag/$NUMMER"
+          gh pr create --base main --head "beitrag/$NUMMER" --title "$(cat "$RUNNER_TEMP/titel.txt")" --body-file "$RUNNER_TEMP/pr.md"

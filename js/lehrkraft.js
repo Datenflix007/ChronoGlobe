@@ -14,10 +14,11 @@
       ['A', 'B', 'C'].forEach(function (n) {
         var d = el('div'); d.appendChild(el('h3', null, 'Niveau ' + n));
         var txt = t.niveaus[n], nm = Texte.nummerieren([txt]);
-        d.appendChild(el('div', 'wz', txt.replace(/\[\d+\]/g, '').split(/\s+/).filter(Boolean).length + ' Wörter'));
-        var p = el('p'); txt.split(/(\[\d+\])/).forEach(function (x) { var m = /^\[(\d+)\]$/.exec(x); if (m) p.appendChild(el('sup', 'fnz', String(nm.map[+m[1]]))); else p.appendChild(document.createTextNode(x)); });
+        var wz = el('div', 'wz'); d.appendChild(wz);
+        var p = el('p', 'fassung');
         d.appendChild(p);
         var ol = el('ol'); Texte.anmerkungen(t.fussnoten, nm.order, LIT).forEach(function (x) { ol.appendChild(el('li', null, x)); }); d.appendChild(ol);
+        TextEdit.fassung({ id: t.id, titel: t.titel, niveau: n, text: txt, box: d, p: p, wz: wz, map: nm.map });
         niv.appendChild(d);
       });
       s.appendChild(niv);

@@ -154,3 +154,9 @@ html{background:#04070d;overflow-x:hidden}
 body{background:transparent}
 @media (prefers-reduced-motion:reduce){.kachel{transition:none}.kachel:hover{transform:none}}
 @media (max-width:480px){.logo{width:62px;height:62px}.marke{gap:12px;margin-bottom:12px}.marke-name{font-size:29px;letter-spacing:.04em}}
+
+/* ---------- Bereiche fliegen herein (js/einblenden.js) ---------- */
+.einflug .held-text > *,.einflug .kachel{opacity:0}
+.einflug .held-text > .da,.einflug .kachel.da{opacity:1;animation:einflug .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--nr,0)*110ms)}
+@keyframes einflug{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@media print{.einflug .held-text > *,.einflug .kachel{opacity:1}}

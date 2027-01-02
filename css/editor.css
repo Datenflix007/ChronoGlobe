@@ -59,10 +59,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .start h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.02em;margin-bottom:14px}
 .verlauf{background:linear-gradient(90deg,var(--acc),var(--acc2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .start p{color:var(--mut);font-size:17px;max-width:640px}
-.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:30px}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:30px}
 .kachel{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:6px;padding:20px;border-radius:var(--radius);
   background:var(--panel);border:1px solid var(--line);box-shadow:var(--schatten);min-height:170px;backdrop-filter:blur(8px)}
 .kachel:hover:not(:disabled){transform:translateY(-3px);border-color:rgba(92,194,255,.55);background:rgba(28,44,66,.85)}
+a.kachel{display:flex;border:1px solid var(--line);color:var(--txt);text-decoration:none}
 .kachel b{font-size:17px}
 .kachel span{color:var(--mut);font-size:14px}
 .kachel .sym{font-size:28px;line-height:1;margin-bottom:8px;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:rgba(92,194,255,.12);color:var(--acc)}

@@ -7,6 +7,11 @@
 const fs = require('fs'), path = require('path');
 const Themen = require('../js/themen.js');
 const ROOT = path.join(__dirname, '..');
+// node tools/check_beitraege.js --datei <pfad>: nur diesen Beitrag prüfen (tools/beitrag_uebernehmen.py)
+if (process.argv[2] === '--datei') {
+  const f = Themen.beitragPruefen(JSON.parse(fs.readFileSync(process.argv[3], 'utf8')));
+  f.forEach(x => console.log(x)); process.exit(f.length ? 1 : 0);
+}
 let fehler = 0, geprueft = 0;
 
 function lesen(rel) {

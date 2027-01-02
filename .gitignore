@@ -12,3 +12,4 @@ rohdaten/
 
 # Lokale Kopien der Wissensgraph-Pipeline (tools/wissensgraph.js)
 ausgabe/
+.wrangler/

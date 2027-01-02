@@ -10,7 +10,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
 | **Tafelbild** | `tafelbilder/<id>/` (`tafelbild.json`, Vorschaubild, Lehrerhinweise, eigene Daten-Overlays) | nur dieses Tafelbild |
 | Register | `tafelbilder/index.json` | Galerie und Session-Erstellung |
 | Startseite | `index.html`, `js/landing.js`, `css/landing.css` | Moduswahl |
-| Editor | `editor.html`, `js/editor.js`, `js/themen.js`, `js/ki.js`, `css/editor.css`, `beitraege/` | Vorschläge als Pull Request |
+| Editor | `editor.html`, `lehrkraft.html` (Schülertexte), `js/editor.js`, `js/textedit.js`, `js/einreichen.js`, `js/themen.js`, `js/ki.js`, `css/editor.css`, `css/schuelertexte.css`, `beitraege/`, `serverless/` | Vorschläge als Pull Request |
 | Ort & Zeit (Wissensgraph-Pipeline) | `ort-und-zeit.html`, `js/wissensgraph.js`, `js/wissensgraph-seite.js`, `css/wissensgraph.css`, `tools/wissensgraph.js` | Themenebenen aus Wikidata und FactGrid |
 
 ## Regeln
@@ -56,6 +56,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
 6. **Datenschutz:**
    - Freier Modus und Tafelbilder laden nichts von fremden Servern.
    - Supabase (`vendor/supabase.min.js`, `js/config.js`) wird nur in Session-Seiten nachgeladen.
+   - Die Annahmestelle für Vorschläge (`BEITRAG` in `js/csp.js`, Cloudflare Worker) ist nur auf `editor.html` und `lehrkraft.html` erlaubt und wird erst beim Einreichen angesprochen.
    - Ausnahme „Ort & Zeit“ (`ort-und-zeit.html`): Nur diese Seite darf die Abfragedienste von Wikidata und FactGrid sowie die Ortssuche Nominatim (OpenStreetMap) erreichen, erst auf Knopfdruck. Ergebnisse kommen nur über den `localStorage` dieses Browsers auf den Globus (`docs/WISSENSGRAPH.md`).
    - Im Frontend steht nur der Publishable Key, nie ein Secret Key.
    - Die Content-Security-Policy (`js/csp.js`) erzwingt das. Keine Inline-Skripte, keine fremden Server.
