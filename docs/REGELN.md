@@ -60,12 +60,18 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
    - Die Content-Security-Policy (`js/csp.js`) erzwingt das. Keine Inline-Skripte, keine fremden Server.
    - Keine Namen, Konten oder personenbezogenen Daten. Einzige Ausnahme: Vorname oder Kürzel in der Gruppenphase einer Live-Session (Ende-zu-Ende verschlüsselt und nur für die Lehrkraft lesbar, nie im Klartext an den Server, nie in Realtime-Nachrichten, mit der Session gelöscht).
 7. **Sprache:** Oberfläche, Kommentare und Dokumentation auf Deutsch.
-8. **Git:** Nicht pushen und nicht nach `main` mergen ohne Rückfrage.
+8. **Git:**
+   - Nicht pushen und nicht nach `main` mergen ohne Rückfrage.
+   - Nur Menschen sind Autor, Committer oder Co-Autor, nie eine KI: `docs/KI_ATTRIBUTION.md`.
+   - Autor und Committer jedes Commits: `Felix Staacke <92328872+Datenflix007@users.noreply.github.com>`.
+   - Einmal pro Klon: `python tools/ki_attribution.py einrichten`.
+   - Nach Änderungen an der Prüfung: `python tests/test_ki_attribution.py`.
 
 ## Wichtige Dokumente
 
 - `ARCHITEKTUR.md`: Kern, Zustand, Modi, Synchronisierung, Rechte
 - `TAFELBILD_ERSTELLEN.md`: neues Tafelbild Schritt für Schritt
+- `KI_ATTRIBUTION.md`: Git-Identität, keine KI als Contributor, Hooks, Einstellungen für Coding-Agenten
 - `SETUP.md`: Supabase für Live-Sessions einrichten
 - `EDITOR.md`: Editor, Beiträge als Pull Request, Themenebenen (`data/ebenen/`)
 - `WISSENSGRAPH.md`: Themenebenen aus Wikidata und FactGrid (live und als lokale Kopie)
