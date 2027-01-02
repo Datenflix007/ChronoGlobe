@@ -1,0 +1,3 @@
+#!/bin/sh
+# Lehnt KI-Co-Autoren und KI-Signaturen in der Commit-Nachricht ab (docs/KI_ATTRIBUTION.md).
+exec sh tools/hooks/ki-pruefung nachricht "$1"

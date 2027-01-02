@@ -1,4 +1,6 @@
-.claude
+# Claude Code: nur die gemeinsamen Einstellungen (docs/KI_ATTRIBUTION.md) gehören ins Repository
+.claude/*
+!.claude/settings.json
 quellen/lokal/
 
 # Python-Zwischendateien
@@ -7,7 +9,6 @@ __pycache__/
 
 # Rohdaten zum Prüfen und Konvertieren (Lizenz teils ungeklärt, nicht veröffentlichen; siehe docs/KABEL.md)
 rohdaten/
-CLAUDE.md
 
 # Lokale Kopien der Wissensgraph-Pipeline (tools/wissensgraph.js)
 ausgabe/

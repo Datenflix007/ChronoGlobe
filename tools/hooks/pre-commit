@@ -1,7 +1,11 @@
 #!/bin/sh
-# ChronoGlobe: vor jedem Commit prüfen, ob die Versionsangaben (?v=…, js/version.js) aktuell sind.
-# Einschalten (einmal pro Klon):  git config core.hooksPath tools/hooks
-python tools/version_setzen.py --pruefen >/dev/null 2>&1 && exit 0
+# ChronoGlobe: vor jedem Commit prüfen, ob Autor und Committer stimmen (docs/KI_ATTRIBUTION.md)
+# und ob die Versionsangaben (?v=…, js/version.js) aktuell sind.
+# Einschalten (einmal pro Klon):  python tools/ki_attribution.py einrichten
+sh tools/hooks/ki-pruefung identitaet || exit 1
+for p in python python3 py; do
+  if "$p" -c "" >/dev/null 2>&1; then "$p" tools/version_setzen.py --pruefen >/dev/null 2>&1 && exit 0; break; fi
+done
 echo "Versionsangaben veraltet. Bitte ausführen und die geänderten Dateien mit committen:"
 echo "    python tools/version_setzen.py"
 exit 1

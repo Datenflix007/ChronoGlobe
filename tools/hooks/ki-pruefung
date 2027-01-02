@@ -1,0 +1,8 @@
+#!/bin/sh
+# Gemeinsamer Aufruf für die Hooks: sucht ein funktionierendes Python und startet tools/ki_attribution.py.
+# Ohne Python wird abgelehnt, damit die Prüfung nicht unbemerkt ausfällt.
+for p in python python3 py; do
+  if "$p" -c "" >/dev/null 2>&1; then exec "$p" tools/ki_attribution.py "$@"; fi
+done
+echo "Python nicht gefunden: KI-Attribution kann nicht geprüft werden (docs/KI_ATTRIBUTION.md)." >&2
+exit 1

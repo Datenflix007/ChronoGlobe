@@ -526,7 +526,7 @@ GitHub Pages lässt Dateien 10 Minuten im Browser-Cache. Damit nach einem Deploy
 
 - Skripte und Stylesheets in den HTML-Seiten tragen `?v=<Inhalts-Hash>`.
 - `js/version.js` enthält die Hashes aller per `fetch` geladenen Dateien. `cgUrl('data/reiche.json')` hängt den passenden Hash an.
-- **Vor jedem Commit:** `python tools/version_setzen.py`. Die CI prüft das mit `--pruefen`. Optionaler Hook: `git config core.hooksPath tools/hooks`.
+- **Vor jedem Commit:** `python tools/version_setzen.py`. Die CI prüft das mit `--pruefen`. Hooks einschalten (einmal pro Klon): `python tools/ki_attribution.py einrichten` (`docs/KI_ATTRIBUTION.md`).
 
 ### Service Worker (`sw.js`, `js/offline.js`)
 

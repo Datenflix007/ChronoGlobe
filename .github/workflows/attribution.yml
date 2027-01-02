@@ -1,0 +1,52 @@
+# Nur Menschen als Autor, Committer oder Co-Autor (docs/KI_ATTRIBUTION.md).
+# Eigener Workflow, damit er auch beim Bearbeiten von PR-Titel und -Beschreibung läuft, ohne die Browsertests zu starten.
+name: Keine KI als Contributor
+
+on:
+  push:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  attribution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Prüfung selbst testen
+        run: python tests/test_ki_attribution.py
+
+      - name: Neue Commits
+        if: always()
+        env:
+          PR_BASIS: ${{ github.event.pull_request.base.sha }}
+          PR_KOPF: ${{ github.event.pull_request.head.sha }}
+          VORHER: ${{ github.event.before }}
+        run: |
+          if [ -n "$PR_KOPF" ]; then
+            python tools/ki_attribution.py commits "$PR_BASIS..$PR_KOPF"
+          elif [ "${{ github.event.deleted }}" = "true" ]; then
+            echo "Branch gelöscht, nichts zu prüfen."
+          elif git cat-file -e "$VORHER^{commit}" 2>/dev/null; then
+            python tools/ki_attribution.py commits "$VORHER..$GITHUB_SHA"
+          else
+            # Neuer Branch oder Force-Push: alle Commits dieses Stands
+            python tools/ki_attribution.py commits "$GITHUB_SHA"
+          fi
+
+      - name: Titel und Beschreibung des Pull Requests
+        if: always() && github.event_name == 'pull_request'
+        env:
+          PR_TITEL: ${{ github.event.pull_request.title }}
+          PR_TEXT: ${{ github.event.pull_request.body }}
+        run: python tools/ki_attribution.py text
