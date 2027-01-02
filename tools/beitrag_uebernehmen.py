@@ -3,13 +3,13 @@
 
     python tools/beitrag_uebernehmen.py <beitrag.json> <nummer> <pr-text.md>
 
-- Schülertexte: neuer Wortlaut direkt in data/texte.json
+- Tafelbild mit Schülertexten: tafelbilder/<id>/ und data/texte.json
 - Neue Themenebene: data/ebenen/<id>.json und Eintrag im Register
 - Alles andere (z. B. Reichsgebiete, die aus build_*.py entstehen): Datei in beitraege/, Umsetzung von Hand
 Danach Versionsangaben und Prüfungen. Schreibt den Text des Pull Requests und gibt dessen Titel aus.
 Der Inhalt stammt von Unbekannten: Er wird nur als Daten behandelt und im Pull Request entschärft.
 """
-import datetime, json, os, re, subprocess, sys
+import base64, datetime, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORTE = {'A': (80, 100), 'B': (130, 160), 'C': (180, 220)}   # docs/GRUNDREGELN.md, Regel 6
@@ -40,25 +40,97 @@ def zitat(t):
     return '\n'.join('> ' + z for z in t.replace('\r', '').split('\n'))
 
 
-def texte_uebernehmen(b, hinweise, pr):
-    p = pfad('data', 'texte.json'); d = lade(p); nach = {t['id']: t for t in d['texte']}
-    for x in b['vorschlag']['texte']:
-        t = nach.get(x['text'])
-        if not t or x['niveau'] not in t['niveaus']: raise SystemExit('Unbekannter Schülertext: ' + einzeilig(x['text']))
-        if t['niveaus'][x['niveau']] != x['alt']: raise SystemExit('Der Text „%s“, Niveau %s, wurde inzwischen geändert.' % (t['titel'], x['niveau']))
-        neu = re.sub(r'[ \t]+', ' ', x['neu'].replace('\r', '')).strip()
-        bekannt = {str(f['n']) for f in t['fussnoten']}
-        vorher, jetzt = set(re.findall(r'\[(\d+)\]', x['alt'])), set(re.findall(r'\[(\d+)\]', neu))
-        if jetzt - bekannt: raise SystemExit('Unbekannte Fußnote: ' + ', '.join(sorted(jetzt - bekannt)))
-        wo = '„%s“, Niveau %s' % (t['titel'], x['niveau'])
-        if vorher - jetzt: hinweise.append('%s: Beleg %s ist weggefallen.' % (wo, ', '.join('[%s]' % n for n in sorted(vorher - jetzt))))
-        n = len(re.sub(r'\[\d+\]', '', neu).split()); lo, hi = WORTE[x['niveau']]
-        if not lo <= n <= hi: hinweise.append('%s: %d Wörter, vorgesehen sind %d bis %d.' % (wo, n, lo, hi))
-        t['niveaus'][x['niveau']] = neu
-        pr += ['### ' + wo, '', 'Bisher:', '', zitat(x['alt']), '', 'Vorschlag:', '', zitat(neu), '']
-    schreibe(p, d, 1)
-    hinweise.append('Übersetzungen dieser Texte sind nicht angepasst.')
-    return 'Der neue Wortlaut steht in `data/texte.json`. Nach dem Merge ist er auf der Webseite sichtbar.'
+NAMEN = {'titel': 'Titel', 'kopf': 'Kopfzeile', 'untertitel': 'Leitfrage', 'beschreibung': 'Beschreibung', 'art': 'Art', 'unterricht': 'Fach und Lehrplan', 'zeitraum': 'Zeitraum',
+         'start': 'Startansicht', 'reiche': 'Reiche', 'ebenen': 'Ebenen', 'fokuspunkte': 'Stationen', 'schuelertexte': 'Schülertexte im Menü', 'kurz': 'Kurzbeschreibung',
+         'glossar': 'Glossar', 'auftraege': 'Arbeitsaufträge', 'fussnoten': 'Belege'}
+
+
+def lesbar(w):
+    """Wert für den Pull Request: Listen zeilenweise, Objekte als „Schlüssel: Wert“"""
+    if w is None: return '(leer)'
+    if isinstance(w, str): return w
+    if isinstance(w, list): return '\n'.join('– ' + (x if isinstance(x, str) else ', '.join('%s: %s' % (k, v) for k, v in x.items()) if isinstance(x, dict) else str(x)) for x in w) or '(leer)'
+    return '\n'.join('%s: %s' % (k, json.dumps(v, ensure_ascii=False) if not isinstance(v, str) else v) for k, v in w.items())
+
+
+def text_hinweise(t, hinweise, niveaus=None):
+    for niv in niveaus or t['niveaus']:
+        if niv not in t['niveaus']: continue
+        n = len(re.sub(r'\[\d+\]', '', t['niveaus'][niv]).split()); lo, hi = WORTE[niv]
+        if not lo <= n <= hi: hinweise.append('„%s“, Niveau %s: %d Wörter, vorgesehen sind %d bis %d.' % (t['titel'], niv, n, lo, hi))
+
+
+def geaendert(wo, ziel, felder, pr, hinweise):
+    """Felder { alt, neu } anwenden; bricht ab, wenn sich der Stand seit dem Vorschlag geändert hat."""
+    for k, w in felder.items():
+        ort, feld = (ziel['niveaus'], k[-1]) if k.startswith('niveaus.') else (ziel, k)
+        name = 'Niveau ' + feld if ort is not ziel else NAMEN.get(k, k)
+        if ort.get(feld) != w.get('alt'): raise SystemExit('„%s“, %s, wurde inzwischen geändert.' % (wo, name))
+        if ort is not ziel and w.get('alt') and w['neu']:
+            weg = sorted(set(re.findall(r'\[\d+\]', w['alt'])) - set(re.findall(r'\[\d+\]', w['neu'])))
+            if weg: hinweise.append('„%s“, %s: Beleg %s ist weggefallen.' % (wo, name, ', '.join(weg)))
+        if w['neu'] is None: ort.pop(feld, None)
+        else: ort[feld] = w['neu']
+        pr += ['### „%s“: %s' % (einzeilig(wo), name), '', 'Bisher:', '', zitat(lesbar(w.get('alt'))), '', 'Vorschlag:', '', zitat(lesbar(w['neu'])), '']
+
+
+def tafelbild_uebernehmen(b, hinweise, pr):
+    T, liste = b['tafelbild'], b.get('texte') or []
+    rp = pfad('tafelbilder', 'index.json'); reg = lade(rp); tid = T['id']; ids = {x['id'] for x in reg['tafelbilder']}
+    if T.get('neu'):
+        basis, i = tid, 2
+        while tid in ids or os.path.exists(pfad('tafelbilder', tid)): tid = '%s-%d' % (basis[:55], i); i += 1
+        os.makedirs(pfad('tafelbilder', tid)); tb = dict({'id': tid}, **T['daten']); tb.setdefault('kopf', 'Digitales Tafelbild'); tb['vorschaubild'] = 'vorschau.jpg'
+        reg['tafelbilder'].append({'id': tid}); schreibe(rp, reg, 2, '\n')
+        pr += ['### Neues Tafelbild „%s“' % einzeilig(tb['titel']), '', zitat(tb['untertitel'] + '\n' + tb['beschreibung']), '', 'Ordner `tafelbilder/%s/`, %d Stationen.' % (tid, len(tb['fokuspunkte'])), '']
+    else:
+        if tid not in ids: raise SystemExit('Unbekanntes Tafelbild')
+        tb = lade(pfad('tafelbilder', tid, 'tafelbild.json'))
+        geaendert(tb['titel'], tb, T.get('felder') or {}, pr, hinweise)
+
+    # Texte: vorhandene dort ändern, wo sie liegen; neue kommen in den Ordner des Tafelbilds
+    kp = pfad('data', 'texte.json'); kern = lade(kp); dt = (tb.get('daten') or {}).get('texte')
+    eigen_datei = (dt or {}).get('datei') or 'texte.json'; ep = pfad('tafelbilder', tid, eigen_datei); eigen = lade(ep) if dt else {'texte': []}
+    alle = {x['id'] for x in kern['texte'] + eigen['texte']}; um, kern_neu, eigen_neu = {}, False, False
+    for x in liste:
+        if x.get('neu'):
+            neu, i = x['id'], 2
+            while neu in alle: neu = '%s-%d' % (x['id'][:55], i); i += 1
+            um[x['id']] = neu; alle.add(neu); t = dict({'id': neu}, **x['daten']); eigen['texte'].append(t); eigen_neu = True
+            pr += ['### Neuer Schülertext „%s“' % einzeilig(t['titel']), '']
+            for niv in sorted(t['niveaus']): pr += ['Niveau %s:' % niv, '', zitat(t['niveaus'][niv]), '']
+            pr += ['Belege:', '', zitat('\n'.join('[%s] %s' % (f['n'], f.get('frei') or f.get('q')) for f in t.get('fussnoten', []))), '']
+            text_hinweise(t, hinweise)
+        else:
+            wo = eigen if x['id'] in {y['id'] for y in eigen['texte']} else kern
+            t = next((y for y in wo['texte'] if y['id'] == x['id']), None)
+            if not t: raise SystemExit('Unbekannter Schülertext: ' + x['id'])
+            titel = t['titel']; geaendert(titel, t, x['felder'], pr, hinweise)
+            if not t['niveaus']: raise SystemExit('„%s“ hat kein Niveau mehr.' % titel)
+            text_hinweise(t, hinweise, [k[-1] for k in x['felder'] if k.startswith('niveaus.')])
+            if wo is kern: kern_neu = True
+            else: eigen_neu = True
+            hinweise.append('„%s“: Übersetzungen sind nicht angepasst.' % titel)
+    if kern_neu:
+        schreibe(kp, kern, 1)
+        andere = [lade(pfad('tafelbilder', x, 'tafelbild.json')) for x in ids if x != tid]
+        for t in [y for y in liste if not y.get('neu')]:
+            mit = [a['titel'] for a in andere if t['id'] in a.get('schuelertexte', [])]
+            if mit: hinweise.append('Der Text „%s“ steht auch in: %s.' % (einzeilig(t.get('name') or t['id']), ', '.join(mit)))
+    if eigen_neu:
+        schreibe(ep, eigen, 1, '\n'); tb.setdefault('daten', {})['texte'] = dt or {'datei': eigen_datei, 'art': 'ergaenzen'}
+    if um: tb['schuelertexte'] = [um.get(x, x) for x in tb.get('schuelertexte', [])]
+    schreibe(pfad('tafelbilder', tid, 'tafelbild.json'), tb, 2, '\n')
+
+    ziel = pfad('tafelbilder', tid, tb['vorschaubild'])
+    if T.get('bild'):
+        bild = base64.b64decode(T['bild'])
+        if not (bild.startswith(b'\xff\xd8\xff') and bild.rstrip(b'\0').endswith(b'\xff\xd9')): raise SystemExit('Das Vorschaubild ist kein JPEG.')
+        with open(ziel, 'wb') as f: f.write(bild)
+        pr += ['Das Vorschaubild ist neu (`%s`), bitte ansehen.' % tb['vorschaubild'], '']
+    elif not os.path.exists(ziel): raise SystemExit('Das Vorschaubild fehlt.')
+    hinweise += ['Lernbereich `%s` ist noch nicht fachlich bestätigt.' % x['lernbereich'] for x in tb.get('unterricht', {}).get('bezuege', []) if T.get('neu') and not x.get('geprueft')]
+    return 'Nach dem Merge ist alles auf der Webseite. Ausprobieren: `app.html?tafelbild=%s`.' % tid
 
 
 def ebene_uebernehmen(b, hinweise, pr):
@@ -89,7 +161,7 @@ def main(datei, nr, ziel):
     if c: raise SystemExit('Der Vorschlag ist nicht vollständig:\n' + aus)
     b = lade(datei); hinweise, pr = [], []
     if b['art'] == 'neue-ebene': was = ebene_uebernehmen(b, hinweise, pr)
-    elif b['vorschlag'].get('texte'): was = texte_uebernehmen(b, hinweise, pr)
+    elif b['art'] == 'tafelbild': was = tafelbild_uebernehmen(b, hinweise, pr)
     else: was = ablegen(b, nr, hinweise, pr)
     lauf(sys.executable, 'tools/version_setzen.py')
     for cmd in (('node', 'tools/check_beitraege.js'), (sys.executable, 'tools/check_tafelbilder.py'), (sys.executable, 'tools/version_setzen.py', '--pruefen')):
@@ -98,7 +170,7 @@ def main(datei, nr, ziel):
     belege = [q for q in b.get('belege') or [] if q.get('zitat')]
     kopf = ['Vorschlag von der Webseite, Nummer `%s`.' % nr, '', was, '', '### Begründung', '', zitat(b['begruendung']), '']
     if belege: kopf += ['### Belege', ''] + [zitat(q['zitat'] + ('\n' + q['url'] if q.get('url') else '')) + '\n' for q in belege]
-    elif b.get('vorschlag', {}).get('sprachlich'): kopf += ['Laut Einreichung nur sprachlich, deshalb ohne Beleg.', '']
+    elif b.get('ohneInhalt'): kopf += ['Laut Einreichung nur Sprache oder Einstellungen, deshalb ohne Beleg.', '']
     if hinweise: pr += ['### Bitte beim Prüfen beachten', ''] + ['- ' + h for h in hinweise] + ['']
     pr += ['Format, Tafelbilder und Versionsangaben sind automatisch geprüft. Den Inhalt prüft ein Mensch nach `docs/GRUNDREGELN.md`.']
     with open(ziel, 'w', encoding='utf-8', newline='\n') as f: f.write('\n'.join(kopf + pr)[:60000] + '\n')

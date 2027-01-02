@@ -10,16 +10,21 @@ Nutzer:innen schlagen Änderungen und neue Ebenen vor, ohne Programmierkenntniss
 2. **Beitrag** als JSON-Datei. Er wird im Browser als Entwurf gemerkt (`localStorage`).
 3. **Einreichen mit einem Klick**, ohne GitHub-Konto, sobald die Annahmestelle eingerichtet ist (Abschnitt „Annahmestelle“). Dabei entstehen ein eigener Branch, ein Commit und ein Pull Request. Ohne Annahmestelle: **Pull Request** über GitHubs Seite „Neue Datei“ mit fertigem Inhalt. Wer keine Schreibrechte hat, bekommt von GitHub automatisch eine Kopie (Fork) und einen Pull Request angeboten. Zu große Beiträge lädt man als Datei herunter und unter `beitraege/` hoch.
 4. **Prüfung:** Die CI prüft das Format (`node tools/check_beitraege.js`). Das Projektteam prüft den Inhalt nach `docs/GRUNDREGELN.md`.
-5. **Übernahme:** Schülertexte und neue Ebenen stehen schon fertig im Pull Request und sind mit dem Merge übernommen. Alles andere setzt man von Hand um (siehe `beitraege/README.md`).
+5. **Übernahme:** Tafelbilder, Schülertexte und neue Ebenen stehen schon fertig im Pull Request und sind mit dem Merge übernommen. Alles andere setzt man von Hand um (siehe `beitraege/README.md`).
 
 Datenschutz: Der Editor lädt nur Dateien dieses Projekts und fragt keine Namen ab. Gesendet wird erst auf Knopfdruck, an die Annahmestelle oder mit eigenem Konto an GitHub. Die Annahmestelle speichert nichts; Cloudflare verarbeitet wie jeder Server die IP-Adresse, auch für die Begrenzung auf drei Vorschläge je Minute. Vorschläge sind öffentlich sichtbar, darauf weisen die Formulare hin. Die Content-Security-Policy gilt auch für `editor.html`.
 
-## Schülertexte bearbeiten (`lehrkraft.html`, `js/textedit.js`)
+## Tafelbild-Editor (`tafelbild-editor.html`, `js/tafelbild-editor.js`, `js/textfeld.js`)
 
-- „Text bearbeiten“ macht eine Fassung direkt auf der Seite beschreibbar. Belegziffern sind feste Marken; fehlt eine, erscheint ein Hinweis. Die Wortzahl wird mit der Vorgabe des Niveaus verglichen.
-- Unten sammelt eine Leiste alle Änderungen. „Ansehen und einreichen“ zeigt Gestrichenes und Neues und fragt nur, ob sich auch der Inhalt geändert hat und was besser wird. Ein Beleg ist nur bei inhaltlichen Änderungen nötig.
-- Der Entwurf bleibt im `localStorage`, bis er eingereicht oder verworfen ist.
-- Glossar, Aufträge und Quellenauszüge lassen sich hier noch nicht bearbeiten.
+Tafelbilder ansehen, bearbeiten und neu anlegen, mit ihren Schülertexten. Erreichbar von der Startseite, aus dem Karten-Editor und aus der Leseansicht (`lehrkraft.html`).
+
+- **Vorschau:** der echte Globus in einem Rahmen (`app.html?tafelbild=<id>&vorschau=tafelbild`). `js/tafelbild.js` liest den Entwurf aus dem `localStorage`. Sie aktualisiert sich beim Wechsel des Reiters und über „Aktualisieren“.
+- **Stationen** (`fokuspunkte`) entstehen aus der aktuellen Ansicht der Vorschau. Niemand muss Koordinaten eingeben.
+- **Schülertexte** gehören zum Tafelbild (`schuelertexte`: Liste von ids) und stehen im Globus im Menü unter „Schülertexte“. Man kann vorhandene Texte einbauen, ändern oder neue schreiben (Niveaus A, B, C, Belege, Worterklärungen, Arbeitsaufträge). Steht ein Text in mehreren Tafelbildern, weist der Editor darauf hin.
+- **Belege:** Belegziffern sind feste Marken im Text. Neue Belege sind freier Text (`fussnoten: [{ n, frei }]`); `tools/check_zitate.py` meldet sie als von Hand zu prüfen.
+- **Einreichen:** zeigt alle Änderungen, bei Texten mit Vergleich. Gesendet werden nur geänderte Felder mit altem und neuem Wert. Hat sich das Original inzwischen geändert, lehnt die Übernahme den Vorschlag ab, statt etwas zu überschreiben.
+- **Neues Tafelbild:** Das Vorschaubild entsteht aus der Vorschau. Eigene Texte liegen in `tafelbilder/<id>/texte.json`.
+- Noch nicht im Editor: Lehrerhinweise, Stundenablauf, Gruppenarbeit, Vignetten, Quellenauszüge und Kartenskizzen der Texte.
 
 ## Annahmestelle: Vorschläge ohne GitHub-Konto
 
@@ -127,10 +132,10 @@ Register `data/ebenen/index.json`:
   belege: [{ zitat, url? }],                                // mindestens einer
   ebene?: Themenebene,                                      // bei 'neue-ebene'
   ziel?: { bereich, datei, id, name },                      // bei 'aenderung'
-  vorschlag?: { text, felder?: { name?, von?, bis? }, geometrie?: { typ, koordinaten },
-                sprachlich?: true,                          // nur Formulierung: kein Beleg nötig
-                texte?: [{ text, niveau, alt, neu }] } }    // neuer Wortlaut von Schülertexten
+  vorschlag?: { text, felder?: { name?, von?, bis? }, geometrie?: { typ, koordinaten } } }
 ```
+
+Für Tafelbilder (`art: 'tafelbild'`) steht das Format oben in `js/themen.js`.
 
 ## Einstellungen
 
@@ -141,14 +146,14 @@ Register `data/ebenen/index.json`:
 ## Tests
 
 - `python tests/test_editor.py`: Startseite, Ebene anlegen, Kartenklick, Punkte ziehen, Rückgängig, KI-Assistent (Prompt, Antwort, `_editor`), CSV-Import, Prüfung, PR-Link, Vorschau auf dem Globus, Änderung an einem Reichsgebiet.
-- `python tests/test_texte_bearbeiten.py`: Schülertext ändern, Vergleich, Einreichen, Fehlerfälle, Einflug der Startseite.
+- `python tests/test_tafelbild_editor.py`: Tafelbild und Texte ändern, neues Tafelbild, Vorschau, Einreichen und Übernahme in einer Kopie, Einflug der Startseite.
 - `node tests/beitrag_worker.test.mjs`: Annahmestelle ohne Netz.
 - `node tests/ki.test.js`: Prompt, Einlesen fehlerhafter KI-Antworten, GeoJSON- und CSV-Import.
 - `node tools/check_beitraege.js`: alle Beiträge und übernommenen Ebenen.
 
 ## Nächste Schritte
 
-- **Glossar, Aufträge und Quellenauszüge** auf der Schülertext-Seite bearbeiten.
+- **Lehrerhinweise und Quellenauszüge** im Tafelbild-Editor bearbeiten.
 - **Änderungen als Diff:** `vorschlag` direkt als Patch auf die Zieldatei, bei erzeugten Dateien auf die Eingabe des `build_*.py`.
 - **„Korrektur vorschlagen“** auch in den Infofenstern von Reichen, Routen und Orten (bisher nur bei Themenobjekten).
 - **Schriftrollen-Bausteine** im Editor bearbeiten (Format `docs/VIGNETTEN.md`), statt sie nur zu beschreiben.

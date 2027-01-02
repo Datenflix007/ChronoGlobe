@@ -108,6 +108,25 @@ def jahr_ok(j): return isinstance(j, int) and j != 0 and -5000 < j < 3000
 lehrplan_pruefen()
 reiche = set(lade(os.path.join(ROOT, 'data', 'reiche.json'))['meta'].keys())
 reiche |= {'ming'}
+for _n in ('fruehe_reiche', 'mittelalter_reiche', 'kolonialreiche', 'neuzeit_reiche'): reiche |= set(lade(os.path.join(ROOT, 'data', _n + '.json'))['meta'])
+TEXTE = lade(os.path.join(ROOT, 'data', 'texte.json'))['texte']
+LITERATUR = {x['id'] for x in lade(os.path.join(ROOT, 'data', 'literatur.json'))['titel']}
+
+
+def texte_pruefen(wo, liste):
+    """Schülertexte (data/texte.json und tafelbilder/<id>/texte.json): Aufbau und Belegzeichen"""
+    for x in liste:
+        n = 'Schülertext „%s“' % x.get('id')
+        if not re.match(r'^[a-z0-9][a-z0-9-]{1,59}$', x.get('id') or ''): F(wo, n + ': ungültige id')
+        if not x.get('titel') or not x.get('niveaus') or set(x['niveaus']) - {'A', 'B', 'C'}: F(wo, n + ': titel und niveaus (A, B, C) fehlen'); continue
+        fn = {f.get('n') for f in x.get('fussnoten', [])}
+        for f in x.get('fussnoten', []):
+            if not f.get('frei') and f.get('q') not in LITERATUR: F(wo, '%s: Beleg %s ohne bekannten Titel' % (n, f.get('n')))
+        for niv, t in x['niveaus'].items():
+            for z in set(map(int, re.findall(r'\[(\d+)\]', t))) - fn: F(wo, '%s, Niveau %s: Belegzeichen [%d] ohne Beleg' % (n, niv, z))
+
+
+texte_pruefen('data/texte.json', TEXTE)
 
 try: index = lade(os.path.join(TB, 'index.json'))
 except Exception as e: print('FEHLER tafelbilder/index.json:', e); sys.exit(1)
@@ -208,6 +227,16 @@ for tid in ids:
                     u = lade(up)
                     if not isinstance(u.get('texte', {}), dict) or not isinstance(u.get('muster', {}), dict): F(tid, '%s: „texte“ und „muster“ müssen Objekte sein' % datei)
                 except Exception as ex: F(tid, 'Übersetzung %s ist kein gültiges JSON: %s' % (datei, ex))
+    # Schülertexte im Menü: aus data/texte.json oder aus dem Tafelbild selbst (daten.texte)
+    eigene = []
+    dt = (t.get('daten') or {}).get('texte')
+    if isinstance(dt, dict) and os.path.isfile(os.path.join(ordner, dt.get('datei') or '')):
+        eigene = lade(os.path.join(ordner, dt['datei'])).get('texte', []); texte_pruefen(tid, eigene)
+    sx = t.get('schuelertexte', [])
+    if not isinstance(sx, list): F(tid, 'schuelertexte: Liste von Text-ids')
+    else:
+        for x in sx:
+            if x not in {y.get('id') for y in TEXTE + eigene}: F(tid, 'schuelertexte: unbekannter Text „%s“' % x)
     ab = t.get('ablauf')   # Stundenablauf für die Lehrkraft (js/ablauf.js)
     if ab is not None:
         ap = os.path.join(ordner, ab) if isinstance(ab, str) else ''

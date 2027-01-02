@@ -83,8 +83,8 @@ jobs:
             test: tests/test_csp.py
           - name: Editor
             test: tests/test_editor.py
-          - name: Schülertexte bearbeiten und Einflug der Startseite
-            test: tests/test_texte_bearbeiten.py
+          - name: Tafelbild-Editor und Einflug der Startseite
+            test: tests/test_tafelbild_editor.py
           - name: Ort & Zeit
             test: tests/test_wissensgraph_browser.py
     name: ${{ matrix.name }}

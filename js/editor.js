@@ -152,7 +152,7 @@
   }
   function zielAnzeigen(fokus) {
     var b = E.ziel.bereich, sel = $('#zObjekt'), L = auswahl(b), such = UI.zSuche.toLowerCase();
-    $('#zObjektFeld').hidden = b === 'sonstiges'; $('#zTextHinweis').hidden = b !== 'text'; $('#zTextLink').href = 'lehrkraft.html' + (E.ziel.id ? '#' + E.ziel.id : '');
+    $('#zObjektFeld').hidden = b === 'sonstiges'; $('#zTextHinweis').hidden = b !== 'text';
     sel.innerHTML = '';
     var gefiltert = L.filter(function (x) { return !such || (x.text + ' ' + (x.gruppe || '')).toLowerCase().indexOf(such) >= 0 || x.wert === E.ziel.id; });
     if (!L.length) sel.appendChild(el('option', null, b === 'ebene' ? 'noch keine Themenebenen übernommen' : '–')).value = '';

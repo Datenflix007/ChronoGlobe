@@ -1,6 +1,6 @@
 # Beiträge aus dem Editor
 
-Mit eingerichteter Annahmestelle (`docs/EDITOR.md`) landen hier nur Vorschläge, die man von Hand umsetzen muss. Schülertexte und neue Ebenen übernimmt `tools/beitrag_uebernehmen.py` direkt.
+Mit eingerichteter Annahmestelle (`docs/EDITOR.md`) landen hier nur Vorschläge, die man von Hand umsetzen muss. Tafelbilder, Schülertexte und neue Ebenen übernimmt `tools/beitrag_uebernehmen.py` direkt.
 
 Hier landen Vorschläge aus dem Editor (`editor.html`) als Pull Request: Korrekturen an Gebieten, Routen, Orten, Texten und Schriftrollen sowie neue Themenebenen.
 

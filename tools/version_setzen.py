@@ -15,7 +15,7 @@ altes js/app.js mit neuen Daten mischen. Dieses Werkzeug
 import hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SEITEN = ['index.html', 'app.html', 'quellen.html', 'anleitung.html', 'lehrkraft.html', 'editor.html', 'ort-und-zeit.html']
+SEITEN = ['index.html', 'app.html', 'quellen.html', 'anleitung.html', 'lehrkraft.html', 'editor.html', 'tafelbild-editor.html', 'ort-und-zeit.html']
 ZIEL = os.path.join(ROOT, 'js', 'version.js')
 # Schriften (schrift/*.woff2) lädt css/grund.css ohne ?v=: Sie ändern sich nicht und stehen deshalb nicht im Manifest.
 # Per fetch geladene Dateien (und Grundtexturen) – keine Kacheln, die sind zu zahlreich und ändern sich kaum

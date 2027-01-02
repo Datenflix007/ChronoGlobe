@@ -1,0 +1,90 @@
+/* ChronoGlobe · Tafelbild-Editor (Farben und Bedienelemente aus css/editor.css) */
+.marke img{filter:drop-shadow(0 0 7px rgba(75,232,226,.6))}
+.te-karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:32px}
+.te-karten button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;overflow:hidden;text-align:left;background:#0e1826}
+.te-karten img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.te-karten span{display:block;padding:14px 16px 16px}
+.te-karten b{display:block;font-size:18px}
+.te-karten small{display:block;margin-top:4px;color:var(--mut);font-size:14px}
+.te-karten em{display:block;margin-top:8px;color:var(--gold);font-style:normal;font-size:14px}
+.te-karten .neu{justify-content:center;min-height:200px;border:2px dashed rgba(92,194,255,.5);background:rgba(92,194,255,.06)}
+.te-karten .neu b::before{content:"+";display:block;font-size:44px;font-weight:300;line-height:1;color:var(--acc);margin-bottom:8px}
+
+.te-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;max-width:1680px;margin:0 auto;padding:18px 20px 40px;align-items:start}
+.te-oben h1{margin:4px 0 2px;font-size:28px;overflow-wrap:anywhere}
+.te-oben .hint{min-height:1.4em}
+.te-reiter{display:flex;flex-wrap:wrap;gap:2px;margin:12px 0 14px;border-bottom:1px solid var(--line)}
+.te-reiter button{border:0;border-radius:0;background:none;padding:10px 13px;color:var(--mut);font-size:15.5px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.te-reiter [aria-selected=true]{color:var(--txt);font-weight:650;border-bottom-color:var(--acc)}
+#p-grund .feld,#p-karte .feld,#p-stationen .feld,#p-texte .feld,#p-fertig .feld{font-size:14.5px;color:#c4d2e2}
+.te-formular input:not([type=checkbox]):not([type=radio]),.te-formular select,.te-formular textarea{font-size:16px;min-height:44px}
+.te-formular h3{margin:24px 0 8px;font-size:16px;color:var(--txt)}
+.te-erklaer{margin:0 0 12px;color:#c4d2e2;max-width:62ch}
+.te-wahl{border:0;margin:14px 0;padding:0;display:grid;gap:2px}
+.te-wahl legend{padding:0;margin-bottom:4px;font-size:14.5px;color:#c4d2e2}
+.te-wahl label,.te-haken{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}
+.te-formular :is([type=radio],[type=checkbox]){width:18px;height:18px;flex:none;accent-color:var(--acc)}
+.te-zeile{display:flex;flex-wrap:wrap;gap:4px 14px}
+.te-zeile .feld{flex:1 1 200px} .te-zeile .feld.breit{flex:3 1 280px}
+.te-zeile.unten{align-items:flex-end} .te-zeile.unten > button{margin-bottom:8px;min-height:44px}
+.te-jahre{display:flex;flex-wrap:wrap;gap:6px 24px}
+.te-jahr{border:0;padding:0;margin:0 0 8px;min-width:0}
+.te-jahr legend{padding:0;margin-bottom:4px;font-size:14.5px;color:#c4d2e2}
+.te-jahr div{display:flex;gap:6px}
+.te-jahr input{width:92px} .te-jahr select{width:112px}
+.te-jahr :is(input,select),.te-station input,.te-station select,.te-reihe :is(input,textarea),.te-ebenen select,.te-belege input{background:var(--feld);border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--txt)}
+.te-haken-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 14px}
+.te-haken-liste i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.te-ebenen{display:grid;gap:6px}
+.te-ebenen label{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;align-items:center}
+.te-marken{display:flex;flex-wrap:wrap;gap:8px}
+.te-marken button{text-align:left;justify-content:flex-start}
+.te-marken button::after{content:"×";color:var(--mut);font-size:18px;line-height:1;margin-left:4px}
+.te-stationen{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.te-station{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--feld)}
+.te-station > .te-zeile{align-items:flex-end}
+.te-station .te-jahr{margin:8px 0}
+.te-texte{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.te-texte li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--feld)}
+.te-texte div{flex:1 1 220px;min-width:0} .te-texte b{display:block;font-size:17px} .te-texte small{color:var(--mut);font-size:14px}
+.te-leer{color:var(--mut);margin:0}
+.te-niveaus{display:flex;gap:4px;margin-top:16px}
+.te-niveaus button{border-radius:10px 10px 0 0;border-bottom:0;background:#14202f;padding:10px 14px}
+.te-niveaus [aria-selected=true]{background:#f6f8f7;color:#14293a;font-weight:650}
+.te-niveaus .leer:not([aria-selected=true]){color:var(--mut)}
+.te-blatt{background:#f6f8f7;color:#14293a;padding:20px 22px 12px;border-radius:0 10px 10px 10px}
+#tText{margin:0;min-height:9em;font-size:18px;line-height:1.6;outline:none;cursor:text;overflow-wrap:anywhere}
+#tText:empty::before{content:"Hier schreiben …";color:#5b6f7e}
+.te-blatt:focus-within{box-shadow:0 0 0 3px var(--acc)}
+.fnz{display:inline-block;min-width:1.5em;padding:2px 4px;margin:0 1px;border-radius:4px;background:#cfe3ec;color:#1f5f80;font-size:.66em;font-weight:700;line-height:1.1;text-align:center;cursor:default;user-select:all}
+.te-zaehler{margin:12px 0 0;padding-top:8px;border-top:1px solid #c5d0d3;color:#4b6070;font-size:14.5px}
+.te-zaehler.achtung{color:#8f1f14}
+.te-achtung{margin:10px 0;color:var(--warn)}
+.te-belege{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.te-belege li{display:flex;gap:10px;align-items:center}
+.te-belege p{margin:0;flex:1;min-width:0;font-size:14.5px;color:#dbe5ef;overflow-wrap:anywhere} .te-belege input{flex:1;min-width:0}
+.te-belege i{font-style:normal;flex:none;width:2.6em;color:var(--gold);font-size:14px}
+.te-reihen{display:grid;gap:8px;margin-bottom:8px}
+.te-reihe{display:flex;gap:8px;align-items:flex-start}
+.te-reihe > :is(input,textarea){flex:3;min-width:0;resize:vertical} .te-reihe > input:first-child{flex:1}
+.te-aenderung{margin:0 0 14px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--feld)}
+.te-aenderung h3{margin:0 0 4px}
+.te-aenderung ul{margin:0;padding-left:20px} .vergleich{margin:6px 0 0;line-height:1.55;max-height:32vh;overflow:auto}
+.vergleich del{background:rgba(255,123,114,.24);color:#ffc1bb} .vergleich ins{background:rgba(126,226,168,.22);color:#b9f5d0;text-decoration:none}
+.te-bild{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:14px 0} .te-bild img{width:190px;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:#000}
+.te-bild img:not([src]){display:none}
+.te-falle{position:absolute;left:-9999px}
+.te-dank{font-size:19px;line-height:1.5}
+
+.te-vorschau{position:sticky;top:76px;display:flex;flex-direction:column;height:calc(100vh - 96px);height:calc(100dvh - 96px);min-height:420px}
+.te-vorschau-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.te-vorschau-kopf .hint{margin:0 auto 0 0}
+#vorschau{flex:1;width:100%;border:1px solid var(--line);border-radius:14px;background:#000}
+.veraltet #vNeu{background:linear-gradient(135deg,var(--acc),#3aa0e8);color:#03131f;border-color:transparent;font-weight:650}
+@media (max-width:1000px){
+  .te-raster{grid-template-columns:minmax(0,1fr);padding:14px 12px 30px}
+  .te-vorschau{position:static;height:78vh}
+  .te-ebenen label{grid-template-columns:minmax(0,1fr)}
+  .te-reiter{flex-wrap:nowrap;overflow-x:auto} .te-reiter button{white-space:nowrap}
+}
+@media (max-width:560px){.te-blatt{padding:16px 14px 10px}.te-belege li{flex-wrap:wrap}.te-belege p,.te-belege input{flex-basis:70%}.te-reihe{flex-wrap:wrap}.te-reihe > input:first-child{flex-basis:100%}.kopf-rechts .leise:last-child{display:none}}

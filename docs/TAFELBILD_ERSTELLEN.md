@@ -1,5 +1,7 @@
 # Ein neues Tafelbild erstellen
 
+**Ohne Programmierkenntnisse:** `tafelbild-editor.html` (siehe `docs/EDITOR.md`). Diese Anleitung beschreibt den Weg von Hand und alle Felder.
+
 Ein Tafelbild ist ein Ordner `tafelbilder/<id>/`. Er legt fest, was vom Kern (Globus, Daten, Menü) zu sehen ist, wie das Tafelbild startet, und bringt eigene Inhalte mit. Den Kern ändert man dafür nicht.
 
 ## Schritt für Schritt
@@ -39,6 +41,7 @@ Ein Tafelbild ist ein Ordner `tafelbilder/<id>/`. Er legt fest, was vom Kern (Gl
 | `reiche` | ja | `{ verfuegbar: "alle" \| [ids], aktiv: [ids] }`; IDs aus `data/reiche.json` → `meta` |
 | `ebenen` | ja | `{ verfuegbar: "alle" \| [ebenen], aktiv: { ebene: true/false } }`, siehe unten |
 | `fokuspunkte` | ja | Liste `{ id, name, knopf, lat, lng, alt, jahr?, filter? }` |
+| `schuelertexte` | nein | Liste von Text-ids, z. B. `["seidenstrasse", "seeweg"]`: Diese Schülertexte stehen im Menü als Knöpfe. Die Texte kommen aus `data/texte.json` oder aus einer eigenen Datei (`daten.texte`, `"art": "ergaenzen"`). |
 | `lehrerhinweise` | nein | `{ ordner, reiter: [{ id, titel, datei }] }`; fehlt das Feld, gibt es keinen Knopf „Lehrerhinweise“ |
 | `hauptreiche` | nein | `["rom", "han"]`: Rom und Han als hervorgehobene Hauptreiche (eigene Schalter oben im Menü, breite Spuren in der Zeitleiste, große Infokarten, Linien vom Menü zum Reich beim Start). Fehlt das Feld, sind beide gewöhnliche Reiche wie alle anderen (so auch im freien Modus). Gesetzt in „Rom – Zentrum der Welt?“ und „Aufbruch aus Europa?“. |
 | `gruppenarbeit` | nein | Dateiname im Tafelbild-Ordner, z. B. `"gruppenarbeit_vorbereitung.json"`: vorbereitete Gruppenarbeit im Format von „Exportieren“ im Gruppen-Dashboard (`format: "chronoglobe-unterricht"`). Das Dashboard bietet sie beim Öffnen als „Vorschlag für dieses Tafelbild“ an. |

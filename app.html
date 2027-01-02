@@ -2,13 +2,13 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="js/csp.js?v=0a9a2c973a"></script>
+<script src="js/csp.js?v=cbf3d5fedf"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101a27">
 <title>ChronoGlobe</title>
 <meta name="description" content="Interaktiver Globus mit Zeitleiste: Römisches Reich und Han-Reich im Vergleich (Entwurf).">
 <link rel="icon" href="img/icons/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/style.css?v=800e60276d">
+<link rel="stylesheet" href="css/style.css?v=1fce79b925">
 <!-- Früh anfordern: Startdaten und Vorschau-Textur laden parallel zu den Bibliotheken (gleiche Adressen wie
      cgUrl in js/app.js; die ?v=-Angaben setzt tools/version_setzen.py). Die Skripte laufen mit defer in derselben
      Reihenfolge wie bisher, nach dem Aufbau der Seite. -->
@@ -23,11 +23,11 @@
 <link rel="preload" href="data/ebenen/index.json?v=a8b2cb5fa8" as="fetch" crossorigin>
 <link rel="preload" href="data/kern/mittelalter_reiche.json?v=6e85b6bc37" as="fetch" crossorigin>
 <link rel="preload" href="img/earth-blue-marble-2k.webp" as="image" type="image/webp" crossorigin>
-<script defer src="js/version.js?v=312aa5ca2e"></script>
+<script defer src="js/version.js?v=d50b185dba"></script>
 <script defer src="js/offline.js?v=3eb48b4f90"></script>
 <script defer src="vendor/globe.gl.min.js?v=c245d2f7cd"></script>
 <script defer src="vendor/d3.min.js?v=7d28c4f53c"></script>
-<script defer src="js/texte.js?v=d3d2097e04"></script>
+<script defer src="js/texte.js?v=d8aa2c2894"></script>
 <script defer src="js/sprache.js?v=f481237578"></script>
 <script defer src="js/meldung.js?v=c60aa83105"></script>
 <script defer src="js/vignetten.js?v=f7357910d1"></script>
@@ -39,11 +39,11 @@
 <script defer src="js/session.js?v=3f01cd8894"></script>
 <script defer src="js/ablauf.js?v=c0228ba808"></script>
 <script defer src="js/praesentation.js?v=4e18d08bfe"></script>
-<script defer src="js/tafelbild.js?v=5c6c56ad76"></script>
-<script defer src="js/themen.js?v=561de54256"></script>
+<script defer src="js/tafelbild.js?v=55ef9a0e6e"></script>
+<script defer src="js/themen.js?v=d08227dc18"></script>
 <script defer src="js/suche.js?v=6a8d482b44"></script>
 <script defer src="js/markdown.js?v=83d7c9416c"></script>
-<script defer src="js/app.js?v=cd6a0a4c23"></script>
+<script defer src="js/app.js?v=2502281af6"></script>
 </head>
 <body>
 <div id="globe" aria-label="Drehbarer Globus"></div>
@@ -92,6 +92,10 @@
       <button id="allesAus" class="small" type="button" title="Alle Reiche und Ebenen ausblenden">Alles ausblenden</button>
     </div>
     <p class="hint alles-hint" id="allesHint" hidden>Sichtbar ist jeweils, was zum eingestellten Jahr passt.</p>
+  </section>
+  <section class="ps-texte" id="txSec" hidden>
+    <h2 data-i18n="ui.schuelertexte">Schülertexte</h2>
+    <div class="row"><span id="txBtns" class="fokus-btns" data-i18n-aus lang="de"></span></div>
   </section>
   <section class="ps-reiche">
     <h2 data-i18n="ui.reiche">Reiche</h2>

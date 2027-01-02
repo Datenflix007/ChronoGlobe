@@ -6,8 +6,8 @@ const SEITE = 'https://datenflix007.github.io', env = { REPO: 'a/b', ERLAUBT: SE
 let rufe = [], status = 204, pulls = [];
 globalThis.fetch = async (u, o) => { rufe.push([u, o]); return String(u).includes('/pulls') ? new Response(JSON.stringify(pulls)) : new Response(status === 204 ? null : '{}', { status }); };
 const alt = JSON.parse(fs.readFileSync(new URL('../data/texte.json', import.meta.url))).texte[0].niveaus.A;
-const beitrag = { format: 'chronoglobe-beitrag/1', art: 'aenderung', titel: 'Schülertext einfacher', begruendung: 'Der Satz ist jetzt leichter zu lesen.', belege: [],
-  ziel: { bereich: 'text', datei: 'data/texte.json', id: 'seidenstrasse', name: 'Seidenstraße' }, vorschlag: { text: 'Neuer Wortlaut', sprachlich: true, texte: [{ text: 'seidenstrasse', niveau: 'A', alt, neu: alt + ' Ende.' }] } };
+const beitrag = { format: 'chronoglobe-beitrag/1', art: 'tafelbild', titel: 'Tafelbild „Rom“: Text', begruendung: 'Der Satz ist jetzt leichter zu lesen.', belege: [], ohneInhalt: true,
+  tafelbild: { id: 'rom-zentrum-der-welt', name: 'Rom' }, texte: [{ id: 'seidenstrasse', name: 'Seidenstraße', felder: { 'niveaus.A': { alt, neu: alt + ' Ende.' } } }] };
 const post = (d, e = env, herkunft = SEITE) => worker.fetch(new Request('https://w.dev/', { method: 'POST', headers: { Origin: herkunft }, body: typeof d === 'string' ? d : JSON.stringify(d) }), e);
 
 let r = await post({ beitrag }), d = await r.json();
@@ -19,6 +19,9 @@ rufe = [];
 check('fremde Seite abgewiesen', (await post({ beitrag }, env, 'https://boese.example')).status === 403);
 check('unvollständiger Vorschlag abgewiesen', (await post({ beitrag: { ...beitrag, begruendung: '' } })).status === 400);
 check('javascript:-Adresse abgewiesen', (await post({ beitrag: { ...beitrag, belege: [{ zitat: 'Ein Beleg', url: 'javascript:alert(1)' }] } })).status === 400);
+check('inhaltliche Änderung ohne Beleg abgewiesen', (await post({ beitrag: { ...beitrag, ohneInhalt: undefined } })).status === 400);
+check('unbekanntes Feld abgewiesen', (await post({ beitrag: { ...beitrag, tafelbild: { id: 'rom-zentrum-der-welt', felder: { daten: { alt: null, neu: { vignetten: { datei: '../../x' } } } } } } })).status === 400);
+check('HTML abgewiesen', (await post({ beitrag: { ...beitrag, texte: [{ id: 'seidenstrasse', felder: { titel: { alt: 'x', neu: '<img src=x>' } } }] } })).status === 400);
 check('kaputtes JSON abgewiesen', (await post('{')).status === 400);
 check('zu großer Vorschlag abgewiesen', (await post({ beitrag: { ...beitrag, begruendung: 'x'.repeat(61000) } })).status === 413);
 check('Spam-Falle: sieht erfolgreich aus, startet nichts', (await post({ beitrag, falle: 'x' })).status === 200);

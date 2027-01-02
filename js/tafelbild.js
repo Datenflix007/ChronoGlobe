@@ -4,6 +4,8 @@
    app.html?tafelbild=<id>                  Tafelbild aus tafelbilder/<id>/tafelbild.json
    app.html?session=<CODE>&rolle=lehrer|schueler   Live-Session (js/session.js); das Tafelbild kommt aus der Session
 
+   app.html?tafelbild=<id>&vorschau=tafelbild   Entwurf aus dem Tafelbild-Editor (nur in diesem Browser, localStorage)
+
    Stellt window.CG bereit:
      CG.modus, CG.rolle, CG.code       aus der Adresse
      CG.bereit                         Promise → Tafelbild-Konfiguration (Freimodus: CG_FREI)
@@ -69,17 +71,32 @@
   }
   CG.mischen = mischen;
 
+  /* Entwurf aus dem Tafelbild-Editor: { id, neu, tafelbild, texte: [ganze Texte] } */
+  var ENTWURF = null;
+  if (CG.modus === 'tafelbild' && q.get('vorschau') === 'tafelbild') {
+    try { ENTWURF = JSON.parse(localStorage.getItem('cg.tafelbild.vorschau')); } catch (e) {}
+    if (ENTWURF && ENTWURF.id !== q.get('tafelbild')) ENTWURF = null;
+  }
+
   CG.daten = function (schluessel, kernUrl) {
+    if (schluessel === 'texte' && ENTWURF) return gespeichert(schluessel, kernUrl).then(function (d) {
+      var eigen = {}; ENTWURF.texte.forEach(function (t) { eigen[t.id] = t; });
+      return Object.assign({}, d, { texte: d.texte.filter(function (t) { return !eigen[t.id]; }).concat(ENTWURF.texte) });
+    });
+    return gespeichert(schluessel, kernUrl);
+  };
+  function gespeichert(schluessel, kernUrl) {
     var tb = CG.tafelbild, d = tb && tb.daten && tb.daten[schluessel];
     if (schluessel === 'vignetten' && /[?&]vignetten=demo\b/.test(location.search)) d = null;   // Bausteinvorschau
     if (!d) return json(kernUrl);
     var eigen = json(tb.ordner + d.datei);
     if (d.art === 'ersetzen') return eigen;
     return Promise.all([json(kernUrl), eigen]).then(function (x) { return mischen(x[0], x[1]); });
-  };
+  }
 
   function tafelbildLaden(id) {
     if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(id || '')) return Promise.reject(new Error('Ungültige Tafelbild-ID: ' + id));
+    if (ENTWURF) return Promise.resolve(Object.assign({}, ENTWURF.tafelbild, { id: id, kopf: 'Entwurf, noch nicht veröffentlicht', ordner: 'tafelbilder/' + id + '/' }));
     return json('tafelbilder/' + id + '/tafelbild.json').then(function (tb) {
       if (tb.id !== id) throw new Error('tafelbild.json: id „' + tb.id + '“ passt nicht zum Ordner „' + id + '“');
       tb.ordner = 'tafelbilder/' + id + '/';

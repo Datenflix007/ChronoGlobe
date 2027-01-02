@@ -2,16 +2,16 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="js/csp.js?v=0a9a2c973a"></script>
+<script src="js/csp.js?v=cbf3d5fedf"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101a27">
-<title>Schülertexte lesen und bearbeiten · ChronoGlobe</title>
-<meta name="description" content="Alle Schülertexte von ChronoGlobe in drei Niveaus mit Belegen. Texte direkt auf der Seite verbessern und einen Vorschlag einreichen.">
+<title>Schülertexte · ChronoGlobe</title>
+<meta name="description" content="Alle Schülertexte von ChronoGlobe in drei Niveaus mit Belegen. Zum Lesen und Drucken.">
 <link rel="icon" href="img/icons/favicon.png" type="image/png">
 <link rel="stylesheet" href="css/grund.css?v=8c69b84ede">
 <link rel="stylesheet" href="css/quellen.css?v=25cc95bf1d">
-<link rel="stylesheet" href="css/schuelertexte.css?v=2dfe07c5fc">
-<script src="js/version.js?v=312aa5ca2e"></script>
+<link rel="stylesheet" href="css/schuelertexte.css?v=6005fa2ee7">
+<script src="js/version.js?v=d50b185dba"></script>
 <script src="js/offline.js?v=3eb48b4f90"></script>
 </head>
 <body>
@@ -33,7 +33,7 @@
 <main>
   <section class="einstieg" aria-labelledby="seitentitel">
     <h1 id="seitentitel">Schülertexte</h1>
-    <p class="lead">Alle Texte zu den Handelswegen in den Niveaus A, B und C, mit Belegen und Zusatzmaterial. Etwas ist falsch, zu schwer oder unklar? Klicke auf „Text bearbeiten“, ändere ihn hier auf der Seite und reiche deinen Vorschlag ein.</p>
+    <p class="lead">Alle Texte aus den Tafelbildern in den Niveaus A, B und C, mit Belegen und Zusatzmaterial. Zum Ändern öffnet „Im Tafelbild bearbeiten“ den Text im Tafelbild-Editor.</p>
     <nav class="inhalt" id="nav" aria-label="Texte"></nav>
   </section>
   <div id="texte"></div>
@@ -45,55 +45,17 @@
   <p class="klein">Zitierweise nach dem Merkblatt „Zitation“ des Historischen Instituts der FSU Jena. Die Belege sind mit <code>python tools/check_zitate.py</code> gegen die abgelegten Quellenseiten geprüft; Regeln in <code>docs/GRUNDREGELN.md</code>.</p>
 </main>
 
-<div class="leiste dunkel" id="leiste" role="region" aria-label="Deine Änderungen" hidden>
-  <div class="leiste-innen">
-    <b id="leisteText"></b>
-    <button type="button" class="knopf" id="leisteWeg">Verwerfen</button>
-    <button type="button" class="knopf prim" id="leisteWeiter">Ansehen und einreichen</button>
-  </div>
-</div>
-
-<dialog id="einreichen" aria-labelledby="hEinreichen">
-  <form id="eForm" novalidate>
-    <h2 id="hEinreichen">Vorschlag einreichen</h2>
-    <div id="eVergleich" tabindex="0" role="group" aria-label="Deine Änderungen im Vergleich"></div>
-    <fieldset>
-      <legend>Was hast du geändert?</legend>
-      <label><input type="radio" name="eArt" id="eArtSprache" value="sprache" checked> Nur die Sprache, der Inhalt ist gleich geblieben</label>
-      <label><input type="radio" name="eArt" value="inhalt"> Auch den Inhalt</label>
-    </fieldset>
-    <label class="feld">Was wird dadurch besser? <small>Ein Satz genügt.</small>
-      <textarea id="eWarum" rows="2"></textarea></label>
-    <label class="feld" id="eBelegFeld" hidden>Worauf stützt sich die Änderung? <small>Zum Beispiel Autor, Titel, Jahr und Seite.</small>
-      <textarea id="eBeleg" rows="2"></textarea></label>
-    <label class="falle" aria-hidden="true">Bitte leer lassen <input id="eFalle" type="text" tabindex="-1" autocomplete="off"></label>
-    <p class="klein" id="eWeg"></p>
-    <p id="eFehler" role="alert" hidden></p>
-    <div class="dialog-knoepfe">
-      <button type="submit" class="knopf prim" id="eSenden">Vorschlag einreichen</button>
-      <button type="button" class="knopf" data-zu>Weiter bearbeiten</button>
-    </div>
-  </form>
-  <div id="eDanke" hidden>
-    <p class="lead" id="eStand" role="status"></p>
-    <button type="button" class="knopf prim" data-zu>Schließen</button>
-  </div>
-</dialog>
-
 <footer class="fuss">
   <span>ChronoGlobe, ein Projekt von Felix Staacke</span>
   <a href="index.html">Startseite</a>
   <a href="quellen.html">Datengrundlage und Methodik</a>
   <a href="anleitung.html">Hinweise für Lehrkräfte</a>
-  <a href="editor.html">Karten und Ebenen bearbeiten</a>
+  <a href="tafelbild-editor.html">Tafelbilder bearbeiten</a>
   <a href="LIZENZEN.txt">Lizenzen der Drittkomponenten</a>
   <a href="app.html?modus=frei#hilfe">Hinweise &amp; Lizenzen</a>
 </footer>
 <script src="vendor/d3.min.js?v=7d28c4f53c"></script>
-<script src="js/texte.js?v=d3d2097e04"></script>
-<script src="js/themen.js?v=561de54256"></script>
-<script src="js/einreichen.js?v=497dda4e06"></script>
-<script src="js/textedit.js?v=c5e4d05629"></script>
-<script src="js/lehrkraft.js?v=059a20e608"></script>
+<script src="js/texte.js?v=d8aa2c2894"></script>
+<script src="js/lehrkraft.js?v=59fa77b96b"></script>
 </body>
 </html>

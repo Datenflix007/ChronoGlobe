@@ -28,6 +28,7 @@
     "kamera": "welt",
     "drehen": false
   },
+  "schuelertexte": ["zhenghe"],
   "hauptreiche": ["rom", "han"],
   "reiche": {
     "verfuegbar": "alle",

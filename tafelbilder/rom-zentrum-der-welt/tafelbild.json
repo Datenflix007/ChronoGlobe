@@ -26,6 +26,7 @@
     "kamera": "eurasien",
     "drehen": true
   },
+  "schuelertexte": ["seidenstrasse", "rueckgang", "seeweg"],
   "hauptreiche": ["rom", "han"],
   "gruppenarbeit": "gruppenarbeit_vorbereitung.json",
   "ablauf": "ablauf.json",

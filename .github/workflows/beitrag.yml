@@ -60,7 +60,7 @@ jobs:
         run: |
           python tools/ki_attribution.py einrichten
           git switch -c "beitrag/$NUMMER"
-          git add -A data beitraege js/version.js '*.html'
+          git add -A data tafelbilder beitraege js/version.js '*.html'
           git commit -F "$RUNNER_TEMP/titel.txt"
           git push origin "beitrag/$NUMMER"
           gh pr create --base main --head "beitrag/$NUMMER" --title "$(cat "$RUNNER_TEMP/titel.txt")" --body-file "$RUNNER_TEMP/pr.md"
