@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEITEN = ['index.html', 'app.html', 'quellen.html', 'lehrkraft.html', 'editor.html', 'ort-und-zeit.html']
 ZIEL = os.path.join(ROOT, 'js', 'version.js')
 # Per fetch geladene Dateien (und Grundtexturen) – keine Kacheln, die sind zu zahlreich und ändern sich kaum
-MANIFEST = [('data', ('.json',)), ('tafelbilder', ('.json', '.md', '.png', '.jpg', '.webp')), ('docs', ('.md',)),
+MANIFEST = [('data', ('.json',)), ('materialien', ('.json', '.png', '.jpg', '.webp')), ('tafelbilder', ('.json', '.md', '.png', '.jpg', '.webp')), ('docs', ('.md',)),
             ('vendor', ('.js',)), ('js', ('.js',)), ('css', ('.css',)), ('img', ('.jpg', '.png', '.webp'))]
 OHNE = ('img/tiles', 'img/tiles_schem', 'tafelbilder/_vorlage')
 # version.js steht nicht in sich selbst, die HTML-Seiten nicht im Manifest (sie verweisen auf version.js: sonst ein Zirkel)

@@ -7,7 +7,9 @@
   "vorschaubild": "vorschau.jpg",
   "unterricht": {
     "bezuege": [
-      { "fach": "Geschichte", "klassen": [7, 8], "lernbereich": "Entdeckung und Europäisierung der „neuen“ Welt", "lehrplan": "Geschichte, Gymnasium, 2021", "geprueft": false }
+      { "lernbereich": "ge21-7-weltbilder", "geprueft": false },
+      { "lernbereich": "ge21-7-wahl-asien", "geprueft": false },
+      { "lernbereich": "ge26-7-1", "geprueft": false }
     ],
     "themen": ["Entdeckungsfahrten", "Handel und Austausch"],
     "schlagwoerter": ["Zheng He", "Portugal", "Seefahrt", "China", "Ming", "Indischer Ozean", "Afrika", "Spätmittelalter", "Globalgeschichte"]

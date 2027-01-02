@@ -7,8 +7,9 @@
   "vorschaubild": "vorschau.jpg",
   "unterricht": {
     "bezuege": [
-      { "fach": "MBI", "klassen": [5, 6], "lernbereich": "In der vernetzten Welt kommunizieren", "lehrplan": "Medienbildung und Informatik, 2024", "geprueft": false },
-      { "fach": "Geschichte", "klassen": [7, 8], "lernbereich": "Industrielle Revolution als Wegbereiter der Moderne", "lehrplan": "Geschichte, Gymnasium, 2021", "geprueft": false }
+      { "lernbereich": "mbi-5-6", "geprueft": false },
+      { "lernbereich": "ge21-7-wirtschaft", "geprueft": false },
+      { "lernbereich": "ge26-7-4", "geprueft": false }
     ],
     "themen": ["Kommunikationsgeschichte"],
     "schlagwoerter": ["Telegraf", "Telefon", "Internet", "Seekabel", "Glasfaser", "Satelliten", "Sputnik", "Rechenzentren", "Industrialisierung", "Technikgeschichte"]

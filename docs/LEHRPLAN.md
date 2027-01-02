@@ -1,0 +1,44 @@
+# Lehrplan und Materialsuche
+
+Die Startseite sucht Materialien nach Schlagwort, Fach, Klasse, Lernbereich, Themenschwerpunkt und Materialart. Grundlage ist der Thüringer Lehrplan für das Gymnasium.
+
+## Lernbereiche: `data/lehrplan/thueringen_gymnasium.json`
+
+Alle Lernbereiche liegen in dieser Datei, auch ohne Material. Die Startseite zeigt nur die, zu denen ein Material hinterlegt ist.
+
+- `titel` und `nummer` stehen wie im Lehrplan. `inhalt` ist eine eigene Kurzfassung, kein Zitat.
+- `gueltig` nennt je Schuljahr die Klassen, für die ein Plan gilt. Die Startseite rechnet das Schuljahr aus dem Datum (Wechsel am 1. August). Ein Bezug auf einen ausgelaufenen Plan verschwindet von selbst.
+
+| Plan | Stand | Quelle |
+|---|---|---|
+| `ge26` Geschichte 2026 | Klassen 5 bis 12 vollständig; Einführungsphase für Lernende mit Realschulabschluss nicht erfasst | Lehrplantext, S. 22–47 |
+| `ge21` Geschichte 2021 | Klassen 7 bis 10; gilt auslaufend bis 2029/30 | Lehrplantext, S. 23–29 |
+| `mbi` Medienbildung und Informatik | Klassen 5/6 (sechs Themen), 7/8 nur ein Thema | Schulportal; Lehrplantext 2026 noch nicht ausgewertet |
+
+## Material zuordnen
+
+In `tafelbild.json`:
+
+```json
+"unterricht": {
+  "bezuege": [ { "lernbereich": "ge26-5-5", "klassen": [6], "geprueft": true } ],
+  "themen": ["Handel und Austausch"],
+  "schlagwoerter": ["Seidenstraße", "China"]
+}
+```
+
+- `klassen` nur angeben, wenn das Material enger gedacht ist als der Lernbereich.
+- `geprueft` erst auf `true` setzen, wenn die Zuordnung fachlich bestätigt ist.
+- In der Übergangszeit möglichst einen Bezug zum alten und einen zum neuen Plan angeben.
+
+## Materialart
+
+Tafelbilder tragen auf der Karte das Kennzeichen „Interaktives Tafelbild“. Statische Bilder kommen in `materialien/index.json`:
+
+```json
+{ "id": "beispiel", "art": "bild", "titel": "…", "beschreibung": "…", "datei": "beispiel.jpg", "quelle": "…", "lizenz": "…", "unterricht": { "bezuege": [], "themen": [], "schlagwoerter": [] } }
+```
+
+Sie erscheinen nur in der Suche, nicht in der Galerie oder bei den Live-Sessions. Der Filter „Materialart“ wird sichtbar, sobald es mehr als eine Art gibt.
+
+Prüfen: `python tools/check_tafelbilder.py` und `python tests/test_finder.py`.

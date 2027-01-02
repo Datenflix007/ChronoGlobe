@@ -10,10 +10,10 @@
   "untertitel": "Leitfrage oder Thema",
   "beschreibung": "Ein bis zwei Sätze für die Galerie.",
   "vorschaubild": "vorschau.jpg",
-  "_hinweis_unterricht": "Für die Suche auf der Startseite. fach: Geschichte oder MBI; klassen: Liste 5 bis 12; lernbereich und lehrplan: Bezug im Thüringer Lehrplan; geprueft: true, sobald die Angabe am Lehrplantext geprüft ist.",
+  "_hinweis_unterricht": "Für die Suche auf der Startseite. bezuege: lernbereich = id aus data/lehrplan/thueringen_gymnasium.json, klassen nur zum Eingrenzen, geprueft auf true, sobald die Zuordnung fachlich bestätigt ist. Anleitung: docs/LEHRPLAN.md",
   "unterricht": {
     "bezuege": [
-      { "fach": "Geschichte", "klassen": [6], "lernbereich": "Lernbereich im Lehrplan", "lehrplan": "Geschichte, Gymnasium, Erprobungsfassung 2026", "geprueft": false }
+      { "lernbereich": "ge26-5-5", "klassen": [6], "geprueft": false }
     ],
     "themen": ["Themenschwerpunkt"],
     "schlagwoerter": ["Schlagwort"]

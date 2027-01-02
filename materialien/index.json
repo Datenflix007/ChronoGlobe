@@ -1,0 +1,4 @@
+{
+  "_hinweis": "Weitere Materialien für die Suche auf der Startseite, die kein Tafelbild sind. Je Eintrag: id, art (bild), titel, beschreibung, datei (Pfad unter materialien/), quelle, lizenz, unterricht (wie in tafelbild.json). Anleitung: docs/LEHRPLAN.md",
+  "materialien": []
+}

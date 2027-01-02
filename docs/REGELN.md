@@ -72,6 +72,7 @@ ChronoGlobe ist eine statische Seite ohne Build-Schritt: globe.gl, d3 und reines
 
 - `ARCHITEKTUR.md`: Kern, Zustand, Modi, Synchronisierung, Rechte
 - `TAFELBILD_ERSTELLEN.md`: neues Tafelbild Schritt für Schritt
+- `LEHRPLAN.md`: Lernbereiche, Zuordnung von Materialien, Suche auf der Startseite
 - `KI_ATTRIBUTION.md`: Git-Identität, keine KI als Contributor, Hooks, Einstellungen für Coding-Agenten
 - `SETUP.md`: Supabase für Live-Sessions einrichten
 - `EDITOR.md`: Editor, Beiträge als Pull Request, Themenebenen (`data/ebenen/`)

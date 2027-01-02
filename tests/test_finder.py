@@ -24,18 +24,30 @@ def check(name, bed, info=''):
     else: fehl += 1; print('  FEHL ' + name + '  ' + str(info))
 
 
-with sync_playwright() as p:
-    b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
+BILD = {'materialien': [{'id': 'probe', 'art': 'bild', 'titel': 'Probebild', 'datei': '../img/icons/favicon.png', 'quelle': 'Test', 'lizenz': 'CC0',
+                        'unterricht': {'bezuege': [{'lernbereich': 'ge26-5-3'}], 'themen': [], 'schlagwoerter': ['Nil']}}]}
+
+
+def oeffnen(b, datum, mit_bild=False):
     c = b.new_context(bypass_csp=True, service_workers='block', viewport={'width': 1280, 'height': 1000})
     c.route('http://localhost:8765/**', serve)
-    pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    if mit_bild: c.route('**/materialien/index.json*', lambda r: r.fulfill(json=BILD))
+    pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.clock.set_fixed_time(datum)
     pg.goto('http://localhost:8765/index.html')
     pg.wait_for_function("document.querySelectorAll('#fFach option').length > 1")
+    return pg
 
-    def treffer(text='', fach='', klasse='', thema=''):
+
+errs = []
+with sync_playwright() as p:
+    b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
+    pg = oeffnen(b, '2027-01-02T12:00:00')
+
+    def treffer(text='', fach='', klasse='', thema='', lehrplan=''):
         pg.evaluate("document.getElementById('finderForm').reset()"); pg.wait_for_timeout(50)
         pg.fill('#fText', text)
-        for s, w in (('#fFach', fach), ('#fKlasse', klasse), ('#fThema', thema)):
+        for s, w in (('#fFach', fach), ('#fKlasse', klasse), ('#fThema', thema), ('#fLehrplan', lehrplan)):
             if w: pg.select_option(s, w)
         return sorted(a.split('tafelbild=')[1] for a in pg.eval_on_selector_all('#fTreffer .karte', 'l => l.map(a => a.href)'))
 
@@ -43,10 +55,14 @@ with sync_playwright() as p:
     check('Schlagwort', treffer('Seidenstraße') == ['rom-zentrum-der-welt'], treffer('Seidenstraße'))
     check('Umlaute und ß auch umschrieben', treffer('seidenstrasse roemer') == ['rom-zentrum-der-welt'])
     check('MBI mit Kommunikationsgeschichte', treffer(fach='MBI', thema='Kommunikationsgeschichte') == ['kommunikations-entwicklung'])
-    check('Geschichte, Klasse 6', treffer(fach='Geschichte', klasse='6') == ['rom-zentrum-der-welt', 'welt-nach-plinius'])
+    check('Geschichte, Klasse 6', treffer(fach='Geschichte', klasse='6') == ['ebstorfer-weltkarte', 'rom-zentrum-der-welt', 'welt-nach-plinius'])
     check('Fach und Klasse müssen zusammenpassen', 'kommunikations-entwicklung' not in treffer(fach='Geschichte', klasse='6'))
     check('unmögliche Kombination gesperrt', pg.evaluate("[...document.querySelectorAll('#fThema option')].find(o => o.value === 'Entdeckungsfahrten').disabled"))
-    check('kein Treffer: Hinweis', treffer('xyzq') == [] and 'Kein Tafelbild' in pg.inner_text('#fStatus'))
+    check('Lernbereich Mittelalter (neuer Plan, Klasse 5/6)', treffer(lehrplan='ge26-5-6') == ['ebstorfer-weltkarte'])
+    ids = pg.eval_on_selector_all('#fLehrplan option', 'l => l.map(o => o.value).filter(Boolean)')
+    check('nur gültige Lernbereiche mit Material', 'ge26-5-5' in ids and 'ge21-7-mittelalter' in ids and 'ge26-5-3' not in ids and 'ge26-7-1' not in ids, ids)
+    check('Kennzeichen auf jeder Karte', pg.locator('#galerie .marke-art.interaktiv').count() == 5 and not pg.is_visible('#fArtFeld'))
+    check('kein Treffer: Hinweis', treffer('xyzq') == [] and 'Nichts gefunden' in pg.inner_text('#fStatus'))
     pg.click('#fLeeren'); pg.wait_for_timeout(100)
     check('Zurücksetzen', pg.input_value('#fText') == '' and not pg.is_visible('#fLeeren'))
     for w in (1280, 768, 375):
@@ -59,6 +75,12 @@ with sync_playwright() as p:
     if BILDER:
         pg.set_viewport_size({'width': 1280, 'height': 1000}); treffer(); pg.evaluate('scrollTo(0, 330)'); pg.wait_for_timeout(3000)
         pg.screenshot(path=os.path.join(BILDER, 'finder_start.png'))
+    pg2 = oeffnen(b, '2029-09-01T12:00:00', mit_bild=True)
+    ids = pg2.eval_on_selector_all('#fLehrplan option', 'l => l.map(o => o.value).filter(Boolean)')
+    check('Schuljahr 2029/30: neuer Plan für 7/8, alter verschwindet', 'ge26-7-1' in ids and not any(i.startswith('ge21-7') for i in ids), ids)
+    pg2.select_option('#fArt', 'bild')
+    check('statisches Bild: Filter, Kennzeichen und Ziel', pg2.is_visible('#fArtFeld') and pg2.inner_text('#fTreffer .marke-art') == 'Statisches Bild' and 'favicon.png' in pg2.get_attribute('#fTreffer .karte', 'href') and 'ge26-5-3' in ids)
+    check('statisches Bild nicht in Galerie und Session-Auswahl', pg2.locator('#galerie .karte').count() == 5 and pg2.locator('#tbWahl option').count() == 5)
     check('keine Skriptfehler', not errs, errs)
     b.close()
 print('%d ok, %d Fehler' % (ok, fehl)); sys.exit(1 if fehl else 0)

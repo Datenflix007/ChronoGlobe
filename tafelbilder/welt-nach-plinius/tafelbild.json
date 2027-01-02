@@ -7,7 +7,7 @@
   "vorschaubild": "vorschau.jpg",
   "unterricht": {
     "bezuege": [
-      { "fach": "Geschichte", "klassen": [6], "lernbereich": "Aufstieg und Fall einer Großmacht – das Römische Reich", "lehrplan": "Geschichte, Gymnasium, Erprobungsfassung 2026", "geprueft": false }
+      { "lernbereich": "ge26-5-5", "geprueft": false }
     ],
     "themen": ["Weltbilder und Karten"],
     "schlagwoerter": ["Plinius", "Naturgeschichte", "Römisches Reich", "Indien", "Fabelwesen", "Antike"]

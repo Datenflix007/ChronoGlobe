@@ -7,7 +7,7 @@
   "vorschaubild": "vorschau.jpg",
   "unterricht": {
     "bezuege": [
-      { "fach": "Geschichte", "klassen": [6], "lernbereich": "Aufstieg und Fall einer Großmacht – das Römische Reich", "lehrplan": "Geschichte, Gymnasium, Erprobungsfassung 2026", "geprueft": true }
+      { "lernbereich": "ge26-5-5", "klassen": [6], "geprueft": true }
     ],
     "themen": ["Handel und Austausch", "Reiche und Herrschaft"],
     "schlagwoerter": ["Seidenstraße", "Römisches Reich", "China", "Han", "Parther", "Kuschan", "Limes", "Römerstraßen", "Völkerwanderung", "Globalgeschichte", "Antike"]
