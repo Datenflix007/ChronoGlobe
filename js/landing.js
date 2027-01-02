@@ -6,8 +6,8 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function json(u) { var v = window.cgUrl ? cgUrl(u) : u; return fetch(v, v === u ? { cache: 'no-cache' } : {}).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
 
-  var ART = { interaktiv: 'Interaktives Tafelbild', bild: 'Statisches Bild' };
-  function artVon(t) { return t.art || 'interaktiv'; }
+  var ART = { interaktiv: 'Interaktives Tafelbild', erkunden: 'Karte zum Erkunden', bild: 'Statisches Bild' };
+  function artVon(t) { return t.art || 'erkunden'; }
   function karte(t, bezuege) {
     var a = el('a', 'karte'), art = el('span', 'marke-art ' + artVon(t), ART[artVon(t)]);
     a.href = t.ziel || 'app.html?tafelbild=' + encodeURIComponent(t.id);

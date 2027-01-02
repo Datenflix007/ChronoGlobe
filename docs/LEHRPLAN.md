@@ -33,12 +33,18 @@ In `tafelbild.json`:
 
 ## Materialart
 
-Tafelbilder tragen auf der Karte das Kennzeichen „Interaktives Tafelbild“. Statische Bilder kommen in `materialien/index.json`:
+| `art` | Kennzeichen | Wann |
+|---|---|---|
+| `interaktiv` | Interaktives Tafelbild | Lernende arbeiten darin selbst, etwa mit Aufgaben oder in der Gruppenphase |
+| `erkunden` | Karte zum Erkunden | Globus oder Karte zum Zeigen, Drehen und Anklicken, ohne Aufgaben |
+| `bild` | Statisches Bild | einzelnes Bild |
+
+Die ersten beiden stehen als `art` in `tafelbild.json`. Statische Bilder kommen in `materialien/index.json`:
 
 ```json
 { "id": "beispiel", "art": "bild", "titel": "…", "beschreibung": "…", "datei": "beispiel.jpg", "quelle": "…", "lizenz": "…", "unterricht": { "bezuege": [], "themen": [], "schlagwoerter": [] } }
 ```
 
-Sie erscheinen nur in der Suche, nicht in der Galerie oder bei den Live-Sessions. Der Filter „Materialart“ wird sichtbar, sobald es mehr als eine Art gibt.
+Sie erscheinen nur in der Suche, nicht in der Galerie oder bei den Live-Sessions.
 
 Prüfen: `python tools/check_tafelbilder.py` und `python tests/test_finder.py`.

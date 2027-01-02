@@ -133,6 +133,7 @@ for tid in ids:
         if k not in t: F(tid, 'Pflichtfeld „%s“ fehlt' % k)
         elif not isinstance(t[k], typ): F(tid, '„%s“ hat den falschen Typ' % k)
     if t.get('id') != tid: F(tid, 'id „%s“ passt nicht zum Ordnernamen' % t.get('id'))
+    if t.get('art') not in ('interaktiv', 'erkunden'): F(tid, 'art muss „interaktiv“ oder „erkunden“ sein')
     unterricht_pruefen(tid, t.get('unterricht'))
     if isinstance(t.get('vorschaubild'), str) and not os.path.isfile(os.path.join(ordner, t['vorschaubild'])): F(tid, 'Vorschaubild fehlt: %s' % t['vorschaubild'])
     z = t.get('zeitraum') or {}

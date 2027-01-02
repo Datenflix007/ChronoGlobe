@@ -10,6 +10,8 @@
   "untertitel": "Leitfrage oder Thema",
   "beschreibung": "Ein bis zwei Sätze für die Galerie.",
   "vorschaubild": "vorschau.jpg",
+  "_hinweis_art": "Kennzeichen auf der Karte: interaktiv = Lernende bearbeiten darin selbst Aufgaben; erkunden = Karte zum Ansehen und Erkunden.",
+  "art": "erkunden",
   "_hinweis_unterricht": "Für die Suche auf der Startseite. bezuege: lernbereich = id aus data/lehrplan/thueringen_gymnasium.json, klassen nur zum Eingrenzen, geprueft auf true, sobald die Zuordnung fachlich bestätigt ist. Anleitung: docs/LEHRPLAN.md",
   "unterricht": {
     "bezuege": [
