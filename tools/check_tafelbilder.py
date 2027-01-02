@@ -25,6 +25,7 @@ try:
 except Exception:
     WELTBILD_IDS = set()
 DATEN |= {'netz_' + i for i in NETZ_IDS}
+FAECHER = {'Geschichte', 'MBI'}   # Anzeigenamen: js/landing.js → FACH
 fehler, warnungen = [], []
 
 
@@ -103,6 +104,16 @@ for tid in ids:
         if k not in t: F(tid, 'Pflichtfeld „%s“ fehlt' % k)
         elif not isinstance(t[k], typ): F(tid, '„%s“ hat den falschen Typ' % k)
     if t.get('id') != tid: F(tid, 'id „%s“ passt nicht zum Ordnernamen' % t.get('id'))
+    u = t.get('unterricht')
+    if not isinstance(u, dict): W(tid, 'unterricht fehlt: nur über Titel und Beschreibung auffindbar')
+    else:
+        for b in u.get('bezuege', []):
+            if b.get('fach') not in FAECHER: F(tid, 'unterricht: unbekanntes Fach „%s“' % b.get('fach'))
+            k = b.get('klassen')
+            if not isinstance(k, list) or not k or any(x not in range(5, 13) for x in k): F(tid, 'unterricht: klassen ist eine Liste aus 5 bis 12')
+            if not b.get('lernbereich') or not b.get('lehrplan'): F(tid, 'unterricht: lernbereich oder lehrplan fehlt')
+        for k in ('themen', 'schlagwoerter'):
+            if not isinstance(u.get(k, []), list) or any(not isinstance(x, str) or not x for x in u.get(k, [])): F(tid, 'unterricht: %s ist eine Liste von Texten' % k)
     if isinstance(t.get('vorschaubild'), str) and not os.path.isfile(os.path.join(ordner, t['vorschaubild'])): F(tid, 'Vorschaubild fehlt: %s' % t['vorschaubild'])
     z = t.get('zeitraum') or {}
     if not (jahr_ok(z.get('von')) and jahr_ok(z.get('bis')) and z['von'] < z['bis']): F(tid, 'zeitraum.von/bis ungültig (ganze Jahre, kein Jahr 0, von < bis)')

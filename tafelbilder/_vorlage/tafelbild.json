@@ -10,6 +10,14 @@
   "untertitel": "Leitfrage oder Thema",
   "beschreibung": "Ein bis zwei Sätze für die Galerie.",
   "vorschaubild": "vorschau.jpg",
+  "_hinweis_unterricht": "Für die Suche auf der Startseite. fach: Geschichte oder MBI; klassen: Liste 5 bis 12; lernbereich und lehrplan: Bezug im Thüringer Lehrplan; geprueft: true, sobald die Angabe am Lehrplantext geprüft ist.",
+  "unterricht": {
+    "bezuege": [
+      { "fach": "Geschichte", "klassen": [6], "lernbereich": "Lernbereich im Lehrplan", "lehrplan": "Geschichte, Gymnasium, Erprobungsfassung 2026", "geprueft": false }
+    ],
+    "themen": ["Themenschwerpunkt"],
+    "schlagwoerter": ["Schlagwort"]
+  },
 
   "_hinweis_zeitraum": "Jahre ohne Jahr 0 (−44 = 44 v. Chr.). Die Zeitleiste lässt nur diesen Bereich zu. epochen: nur zur Beschreibung.",
   "zeitraum": { "von": -300, "bis": 480, "epochen": ["antike"] },

@@ -74,6 +74,8 @@ jobs:
             test: tests/test_gruppen.py
           - name: Stundenablauf
             test: tests/test_ablauf.py
+          - name: Suche auf der Startseite
+            test: tests/test_finder.py
           - name: Content-Security-Policy
             test: tests/test_csp.py
           - name: Editor

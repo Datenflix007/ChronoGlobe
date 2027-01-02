@@ -5,6 +5,13 @@
   "untertitel": "Was wusste Rom von der Welt?",
   "beschreibung": "Rund 150 Orte, Völker, Flüsse und Fabelwesen aus der Naturgeschichte des älteren Plinius (77 n. Chr.) auf dem Globus – jeder mit Stelle und Wortlaut der Übersetzung, dazu der Seeweg nach Indien und abgedunkelt, was jenseits der ihm bekannten Welt lag.",
   "vorschaubild": "vorschau.jpg",
+  "unterricht": {
+    "bezuege": [
+      { "fach": "Geschichte", "klassen": [6], "lernbereich": "Aufstieg und Fall einer Großmacht – das Römische Reich", "lehrplan": "Geschichte, Gymnasium, Erprobungsfassung 2026", "geprueft": false }
+    ],
+    "themen": ["Weltbilder und Karten"],
+    "schlagwoerter": ["Plinius", "Naturgeschichte", "Römisches Reich", "Indien", "Fabelwesen", "Antike"]
+  },
   "zeitraum": {
     "von": -50,
     "bis": 150,

@@ -5,6 +5,13 @@
   "untertitel": "Rom - Das Zentrum der Welt?",
   "beschreibung": "Reise entlang der Seidenstraße von China bis Rom: sechs Reiche erzählen je einen Fall (Vignetten nach Susanne Popp). Handel über Zwischenhändler, Gesandte, Seewege und die Frage, für wen Rom ein Zentrum war. Dazu eine Wiederholung zu Rom, Römerstraßen, Grenzanlagen und Völkerwanderung (300 v. bis 480 n. Chr.).",
   "vorschaubild": "vorschau.jpg",
+  "unterricht": {
+    "bezuege": [
+      { "fach": "Geschichte", "klassen": [6], "lernbereich": "Aufstieg und Fall einer Großmacht – das Römische Reich", "lehrplan": "Geschichte, Gymnasium, Erprobungsfassung 2026", "geprueft": true }
+    ],
+    "themen": ["Handel und Austausch", "Reiche und Herrschaft"],
+    "schlagwoerter": ["Seidenstraße", "Römisches Reich", "China", "Han", "Parther", "Kuschan", "Limes", "Römerstraßen", "Völkerwanderung", "Globalgeschichte", "Antike"]
+  },
   "zeitraum": {
     "von": -300,
     "bis": 480,

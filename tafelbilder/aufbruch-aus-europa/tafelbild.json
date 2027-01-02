@@ -5,6 +5,13 @@
   "untertitel": "Aufbruch aus Europa?",
   "beschreibung": "Zheng Hes Flottenfahrten (1405–1433) und die ersten portugiesischen Fahrten entlang Afrikas im Vergleich: Wer bricht wann auf – und warum endet Chinas Seefahrt, während Europas beginnt?",
   "vorschaubild": "vorschau.jpg",
+  "unterricht": {
+    "bezuege": [
+      { "fach": "Geschichte", "klassen": [7, 8], "lernbereich": "Entdeckung und Europäisierung der „neuen“ Welt", "lehrplan": "Geschichte, Gymnasium, 2021", "geprueft": false }
+    ],
+    "themen": ["Entdeckungsfahrten", "Handel und Austausch"],
+    "schlagwoerter": ["Zheng He", "Portugal", "Seefahrt", "China", "Ming", "Indischer Ozean", "Afrika", "Spätmittelalter", "Globalgeschichte"]
+  },
   "zeitraum": {
     "von": 1400,
     "bis": 1453,

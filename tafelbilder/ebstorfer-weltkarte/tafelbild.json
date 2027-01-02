@@ -5,6 +5,13 @@
   "untertitel": "Wie sah man um 1300 die Welt?",
   "beschreibung": "Die größte mittelalterliche Weltkarte als Schriftrolle in hoher Auflösung, mit rund 160 Datenpunkten – und dieselben Orte an ihrer wirklichen Lage auf dem Globus, Karte und Globus auf Wunsch nebeneinander.",
   "vorschaubild": "vorschau.jpg",
+  "unterricht": {
+    "bezuege": [
+      { "fach": "Geschichte", "klassen": [7, 8], "lernbereich": "Europa im Mittelalter", "lehrplan": "Geschichte, Gymnasium, 2021", "geprueft": false }
+    ],
+    "themen": ["Weltbilder und Karten"],
+    "schlagwoerter": ["Mappa mundi", "Jerusalem", "Mittelalter", "Christentum", "Kartografie"]
+  },
   "zeitraum": {
     "von": 1250,
     "bis": 1350,
