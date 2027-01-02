@@ -1,6 +1,6 @@
 # Ein neues Tafelbild erstellen
 
-**Ohne Programmierkenntnisse:** `tafelbild-editor.html` (siehe `docs/EDITOR.md`). Diese Anleitung beschreibt den Weg von Hand und alle Felder.
+**Ohne Programmierkenntnisse:** `editor.html` → „Neues Thema“ (siehe `docs/EDITOR.md`). Diese Anleitung beschreibt den Weg von Hand und alle Felder.
 
 Ein Tafelbild ist ein Ordner `tafelbilder/<id>/`. Er legt fest, was vom Kern (Globus, Daten, Menü) zu sehen ist, wie das Tafelbild startet, und bringt eigene Inhalte mit. Den Kern ändert man dafür nicht.
 

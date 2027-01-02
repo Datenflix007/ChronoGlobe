@@ -1,21 +1,14 @@
-/* ChronoGlobe-Editor (editor.html): Änderungen und neue Themenebenen vorschlagen.
-   Ergebnis ist ein Beitrag im Format von js/themen.js (docs/EDITOR.md). Er wird
-     – im Browser als Entwurf gemerkt (localStorage 'cg.editor.entwurf'; nur dieses Gerät),
-     – als Vorschau auf dem Globus gezeigt (app.html?vorschau=editor liest localStorage 'cg.editor.vorschau'),
-     – als Pull Request vorgeschlagen: Link auf GitHubs „Neue Datei“-Seite mit fertigem Inhalt (kein Server, kein Token).
-   KI-Assistent (js/ki.js): erzeugt einen Prompt für eine KI der Wahl und liest deren Antwort ein. Der Editor sendet
-   nichts an eine KI und lädt nur Dateien dieses Projekts. */
+/* ChronoGlobe · Editor (editor.html): Ansichten der Seite, Änderungen an allen Beständen, Reiche über die Zeit, neue Themenebenen, KI.
+   Tafelbilder bearbeitet js/tafelbild-editor.js auf derselben Seite; was es alles zu ändern gibt, steht in js/bestand.js.
+   Ergebnis ist ein Beitrag im Format von js/themen.js (docs/EDITOR.md). Er wird im Browser als Entwurf gemerkt
+   (localStorage 'cg.editor.entwurf') und über js/einreichen.js eingereicht. Der Editor sendet nichts an eine KI. */
 (function () {
   'use strict';
   var SPEICHER = 'cg.editor.entwurf', W = 960, H = 480;
-  var DATEI = {
-    'reich-gebiet': 'data/reiche.json', 'reich-ort': 'data/reiche.json', 'reich-ereignis': 'data/reiche.json',
-    'handelsroute': 'data/handel.json', 'handelsort': 'data/handel.json', 'kontakt': 'data/handel.json',
-    'text': 'data/texte.json', 'vignette': 'data/vignetten.json', 'ebene': 'data/ebenen/', 'sonstiges': ''
-  };
   var SYMBOL = { punkt: '●', linie: '╱', flaeche: '▰' };
-  var D = {}, E = null, AKT = -1, REF = null;
-  var UI = { zeichnen: true, jahr: null, suche: '', sort: 'liste', zSuche: '', dateiZweck: null, kiErgebnis: null };
+  var D = {}, E = null, AKT = -1, REF = null, LISTE = {};
+  var G = { reiche: null, reich: null, jahr: null, wahl: null, teil: 0 };   // Reiche über die Zeit
+  var UI = { zeichnen: true, jahr: null, suche: '', sort: 'liste', zSuche: '', ansicht: 'start', dateiZweck: null, kiErgebnis: null };
   var HIST = { stapel: [], pos: -1, timer: null, still: false };
 
   function $(s) { return document.querySelector(s); }
@@ -45,8 +38,8 @@
   function leer() {
     return { format: 'chronoglobe-beitrag/1', art: null, titel: '', begruendung: '', belege: [{ zitat: '', url: '' }],
       ebene: { format: 'chronoglobe-ebene/1', id: '', name: '', farbe: '#e0b040', beschreibung: '', hinweis: '', quellen: [{ zitat: '', url: '', lizenz: '' }], objekte: [] },
-      ziel: { bereich: 'reich-gebiet', datei: DATEI['reich-gebiet'], id: '', name: '' },
-      vorschlag: { text: '', felder: {}, geometrie: null }, _ki: null };
+      ziel: { bereich: 'reich-gebiet', datei: '', id: '', name: '' },
+      vorschlag: { text: '', felder: {}, geometrie: null, gebiete: [] }, _ki: null, _g: -1 };
   }
   function objektNormal(o) {
     return { id: o.id || '', typ: SYMBOL[o.typ] ? o.typ : 'punkt', name: o.name || '', von: o.von == null ? null : o.von, bis: o.bis == null ? null : o.bis,
@@ -63,7 +56,9 @@
     if (!x.belege || !x.belege.length) x.belege = [{ zitat: '', url: '' }];
     x.belege = x.belege.map(function (q) { return { zitat: q.zitat || '', url: q.url || '' }; });
     x.ziel = Object.assign(leer().ziel, x.ziel || {});
-    x.vorschlag = Object.assign({ text: '', felder: {}, geometrie: null }, x.vorschlag || {});
+    x.vorschlag = Object.assign({ text: '', felder: {}, geometrie: null, gebiete: [] }, x.vorschlag || {});
+    x.vorschlag.gebiete = (x.vorschlag.gebiete || []).map(function (g) { var y = Object.assign({ typ: 'flaeche', beleg: '' }, g); y.koordinaten = g.koordinaten || g.ring || []; delete y.ring; return y; });
+    if (x._g == null) x._g = -1;
     if (!x.vorschlag.felder) x.vorschlag.felder = {};
     var g = x.vorschlag.geometrie;
     if (g && g.typ === 'punkt' && Array.isArray(g.koordinaten) && typeof g.koordinaten[0] === 'number') g.koordinaten = [g.koordinaten];
@@ -94,7 +89,14 @@
       b.ebene = x;
     } else if (E.art === 'aenderung') {
       b.ziel = E.ziel;
-      var v = { text: E.vorschlag.text.trim() }, f = {};
+      var v = { text: E.vorschlag.text.trim() }, f = {}, L = istZeit() ? E.vorschlag.gebiete : [];
+      if (!b.titel && E.ziel.name) b.titel = istZeit() ? E.ziel.name + ': Gebiete und Grenzen' : Themen.BEREICHE[E.ziel.bereich] + ': ' + E.ziel.name;
+      if (L.length) {
+        v.gebiete = L.map(function (g) { var y = { aktion: g.aktion }; ['id', 'datei'].forEach(function (k) { if (g[k] != null) y[k] = g[k]; }); y.name = (g.name || '').trim(); y.von = g.von; y.bis = g.bis;
+          if (g.bisher) y.bisher = g.bisher; if (g.aktion === 'grenze' && g.teil != null) y.teil = g.teil; if (g.aktion === 'grenze' || g.aktion === 'neu') y.ring = g.koordinaten; if ((g.beleg || '').trim()) y.beleg = g.beleg.trim(); return y; });
+        if (!v.text) v.text = L.map(function (g) { return Themen.AKTIONEN[g.aktion] + ': ' + (g.name || 'ohne Namen'); }).join('; ').slice(0, 900);
+        if (!b.belege.length) L.forEach(function (g) { var q = (g.beleg || '').trim(); if (q.length >= 5 && !b.belege.some(function (x) { return x.zitat === q; })) b.belege.push({ zitat: q }); });
+      }
       ['name', 'von', 'bis'].forEach(function (k) { var w = E.vorschlag.felder[k]; if (w != null && w !== '') f[k] = w; });
       if (Object.keys(f).length) v.felder = f;
       var g = E.vorschlag.geometrie;
@@ -123,45 +125,37 @@
   }
   function undoKnoepfe() { $('#btnUndo').disabled = HIST.pos <= 0; $('#btnRedo').disabled = HIST.pos >= HIST.stapel.length - 1; }
 
-  /* ---------- Objekte der Kerndaten für „Änderung“ ---------- */
-  function meta(r) { return (D.reiche.meta[r] || (D.frueh && D.frueh.meta[r]) || {}); }
-  function reichName(r) { return meta(r).name || r; }
-  function auswahl(bereich) {   // → [{ wert, text, gruppe?, roh, geo, datei? }]
-    var R = D.reiche, F = D.frueh || { regionen: [], orte: [], ereignisse: [] }, H = D.handel, FD = 'data/fruehe_reiche.json';
-    switch (bereich) {
-      case 'reich-gebiet': return R.regionen.map(function (f) { var p = f.properties;
-          return { wert: String(p.id), gruppe: reichName(p.reich), text: p.name + ' (' + jahr(p.von) + ' – ' + jahr(p.bis) + ')', roh: p, geo: { flaeche: f.geometry } }; })
-        .concat(F.regionen.map(function (f) { var p = f.properties;
-          return { wert: 'frueh-' + p.id, gruppe: reichName(p.reich) + ' (frühe Hochkulturen)', text: p.name + ' (' + jahr(p.von) + ' – ' + jahr(p.bis) + ')', roh: p, geo: { flaeche: f.geometry }, datei: FD }; }));
-      case 'reich-ort': return R.orte.map(function (o, i) { return { wert: 'ort-' + i, gruppe: reichName(o.reich), text: o.name, roh: o, geo: { punkt: [o.lng, o.lat] } }; })
-        .concat(F.orte.map(function (o, i) { return { wert: 'frueh-ort-' + i, gruppe: reichName(o.reich) + ' (frühe Hochkulturen)', text: o.name, roh: o, geo: { punkt: [o.lng, o.lat] }, datei: FD }; }));
-      case 'reich-ereignis': return R.ereignisse.map(function (e, i) { return { wert: 'ereignis-' + i, gruppe: reichName(e.reich), text: e.label + ': ' + e.titel, roh: e }; })
-        .concat(F.ereignisse.map(function (e, i) { return { wert: 'frueh-ereignis-' + i, gruppe: reichName(e.reich) + ' (frühe Hochkulturen)', text: e.label + ': ' + e.titel, roh: e, datei: FD }; }));
-      case 'handelsroute': return H.verbindungen.map(function (v) { return { wert: v.id, text: v.name, roh: v, geo: { linie: v.pfad } }; });
-      case 'handelsort': return H.orte.map(function (o) { return { wert: o.id, text: o.name, roh: o, geo: { punkt: [o.lng, o.lat] } }; });
-      case 'kontakt': return H.kontakte.map(function (k) { return { wert: k.id, text: k.name + ' (' + jahr(k.jahr) + ')', roh: k, geo: k.pfad ? { linie: k.pfad } : { punkt: [k.lng, k.lat] } }; });
-      case 'text': return D.texte.texte.map(function (t) { return { wert: t.id, text: t.titel, roh: { id: t.id, titel: t.titel, kurz: t.kurz } }; });
-      case 'vignette': return Object.keys(D.vignetten.reiche || {}).map(function (r) { var v = D.vignetten.reiche[r];
-        return { wert: r, text: v.name || reichName(r), roh: { reich: r, name: v.name, titel: v.titel, vignetten: (v.vignetten || []).map(function (x) { return x.id + (x.titel ? ': ' + x.titel : ''); }) } }; });
-      case 'ebene': var L = [];
-        Object.keys(D.ebenen).forEach(function (id) { var e = D.ebenen[id]; (e.objekte || []).forEach(function (o) {
-          var g = {}; g[o.typ] = o.koordinaten; L.push({ wert: id + ':' + o.id, gruppe: e.name, text: o.name + ' (' + Themen.zeitText(o) + ')', roh: o, geo: g, datei: 'data/ebenen/' + id + '.json' }); }); });
-        return L;
-      default: return [];
-    }
+  /* ---------- Bestand für „Änderung“ (js/bestand.js): wird beim Öffnen eines Bereichs geladen ---------- */
+  function auswahl(bereich) { return LISTE[bereich] || []; }
+  function bestandLaden(bereich) {
+    if (bereich === 'reich-gebiet') return reicheLaden();
+    return LISTE[bereich] ? Promise.resolve() : Bestand.laden(bereich).then(function (L) { LISTE[bereich] = L; });
   }
+  function reicheLaden() { return G.reiche ? Promise.resolve() : Bestand.reiche().then(function (R) { G.reiche = R; }); }
+  function ladefehler(e) { console.error(e); toast('Die Daten konnten nicht geladen werden. Prüfe die Verbindung und versuche es noch einmal.', true); }
+
   function zielAnzeigen(fokus) {
-    var b = E.ziel.bereich, sel = $('#zObjekt'), L = auswahl(b), such = UI.zSuche.toLowerCase();
+    var b = E.ziel.bereich, sel = $('#zObjekt'), such = UI.zSuche.toLowerCase(), zt = b === 'reich-gebiet';
+    $('#zBereich').value = b; $('#teilZeit').hidden = !zt; $('#vWerte').hidden = $('#vGeo').hidden = zt; $('#zeitZeile').hidden = $('#zeitHinweis').hidden = zt; $('#arbeit').classList.toggle('zeit', zt);
+    $('#vTextName').textContent = zt ? 'Anmerkung (optional)' : b === 'sonstiges' ? 'Was möchtest du ändern oder ergänzen?' : 'Was ist falsch, was soll stattdessen gelten?';
+    if (!zt && !LISTE[b]) {
+      sel.innerHTML = ''; sel.appendChild(el('option', null, 'Wird geladen …')); $('#zObjektFeld').hidden = b === 'sonstiges'; $('#zAktuell').hidden = true;
+      bestandLaden(b).then(function () { if (E.ziel.bereich === b) zielAnzeigen(fokus); }, ladefehler); return;
+    }
+    if (zt) { $('#zObjektFeld').hidden = $('#zAktuell').hidden = true; $('#zTextHinweis').hidden = true; REF = null; zeitAnzeigen(fokus); return; }
+    var L = auswahl(b);
     $('#zObjektFeld').hidden = b === 'sonstiges'; $('#zTextHinweis').hidden = b !== 'text';
     sel.innerHTML = '';
     var gefiltert = L.filter(function (x) { return !such || (x.text + ' ' + (x.gruppe || '')).toLowerCase().indexOf(such) >= 0 || x.wert === E.ziel.id; });
-    if (!L.length) sel.appendChild(el('option', null, b === 'ebene' ? 'noch keine Themenebenen übernommen' : '–')).value = '';
-    var gruppen = {};
+    if (!gefiltert.length) sel.appendChild(el('option', null, 'Nichts gefunden')).disabled = true;
+    var gruppen = {}, mehr = gefiltert.length - 400;
+    if (mehr > 0) gefiltert = gefiltert.filter(function (x, i) { return i < 400 || x.wert === E.ziel.id; });
     gefiltert.forEach(function (x) {
       var o = el('option', null, x.text); o.value = x.wert;
       if (x.gruppe) { if (!gruppen[x.gruppe]) { gruppen[x.gruppe] = el('optgroup'); gruppen[x.gruppe].label = x.gruppe; sel.appendChild(gruppen[x.gruppe]); } gruppen[x.gruppe].appendChild(o); }
       else sel.appendChild(o);
     });
+    if (mehr > 0) sel.appendChild(el('option', null, '… ' + mehr + ' weitere, bitte oben suchen')).disabled = true;
     sel.value = E.ziel.id || '';
     var akt = L.filter(function (x) { return x.wert === E.ziel.id; })[0];
     REF = akt && akt.geo ? akt.geo : null;
@@ -175,10 +169,11 @@
       });
       box.appendChild(dl);
       var det = el('details'); det.appendChild(el('summary', null, 'Alle Felder'));
-      det.appendChild(el('pre', null, JSON.stringify(akt.roh, function (k, v) { return k === 'pfad' || k === 'rand' ? '[' + (v.length || 0) + ' Punkte]' : v; }, 2)));
+      det.appendChild(el('pre', null, JSON.stringify(akt.roh, function (k, v) { return /^(pfad|pfade|kaemme|teile|rand|route|p|koordinaten)$/.test(k) && v ? '[' + (v.length || 0) + ' Punkte oder Teile]' : v; }, 2)));
       box.appendChild(det);
       $('#vName').placeholder = akt.roh.name || akt.roh.titel || '';
     }
+    $('#vGeoAlt').hidden = !REF;
     karteZeichnen(fokus);
   }
 
@@ -307,14 +302,18 @@
     K.lbl.classed('aus', k < 2.5 && E.ebene.objekte.length > 25);
   }
   function aktiveGeometrie() {
+    if (istZeit()) { var a = gAkt(); return a && (a.aktion === 'grenze' || a.aktion === 'neu') ? a : null; }
     if (E.art === 'neue-ebene') return E.ebene.objekte[AKT] || null;
     if (E.art === 'aenderung' && E.vorschlag.geometrie && E.vorschlag.geometrie.typ) return E.vorschlag.geometrie;
     return null;
   }
   function punktSetzen(ll) {
     var g = aktiveGeometrie();
+    if (!g && istZeit()) { toast('Klicke zuerst ein Gebiet an oder wähle „Fehlendes Gebiet einzeichnen“.'); return; }
     if (!g) { toast(E.art === 'aenderung' ? 'Zum Zeichnen zuerst den Typ der neuen Geometrie wählen.' : 'Zuerst ein Objekt anlegen: + Ort, + Linie oder + Fläche.'); return; }
-    if (g.typ === 'punkt') g.koordinaten = [ll]; else g.koordinaten.push(ll);
+    if (g.typ === 'punkt') g.koordinaten = [ll];
+    else if ((g.aktion === 'grenze' || g.bearbeitet) && g.koordinaten.length > 1) g.koordinaten.splice(naechsteKante(g.koordinaten, ll, g.typ === 'flaeche'), 0, ll);   // bestehende Form: Punkt in die nächste Kante
+    else g.koordinaten.push(ll);
     if (E.art === 'neue-ebene') objekteAnzeigen();
     aenderung();
   }
@@ -326,14 +325,120 @@
     if (d3.geoArea(poly) > 2 * Math.PI) poly.coordinates = [r.slice().reverse()];
     return poly;
   }
+  /* Stelle, an der ein neuer Punkt die nächstgelegene Kante teilt */
+  function naechsteKante(k, p, ring) {
+    var best = k.length, d0 = Infinity, n = ring ? k.length : k.length - 1;
+    for (var i = 0; i < n; i++) {
+      var a = k[i], b = k[(i + 1) % k.length], dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l)) : 0;
+      var x = a[0] + t * dx - p[0], y = a[1] + t * dy - p[1], d = x * x + y * y; if (d < d0) { d0 = d; best = i + 1; }
+    }
+    return best;
+  }
+  /* Linie oder Ring auf höchstens max Punkte ausdünnen (Douglas-Peucker mit wachsender Toleranz) */
+  function ausduennen(k, max) {
+    function dp(a, tol) {
+      if (a.length < 3) return a; var m = 0, i0 = 0, p = a[0], q = a[a.length - 1], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy);
+      for (var i = 1; i < a.length - 1; i++) { var d = l ? Math.abs(dy * (a[i][0] - p[0]) - dx * (a[i][1] - p[1])) / l : Math.hypot(a[i][0] - p[0], a[i][1] - p[1]); if (d > m) { m = d; i0 = i; } }
+      return m <= tol ? [p, q] : dp(a.slice(0, i0 + 1), tol).slice(0, -1).concat(dp(a.slice(i0), tol));
+    }
+    var out = k, tol = 0.01; while (out.length > max && tol < 20) { out = dp(k, tol); tol *= 1.5; }
+    return out.map(function (q) { return [r3(q[0]), r3(q[1])]; });
+  }
+  function offenerRing(r) { var n = r.length - 1; return n > 2 && r[0][0] === r[n][0] && r[0][1] === r[n][1] ? r.slice(0, n) : r.slice(); }
+  function imJahr(f, y) { return f.properties.von <= y && y < f.properties.bis; }
   function reicheZeichnen() {
     K.reiche.selectAll('*').remove();
-    if (UI.jahr == null || !D.reiche) return;
-    var y = UI.jahr, alle = D.reiche.regionen.concat(D.frueh ? D.frueh.regionen : []);
-    alle.filter(function (f) { return f.properties.von <= y && y < f.properties.bis; }).forEach(function (f) {
-      K.reiche.append('path').attr('d', K.pfad(f)).style('--c', meta(f.properties.reich).farbe || '#888')
-        .append('title').text(reichName(f.properties.reich) + ': ' + f.properties.name);
+    var y = istZeit() ? G.jahr : UI.jahr; if (y == null) return;
+    if (!G.reiche) { reicheLaden().then(reicheZeichnen, ladefehler); return; }
+    G.reiche.forEach(function (r) {
+      if (istZeit() && G.reich && r.id === G.reich.id) return;
+      r.gebiete.forEach(function (f) { if (imJahr(f, y)) K.reiche.append('path').attr('class', istZeit() ? 'andere' : null).attr('d', K.pfad(f)).style('--c', r.farbe).append('title').text(r.name + ': ' + f.properties.name); });
     });
+    if (!istZeit() || !G.reich) return;
+    G.reich.gebiete.forEach(function (f) {
+      if (!imJahr(f, y)) return; var c = aenderungZu(f);
+      K.reiche.append('path').attr('class', 'gebiet' + (f === G.wahl ? ' gewaehlt' : '') + (c ? ' ' + c.aktion : '')).attr('d', K.pfad(f)).style('--c', G.reich.farbe)
+        .on('click', function (ev) { if (UI.zeichnen && aktiveGeometrie()) return; ev.stopPropagation(); gebietWaehlen(f, lngLat(ev)); })
+        .append('title').text(f.properties.name + ' (' + Bestand.jahr(f.properties.von) + ' bis ' + Bestand.jahr(f.properties.bis) + ')');
+    });
+  }
+
+  /* ---------- Reiche und ihre Grenzen über die Zeit ---------- */
+  function istZeit() { return !!E && E.art === 'aenderung' && E.ziel.bereich === 'reich-gebiet'; }
+  function gAkt() { return E.vorschlag.gebiete[E._g] || null; }
+  function aenderungZu(f) { return E.vorschlag.gebiete.filter(function (g) { return g.id === f.properties.id && g.datei === f.datei; })[0]; }
+  function bisJahr(b) { return b == null || b >= 9999 ? null : b; }
+  function zeitAnzeigen(fokus) {
+    var sel = $('#gReich');
+    if (!G.reiche) { sel.innerHTML = ''; sel.appendChild(el('option', null, 'Reiche werden geladen …')); reicheLaden().then(function () { if (istZeit()) zeitAnzeigen(true); }, ladefehler); return; }
+    if (sel.options.length < 5) {
+      sel.innerHTML = ''; var gr = {}; var o0 = el('option', null, 'Bitte wählen'); o0.value = ''; sel.appendChild(o0);
+      G.reiche.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'de'); }).forEach(function (r) { var o = el('option', null, r.name); o.value = r.id; (gr[r.abschnitt] = gr[r.abschnitt] || []).push(o); });
+      ['Frühe Hochkulturen', 'Antike', 'Mittelalter', 'Kolonialreiche', 'Neuzeit'].forEach(function (k) { if (!gr[k]) return; var g = el('optgroup'); g.label = k; gr[k].forEach(function (o) { g.appendChild(o); }); sel.appendChild(g); });
+    }
+    var neu = G.reiche.filter(function (r) { return r.id === E.ziel.id; })[0] || null;
+    if (neu !== G.reich) { G.reich = neu; G.wahl = null; G.jahr = null; }
+    sel.value = neu ? neu.id : ''; $$('#teilZeit .g-zeit, #teilZeit [data-g=neu]').forEach(function (x) { x.hidden = !neu; });
+    if (!neu) { $('#gInfo').textContent = 'Wähle ein Reich. Danach siehst du seine Gebiete in jedem Jahr.'; $('#gGebiet').hidden = $('#gForm').hidden = true; gListe(); karteZeichnen(); return; }
+    var heute = new Date().getFullYear(), m = {}; neu.gebiete.forEach(function (f) { m[f.properties.von] = 1; if (f.properties.bis < 9999) m[f.properties.bis] = 1; });
+    G.marken = Object.keys(m).map(Number).sort(function (a, b) { return a - b; }); G.min = neu.von; G.max = Math.min(neu.bis, heute);
+    if (G.jahr == null) { var a = gAkt(); G.jahr = a && a.von != null ? a.von : G.min <= 117 && G.max > 117 ? 117 : G.min; fokus = true; }
+    var x = $('#gJahr'); x.min = G.min; x.max = G.max; $('#gMarken').innerHTML = '';
+    G.marken.forEach(function (j) { if (j > G.max) return; var i = el('i'); i.style.left = 100 * (j - G.min) / Math.max(1, G.max - G.min) + '%'; $('#gMarken').appendChild(i); });
+    zeitJahr(G.jahr, fokus); gListe();
+  }
+  function zeitJahr(y, fokus) {
+    G.jahr = Math.max(G.min, Math.min(G.max, y || 1)); $('#gJahr').value = G.jahr; $('#gJahrTxt').textContent = Bestand.jahr(G.jahr); $('#gJahr').setAttribute('aria-valuetext', Bestand.jahr(G.jahr));
+    var n = G.reich.gebiete.filter(function (f) { return imJahr(f, G.jahr); });
+    $('#gInfo').textContent = n.length ? (n.length === 1 ? '1 Gebiet' : n.length + ' Gebiete') + ' in diesem Jahr. Klicke auf der Karte eines an.' : 'In diesem Jahr ist nichts eingezeichnet.';
+    $('#gVor').disabled = !G.marken.some(function (j) { return j < G.jahr; }); $('#gNach').disabled = !G.marken.some(function (j) { return j > G.jahr && j <= G.max; });
+    if (G.wahl && !imJahr(G.wahl, G.jahr)) G.wahl = null;
+    gebietAnzeigen(); reicheZeichnen(); karteZeichnen(); if (fokus && n.length) zuGeometrie({ type: 'FeatureCollection', features: n });
+  }
+  function gebietWaehlen(f, ll) {
+    G.wahl = f; var P = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates, best = -1, gross = 0;
+    P.forEach(function (p, i) { if (ll && best < 0 && d3.polygonContains(p[0], ll)) best = i; if (Math.abs(d3.polygonArea(p[0])) > Math.abs(d3.polygonArea(P[gross][0]))) gross = i; });
+    G.teil = best < 0 ? gross : best; E._g = E.vorschlag.gebiete.indexOf(aenderungZu(f)); gebietAnzeigen(); gListe(); reicheZeichnen(); karteZeichnen();
+  }
+  function gebietAnzeigen() {
+    var f = G.wahl; $('#gGebiet').hidden = !f; if (!f) return; var p = f.properties, n = f.geometry.type === 'Polygon' ? 1 : f.geometry.coordinates.length;
+    $('#gName').textContent = p.name; $('#gDaten').textContent = Bestand.jahr(p.von) + ' bis ' + Bestand.jahr(p.bis) + (n > 1 ? ', ' + n + ' Teile' : '') + (p.beleg ? ' · ' + p.beleg : '');
+  }
+  function gAktion(a) {
+    var L = E.vorschlag.gebiete, g, f = G.wahl;
+    if (a === 'neu') {
+      var v = G.marken.filter(function (j) { return j <= G.jahr; }).pop(), b = G.marken.filter(function (j) { return j > G.jahr; })[0];
+      g = { aktion: 'neu', name: '', von: v == null ? G.jahr : v, bis: b == null ? null : b, typ: 'flaeche', koordinaten: [], beleg: '' }; G.wahl = null;
+    } else {
+      if (!f) return; var alt = aenderungZu(f), p = f.properties; if (alt) L.splice(L.indexOf(alt), 1);
+      g = { aktion: a, id: p.id, datei: f.datei, name: alt && a !== 'entfernen' ? alt.name : p.name, von: alt && a !== 'entfernen' ? alt.von : p.von, bis: alt && a !== 'entfernen' ? alt.bis : bisJahr(p.bis), bisher: { name: p.name, von: p.von, bis: bisJahr(p.bis) }, typ: 'flaeche', koordinaten: [], beleg: alt ? alt.beleg : '' };
+      if (a === 'grenze') { var P = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates; g.teil = G.teil; g.koordinaten = ausduennen(offenerRing(P[G.teil][0]), 70); }
+    }
+    L.push(g); E._g = L.length - 1; zeichnenSetzen(a === 'neu' || a === 'grenze'); gebietAnzeigen(); gListe(); reicheZeichnen(); aenderung();
+    if (a === 'grenze') zuGeometrie(geoFeature('flaeche', g.koordinaten)); if (a === 'neu') $('#gfName').focus();
+  }
+  function gText(g) { return Themen.AKTIONEN[g.aktion] + ', ' + (g.von == null ? 'Anfang fehlt' : Bestand.jahr(g.von)) + ' bis ' + Bestand.jahr(g.bis); }
+  function gListe() {
+    var box = $('#gListe'), L = E.vorschlag.gebiete; box.innerHTML = ''; $('#gTitel').hidden = !L.length;
+    L.forEach(function (g, i) {
+      var b = el('button', 'objekt' + (i === E._g ? ' aktiv' : '')), t = el('span', 'text'); b.type = 'button'; b.style.setProperty('--c', '#5cc2ff'); b.appendChild(el('i', 'sym', { grenze: '⬠', jahre: '↔', entfernen: '−', neu: '+' }[g.aktion]));
+      t.appendChild(el('b', null, g.name || '(ohne Namen)')); t.appendChild(el('small', null, gText(g))); b.appendChild(t);
+      b.addEventListener('click', function () { E._g = i; G.wahl = G.reich ? G.reich.gebiete.filter(function (f) { return f.properties.id === g.id && f.datei === g.datei; })[0] || null : null;
+        if (G.reich && g.von != null && !(g.von <= G.jahr && (g.bis == null || G.jahr < g.bis))) zeitJahr(g.von); gebietAnzeigen(); gListe(); reicheZeichnen(); karteZeichnen(); if (g.koordinaten.length > 2) zuGeometrie(geoFeature('flaeche', g.koordinaten)); });
+      box.appendChild(b);
+    });
+    var g = gAkt(), z = $('#gfJahre'); $('#gForm').hidden = !g; if (!g) return;
+    $('#gfName').value = g.name; $('#gfName').disabled = g.aktion === 'entfernen'; $('#gfBeleg').value = g.beleg || ''; $('#gfPunkt').hidden = g.aktion !== 'neu'; z.innerHTML = '';
+    if (g.aktion !== 'entfernen') { z.appendChild(jahrFeld('Gilt von', g.von, false, function (w) { g.von = w; })); z.appendChild(jahrFeld('bis', g.bis, true, function (w) { g.bis = w; })); }
+    $('#gfHilfe').textContent = { grenze: 'Ziehe die Punkte auf der Karte. Ein Klick fügt einen Punkt in die Grenze ein, Rechtsklick oder langes Drücken löscht ihn. Soll die Grenze nur zeitweise anders verlaufen, grenze die Jahre ein.' + (G.wahl && G.wahl.geometry.type === 'MultiPolygon' ? ' Geändert wird der angeklickte Teil, die übrigen bleiben.' : ''),
+      neu: 'Klicke die Grenze auf der Karte Punkt für Punkt ab. Die Fläche schließt sich von selbst.', jahre: 'Trage ein, was stattdessen gelten soll.', entfernen: 'Das Gebiet soll in diesem Reich nicht mehr erscheinen. Soll es nur kürzer dazugehören, ändere stattdessen die Jahre.' }[g.aktion];
+  }
+  function jahrFeld(name, wert, offen, setzen) {
+    var f = el('fieldset', 'te-jahr'), d = el('div'), z = el('input'), s = el('select'); f.appendChild(el('legend', null, name + (offen ? ' (leer = bis heute)' : ''))); z.type = 'number'; z.min = 1;
+    z.setAttribute('aria-label', name + ', Jahr'); s.setAttribute('aria-label', name + ', vor oder nach Christus'); [['-', 'v. Chr.'], ['+', 'n. Chr.']].forEach(function (x) { var o = el('option', null, x[1]); o.value = x[0]; s.appendChild(o); });
+    z.value = wert == null ? '' : Math.abs(wert); s.value = wert < 0 ? '-' : '+';
+    function neu() { var n = Math.round(Math.abs(Number(z.value))); setzen(z.value === '' || !n ? null : s.value === '-' ? -n : n); var a = $('#gListe .aktiv small'); if (a) a.textContent = gText(gAkt()); aenderung(); }
+    z.addEventListener('input', neu); s.addEventListener('change', neu); d.appendChild(z); d.appendChild(s); f.appendChild(d); return f;
   }
   var ZIEHEN = d3.drag()
     .on('start', function () { d3.select(this).classed('zieht', true); })
@@ -354,11 +459,14 @@
     K.svg.classed('zeichnen', UI.zeichnen);
     if (E.art === 'aenderung' && REF) {
       if (REF.flaeche) K.ref.append('path').attr('class', 'ref').attr('d', K.pfad(REF.flaeche));
+      (REF.linien || []).forEach(function (l) { K.ref.append('path').attr('class', 'ref offen').attr('d', K.pfad({ type: 'LineString', coordinates: l })); });
       if (REF.linie) K.ref.append('path').attr('class', 'ref offen').attr('d', K.pfad({ type: 'LineString', coordinates: REF.linie }));
       if (REF.punkt) K.ref.append('circle').attr('class', 'ref').attr('data-r', 6).attr('cx', K.proj(REF.punkt)[0]).attr('cy', K.proj(REF.punkt)[1]);
-      if (fokus) zuGeometrie(REF.flaeche || (REF.linie ? { type: 'LineString', coordinates: REF.linie } : { type: 'Point', coordinates: REF.punkt }));
+      if (fokus) zuGeometrie(REF.flaeche || (REF.linien ? { type: 'MultiLineString', coordinates: REF.linien } : null) || (REF.linie ? { type: 'LineString', coordinates: REF.linie } : { type: 'Point', coordinates: REF.punkt }));
     }
+    if (!E.art) return;
     var liste = E.art === 'neue-ebene' ? E.ebene.objekte.map(function (o, i) { return { g: o, i: i, aktiv: i === AKT }; })
+      : istZeit() ? E.vorschlag.gebiete.map(function (g, i) { return { g: g, i: i, aktiv: i === E._g }; }).filter(function (x) { return x.aktiv || x.g.von == null || G.jahr == null || (x.g.von <= G.jahr && (x.g.bis == null || G.jahr < x.g.bis)); })
       : (E.vorschlag.geometrie && E.vorschlag.geometrie.typ ? [{ g: E.vorschlag.geometrie, i: -1, aktiv: true }] : []);
     var farbe = E.art === 'neue-ebene' ? E.ebene.farbe : '#5cc2ff';
     liste.sort(function (a, b) { return a.aktiv - b.aktiv; });   // aktives Objekt oben
@@ -366,7 +474,7 @@
       var g = x.g, k = g.koordinaten || []; if (!k.length) return;
       var blass = UI.jahr != null && E.art === 'neue-ebene' && g.von != null && !Themen.sichtbar(g, UI.jahr);
       var grp = K.obj.append('g').attr('class', 'obj' + (x.aktiv ? ' aktiv' : '') + (blass ? ' blass' : '')).style('--c', farbe);
-      if (!x.aktiv) grp.on('click', function (ev) { if (UI.zeichnen) return; ev.stopPropagation(); AKT = x.i; objekteAnzeigen(); karteZeichnen(); verlaufMerken(); });
+      if (!x.aktiv) grp.on('click', function (ev) { if (UI.zeichnen) return; ev.stopPropagation(); if (istZeit()) { E._g = x.i; gListe(); karteZeichnen(); return; } AKT = x.i; objekteAnzeigen(); karteZeichnen(); verlaufMerken(); });
       grp.append('path').attr('class', 'flaeche').attr('d', g.typ === 'flaeche' && k.length > 2 ? K.pfad(geoFeature('flaeche', k)) : null);
       grp.append('path').attr('class', 'linie').attr('d', (g.typ === 'linie' && k.length > 1) || (g.typ === 'flaeche' && k.length === 2) ? K.pfad(geoFeature('linie', k)) : null);
       k.forEach(function (p, j) {
@@ -397,6 +505,7 @@
     var f = E.ebene.objekte.filter(function (o) { return o.koordinaten.length; }).map(function (o) {
       return { type: 'Feature', geometry: o.typ === 'punkt' ? { type: 'Point', coordinates: o.koordinaten[0] } : { type: 'LineString', coordinates: o.koordinaten.length > 1 ? o.koordinaten : [o.koordinaten[0], o.koordinaten[0]] } };
     });
+    if (istZeit()) { if (G.reich) zeitJahr(G.jahr, true); return; }
     if (E.art === 'aenderung' && REF) return karteZeichnen(true);
     if (f.length) zuGeometrie({ type: 'FeatureCollection', features: f });
   }
@@ -419,16 +528,22 @@
   }
 
   /* ---------- Ausgabe, Status, Schritte ---------- */
+  /* Meldungen aus js/themen.js ohne Feldnamen */
+  function klartext(f) {
+    var K = [[/^begruendung/, 'Schreibe in ein, zwei Sätzen, warum (mindestens 20 Zeichen)'], [/^belege/, 'Nenne einen Beleg: Literatur, Quelle oder Datensatz'], [/^titel/, 'Gib dem Vorschlag einen Titel'], [/^vorschlag\.text/, istZeit() ? 'Ändere mindestens ein Gebiet oder beschreibe die Änderung' : 'Beschreibe, was geändert werden soll'], [/^ziel/, istZeit() ? 'Wähle ein Reich' : 'Wähle aus der Liste, worum es geht']];
+    for (var i = 0; i < K.length; i++) if (K[i][0].test(f)) return K[i][1];
+    f = f.replace(/^(vorschlag|Ebene)(\.\w+)?: /, ''); return f.charAt(0).toUpperCase() + f.slice(1);
+  }
   function ausgabe() {
     var b = beitrag(), fehler = Themen.beitragPruefen(b);
     var ul = $('#pFehler'); ul.innerHTML = '';
-    fehler.forEach(function (f) { ul.appendChild(el('li', null, f)); });
+    fehler.forEach(function (f) { ul.appendChild(el('li', null, klartext(f))); });
     $('#pOk').hidden = !!fehler.length;
     $('#pJson').textContent = JSON.stringify(b, null, 2);
     var a = $('#aGithub'), url = fehler.length ? null : Einreichen.github(b);
     a.classList.toggle('aus', !url); a.setAttribute('aria-disabled', String(!url));
     if (url) a.href = url; else a.removeAttribute('href');
-    $('#aGithubHinweis').textContent = fehler.length ? 'Der Pull Request ist möglich, sobald die Punkte oben erledigt sind.'
+    $('#aGithubHinweis').textContent = fehler.length ? 'Einreichen kannst du, sobald die Punkte oben erledigt sind.'
       : url ? 'GitHub öffnet sich mit der fertigen Datei ' + Themen.dateiname(b) + '. Unten auf „Propose new file“ bzw. „Commit changes“ klicken, dann „Create pull request“.'
       : 'Der Beitrag ist zu groß für einen Link. Bitte „Als Datei“ herunterladen und hier hochladen: ' + Einreichen.hochladen();
     // Mit Annahmestelle genügt ein Klick (js/einreichen.js); der Weg über GitHub mit eigenem Konto entfällt dann
@@ -445,7 +560,7 @@
   }
   function schritte(fehler) {
     var inhalt = fehler.filter(function (f) { return /^(Ebene|ziel|vorschlag)/.test(f); }).length === 0 &&
-      (E.art === 'neue-ebene' ? E.ebene.objekte.length > 0 : !!E.vorschlag.text.trim());
+      (E.art === 'neue-ebene' ? E.ebene.objekte.length > 0 : !!E.vorschlag.text.trim() || E.vorschlag.gebiete.length > 0);
     var belege = fehler.filter(function (f) { return /^(titel|begruendung|belege)/.test(f); }).length === 0;
     var zustand = { art: !!E.art, inhalt: inhalt, belege: belege, einreichen: !fehler.length };
     $$('[data-schritt]').forEach(function (b) { b.classList.toggle('fertig', !!zustand[b.getAttribute('data-schritt')]); });
@@ -468,17 +583,30 @@
   function aenderung() { speichern(); karteZeichnen(); ausgabe(); verlaufMerken(); }
 
   /* ---------- Ansicht wechseln ---------- */
-  function startZeigen() { $('#start').hidden = false; $('#arbeit').hidden = true; $('#schritte').hidden = true; }
+  /* Eine Seite, vier Ansichten: start, waehlen (was ändern?), karte (Werkstatt mit Karte), tafelbild */
+  function ansicht(name, still) {
+    UI.ansicht = name; if (name !== 'karte' && name !== 'tafelbild') document.body.classList.remove('veraltet');
+    [['start', '#start'], ['waehlen', '#waehlen'], ['karte', '#arbeit'], ['tafelbild', '#tbArbeit']].forEach(function (x) { $(x[1]).hidden = x[0] !== name; });
+    $$('.nur-karte').forEach(function (b) { b.hidden = name !== 'karte'; }); $('#schritte').hidden = name !== 'karte';
+    if (name === 'start' && E) { var w = E.art && (E.titel || E.ebene.name || E.ziel.name || E.vorschlag.text); $('#weiter').hidden = !w; $('#weiterKnopf').textContent = 'Entwurf weiterbearbeiten: ' + String(E.titel || (E.art === 'neue-ebene' ? E.ebene.name : E.ziel.name) || 'ohne Titel').slice(0, 70); }
+    if (!still) { try { if (!history.state || history.state.ansicht !== name) history.pushState({ ansicht: name }, ''); } catch (e) {} scrollTo(0, 0); }
+  }
+  window.EditorAnsicht = ansicht;
+  function startZeigen() { ansicht('start'); }
+  /* Bereich aus der Auswahl öffnen; ein anderer angefangener Vorschlag bleibt über Strg+Z erreichbar */
+  function bereichOeffnen(b) {
+    if (E.art !== 'aenderung' || E.ziel.bereich !== b) { var voll = E.art && (E.titel || E.ebene.objekte.length || E.vorschlag.text || E.vorschlag.gebiete.length); E = leer(); AKT = -1; E.ziel.bereich = b; UI.zSuche = ''; $('#zSuche').value = ''; G.reich = null; formularFuellen(); if (voll) toast('Neuer Vorschlag. Strg+Z holt den vorigen Entwurf zurück.', true); }
+    artSetzen('aenderung'); verlaufJetzt();
+  }
   function artSetzen(art) {
     E.art = art || null;
-    $('#start').hidden = !!art; $('#arbeit').hidden = !art; $('#schritte').hidden = !art;
-    $$('input[name=art]').forEach(function (r) { r.checked = r.value === art; });
+    ansicht(art ? 'karte' : 'start', HIST.still);
     $('#teilAenderung').hidden = art !== 'aenderung';
     $('#teilEbene').hidden = $('#teilObjekte').hidden = art !== 'neue-ebene';
     $('#teilGemeinsam').hidden = !art;
     if (!art) return;
     if (art === 'aenderung') zielAnzeigen();
-    if (art === 'neue-ebene') { ebeneKopf(); objekteAnzeigen(); karteZeichnen(); }
+    if (art === 'neue-ebene') { $('#arbeit').classList.remove('zeit'); $('#zeitZeile').hidden = $('#zeitHinweis').hidden = false; ebeneKopf(); objekteAnzeigen(); reicheZeichnen(); karteZeichnen(); } else { zeichnenSetzen(!istZeit() || !!aktiveGeometrie()); if (!istZeit()) reicheZeichnen(); }
     aenderung();
   }
   function ebeneKopf() {
@@ -493,14 +621,20 @@
     if (n === 2) $('#kiAntwort').focus();
   }
   function kiModus() { var r = $('input[name=kiModus]:checked'); return r ? r.value : 'neue-ebene'; }
+  function kiOeffnen(seite) { if (!$('#kiDialog').open) $('#kiDialog').showModal(); kiSeite(seite || 1); kiPromptAktualisieren(); }
   function kiPromptAktualisieren() {
-    var p = KI.prompt({ modus: kiModus(), datensatz: $('#kiDaten').value, dateiname: UI.kiDateiname || '', thema: $('#kiThema').value, hinweise: $('#kiWuensche').value });
-    $('#kiPrompt').value = p;
-    var n = p.length, tok = Math.round(n / 3.5);
-    $('#kiGroesse').textContent = n.toLocaleString('de-DE') + ' Zeichen, etwa ' + tok.toLocaleString('de-DE') + ' Tokens.' +
-      (n > 120000 ? ' Sehr groß: viele KIs schneiden das ab – Datensatz besser in Teilen verarbeiten und die Objekte jeweils anhängen.' : '') +
-      (!$('#kiDaten').value.trim() ? ' Noch kein Datensatz eingefügt.' : '');
-    $('#kiGroesse').classList.toggle('warn', n > 120000);
+    var m = kiModus(), q = ($('input[name=kiQuelle]:checked') || {}).value || 'daten', daten = $('#kiDaten').value, sel = $('#kiReich');
+    $('#kiReichFeld').hidden = m !== 'reiche';
+    if ((m === 'reiche' || m === 'tafelbild') && !G.reiche) reicheLaden().then(kiPromptAktualisieren, ladefehler);
+    if (G.reiche && sel.options.length < 2) { G.reiche.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'de'); }).forEach(function (r) { var o = el('option', null, r.name); o.value = r.id; sel.appendChild(o); }); if (istZeit() && E.ziel.id) sel.value = E.ziel.id; }
+    var re = m === 'reiche' && G.reiche && G.reiche.filter(function (r) { return r.id === sel.value; })[0];
+    var p = KI.prompt({ modus: m, quelle: q, datensatz: daten, dateiname: daten.trim() ? UI.kiDateiname || '' : '', thema: $('#kiThema').value, hinweise: $('#kiWuensche').value,
+      reich: re ? { id: re.id, name: re.name, gebiete: re.gebiete.map(function (f) { var x = f.properties; return { id: x.id, datei: f.datei, name: x.name, von: x.von, bis: x.bis >= 9999 ? 'heute' : x.bis }; }) } : null,
+      reiche: m === 'tafelbild' && G.reiche ? G.reiche.map(function (r) { return { id: r.id, name: r.name }; }) : null });
+    $('#kiPrompt').value = p; $('#kiKopieren').disabled = m === 'reiche' && !re;
+    $('#kiAnhang').textContent = daten.trim() ? 'Der Datensatz steht schon im Prompt, ein Anhang ist nicht nötig.' : { karte: 'Häng dort die Atlasseite oder Karte als Foto, Scan oder PDF an.', daten: 'Häng dort deinen Datensatz an, zum Beispiel als CSV, Excel, GeoJSON oder PDF.', text: 'Häng dort den Text oder die Buchseiten an.' }[q];
+    $('#kiGroesse').textContent = m === 'reiche' && !re ? 'Wähle zuerst das Reich. Dann kennt die KI alle bisher gezeichneten Gebiete.' : p.length > 120000 ? 'Der Prompt ist sehr lang. Häng den Datensatz lieber als Datei an.' : '';
+    $('#kiGroesse').classList.toggle('warn', p.length > 120000);
   }
   function kiAntwortPruefen() {
     var t = $('#kiAntwort').value, box = $('#kiErgebnis');
@@ -511,7 +645,9 @@
     UI.kiErgebnis = r;
     var b = r.beitrag, o = b.ebene ? b.ebene.objekte : [];
     box.className = 'ki-ergebnis ' + (r.fehler.length ? 'mittel' : 'gut');
-    box.appendChild(el('b', null, b.art === 'neue-ebene' ? '◈ Themenebene „' + (b.ebene.name || '?') + '“' : '✎ Änderung: ' + (b.titel || '?')));
+    box.appendChild(el('b', null, b.art === 'neue-ebene' ? 'Themenebene „' + (b.ebene.name || '?') + '“' : b.art === 'tafelbild' ? 'Tafelbild „' + (b.tafelbild.name || '?') + '“' : 'Änderung: ' + (b.titel || '?')));
+    if (b.art === 'tafelbild') box.appendChild(el('p', null, (b.tafelbild.daten.fokuspunkte || []).length + ' Stationen, ' + b.texte.length + ' Schülertexte'));
+    if (b.vorschlag && b.vorschlag.gebiete) box.appendChild(el('p', null, b.vorschlag.gebiete.length + ' Gebiete: ' + b.vorschlag.gebiete.slice(0, 6).map(function (g) { return g.name; }).join(', ') + (b.vorschlag.gebiete.length > 6 ? ' …' : '')));
     if (b.art === 'neue-ebene') {
       var z = { punkt: 0, linie: 0, flaeche: 0 }; o.forEach(function (x) { z[x.typ] = (z[x.typ] || 0) + 1; });
       var sp = o.length ? Themen.spanne(b.ebene) : null;
@@ -527,6 +663,8 @@
   function kiUebernehmen(nurObjekte) {
     var r = UI.kiErgebnis; if (!r) return;
     var b = r.beitrag, ed = r.editor;
+    if (b.art === 'tafelbild') { $('#kiDialog').close(); TafelbildEditor.ausBeitrag(b, ed.pruefen); return; }
+    if (b.art === 'aenderung' && !r.geladen) { var be = Themen.BEREICHE[(b.ziel || {}).bereich] ? b.ziel.bereich : 'sonstiges'; bestandLaden(be).then(function () { r.geladen = true; kiUebernehmen(nurObjekte); }, ladefehler); return; }
     if (nurObjekte) objekteAnhaengen(b.ebene.objekte);
     else {
       E = normalisieren(b); AKT = E.ebene.objekte.length ? 0 : -1;
@@ -537,19 +675,29 @@
     E._ki = nurObjekte ? { pruefen: alt.pruefen.concat(ed.pruefen), ausgelassen: alt.ausgelassen.concat(ed.ausgelassen), erledigt: alt.erledigt }
       : { pruefen: ed.pruefen, ausgelassen: ed.ausgelassen, erledigt: [] };
     $('#kiDialog').close();
-    if (ed.jahr != null && KI.zahl(ed.jahr) != null) zeitSetzen(true, Math.max(-3500, Math.min(2000, Math.round(KI.zahl(ed.jahr)))));
+    if (istZeit()) { if (G.reich && KI.zahl(ed.jahr)) zeitJahr(Math.round(KI.zahl(ed.jahr)), true); }
+    else if (ed.jahr != null && KI.zahl(ed.jahr) != null) zeitSetzen(true, Math.max(-3500, Math.min(2000, Math.round(KI.zahl(ed.jahr)))));
     if (ed.karte && Array.isArray(ed.karte.zentrum)) setTimeout(function () { karteAuf(ed.karte.zentrum, ed.karte.zoom); }, 50);
-    else setTimeout(fitAlle, 50);
+    else if (!istZeit()) setTimeout(fitAlle, 50);
     aenderung(); verlaufJetzt();
     toast('✦ Übernommen' + (r.fehler.length ? ' – ' + r.fehler.length + ' Punkte noch offen' : '') + (ed.pruefen.length ? ', ' + ed.pruefen.length + ' Prüfhinweise' : ''), true);
   }
-  function zielZuordnen() {   // die KI kennt nur Namen: passendes Objekt in den Kerndaten suchen
+  function zielZuordnen() {   // die KI kennt oft nur Namen: passendes Objekt im Bestand suchen
     var z = E.ziel; if (!Themen.BEREICHE[z.bereich]) z.bereich = 'sonstiges';
-    z.datei = DATEI[z.bereich];
-    if (z.id || !z.name) return;
-    var n = z.name.toLowerCase(), L = auswahl(z.bereich);
-    var x = L.filter(function (a) { return a.text.toLowerCase() === n; })[0] || L.filter(function (a) { return a.text.toLowerCase().indexOf(n) >= 0; })[0];
-    if (x) { z.id = x.wert; z.name = x.text; z.datei = x.datei || DATEI[z.bereich]; }
+    var n = String(z.name || '').toLowerCase(), i;
+    if (z.bereich === 'reich-gebiet') {
+      var R = G.reiche, r = R.filter(function (x) { return x.id === z.id; })[0] || (n && (R.filter(function (x) { return x.name.toLowerCase() === n; })[0] || R.filter(function (x) { return x.name.toLowerCase().indexOf(n) >= 0; })[0])), f = null;
+      if (!r && n) R.some(function (x) { f = x.gebiete.filter(function (g) { return g.properties.name.toLowerCase().indexOf(n) >= 0; })[0]; if (f) r = x; return !!f; });
+      G.reich = null; z.id = r ? r.id : ''; if (r) z.name = r.name; var v = E.vorschlag;
+      if (f && !v.gebiete.length) {   // einzelnes Gebiet gemeint: gleich als Änderung anlegen
+        var p = f.properties; v.gebiete.push({ aktion: v.geometrie && v.geometrie.typ === 'flaeche' ? 'grenze' : 'jahre', id: p.id, datei: f.datei, name: v.felder.name || p.name, von: v.felder.von != null ? v.felder.von : p.von, bis: v.felder.bis != null ? v.felder.bis : bisJahr(p.bis), bisher: { name: p.name, von: p.von, bis: bisJahr(p.bis) }, teil: 0, typ: 'flaeche', koordinaten: v.geometrie ? v.geometrie.koordinaten : [], beleg: '' });
+        v.felder = {}; v.geometrie = null;
+      }
+      v.gebiete.forEach(function (g) { var o = r && r.gebiete.filter(function (x) { return x.properties.id === g.id && (!g.datei || x.datei === g.datei); })[0]; if (o) { g.datei = o.datei; g.bisher = { name: o.properties.name, von: o.properties.von, bis: bisJahr(o.properties.bis) }; } });
+      E._g = v.gebiete.length ? 0 : -1; return;
+    }
+    var L = auswahl(z.bereich), x = L.filter(function (a) { return z.id && a.wert === z.id; })[0] || (n && (L.filter(function (a) { return a.text.toLowerCase() === n; })[0] || L.filter(function (a) { return a.text.toLowerCase().indexOf(n) >= 0; })[0]));
+    z.id = x ? x.wert : ''; if (x) { z.name = x.text; z.datei = x.datei || ''; }
   }
 
   /* ---------- Dateien (Import, KI-Datensatz, KI-Antwort) ---------- */
@@ -573,25 +721,49 @@
   function verdrahten() {
     $$('[data-start]').forEach(function (b) { b.addEventListener('click', function () {
       var s = b.getAttribute('data-start');
-      if (s === 'ki') { $('#kiDialog').showModal(); kiSeite(1); kiPromptAktualisieren(); return; }
-      if (s === 'import') { dateiWaehlen('import'); return; }
-      artSetzen(s); verlaufJetzt();
+      if (s === 'ki') kiOeffnen(1);
+      else if (s === 'waehlen') { ansicht('waehlen'); $('#hWaehlen').focus({ preventScroll: true }); }
+      else if (s === 'tafelbild') TafelbildEditor.oeffnen(null);
+      else { artSetzen(s); verlaufJetzt(); }
     }); });
-    $('#btnStart').addEventListener('click', startZeigen);
-    $$('input[name=art]').forEach(function (r) { r.addEventListener('change', function () { artSetzen(r.value); }); });
+    $('#zurUebersicht').addEventListener('click', startZeigen); $('#weiterKnopf').addEventListener('click', function () { artSetzen(E.art); if (E.art === 'neue-ebene') setTimeout(fitAlle, 60); });
+    window.addEventListener('popstate', function (ev) { var a = ev.state && ev.state.ansicht || 'start'; if ((a === 'karte' && !E.art) || (a === 'tafelbild' && !TafelbildEditor.offen())) a = 'start'; if (a !== 'tafelbild') TafelbildEditor.schliessen(); ansicht(a, true); });
+    // „Was möchtest du ändern?“: Gruppen aus js/themen.js
+    Themen.GRUPPEN.forEach(function (g) {
+      var s = el('section', 'gruppe'), k = el('div', 'gruppe-knoepfe'); s.appendChild(el('h3', null, g[0])); s.appendChild(el('p', null, g[1]));
+      Object.keys(g[2]).forEach(function (b) { if (b === 'text') return; var x = el('button', null, g[2][b]); x.type = 'button'; x.dataset.bereich = b; x.addEventListener('click', function () { bereichOeffnen(b); }); k.appendChild(x); });
+      s.appendChild(k); $('#gruppen').appendChild(s);
+    });
+    $('#zTextLink').addEventListener('click', function () { ansicht('waehlen'); });
+    // Reiche über die Zeit
+    $('#gReich').addEventListener('change', function () {
+      if (E.vorschlag.gebiete.length && !confirm('Deine Änderungen an diesem Reich verwerfen und ein anderes wählen? Strg+Z macht es rückgängig.')) { this.value = E.ziel.id; return; }
+      var r = G.reiche.filter(function (x) { return x.id === $('#gReich').value; })[0]; E.ziel.id = r ? r.id : ''; E.ziel.name = r ? r.name : ''; E.ziel.datei = r ? r.gebiete[0].datei : ''; E.vorschlag.gebiete = []; E._g = -1; zeitAnzeigen(true); aenderung();
+    });
+    $('#gJahr').addEventListener('input', function () { zeitJahr(+this.value); });
+    $('#gVor').addEventListener('click', function () { zeitJahr(G.marken.filter(function (j) { return j < G.jahr; }).pop()); }); $('#gNach').addEventListener('click', function () { zeitJahr(G.marken.filter(function (j) { return j > G.jahr; })[0]); });
+    $$('[data-g]').forEach(function (b) { b.addEventListener('click', function () { gAktion(b.dataset.g); }); });
+    $('#gfName').addEventListener('input', function () { var g = gAkt(); if (!g) return; g.name = this.value; var b = $('#gListe .aktiv b'); if (b) b.textContent = g.name || '(ohne Namen)'; aenderung(); });
+    $('#gfBeleg').addEventListener('input', function () { var g = gAkt(); if (g) { g.beleg = this.value; aenderung(); } });
+    $('#gfWeg').addEventListener('click', function () { E.vorschlag.gebiete.splice(E._g, 1); E._g = -1; zeichnenSetzen(false); gListe(); reicheZeichnen(); aenderung(); });
+    $('#vGeoAlt').addEventListener('click', function () {
+      if (!REF) return; var l = REF.linie || (REF.linien && REF.linien.slice().sort(function (a, b) { return b.length - a.length; })[0]), P = REF.flaeche && (REF.flaeche.type === 'Polygon' ? [REF.flaeche.coordinates] : REF.flaeche.coordinates).slice().sort(function (a, b) { return b[0].length - a[0].length; })[0];
+      E.vorschlag.geometrie = { typ: P ? 'flaeche' : l ? 'linie' : 'punkt', koordinaten: P ? ausduennen(offenerRing(P[0]), 70) : l ? ausduennen(l, 70) : [REF.punkt.slice()], bearbeitet: true }; $('#vGeoTyp').value = E.vorschlag.geometrie.typ; zeichnenSetzen(true); aenderung();
+    });
+    $('#btnStart').addEventListener('click', function () { ansicht(E.art === 'aenderung' ? 'waehlen' : 'start'); });
     $$('[data-schritt]').forEach(function (b) { b.addEventListener('click', function () {
-      var z = { art: '#teilArt', inhalt: E.art === 'aenderung' ? '#teilAenderung' : '#teilObjekte', belege: '#teilGemeinsam', einreichen: '#ausgabe' }[b.getAttribute('data-schritt')];
+      var z = { inhalt: E.art === 'aenderung' ? '#teilAenderung' : '#teilObjekte', belege: '#teilGemeinsam', einreichen: '#ausgabe' }[b.getAttribute('data-schritt')];
       var x = $(z); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }); });
     $('#btnUndo').addEventListener('click', function () { verlaufGehe(-1); });
     $('#btnRedo').addEventListener('click', function () { verlaufGehe(1); });
     // Änderung
-    var bs = $('#zBereich'); Object.keys(Themen.BEREICHE).forEach(function (k) { var o = el('option', null, Themen.BEREICHE[k]); o.value = k; bs.appendChild(o); });
-    bs.addEventListener('change', function () { E.ziel = { bereich: bs.value, datei: DATEI[bs.value], id: '', name: '' }; UI.zSuche = ''; $('#zSuche').value = ''; zielAnzeigen(); aenderung(); });
+    var bs = $('#zBereich'); Themen.GRUPPEN.forEach(function (g) { var og = el('optgroup'); og.label = g[0]; Object.keys(g[2]).forEach(function (k) { var o = el('option', null, g[2][k]); o.value = k; og.appendChild(o); }); bs.appendChild(og); });
+    bs.addEventListener('change', function () { var b = bs.value; if (E.vorschlag.gebiete.length && !confirm('Deine Änderungen an den Gebieten verwerfen? Strg+Z macht es rückgängig.')) { bs.value = E.ziel.bereich; return; } E.vorschlag.gebiete = []; E._g = -1; E.ziel = { bereich: b, datei: '', id: '', name: '' }; UI.zSuche = ''; $('#zSuche').value = ''; zielAnzeigen(); reicheZeichnen(); aenderung(); });
     $('#zSuche').addEventListener('input', function () { UI.zSuche = this.value; zielAnzeigen(); });
     $('#zObjekt').addEventListener('change', function () {
       var s = $('#zObjekt'), x = auswahl(E.ziel.bereich).filter(function (a) { return a.wert === s.value; })[0];
-      E.ziel.id = s.value; E.ziel.name = x ? x.text : ''; E.ziel.datei = (x && x.datei) || DATEI[E.ziel.bereich];
+      E.ziel.id = s.value; E.ziel.name = x ? x.text : ''; E.ziel.datei = (x && x.datei) || '';
       zielAnzeigen(true); aenderung();
     });
     binde('#vText', function (x) { E.vorschlag.text = x.value; });
@@ -670,7 +842,8 @@
       E = leer(); AKT = -1; speichern(); formularFuellen(); zeitSetzen(false); startZeigen(); verlaufJetzt();
     });
     // KI-Assistent
-    $('#btnKi').addEventListener('click', function () { $('#kiDialog').showModal(); kiSeite(1); kiPromptAktualisieren(); });
+    $('#btnKi').addEventListener('click', function () { kiOeffnen(1); });
+    $$('input[name=kiQuelle]').forEach(function (r) { r.addEventListener('change', kiPromptAktualisieren); }); $('#kiReich').addEventListener('change', kiPromptAktualisieren);
     $('#kiZu').addEventListener('click', function () { $('#kiDialog').close(); });
     $$('[data-ki]').forEach(function (b) { b.addEventListener('click', function () { kiSeite(+b.getAttribute('data-ki')); }); });
     ['#kiThema', '#kiDaten', '#kiWuensche'].forEach(function (s) { $(s).addEventListener('input', kiPromptAktualisieren); });
@@ -678,7 +851,7 @@
     $('#kiDatei').addEventListener('click', function () { dateiWaehlen('kiDaten'); });
     $('#kiAntwortDatei').addEventListener('click', function () { dateiWaehlen('kiAntwort'); });
     $('#kiKopieren').addEventListener('click', function () {
-      kopieren($('#kiPrompt').value).then(function () { toast('✦ Prompt kopiert – jetzt in die KI deiner Wahl einfügen'); $('#kiKopieren').textContent = '✓ Kopiert'; setTimeout(function () { $('#kiKopieren').textContent = 'Prompt kopieren'; }, 2000); },
+      kopieren($('#kiPrompt').value).then(function () { toast('Prompt kopiert. Füge ihn jetzt in die KI ein.'); $('#kiKopieren').textContent = '✓ Kopiert'; setTimeout(function () { $('#kiKopieren').textContent = 'Prompt kopieren'; }, 2000); },
         function () { $('#kiPrompt').select(); toast('Bitte mit Strg+C kopieren'); });
     });
     $('#kiSpeichern').addEventListener('click', function () { herunterladen('chronoglobe-prompt.txt', $('#kiPrompt').value, 'text/plain'); });
@@ -723,27 +896,19 @@
   }
 
   /* ---------- Start ---------- */
-  Promise.all([json('data/reiche.json'), json('data/handel.json'), json('data/texte.json'), json('data/vignetten.json'), json('data/land.json'),
-    json('data/ebenen/index.json').catch(function () { return { ebenen: [] }; }), json('data/fruehe_reiche.json').catch(function () { return null; })]).then(function (r) {
-    D.reiche = r[0]; D.handel = r[1]; D.texte = r[2]; D.vignetten = r[3]; D.land = r[4]; D.ebenen = {}; D.frueh = r[6];
-    return Promise.all((r[5].ebenen || []).map(function (e) { return json(e.datei).then(function (d) { D.ebenen[e.id] = d; }, function () {}); }));
-  }).then(function () {
-    E = laden();
-    verdrahten(); karteEinrichten(); formularFuellen(); zeichnenSetzen(true);
-    // Aufruf aus einem Infofenster des Globus: editor.html?ziel=<bereich>:<id>
-    var z = new URLSearchParams(location.search).get('ziel');
-    if (z) {
-      var t = z.split(':'), bereich = t[0];
-      if (Themen.BEREICHE[bereich]) {
-        E.art = 'aenderung'; E.ziel = { bereich: bereich, datei: DATEI[bereich], id: t.slice(1).join(':'), name: '' };
-        var x = auswahl(bereich).filter(function (a) { return a.wert === E.ziel.id; })[0];
-        if (x) { E.ziel.name = x.text; E.ziel.datei = x.datei || DATEI[bereich]; }
-        formularFuellen();
-      }
-    }
-    if (E.art) artSetzen(E.art); else { startZeigen(); ausgabe(); }
-    verlaufJetzt();
-    if (E.art === 'aenderung' && REF) karteZeichnen(true); else if (E.art === 'neue-ebene') setTimeout(fitAlle, 100);
+  E = laden();
+  try { history.replaceState({ ansicht: 'start' }, ''); } catch (e) {}
+  json('data/land.json').then(function (d) { D.land = d; karteEinrichten(); }).then(function () {
+    verdrahten(); formularFuellen(); zeichnenSetzen(true); ausgabe(); verlaufJetzt();
+    // Aufruf aus dem Globus: editor.html?ziel=<bereich>:<id>; Tafelbilder öffnet js/tafelbild-editor.js (?tafelbild=, ?neu)
+    var q = new URLSearchParams(location.search), z = q.get('ziel'); if (!q.has('tafelbild') && !q.has('neu')) ansicht('start', true);
+    if (q.has('ki')) kiOeffnen(1);
+    if (!z || !Themen.BEREICHE[z.split(':')[0]]) return;
+    var bereich = z.split(':')[0], id = z.split(':').slice(1).join(':');
+    return bestandLaden(bereich).then(function () {
+      bereichOeffnen(bereich); E.ziel.id = id; var x = bereich === 'reich-gebiet' ? G.reiche.filter(function (a) { return a.id === id; })[0] : auswahl(bereich).filter(function (a) { return a.wert === id; })[0];
+      E.ziel.name = x ? x.text || x.name : ''; E.ziel.datei = x && x.datei || ''; zielAnzeigen(true); aenderung(); verlaufJetzt();
+    });
   }).catch(function (e) {
     console.error(e);
     document.body.insertBefore(el('p', 'ladefehler', 'Daten konnten nicht geladen werden (Seite über einen Webserver öffnen): ' + e.message), document.body.children[1]);

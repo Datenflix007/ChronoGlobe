@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Tafelbild-Editor (tafelbild-editor.html): bearbeiten, neu anlegen, Schülertexte, Vorschau, einreichen und übernehmen.
+"""Tafelbilder im Editor (editor.html): bearbeiten, neu anlegen, Schülertexte, Vorschau, einreichen und übernehmen.
 Dazu: Einreichen im Karten-Editor und Einflug der Startseite.
 
     python tests/test_tafelbild_editor.py
@@ -68,9 +68,9 @@ with sync_playwright() as p:
     errs = []; pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('dialog', lambda d: d.accept())
 
     # --- 1. Übersicht und vorhandenes Tafelbild ---
-    pg.goto(URL + 'tafelbild-editor.html'); pg.wait_for_selector('.te-karten .neu')
+    pg.goto(URL + 'editor.html'); pg.wait_for_timeout(1200); pg.click('[data-start=waehlen]'); pg.wait_for_selector('.te-karten img')
     n = len(lade(ROOT, 'tafelbilder', 'index.json')['tafelbilder'])
-    check('1. Übersicht zeigt alle Tafelbilder und „Neues Tafelbild“', pg.locator('.te-karten button').count() == n + 1)
+    check('1. Auswahl zeigt alle Tafelbilder', pg.locator('.te-karten button').count() == n)
     check('1. Icon im Kopf und im Tab', pg.evaluate("document.querySelector('.marke img').naturalWidth > 0 && /favicon/.test(document.querySelector('link[rel=icon]').href)"))
     pg.locator('.te-karten button', has_text='Rom – Zentrum').click(); pg.click('#r-texte')
     check('1. Schülertexte des Tafelbilds', pg.locator('#texte li').count() == 3, pg.text_content('#texte'))
@@ -96,7 +96,7 @@ with sync_playwright() as p:
     globus(pg); pg.evaluate("document.querySelector('#vorschau').contentWindow.ChronoGlobe.setState({ jahr: 166, kamera: { lat: 10, lng: 76, alt: 0.9 } })"); pg.wait_for_timeout(4000)
     k = pg.locator('#stationen li').count(); pg.click('#stationNeu'); pg.keyboard.type('Muziris')
     check('3. neue Station', pg.locator('#stationen li').count() == k + 1)
-    pg.reload(); pg.wait_for_selector('.te-karten .neu'); check('3. Entwurf bleibt nach dem Neuladen', pg.locator('.te-karten em').count() == 1)
+    pg.reload(); pg.wait_for_timeout(1200); pg.click('[data-start=waehlen]'); check('3. Entwurf bleibt nach dem Neuladen', pg.locator('.te-karten em').count() == 1)
     pg.locator('.te-karten button', has_text='Rom – Zentrum').click(); pg.click('#r-fertig')
     check('3. Übersicht der Änderungen', 'Stationen' in pg.text_content('#aenderungen') and 'Neuer Satz.' in pg.text_content('#aenderungen ins'))
 
@@ -112,7 +112,7 @@ with sync_playwright() as p:
     pg.wait_for_selector('#eStand a', timeout=15000); check('4. Link zum Vorschlag', pg.get_attribute('#eStand a', 'href').endswith('/pull/7'))
 
     # --- 5. Neues Tafelbild mit eigenem Text ---
-    pg.click('#zurStart'); pg.click('.te-karten .neu'); pg.fill('#titel', 'Alexander und die Perser'); pg.fill('#untertitel', 'Warum zog Alexander bis nach Indien?')
+    pg.click('#zurUebersicht'); pg.click('[data-start=tafelbild]'); pg.fill('#titel', 'Alexander und die Perser'); pg.fill('#untertitel', 'Warum zog Alexander bis nach Indien?')
     pg.fill('#beschreibung', 'Der Zug Alexanders von Makedonien bis an den Indus.'); pg.select_option('#bezugNeu', index=2)
     pg.click('#r-karte')
     def jahr(i, z, chr_): f = pg.locator('#jahre .te-jahr').nth(i); f.locator('input').fill(str(z)); f.locator('select').select_option(chr_)
@@ -141,6 +141,11 @@ with sync_playwright() as p:
     c, aus = uebernehmen(kopie, neu, 'abcdef1235'); check('6. neues Tafelbild übernommen', c == 0, aus[-400:])
     with open(os.path.join(kopie, '_pr.md'), encoding='utf-8') as f: pr = f.read()
     check('6. Pull Request ist lesbar', 'Die Schlacht bei Issos' in pr and 'Demandt' in pr and '/9j/' not in pr)
+    gr = {'format': 'chronoglobe-beitrag/1', 'art': 'aenderung', 'titel': 'Rom: Dakien', 'begruendung': 'Die Provinz endete früher als gezeigt.', 'belege': [{'zitat': 'Der Neue Pauly, Art. Dacia.'}], 'ziel': {'bereich': 'reich-gebiet', 'id': 'rom', 'name': 'Römisches Reich'},
+          'vorschlag': {'text': 'Grenze der Provinz Dacia anpassen', 'gebiete': [{'aktion': 'grenze', 'id': 1, 'datei': 'data/reiche.json', 'name': 'Dacia | <b>', 'von': 106, 'bis': None, 'bisher': {'name': 'Dacia', 'von': 106, 'bis': 271}, 'ring': [[22.5, 44.6], [25.1, 44.2], [26.2, 45.9]]}]}}
+    c, aus = uebernehmen(kopie, gr, 'abcdef1238'); karten = [x for x in os.listdir(os.path.join(kopie, 'beitraege')) if x.endswith('.geojson')]
+    with open(os.path.join(kopie, '_pr.md'), encoding='utf-8') as f: pr = f.read()
+    check('6. Grenzvorschlag: Karte als GeoJSON und Tabelle im Pull Request', c == 0 and len(karten) == 1 and lade(kopie, 'beitraege', karten[0])['features'][0]['geometry']['coordinates'][0][3] == [22.5, 44.6] and '106 n. Chr. bis heute' in pr and '<b>' not in pr, (aus[-300:], pr[-500:]))
     c, aus = uebernehmen(kopie, alt, 'abcdef1236'); check('6. veralteter Vorschlag wird abgelehnt', c != 0 and 'inzwischen geändert' in aus, aus[-200:])
     reg = os.path.join(kopie, 'tafelbilder', 'index.json'); vorher = open(reg, encoding='utf-8').read()
     boese = json.loads(json.dumps(neu)); boese['tafelbild']['bild'] = 'A' * 400; c, aus = uebernehmen(kopie, boese, 'abcdef1237'); check('6. falsches Bild wird abgelehnt', c != 0 and 'JPEG' in aus, aus[-200:])
@@ -153,14 +158,14 @@ with sync_playwright() as p:
     s.close(); wurzel = ROOT; direkt = True; shutil.rmtree(kopie, ignore_errors=True)
 
     # --- 7. Karten-Editor: ein Klick statt GitHub ---
-    pg.goto(URL + 'editor.html'); pg.wait_for_selector('[data-start]'); pg.wait_for_timeout(800)
+    pg.goto(URL + 'editor.html'); pg.wait_for_timeout(1500); pg.click('[data-start=ki]')
     bsp = lade(ROOT, 'beitraege', '2026-11-24-beispiel-pyramiden-im-alten-aegypten.json')
-    pg.click('#btnKi'); pg.click('#kiTab2'); pg.fill('#kiAntwort', json.dumps(bsp, ensure_ascii=False)); pg.wait_for_timeout(600); pg.click('#kiErsetzen'); pg.wait_for_timeout(1000)
+    pg.click('#kiTab2'); pg.fill('#kiAntwort', json.dumps(bsp, ensure_ascii=False)); pg.wait_for_timeout(600); pg.click('#kiErsetzen'); pg.wait_for_timeout(1000)
     check('7. Einreichen-Knopf statt GitHub-Link', pg.is_visible('#aSenden') and not pg.is_visible('#aGithub') and pg.is_enabled('#aSenden'), pg.text_content('#pFehler'))
     pg.click('#aSenden'); pg.wait_for_timeout(600); check('7. Ebene gesendet', gesendet[-1]['beitrag']['art'] == 'neue-ebene' and 'Danke' in pg.text_content('#aStand'))
 
     # --- 8. Ohne Annahmestelle: Weg über GitHub; Handy ---
-    direkt = False; pg.goto(URL + 'tafelbild-editor.html?tafelbild=aufbruch-aus-europa&text=zhenghe'); pg.wait_for_selector('#textForm:not([hidden])')
+    direkt = False; pg.goto(URL + 'editor.html?tafelbild=aufbruch-aus-europa&text=zhenghe'); pg.wait_for_selector('#textForm:not([hidden])')
     pg.fill('#tKurz', 'Sieben Fahrten über den Indischen Ozean'); pg.evaluate("window.open = u => { window.__auf = u; }"); pg.click('#r-fertig'); pg.fill('#eWarum', 'So ist klarer, worum es geht.'); n = len(gesendet); pg.click('#eSenden')
     check('8. GitHub mit fertiger Datei', (pg.evaluate('window.__auf') or '').startswith('https://github.com/Datenflix007/ChronoGlobe/new/main?filename=beitraege') and len(gesendet) == n, pg.text_content('#eFehler'))
     pg.set_viewport_size({'width': 390, 'height': 800})
@@ -172,7 +177,10 @@ with sync_playwright() as p:
     hell = "[...document.querySelectorAll('.held-text > *, .kachel')].filter(e => !e.hidden).map(e => +getComputedStyle(e).opacity)"
     s = ctx.new_page(); s.set_viewport_size({'width': 1280, 'height': 800}); s.goto(URL + 'index.html?sync=lokal', wait_until='domcontentloaded')
     check('9. Materialien warten noch', s.evaluate("getComputedStyle(document.querySelector('.galerie')).opacity") == '0')
-    s.evaluate('scrollTo(0, 99999)'); s.wait_for_timeout(3200); check('9. nach dem Scrollen ist alles da', all(x == 1 for x in s.evaluate(hell)), s.evaluate(hell))
+    s.wait_for_timeout(2500); check('9. ohne Scrollen warten auch die Nutzungsmodi', s.evaluate("getComputedStyle(document.querySelector('.kachel.frei')).opacity") == '0')
+    s.evaluate("scrollTo(0, document.querySelector('.kachel.frei').getBoundingClientRect().top - 420)"); s.wait_for_timeout(1500)
+    check('9. erst die Nutzungsmodi, die Materialien warten weiter', s.evaluate("getComputedStyle(document.querySelector('.kachel.frei')).opacity") == '1' and s.evaluate("getComputedStyle(document.querySelector('.galerie')).opacity") == '0')
+    s.evaluate('scrollTo(0, 99999)'); s.wait_for_timeout(2000); check('9. unten ist alles da', all(x == 1 for x in s.evaluate(hell)), s.evaluate(hell))
     ruhig = b.new_context(reduced_motion='reduce', service_workers='block'); ruhig.route(URL + '**', serve); s = ruhig.new_page(); s.goto(URL + 'index.html?sync=lokal', wait_until='domcontentloaded')
     check('9. bei reduzierter Bewegung sofort alles da', all(x == 1 for x in s.evaluate(hell)))
     check('keine Skriptfehler', not errs, errs[:3]); b.close()

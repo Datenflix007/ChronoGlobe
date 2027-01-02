@@ -17,7 +17,7 @@
       var s = el('section', 'text'); s.id = t.id; s.style.setProperty('--c', t.farbe);
       s.appendChild(el('h2', null, t.titel));
       r[5].filter(function (b) { return (b.schuelertexte || []).indexOf(t.id) >= 0; }).slice(0, 1).forEach(function (b) {
-        var w = el('p', 'herkunft', 'Tafelbild „' + b.titel + '“. '), a = el('a', null, 'Im Tafelbild bearbeiten'); a.href = 'tafelbild-editor.html?tafelbild=' + b.id + '&text=' + t.id; w.appendChild(a); s.appendChild(w);
+        var w = el('p', 'herkunft', 'Tafelbild „' + b.titel + '“. '), a = el('a', null, 'Im Tafelbild bearbeiten'); a.href = 'editor.html?tafelbild=' + b.id + '&text=' + t.id; w.appendChild(a); s.appendChild(w);
       });
       var niv = el('div', 'niv');
       ['A', 'B', 'C'].filter(function (n) { return t.niveaus[n]; }).forEach(function (n) {

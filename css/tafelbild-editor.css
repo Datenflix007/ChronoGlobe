@@ -87,4 +87,4 @@
   .te-ebenen label{grid-template-columns:minmax(0,1fr)}
   .te-reiter{flex-wrap:nowrap;overflow-x:auto} .te-reiter button{white-space:nowrap}
 }
-@media (max-width:560px){.te-blatt{padding:16px 14px 10px}.te-belege li{flex-wrap:wrap}.te-belege p,.te-belege input{flex-basis:70%}.te-reihe{flex-wrap:wrap}.te-reihe > input:first-child{flex-basis:100%}.kopf-rechts .leise:last-child{display:none}}
+@media (max-width:560px){.te-blatt{padding:16px 14px 10px}.te-belege li{flex-wrap:wrap}.te-belege p,.te-belege input{flex-basis:70%}.te-reihe{flex-wrap:wrap}.te-reihe > input:first-child{flex-basis:100%}}

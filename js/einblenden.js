@@ -5,10 +5,9 @@
   var w = document.documentElement;
   if (location.hash || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   w.classList.add('einflug');
-  function pause(ms) { return new Promise(function (f) { setTimeout(f, ms); }); }
-  function erreicht(el) {   // Bereiche oberhalb des Bildausschnitts zählen mit
+  function erreicht(el) {   // erst wenn der Bereich deutlich im Bild ist, nicht schon am unteren Rand; was darüber liegt, zählt mit
     return new Promise(function (f) {
-      var o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); f(); } }, { rootMargin: '100000px 0px -40px 0px' });
+      var o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); f(); } }, { rootMargin: '100000px 0px -24% 0px' });
       o.observe(el);
     });
   }
@@ -19,10 +18,8 @@
     // Wer mit der Tastatur hineinspringt, soll nicht in einem unsichtbaren Bereich landen
     document.addEventListener('focusin', function (e) { var k = e.target.closest && e.target.closest('.kachel'); if (k) k.classList.add('da'); });
     zeigen(q('.held-text > *'));
-    var gescrollt = new Promise(function (f) { addEventListener('scroll', f, { once: true, passive: true }); });
-    Promise.race([pause(900), gescrollt])
-      .then(function () { return erreicht(modi[0]); }).then(function () { zeigen(modi); return pause(450); })
-      .then(function () { return erreicht(rest[0]); }).then(function () { zeigen(rest); })
+    // Jeder Bereich wartet, bis man zu ihm hinunterscrollt
+    Promise.all([erreicht(modi[0]).then(function () { zeigen(modi); }), erreicht(rest[0]).then(function () { zeigen(rest); })])
       .catch(function () { w.classList.remove('einflug'); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

@@ -14,9 +14,12 @@
        belege: [{ zitat, url? }],                                   // mindestens einer
        ebene?: Themenebene,                                         // art 'neue-ebene'
        ziel?: { bereich, datei, id, name },                         // art 'aenderung': was geändert werden soll
-       vorschlag?: { text, felder?: { name?, von?, bis? }, geometrie?: { typ, koordinaten } } }
+       vorschlag?: { text, felder?: { name?, von?, bis? }, geometrie?: { typ, koordinaten },
+                     gebiete?: [{ aktion: 'grenze'|'jahre'|'entfernen'|'neu', id?, datei?, name, von, bis, bisher?, teil?, ring?, beleg? }] } }
+         // bereich 'reich-gebiet': ziel.id = Reich; gebiete = Änderungen über die Zeit. bis: null = heute. ring: [[lng, lat], …];
+         // teil: welche Teilfläche des bisherigen Gebiets der Ring ersetzt
 
-   Tafelbild mit Schülertexten (tafelbild-editor.html), ebenfalls als Beitrag:
+   Tafelbild mit Schülertexten (editor.html), ebenfalls als Beitrag:
      { format, art: 'tafelbild', titel, begruendung, belege, ohneInhalt?: true,    // nur Sprache/Einstellungen: kein Beleg nötig
        tafelbild: { id, name, neu?: true, daten?, felder?: { <feld>: { alt, neu } }, bild? },   // neu → daten, sonst nur Geändertes
        texte: [{ id, name, neu?: true, daten?, felder?: { <feld>: { alt, neu } } }] }             // felder auch 'niveaus.A' usw.
@@ -25,11 +28,16 @@
   'use strict';
 
   var TYPEN = { punkt: 'Ort (Punkt)', linie: 'Linie (Weg, Grenze, Mauer)', flaeche: 'Fläche (Gebiet)' };
-  var BEREICHE = {
-    'reich-gebiet': 'Gebiet eines Reiches (Fläche)', 'reich-ort': 'Stadt bzw. Ort eines Reiches', 'reich-ereignis': 'Ereignis eines Reiches (Infoband)',
-    'handelsroute': 'Handelsroute', 'handelsort': 'Handelsort', 'kontakt': 'Gesandtschaft bzw. Kontakt',
-    'text': 'Schülertext', 'vignette': 'Schriftrolle (Vignetten eines Reiches)', 'ebene': 'Themenebene', 'sonstiges': 'Sonstiges'
-  };
+  /* Alles, wozu man eine Änderung vorschlagen kann (Dateien und Listen: js/bestand.js), gruppiert für die Auswahl im Editor */
+  var GRUPPEN = [
+    ['Reiche und Grenzen', 'Gebiete in jedem Jahr ansehen, Grenzen verschieben, Jahre ändern', { 'reich-gebiet': 'Reiche und ihre Grenzen', 'bund': 'Bündnisse und Provinzen', 'limes': 'Grenzanlagen (Limes)' }],
+    ['Orte und Ereignisse', 'Städte, Schlachten, Infoband und Züge ganzer Völker', { 'reich-ort': 'Städte und Orte', 'reich-ereignis': 'Ereignisse', 'schlacht': 'Schlachten', 'wanderung': 'Wanderungen und Feldzüge', 'kolonie': 'Griechische Kolonien' }],
+    ['Handel, Wege und Netze', 'Von der Seidenstraße bis zum Seekabel', { 'handelsroute': 'Handelsrouten', 'handelsort': 'Handelsorte', 'ware': 'Waren', 'kontakt': 'Gesandtschaften', 'strasse': 'Straßen und Schiffswege', 'netz': 'Netze (Kabel, Satelliten, Straßen)', 'zhenghe': 'Zheng He und Entdeckungsfahrten' }],
+    ['Landschaft und alte Weltkarten', 'Flüsse, Gebirge, Meere, Plinius und Ebstorf', { 'geographie': 'Flüsse, Gebirge, Landschaften', 'weltbild': 'Plinius und Ebstorfer Weltkarte' }],
+    ['Themen und Material', 'Themenebenen, Schriftrollen, Lehrerhinweise und Lehrplan', { 'ebene': 'Themenebenen', 'vignette': 'Schriftrollen', 'text': 'Schülertexte', 'lehrerhinweis': 'Lehrerhinweise und Stundenablauf', 'lehrplan': 'Zuordnung zum Lehrplan' }],
+    ['Quellen und alles Übrige', 'Literatur, Bedienung, Übersetzung oder eine Idee', { 'quelle': 'Datensätze und Literatur', 'sonstiges': 'Etwas anderes' }]
+  ];
+  var BEREICHE = {}; GRUPPEN.forEach(function (g) { Object.keys(g[2]).forEach(function (k) { BEREICHE[k] = g[2][k]; }); });
   var ID = /^[a-z0-9][a-z0-9-]{1,59}$/;
 
   function zahl(x) { return typeof x === 'number' && isFinite(x); }
@@ -74,6 +82,24 @@
       if (!jahrOk(o.von)) f.push(wo + ': von muss eine ganze Jahreszahl sein (v. Chr. negativ)');
       if (o.bis != null && (!jahrOk(o.bis) || o.bis < o.von)) f.push(wo + ': bis muss eine Jahreszahl ≥ von sein');
       if (TYPEN[o.typ]) geometriePruefen(o.typ, o.koordinaten, wo, f);
+    });
+    return f;
+  }
+
+  var AKTIONEN = { grenze: 'Grenze verschoben', jahre: 'Name oder Jahre geändert', entfernen: 'Gebiet entfernen', neu: 'Neues Gebiet' };
+  function gebietePruefen(L) {
+    var f = [];
+    if (!Array.isArray(L) || !L.length || L.length > 80) return ['vorschlag.gebiete: 1 bis 80 Gebiete'];
+    L.forEach(function (g) {
+      if (!g || !AKTIONEN[g.aktion]) { f.push('vorschlag.gebiete: unbekannte Aktion'); return; }
+      var wo = 'vorschlag: Gebiet „' + (g.name || 'ohne Namen') + '“: ';
+      if (!text(g.name, 2) || g.name.length > 200) f.push(wo + 'der Name fehlt');
+      if (!jahrOk(g.von) || (g.bis != null && (!jahrOk(g.bis) || g.bis < g.von))) f.push(wo + 'Anfangs- und Endjahr prüfen');
+      if (g.aktion !== 'neu' && g.id == null) f.push(wo + 'das bisherige Gebiet fehlt');
+      if (g.aktion === 'neu' || g.aktion === 'grenze') {
+        if (!Array.isArray(g.ring) || g.ring.length > 400 || !g.ring.every(lngLat)) f.push(wo + 'die Grenze fehlt oder ist ungültig');
+        else if (g.ring.length < 3) f.push(wo + 'bitte mindestens drei Grenzpunkte setzen');
+      }
     });
     return f;
   }
@@ -178,6 +204,7 @@
       var fe = v.felder || {};
       if (fe.von != null && !jahrOk(fe.von)) f.push('vorschlag.felder.von: ganze Jahreszahl');
       if (fe.bis != null && !jahrOk(fe.bis)) f.push('vorschlag.felder.bis: ganze Jahreszahl');
+      if (v.gebiete != null) gebietePruefen(v.gebiete).forEach(function (x) { f.push(x); });
       if (v.geometrie) geometriePruefen(v.geometrie.typ, v.geometrie.koordinaten, 'vorschlag.geometrie', f);
     } else if (b.art === 'tafelbild') {
       tafelbildBeitragPruefen(b).forEach(function (x) { f.push(x); });
@@ -215,7 +242,7 @@
   function githubHochladen(repo, zweig) { return 'https://github.com/' + repo + '/upload/' + zweig + '/beitraege'; }
 
   var Themen = {
-    TYPEN: TYPEN, BEREICHE: BEREICHE,
+    TYPEN: TYPEN, BEREICHE: BEREICHE, GRUPPEN: GRUPPEN, AKTIONEN: AKTIONEN,
     ebenePruefen: ebenePruefen, beitragPruefen: beitragPruefen, tafelbildPruefen: tafelbildPruefen, textPruefen: textPruefen, TB_FELDER: TB_FELDER, TX_FELDER: TX_FELDER,
     imJahr: imJahr, sichtbar: sichtbar, spanne: spanne, zeitText: zeitText, jahrText: jahrText, schluessel: schluessel, umriss: umriss,
     slug: slug, dateiname: dateiname, githubAdresse: githubAdresse, githubHochladen: githubHochladen

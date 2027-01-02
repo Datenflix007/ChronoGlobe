@@ -6,7 +6,7 @@
    Live-Sessions (app.html?session=…) und Startseite (legt Sessions an, tritt bei): zusätzlich Supabase.
    Ort & Zeit (ort-und-zeit.html, Wissensgraph-Pipeline): zusätzlich die Abfragedienste von Wikidata und FactGrid sowie die Ortssuche Nominatim
    (OpenStreetMap), nur auf dieser Seite und erst auf Knopfdruck (docs/WISSENSGRAPH.md). Der Globus bekommt die Ergebnisse nur über den localStorage dieses Browsers.
-   Editoren (editor.html, tafelbild-editor.html): zusätzlich die Annahmestelle BEITRAG, erst beim Einreichen.
+   Editor (editor.html): zusätzlich die Annahmestelle BEITRAG, erst beim Einreichen.
    Wer Supabase unter einer eigenen Domain betreibt, trägt sie unten in SUPABASE ein. */
 (function () {
   'use strict';
@@ -17,7 +17,7 @@
      'https://chronoglobe-beitrag.NAME.workers.dev/'. Leer = Einreichen über GitHub mit eigenem Konto. */
   var BEITRAG = '';
   window.CG_BEITRAG = BEITRAG;
-  var mitBeitrag = BEITRAG && (seite === 'editor.html' || seite === 'tafelbild-editor.html');
+  var mitBeitrag = BEITRAG && seite === 'editor.html';
   var mitSession = /[?&]session=/.test(location.search) || seite === 'index.html';
   var mitWissensgraph = seite === 'ort-und-zeit.html';
   var regeln = [

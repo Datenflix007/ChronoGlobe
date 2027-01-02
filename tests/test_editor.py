@@ -40,7 +40,7 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.removeItem('cg.editor.entwurf')"); pg.reload(); pg.wait_for_timeout(1000)
 
     # --- 1. neue Themenebene ---
-    check('0. Startseite mit vier Kacheln', pg.locator('[data-start]').count() == 4 and pg.is_visible('#start'))
+    check('0. Startebene: Änderung, neues Thema, KI und E-Mail', pg.locator('#start .kachel').count() == 3 and pg.is_visible('#start') and pg.locator('#start a[href^="mailto:datenflix@mail.de"]').count() == 1)
     pg.click('[data-start="neue-ebene"]')
     check('1. Ebenen-Teil sichtbar', pg.is_visible('#teilEbene') and pg.is_visible('#karte'))
     check('1. leerer Beitrag hat Fehler', len(fehlerliste(pg)) >= 4, fehlerliste(pg))
@@ -75,7 +75,7 @@ with sync_playwright() as p:
     q = urllib.parse.parse_qs(urllib.parse.urlparse(href).query)
     check('1. GitHub-Link: neue Datei in beitraege/', href.startswith('https://github.com/') and '/new/main' in href and q.get('filename', [''])[0].startswith('beitraege/'), href[:120])
     check('1. GitHub-Link enthält den Beitrag', json.loads(q.get('value', ['{}'])[0]) == beitrag)
-    check('1. Entwurf bleibt nach Neuladen', (pg.reload(), pg.wait_for_timeout(1200), pg.input_value('#eName'))[2] == 'Pyramiden im Alten Ägypten')
+    check('1. Entwurf bleibt nach Neuladen', (pg.reload(), pg.wait_for_timeout(1200), pg.click('#weiterKnopf'), pg.input_value('#eName'))[3] == 'Pyramiden im Alten Ägypten')
 
     # --- 2. Vorschau auf dem Globus ---
     with ctx.expect_page() as neu:
@@ -104,24 +104,56 @@ with sync_playwright() as p:
     # --- 3. Änderung an einem Reichsgebiet ---
     pg.click('#aNeu'); pg.wait_for_timeout(300)
     check('3. „Neu beginnen“ führt zur Startseite', pg.is_visible('#start'))
-    pg.click('[data-start="aenderung"]')
-    pg.select_option('#zBereich', 'reich-gebiet')
-    wert = pg.evaluate("[...document.querySelectorAll('#zObjekt option')].find(o => /Dakien|Dacia/.test(o.textContent))?.value")
-    check('3. Gebiet Dakien in der Auswahl', bool(wert), wert)
-    if wert: pg.select_option('#zObjekt', wert)
-    pg.wait_for_timeout(600)
-    check('3. bisherige Werte angezeigt', pg.is_visible('#zAktuell') and 'von' in pg.text_content('#zAktuell'))
-    check('3. bisherige Fläche grau auf der Karte', pg.evaluate("document.querySelectorAll('#karte .ref').length") >= 1)
-    pg.fill('#vText', 'Provinzgründung 106 n. Chr. statt des bisherigen Jahres.'); pg.fill('#vVon', '106')
-    pg.fill('#bTitel', 'Dakien: Jahr der Provinzgründung'); pg.fill('#bBegruendung', 'Die Provinz wurde nach dem zweiten Dakerkrieg 106 n. Chr. eingerichtet.')
-    pg.fill('#bBelege input.breit', 'Der Neue Pauly, Art. Dacia.'); pg.wait_for_timeout(300)
-    check('3. Änderung ohne Fehler', fehlerliste(pg) == [], fehlerliste(pg))
+    pg.click('[data-start="waehlen"]')
+    check('3. Auswahl: alle Bereiche als Knopf', pg.locator('[data-bereich]').count() == pg.evaluate("Object.keys(Themen.BEREICHE).length") - 1)
+    pg.click('[data-bereich="reich-gebiet"]'); pg.wait_for_selector('#gReich option[value=rom]', state='attached', timeout=30000)
+    check('3. Reiche aller Epochen', pg.evaluate("['aegypten','rom','franken','britisch_kol','staaten'].every(r => document.querySelector('#gReich option[value=' + r + ']'))"))
+    pg.select_option('#gReich', 'rom'); pg.wait_for_timeout(1200)
+    n117 = pg.locator('#karte .gebiet').count(); check('3. Gebiete des Jahres 117', n117 > 40 and '117 n. Chr.' in pg.text_content('#gJahrTxt'), n117)
+    pg.click('#gNach'); check('3. nächste Grenzänderung', '117' not in pg.text_content('#gJahrTxt'), pg.text_content('#gJahrTxt'))
+    pg.evaluate("(() => { const x = document.querySelector('#gJahr'); x.value = -200; x.dispatchEvent(new Event('input')); })()")
+    check('3. anderes Jahr, andere Gebiete', pg.locator('#karte .gebiet').count() < n117 and '200 v. Chr.' in pg.text_content('#gJahrTxt'))
+    pg.evaluate("(() => { const x = document.querySelector('#gJahr'); x.value = 117; x.dispatchEvent(new Event('input')); })()")
+    bb = pg.locator('#karte .gebiet', has_text='Dacia').first.bounding_box(); pg.mouse.click(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2); pg.wait_for_timeout(300)
+    check('3. Klick wählt das Gebiet', 'Dacia' in pg.text_content('#gName') and '106' in pg.text_content('#gDaten'), pg.text_content('#gName'))
+    pg.click('[data-g="grenze"]'); pg.wait_for_timeout(900)
+    L = lambda: json.loads(pg.text_content('#pJson'))['vorschlag']['gebiete']
+    n = len(L()[0]['ring']); check('3. bisherige Grenze als bearbeitbare Punkte', 10 < n <= 70 and L()[0]['bisher']['von'] == 106, n)
+    c = pg.locator('#karte .obj.aktiv circle').first.bounding_box(); x, y = c['x'] + c['width'] / 2, c['y'] + c['height'] / 2; vor = L()[0]['ring'][0]
+    pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + 30, y - 20, steps=5); pg.mouse.up(); pg.wait_for_timeout(300)
+    check('3. Grenzpunkt verschoben', L()[0]['ring'][0] != vor and len(L()[0]['ring']) == n)
+    # Klick in der Mitte einer Kante fügt den Punkt dort ein, nicht am Ende
+    a, b_ = (pg.locator('#karte .obj.aktiv circle').nth(i).bounding_box() for i in (0, 1)); pg.mouse.click((a['x'] + b_['x']) / 2 + 3, (a['y'] + b_['y']) / 2 + 3); pg.wait_for_timeout(300)
+    check('3. neuer Punkt sitzt in der Kante', len(L()[0]['ring']) == n + 1 and L()[0]['ring'][1] not in (vor,), len(L()[0]['ring']))
+    pg.locator('#gfJahre input').nth(1).fill('256'); pg.fill('#gfBeleg', 'Der Neue Pauly, Art. Dacia.')
+    bb = pg.locator('#karte .gebiet', has_text='Moesia').first; bb.dispatch_event('click') if not pg.evaluate("document.querySelector('#kZeichnen').classList.contains('an')") else (pg.click('#kZeichnen'), bb.dispatch_event('click'))
+    pg.click('[data-g="jahre"]'); pg.locator('#gfJahre input').first.fill('90')
+    check('3. zweite Änderung in einem anderen Gebiet', [g['aktion'] for g in L()] == ['grenze', 'jahre'] and L()[1]['von'] == 90 and 'ring' not in L()[1], L()[1])
+    pg.click('[data-g="neu"]'); pg.fill('#gfName', 'Armenia minor'); pg.click('#kWelt'); pg.wait_for_timeout(700); box = pg.locator('#karte').bounding_box()
+    for lng, lat in ((38, 40), (42, 40), (40, 37)): pg.mouse.click(box['x'] + (lng + 180) / 360 * box['width'], box['y'] + (90 - lat) / 180 * box['height'])
+    pg.wait_for_timeout(300); check('3. neues Gebiet gezeichnet', L()[2]['aktion'] == 'neu' and len(L()[2]['ring']) == 3)
+    pg.fill('#bBegruendung', 'Dakien wurde früher aufgegeben, als der Globus bisher zeigt.'); pg.wait_for_timeout(300)
+    check('3. Vorschlag ohne Fehler, Titel und Beleg von selbst', fehlerliste(pg) == [], fehlerliste(pg))
     a = json.loads(pg.text_content('#pJson'))
-    check('3. Ziel und Vorschlag im Beitrag', a['ziel']['bereich'] == 'reich-gebiet' and a['ziel']['datei'] == 'data/reiche.json' and a['vorschlag']['felder'] == {'von': 106}, a.get('ziel'))
+    check('3. Ziel und Beleg im Beitrag', a['ziel']['id'] == 'rom' and a['belege'][0]['zitat'].startswith('Der Neue Pauly') and a['vorschlag']['gebiete'][0]['bis'] == 256, a.get('ziel'))
     check('3. keine Vorschau für Änderungen', not pg.is_visible('#aVorschau'))
+    pg.go_back(); pg.wait_for_timeout(300); check('3. Zurück-Taste führt zur Auswahl', pg.is_visible('#waehlen'))
+    # jeder andere Bereich lässt sich öffnen und hat Einträge
+    leer = []
+    for k in pg.evaluate("Object.keys(Themen.BEREICHE).filter(k => !['reich-gebiet', 'sonstiges', 'text'].includes(k))"):
+        pg.evaluate("EditorAnsicht('waehlen')"); pg.click('[data-bereich="%s"]' % k)
+        for _ in range(80):
+            if pg.locator('#zObjekt option').count() and 'geladen' not in (pg.locator('#zObjekt option').first.text_content() or ''): break
+            pg.wait_for_timeout(100)
+        if pg.locator('#zObjekt option').count() < 2: leer.append(k)
+    check('3. alle Bereiche haben Einträge', not leer, leer)
+    pg.evaluate("EditorAnsicht('waehlen')"); pg.click('[data-bereich="limes"]'); pg.select_option('#zObjekt', 'hadrian'); pg.click('#vGeoAlt'); pg.wait_for_timeout(300)
+    g = json.loads(pg.text_content('#pJson'))['vorschlag']['geometrie']; check('3. bestehender Verlauf zum Bearbeiten geladen', g['typ'] == 'linie' and len(g['koordinaten']) >= 5, g)
+    with pg.expect_navigation(): pg.goto(URL + 'editor.html?ziel=ebene:monumente-nil-zweistromland:cheops-pyramide')
+    pg.wait_for_timeout(2000); check('3. Link aus dem Globus öffnet das Objekt', pg.is_visible('#teilAenderung') and pg.input_value('#zBereich') == 'ebene')
 
     # --- 4. Rückgängig und Wiederholen ---
-    pg.click('#aNeu'); pg.wait_for_timeout(300); pg.click('[data-start="neue-ebene"]')
+    pg.click('#aNeu'); pg.wait_for_timeout(300); pg.click('[data-start="neue-ebene"]'); pg.wait_for_timeout(300)
     pg.click('[data-neu="punkt"]'); pg.fill('#oName', 'Ur'); pg.wait_for_timeout(500)
     pg.click('[data-neu="punkt"]'); pg.wait_for_timeout(500)
     check('4. zwei Objekte', pg.locator('#oListe .objekt').count() == 2)
@@ -143,7 +175,7 @@ with sync_playwright() as p:
     # --- 6. KI-Assistent ---
     pg.click('#btnKi'); pg.wait_for_timeout(300)
     check('6. Dialog offen', pg.evaluate("document.getElementById('kiDialog').open"))
-    pg.fill('#kiThema', 'Städte in Sumer'); pg.fill('#kiDaten', 'name;lat;lng;von\nUr;30.963;46.103;-3800')
+    pg.click('#kiDirekt summary'); pg.fill('#kiThema', 'Städte in Sumer'); pg.fill('#kiDaten', 'name;lat;lng;von\nUr;30.963;46.103;-3800')
     prompt = pg.input_value('#kiPrompt')
     check('6. Prompt enthält Datensatz, Thema und _editor', 'Ur;30.963;46.103;-3800' in prompt and 'Städte in Sumer' in prompt and '"_editor"' in prompt)
     pg.click('#kiTab2')
@@ -176,6 +208,21 @@ with sync_playwright() as p:
     b3 = json.loads(pg.text_content('#pJson'))
     check('7. CSV-Objekte angehängt', [o['name'] for o in b3['ebene']['objekte']][-2:] == ['Zikkurat von Ur', 'Etemenanki'], [o['name'] for o in b3['ebene']['objekte']])
     check('7. Komma-Dezimalen gelesen', b3['ebene']['objekte'][-1]['koordinaten'] == [44.421, 32.536])
+
+    # --- 8. KI mit Atlas: Reichsgrenzen; fertige Tabelle; Tafelbild ---
+    pg.click('#btnKi'); pg.fill('#kiDaten', '') if pg.is_visible('#kiDaten') else None
+    pg.check('[name=kiModus][value=reiche]', force=True); pg.check('[name=kiQuelle][value=karte]', force=True); pg.wait_for_selector('#kiReich option[value=rom]', state='attached', timeout=30000)
+    check('8. erst das Reich wählen', pg.is_disabled('#kiKopieren')); pg.select_option('#kiReich', 'rom'); prompt = pg.input_value('#kiPrompt')
+    check('8. Atlas-Prompt: Passpunkte und bisherige Gebiete', 'Passpunkte' in prompt and ';Dacia;106;271' in prompt and 'siehe Anhang' in prompt and 'Atlasseite' in pg.text_content('#kiAnhang'))
+    dac = [z for z in prompt.split('\n') if ';Dacia;106;271' in z][0].split(';')
+    pg.click('#kiTab2'); pg.fill('#kiAntwort', json.dumps({'format': 'chronoglobe-beitrag/1', 'art': 'aenderung', 'titel': 'Dakien nach dem Atlas', 'begruendung': 'Der Atlas zeigt eine engere Nordgrenze.', 'belege': [{'zitat': 'Putzger, Atlas und Chronik zur Weltgeschichte, S. 32.'}],
+        'ziel': {'bereich': 'reich-gebiet', 'id': 'rom', 'name': 'Römisches Reich'}, 'vorschlag': {'text': 'Grenze anpassen', 'gebiete': [{'aktion': 'grenze', 'id': int(dac[0]), 'datei': dac[1], 'name': 'Dacia', 'von': 106, 'bis': '271', 'ring': [[22.5, 44.6], [25.1, 44.2], [26.2, 45.9], [23.4, 47.4], [22.5, 44.6]]}]}, '_editor': {'jahr': 150, 'pruefen': ['Abweichung etwa 30 km']}}))
+    pg.wait_for_timeout(500); pg.click('#kiErsetzen'); pg.wait_for_timeout(1500); a = json.loads(pg.text_content('#pJson'))
+    check('8. Grenze aus dem Atlas im Editor', a['vorschlag']['gebiete'][0]['bisher']['name'] == 'Dacia' and len(a['vorschlag']['gebiete'][0]['ring']) == 4 and '150' in pg.text_content('#gJahrTxt') and fehlerliste(pg) == [], (fehlerliste(pg), pg.text_content('#gJahrTxt')))
+    pg.click('#btnKi'); pg.click('#kiTab2'); pg.fill('#kiAntwort', 'name,lat,lng,von\nUr,30.96,46.10,-3800\nUruk,31.32,45.64,-4000'); pg.wait_for_timeout(500)
+    check('8. Import steckt mit darin: Tabelle direkt erkannt', '2 Objekte' in pg.text_content('#kiErgebnis'), pg.text_content('#kiErgebnis'))
+    pg.fill('#kiAntwort', pg.evaluate('JSON.stringify(KI.BEISPIEL_TAFELBILD)')); pg.wait_for_timeout(500); pg.click('#kiErsetzen'); pg.wait_for_timeout(800)
+    check('8. Tafelbild der KI geöffnet', pg.is_visible('#tbArbeit') and pg.input_value('#titel') == 'Alexander und die Perser' and pg.locator('#stationen li').count() == 2, pg.text_content('#tbName'))
     check('keine Skriptfehler', not errs, errs[:3])
     b.close()
 

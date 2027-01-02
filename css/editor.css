@@ -222,9 +222,10 @@ details > summary{cursor:pointer}
 @media (max-width:960px){
   .raster{display:flex;flex-direction:column}
   .spalte{display:contents}
-  .formular > .karte{order:1}
+  .formular > .karte,.zurueck{order:1}
   #teilObjekte{order:1}
   #kartenbox{order:2;position:sticky;top:58px;z-index:5}
+  .raster.zeit #kartenbox{order:0;position:static}
   #teilGemeinsam{order:3}
   #ausgabe{order:4}
   .rechts{max-height:none;overflow:visible}
@@ -232,3 +233,46 @@ details > summary{cursor:pointer}
 }
 @media (max-width:960px) and (max-height:760px){#kartenbox{position:static}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ---------- Startebene und Auswahl ---------- */
+button.kopf-titel{background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:4px 12px;font-size:inherit}
+button.kopf-titel:hover{color:var(--txt);background:none!important}
+#start .kacheln{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+#start .kachel{padding:24px;min-height:200px}
+#start .kachel b:not(.sym){font-size:20px} #start .kachel span{font-size:15.5px}
+.start-weiter{margin:20px 0 0}
+.post{display:grid;gap:8px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.start .post p{max-width:none;margin:0;font-size:16.5px}
+.post b{color:var(--txt)} .post .link{font-size:inherit}
+#waehlen h1{font-size:clamp(30px,4.4vw,46px);outline:none} #waehlen h2{margin:34px 0 0;font-size:22px} #waehlen .te-karten{margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.gruppen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 40px;margin-top:8px}
+.gruppe{padding:18px 0;border-top:1px solid var(--line)}
+.gruppe h3{margin:0;font-size:18px;color:var(--txt)} .start .gruppe p{margin:2px 0 12px;font-size:15px}
+.gruppe-knoepfe{display:flex;flex-wrap:wrap;gap:8px} .gruppe-knoepfe button{min-height:42px;font-size:15px}
+
+/* ---------- Reiche über die Zeit ---------- */
+#karte .reiche .andere{fill-opacity:.14;stroke-opacity:.3}
+#karte .reiche .gebiet{pointer-events:all;cursor:pointer;fill-opacity:.5}
+#karte .reiche .gebiet:hover{fill-opacity:.7}
+#karte .reiche .gewaehlt{fill-opacity:.75;stroke:#fff;stroke-opacity:1;stroke-width:2.2}
+#karte .reiche .entfernen{fill:#333;fill-opacity:.35;stroke:#ff7b72;stroke-dasharray:5 4}
+#karte .reiche .grenze{fill-opacity:.18;stroke-dasharray:5 4}
+.g-zeit{display:flex;align-items:center;gap:10px;margin:8px 0}
+.g-zeit > button{width:44px;height:44px;padding:0;font-size:22px;flex:none}
+.g-zeit output{flex:none;min-width:108px;font-size:17px;font-weight:650;color:var(--gold);text-align:right;font-variant-numeric:tabular-nums}
+.g-leiste{position:relative;flex:1;min-width:0;padding-top:12px} .g-leiste input{width:100%;margin:0;accent-color:var(--gold)}
+#gMarken{position:absolute;top:0;left:8px;right:8px;height:10px} #gMarken i{position:absolute;width:1px;height:10px;background:var(--gold);opacity:.55}
+#gListe{max-height:260px} #gTitel{margin-top:16px}
+.zurueck{align-self:flex-start;font-size:15px;min-height:32px}
+#gForm .te-jahr{flex:1 1 200px}
+.te-jahr :is(input,select){min-height:42px}
+
+/* ---------- KI-Dialog ---------- */
+.ki-wahl{border:0;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ki-wahl legend{padding:0;margin-bottom:6px;font-weight:650}
+.ki-wahl label{cursor:pointer} .ki-wahl input{position:absolute;opacity:0}
+.ki-wahl span{display:block;padding:9px 14px;border:1px solid var(--line-hell);border-radius:10px;color:#c4d2e2}
+.ki-wahl :checked + span{background:rgba(177,140,255,.24);border-color:var(--acc2);color:var(--txt);font-weight:650} .ki-wahl :focus-visible + span{outline:3px solid var(--acc)}
+.ki-schritte{display:grid;gap:14px;margin:18px 0;padding-left:22px;line-height:1.6} .ki-schritte button{margin-left:6px}
+.dialog-inhalt details{margin:10px 0}
+@media (max-width:620px){.g-zeit{flex-wrap:wrap}.g-leiste{order:5;flex-basis:100%}.g-zeit output{flex:1;text-align:center}}

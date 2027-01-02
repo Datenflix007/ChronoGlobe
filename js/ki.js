@@ -41,6 +41,25 @@
     _editor: { pruefen: ['Ist im Globus die Provinz oder das ganze Gebiet gemeint?'] }
   };
 
+  var BEISPIEL_REICHE = {
+    format: 'chronoglobe-beitrag/1', art: 'aenderung', titel: 'Römisches Reich: Dakien 106 bis 271', begruendung: 'Die Karte zeigt die Provinz Dacia mit anderer Nordgrenze und mit anderen Jahren.',
+    belege: [{ zitat: 'Autor oder Herausgeber: Titel des Atlas. Ort Jahr, S. 00.' }], ziel: { bereich: 'reich-gebiet', id: 'rom', name: 'Römisches Reich' },
+    vorschlag: { text: 'Grenze und Jahre der Provinz Dacia nach der Karte anpassen.', gebiete: [
+      { aktion: 'neu', name: 'Dacia', von: 106, bis: 271, ring: [[22.5, 44.6], [25.1, 44.2], [26.2, 45.9], [25.3, 47.1], [23.4, 47.4], [21.8, 46.2]], beleg: 'Karte S. 00' }] },
+    _editor: { jahr: 110, pruefen: ['Passpunkte: … ; geschätzte Abweichung etwa 30 km.'], ausgelassen: [] }
+  };
+  var BEISPIEL_TAFELBILD = {
+    format: 'chronoglobe-beitrag/1', art: 'tafelbild', titel: 'Neues Tafelbild: Alexander und die Perser', begruendung: 'Einstieg in den Hellenismus für Klasse 5 oder 6.', belege: [{ zitat: 'Autor: Titel. Ort Jahr.' }],
+    tafelbild: { id: 'alexander-und-die-perser', neu: true, daten: {
+      titel: 'Alexander und die Perser', untertitel: 'Warum zog Alexander bis nach Indien?', beschreibung: 'Der Zug Alexanders von Makedonien bis an den Indus.', art: 'erkunden',
+      unterricht: { bezuege: [], themen: ['Reiche und Herrschaft'], schlagwoerter: ['Alexander', 'Hellenismus'] }, zeitraum: { von: -360, bis: -300 }, start: { jahr: -334, ansicht: 'sat', kamera: 'ueberblick', drehen: false },
+      reiche: { verfuegbar: 'alle', aktiv: ['makedonien', 'perser'] }, ebenen: { verfuegbar: 'alle', aktiv: { schlachten: true } },
+      fokuspunkte: [{ id: 'ueberblick', name: 'Überblick', lat: 33, lng: 45, alt: 1.8 }, { id: 'issos', name: 'Issos', lat: 36.8, lng: 36.2, alt: 0.6, jahr: -333 }], schuelertexte: ['issos-text'] } },
+    texte: [{ id: 'issos-text', neu: true, daten: { titel: 'Die Schlacht bei Issos', kurz: 'Ein Sieg mit Folgen', niveaus: { A: 'Text mit 80 bis 100 Wörtern und Belegzeichen.[1]' }, glossar: [{ wort: 'Großkönig', erklaerung: 'Titel des persischen Herrschers' }],
+      auftraege: ['Beschreibe, wer bei Issos kämpfte.'], fussnoten: [{ n: 1, frei: 'Autor, Titel, Ort Jahr, S. 00' }] } }],
+    _editor: { pruefen: ['Seitenzahl des Belegs nachschlagen.'], ausgelassen: [] }
+  };
+
   function regeln(modus) {
     var r = [
       'Übernimm nur, was im Datensatz steht oder in der Fachliteratur gesichert ist. Erfinde keine Orte, Jahre, Koordinaten, Zitate oder Seitenzahlen. Fehlt eine Pflichtangabe, lass den Eintrag weg und nenne ihn in "_editor.ausgelassen" mit Grund.',
@@ -56,23 +75,43 @@
       '"id" (Ebene und Objekte): nur Kleinbuchstaben, Ziffern und Bindestriche, ä → ae, ö → oe, ü → ue, ß → ss; jede Objekt-id nur einmal.',
       '"von" ist das Jahr, ab dem das Objekt auf dem Globus erscheint (z. B. Bau, Gründung). "bis" weglassen, wenn es bis heute besteht oder sichtbar bleiben soll.',
       '"farbe": eine gut sichtbare Hex-Farbe wie #e0b040, passend zum Thema.');
+    if (modus === 'reiche' || modus === 'tafelbild') r.splice(2, 4);   // Regeln nur für Themenebenen
     return r;
   }
 
   function prompt(o) {
     o = o || {};
-    var modus = o.modus === 'aenderung' ? 'aenderung' : 'neue-ebene';
+    var modus = ['aenderung', 'reiche', 'tafelbild'].indexOf(o.modus) >= 0 ? o.modus : 'neue-ebene', quelle = ['karte', 'text'].indexOf(o.quelle) >= 0 ? o.quelle : 'daten';
+    var WAS = { daten: 'Datensatz', karte: 'Karte', text: 'Text' }[quelle], DEN = { daten: 'den Datensatz', karte: 'die Karte', text: 'den Text' }[quelle];
     var daten = String(o.datensatz || '').trim();
     var L = [];
     L.push('Du hilfst mir, Daten für **ChronoGlobe** aufzubereiten – einen interaktiven Geschichtsglobus mit Zeitleiste für den Schulunterricht.');
     L.push('');
     if (modus === 'neue-ebene') {
       L.push('## Aufgabe');
-      L.push('Wandle den Datensatz unten in **eine neue Themenebene** um: genau ein JSON-Objekt im Format "chronoglobe-beitrag/1" mit "art": "neue-ebene".' +
+      L.push('Wandle ' + DEN + (daten ? ' unten' : ' im Anhang') + ' in **eine neue Themenebene** um: genau ein JSON-Objekt im Format "chronoglobe-beitrag/1" mit "art": "neue-ebene".' +
         (o.thema ? ' Thema der Ebene: ' + o.thema + '.' : ''));
+    } else if (modus === 'reiche') {
+      L.push('## Aufgabe');
+      L.push('Leite aus ' + { daten: 'dem Datensatz', karte: 'der Karte', text: 'dem Text' }[quelle] + (daten ? ' unten' : ' im Anhang') + ' **Änderungen an den gezeichneten Gebieten eines Reiches** ab, auch für mehrere Zeitstände: genau ein JSON-Objekt im Format "chronoglobe-beitrag/1" mit "art": "aenderung".' +
+        (o.reich ? ' Es geht um: ' + o.reich.name + ' ("ziel.id": "' + o.reich.id + '").' : '') + (o.thema ? ' Thema: ' + o.thema + '.' : ''));
+      L.push('Jeder Eintrag in "vorschlag.gebiete" hat eine "aktion":');
+      L.push('- "grenze": das Gebiet gibt es schon, die Grenze ist falsch. "id" und "datei" aus der Liste unten, "ring" ist die neue Außengrenze.');
+      L.push('- "jahre": nur Name oder Jahre ändern. "id" und "datei" aus der Liste, ohne "ring".');
+      L.push('- "entfernen": das Gebiet gehörte nicht dazu. "id" und "datei" aus der Liste.');
+      L.push('- "neu": das Gebiet fehlt. Ohne "id", mit "ring".');
+      L.push('"ring" ist eine Liste von 15 bis 80 Punkten [Länge, Breite] entlang der Außengrenze, ohne den ersten Punkt am Ende zu wiederholen. "bis": null bedeutet „bis heute“.');
+      if (o.reich && o.reich.gebiete) { L.push(''); L.push('## Bisher gezeichnete Gebiete (id;datei;name;von;bis)'); L.push('```'); o.reich.gebiete.slice(0, 500).forEach(function (g) { L.push([g.id, g.datei, g.name, g.von, g.bis].join(';')); }); L.push('```'); }
+    } else if (modus === 'tafelbild') {
+      L.push('## Aufgabe');
+      L.push('Entwirf aus ' + { daten: 'dem Datensatz', karte: 'der Karte', text: 'dem Text' }[quelle] + (daten ? ' unten' : ' im Anhang') + ' **ein Tafelbild** für den Geschichtsunterricht: genau ein JSON-Objekt im Format "chronoglobe-beitrag/1" mit "art": "tafelbild".' + (o.thema ? ' Thema: ' + o.thema + '.' : ''));
+      L.push('- "fokuspunkte" sind 3 bis 8 Stationen auf dem Globus, zwischen denen die Lehrkraft springt. "alt" ist der Abstand der Kamera: 0.5 = eine Region, 1 = ein großes Land, 2.5 = halbe Erde.');
+      L.push('- "zeitraum" begrenzt die Zeitleiste, "start.jahr" liegt darin. Ein Jahr 0 gibt es nicht.');
+      L.push('- "texte" sind Schülertexte in drei Niveaus: A einfach (80 bis 100 Wörter), B mittel (130 bis 160), C anspruchsvoll (180 bis 220). Jede Sachaussage trägt ein Belegzeichen [n], das auf "fussnoten" verweist.');
+      if (o.reiche && o.reiche.length) L.push('- "reiche.aktiv": ids der Reiche, die am Anfang zu sehen sind. Möglich sind: ' + o.reiche.map(function (r) { return r.id + ' (' + r.name + ')'; }).join(', ') + '.');
     } else {
       L.push('## Aufgabe');
-      L.push('Formuliere aus dem Material unten **einen Änderungsvorschlag** an bestehenden Daten des Globus: genau ein JSON-Objekt im Format "chronoglobe-beitrag/1" mit "art": "aenderung".' +
+      L.push('Formuliere aus dem Material **einen Änderungsvorschlag** an bestehenden Daten des Globus: genau ein JSON-Objekt im Format "chronoglobe-beitrag/1" mit "art": "aenderung".' +
         (o.thema ? ' Es geht um: ' + o.thema + '.' : ''));
       L.push('Erlaubte Werte für "ziel.bereich": ' + Object.keys(Themen.BEREICHE).map(function (k) { return '"' + k + '" (' + Themen.BEREICHE[k] + ')'; }).join(', ') + '.');
       L.push('"ziel.name" ist der Name des Objekts, wie er auf dem Globus heißt (z. B. ein Provinz-, Orts- oder Routenname). "vorschlag.felder" nur für neue Werte von name, von oder bis.');
@@ -81,6 +120,15 @@
     L.push('## Regeln');
     regeln(modus).forEach(function (r, i) { L.push((i + 1) + '. ' + r); });
     L.push('');
+    if (quelle === 'karte') {
+      L.push('## Die Karte einpassen');
+      L.push('1. Lies zuerst Titel, Legende, Stand (Jahr), Gradnetz und Maßstab. Nenne den Atlas mit Titel, Ort, Jahr und Seite als Beleg, soweit er zu erkennen ist.');
+      L.push('2. Suche mindestens sechs Passpunkte, deren heutige Lage du sicher kennst (Städte, Flussmündungen, Kaps, Inseln), verteilt über die ganze Karte. Rechne mit ihnen Bildpositionen in Länge und Breite um.');
+      L.push('3. Prüfe danach drei weitere bekannte Orte. Schreibe Passpunkte und geschätzte Abweichung in Kilometern in "_editor.pruefen".');
+      L.push('4. Übernimm nur, was die Karte wirklich zeigt. Unleserliches kommt in "_editor.ausgelassen". Grenzen, die auf der Karte gestrichelt oder schraffiert sind, sind unsicher.');
+      L.push('5. Gib Grenzen als eigene, vereinfachte Punktfolge wieder. Wenn du die Karte nicht sehen oder nicht einpassen kannst, sag das, statt Koordinaten zu raten.');
+      L.push('');
+    }
     L.push('## Anweisungen für den Editor');
     L.push('Füge dem JSON ein Feld "_editor" hinzu. Der Editor von ChronoGlobe liest es beim Einfügen:');
     if (modus === 'neue-ebene') {
@@ -90,14 +138,14 @@
     L.push('- "pruefen": Liste kurzer Hinweise, was ein Mensch vor dem Einreichen nachprüfen soll (unsichere Lagen, umstrittene Jahre, Umrechnungen).');
     L.push('- "ausgelassen": Liste der Einträge aus dem Datensatz, die du weglassen musstest, jeweils mit Grund.');
     L.push('');
-    L.push('## Beispiel für das Format');
+    L.push('## Beispiel für das Format (Inhalte sind nur Muster, nicht übernehmen)');
     L.push('```json');
-    L.push(JSON.stringify(modus === 'neue-ebene' ? BEISPIEL : BEISPIEL_AENDERUNG, null, 2));
+    L.push(JSON.stringify({ 'neue-ebene': BEISPIEL, aenderung: BEISPIEL_AENDERUNG, reiche: BEISPIEL_REICHE, tafelbild: BEISPIEL_TAFELBILD }[modus], null, 2).replace(/\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]/g, '[$1, $2]'));
     L.push('```');
     L.push('');
     if (o.hinweise && String(o.hinweise).trim()) { L.push('## Zusätzliche Wünsche'); L.push(String(o.hinweise).trim()); L.push(''); }
-    L.push('## Datensatz' + (o.dateiname ? ' (' + o.dateiname + ')' : ''));
-    L.push(daten ? '```\n' + daten + '\n```' : '(Hier den Datensatz einfügen.)');
+    L.push('## ' + WAS + (o.dateiname ? ' (' + o.dateiname + ')' : ''));
+    L.push(daten ? '```\n' + daten + '\n```' : WAS + ' siehe Anhang dieser Nachricht. Ist nichts angehängt, bitte mich darum und rate nicht.');
     L.push('');
     L.push('## Antwort');
     L.push('Antworte ausschließlich mit dem fertigen JSON in einem einzigen ```json-Codeblock, ohne weiteren Text davor oder danach.');
@@ -190,9 +238,24 @@
     eindeutigeIds(e.objekte, hinweise);
     return e;
   }
+  /* Tafelbild der KI auf die erlaubten Felder bringen; Lücken füllt der Editor */
+  function tafelbildSaeubern(b) {
+    var t = b.tafelbild = b.tafelbild || {}, d = t.daten || t; t = b.tafelbild = { id: Themen.slug(t.id || d.titel), name: d.titel || '', neu: true, daten: {} };
+    Object.keys(Themen.TB_FELDER).forEach(function (k) { if (d[k] !== undefined) t.daten[k] = d[k]; }); d = t.daten;
+    ['von', 'bis'].forEach(function (k) { if (d.zeitraum && d.zeitraum[k] != null) d.zeitraum[k] = Math.round(zahl(d.zeitraum[k])); }); if (d.start && d.start.jahr != null) d.start.jahr = Math.round(zahl(d.start.jahr));
+    if (Array.isArray(d.fokuspunkte)) d.fokuspunkte = d.fokuspunkte.filter(Boolean).map(function (f) { var x = { id: Themen.slug(f.id || f.name), name: f.name, knopf: f.knopf || f.name, lat: zahl(f.lat), lng: zahl(f.lng), alt: f.alt === 'standard' ? f.alt : Math.max(0.05, Math.min(6, zahl(f.alt) || 1)) }; if (f.jahr != null && zahl(f.jahr)) x.jahr = Math.round(zahl(f.jahr)); return x; });
+    b.texte = (Array.isArray(b.texte) ? b.texte : []).filter(Boolean).map(function (x, i) {
+      var q = x.daten || x, y = { titel: q.titel || '', kurz: q.kurz || '', farbe: /^#[0-9a-fA-F]{6}$/.test(q.farbe) ? q.farbe : '#ffcf6b', niveaus: q.niveaus || {}, glossar: q.glossar || [], auftraege: q.auftraege || [], fussnoten: (q.fussnoten || []).map(function (f, j) { return typeof f === 'string' ? { n: j + 1, frei: f } : { n: +f.n || j + 1, frei: String(f.frei || f.zitat || f.beleg || '') }; }) };
+      return { id: Themen.slug(x.id || y.titel || 'text-' + (i + 1)), name: y.titel, neu: true, daten: y };
+    });
+    d.schuelertexte = b.texte.map(function (x) { return x.id; });
+  }
   function antwortLesen(text) {
     var j = jsonAusText(text);
-    if (j.fehler) return { fehler: [j.fehler] };
+    if (j.fehler) {   // fertige Tabelle statt einer KI-Antwort
+      var tab = importieren(text); if (tab.fehler) return { fehler: [j.fehler] };
+      j = { wert: { format: 'chronoglobe-ebene/1', objekte: tab.objekte }, hinweise: tab.hinweise };
+    }
     var w = j.wert, hinweise = j.hinweise, b;
     if (Array.isArray(w)) { w = { format: 'chronoglobe-ebene/1', objekte: w }; hinweise.push('Liste von Objekten als Ebene übernommen'); }
     if (w && w.type === 'FeatureCollection') { var g = geojsonZuObjekte(w, hinweise); w = { format: 'chronoglobe-ebene/1', objekte: g }; hinweise.push('GeoJSON in eine Ebene umgewandelt'); }
@@ -210,8 +273,15 @@
     if (b.art === 'aenderung') {
       b.ziel = b.ziel || {}; b.vorschlag = b.vorschlag || { text: '' };
       var f = b.vorschlag.felder || {}; ['von', 'bis'].forEach(function (k) { if (f[k] != null) f[k] = zahl(f[k]) == null ? null : Math.round(zahl(f[k])); });
+      if (Array.isArray(b.vorschlag.gebiete)) b.vorschlag.gebiete = b.vorschlag.gebiete.filter(Boolean).map(function (g) {
+        var x = {}; ['aktion', 'id', 'datei', 'name', 'teil', 'beleg', 'bisher'].forEach(function (k) { if (g[k] != null) x[k] = g[k]; });
+        ['von', 'bis'].forEach(function (k) { var z = zahl(g[k]); x[k] = z == null || z >= 9999 ? null : Math.round(z); });
+        if (Array.isArray(g.ring)) { var o = { typ: 'flaeche', koordinaten: g.ring }; o = objektSaeubern(o, hinweise); if (vertauschtVerdacht([o])) { tauschen([o]); hinweise.push('Länge und Breite waren vertauscht und wurden getauscht'); } x.ring = o.koordinaten; }
+        return x;
+      });
       if (b.vorschlag.geometrie) { var go = objektSaeubern(b.vorschlag.geometrie, hinweise); b.vorschlag.geometrie = { typ: go.typ, koordinaten: go.koordinaten }; }
     }
+    if (b.art === 'tafelbild') tafelbildSaeubern(b);
     ['pruefen', 'ausgelassen'].forEach(function (k) { if (!Array.isArray(editor[k])) editor[k] = editor[k] ? [String(editor[k])] : []; });
     return { beitrag: b, editor: editor, hinweise: hinweise, fehler: Themen.beitragPruefen(b) };
   }
@@ -294,6 +364,6 @@
     return { objekte: objekte, hinweise: hinweise };
   }
 
-  var KI = { prompt: prompt, antwortLesen: antwortLesen, importieren: importieren, tauschen: tauschen, zahl: zahl, BEISPIEL: BEISPIEL };
+  var KI = { prompt: prompt, antwortLesen: antwortLesen, importieren: importieren, tauschen: tauschen, zahl: zahl, BEISPIEL: BEISPIEL, BEISPIEL_REICHE: BEISPIEL_REICHE, BEISPIEL_TAFELBILD: BEISPIEL_TAFELBILD };
   if (typeof module !== 'undefined' && module.exports) module.exports = KI; else wurzel.KI = KI;
 })(typeof self !== 'undefined' ? self : this);

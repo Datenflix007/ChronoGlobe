@@ -1,4 +1,4 @@
-/* ChronoGlobe · Tafelbild-Editor (tafelbild-editor.html): Tafelbilder mit ihren Schülertexten bearbeiten oder neu anlegen.
+/* ChronoGlobe · Tafelbilder im Editor (editor.html): Tafelbilder mit ihren Schülertexten bearbeiten oder neu anlegen.
    Die Vorschau ist der echte Globus (app.html?tafelbild=<id>&vorschau=tafelbild) in einem Rahmen; der Entwurf liegt im
    localStorage dieses Browsers. Eingereicht werden nur die geänderten Felder (Format und Prüfung: js/themen.js). */
 (function () {
@@ -12,6 +12,8 @@
   var EBENEN = [['orte', 'Orte'], ['schlachten', 'Schlachten'], ['geo', 'Flüsse, Gebirge, Landschaften'], ['vw', 'Völkerwanderung'], ['limes', 'Grenzanlagen'], ['land', 'Handelswege zu Land', 1], ['see', 'Handelswege zur See', 1], ['waren', 'Waren', 1],
     ['gesandt', 'Gesandtschaften', 1], ['karawanen', 'Karawanen', 1], ['strassen', 'Römerstraßen', 1], ['schiff', 'Römischer Schiffsverkehr', 1], ['hanseide', 'Seidenstraße der Han', 1], ['zh', 'Fahrten des Zheng He'], ['bilder', 'Abbildungen statt Symbole']];
   var ALLE_EBENEN = EBENEN.map(function (e) { return e[0]; }).concat(['handel', 'netze', 'weltbild']);
+  var WARTET = null;
+  window.TafelbildEditor = { oeffnen: function (id) { WARTET = { id: id }; }, ausBeitrag: function () {}, offen: function () { return false; }, schliessen: function () {} };
   var D = {}, E = null, TXT = null, NIV = 'B', FELD = null, REITER = 'grund', BILD = null, gesendet = false;
 
   function $(s) { return document.querySelector(s); }
@@ -53,7 +55,7 @@
     E.texte = kopie(E.orig.texte);
     if (a) Object.keys(a.texte).forEach(function (k) { var b = a.basis.texte[k]; if (!b) E.texte[k] = a.texte[k]; else if (E.orig.texte[k]) E.texte[k] = zusammen(a.texte[k], b, E.orig.texte[k]); });
     BILD = null; TXT = null; gesendet = false; document.body.classList.remove('veraltet'); $('#eForm').hidden = false; $('#eStand').hidden = true; $('#eWarum').value = ''; $('#eBeleg').value = '';
-    $('#start').hidden = true; $('#arbeit').hidden = false; formular(); vorschau(); reiter('grund'); scrollTo(0, 0); $('#tbName').tabIndex = -1; $('#tbName').focus({ preventScroll: true });
+    EditorAnsicht('tafelbild'); formular(); vorschau(); reiter('grund'); scrollTo(0, 0); $('#tbName').focus({ preventScroll: true });
   }
 
   /* ---------- Was hat sich geändert? ---------- */
@@ -329,10 +331,22 @@
       .then(function () { b0.disabled = false; b0.textContent = 'Vorschlag einreichen'; });
   }
 
+  /* Antwort einer KI (js/ki.js) als neues Tafelbild öffnen */
+  function ausBeitrag(b, pruefen) {
+    if (entwuerfe()._neu && !confirm('Du hast schon einen Entwurf für ein neues Tafelbild. Durch die Antwort der KI ersetzen?')) return;
+    var l = leeresTb(), d = b.tafelbild.daten; Object.keys(d).forEach(function (k) { if (d[k] != null && !(Array.isArray(d[k]) && !d[k].length)) l[k] = d[k]; });
+    l.unterricht.bezuege = (l.unterricht.bezuege || []).filter(function (x) { return D.lernbereich[x.lernbereich]; }); l.reiche.aktiv = (l.reiche.aktiv || []).filter(function (r) { return D.reiche[r]; }); if (!Array.isArray(l.reiche.verfuegbar)) l.reiche.verfuegbar = 'alle';
+    l.ebenen = { verfuegbar: 'alle', aktiv: l.ebenen && l.ebenen.aktiv || {} }; if (!l.fokuspunkte.some(function (f) { return f.id === l.start.kamera; })) l.start.kamera = l.fokuspunkte[0].id;
+    var t = {}; b.texte.forEach(function (x) { var id = D.alleTexte.indexOf(x.id) >= 0 ? x.id + '-neu' : x.id; t[id] = Object.assign({ id: id }, x.daten); l.schuelertexte = l.schuelertexte.map(function (i) { return i === x.id ? id : i; }); });
+    var a = entwuerfe(); a._neu = { tb: l, texte: t, basis: { tb: null, texte: {} }, zuletzt: Date.now() }; localStorage.setItem(SPEICHER, JSON.stringify(a)); oeffnen(null); $('#eWarum').value = b.begruendung || ''; $('#eBeleg').value = (b.belege[0] || {}).zitat || '';
+    if (pruefen && pruefen.length) $('#stand').textContent = 'Von der KI, bitte prüfen: ' + pruefen.join(' ');
+  }
+  function schliessen() { if (E) { $('#vorschau').src = 'about:blank'; E = null; } }
+
   /* ---------- Übersicht ---------- */
   function uebersicht() {
-    var box = $('#karten'), a = entwuerfe(); box.textContent = ''; $('#arbeit').hidden = true; $('#start').hidden = false; $('#vorschau').src = 'about:blank'; E = null;
-    var n = knopf(null, 'neu', function () { oeffnen(null); }), s = el('span'); s.appendChild(el('b', null, 'Neues Tafelbild')); s.appendChild(el('small', null, a._neu ? 'Entwurf weiterschreiben' + (a._neu.tb.titel ? ': ' + a._neu.tb.titel : '') : 'Zeitraum, Karte und Texte selbst zusammenstellen')); n.appendChild(s); box.appendChild(n);
+    var box = $('#karten'), a = entwuerfe(); box.textContent = ''; schliessen();
+    if (a._neu) { var n = knopf(null, 'neu', function () { oeffnen(null); }), s = el('span'); s.appendChild(el('b', null, a._neu.tb.titel || 'Neues Tafelbild')); s.appendChild(el('small', null, 'Dein Entwurf, noch nicht eingereicht')); n.appendChild(s); box.appendChild(n); }
     D.ids.forEach(function (id) {
       var t = D.tb[id], k = knopf(null, null, function () { oeffnen(id); }), i = el('img'), x = el('span'), m = (t.schuelertexte || []).length; i.src = 'tafelbilder/' + id + '/' + t.vorschaubild; i.alt = ''; i.loading = 'lazy'; k.appendChild(i);
       x.appendChild(el('b', null, t.titel)); x.appendChild(el('small', null, jahr(t.zeitraum.von) + ' bis ' + jahr(t.zeitraum.bis) + ', ' + (m === 0 ? 'noch ohne Schülertexte' : m === 1 ? '1 Schülertext' : m + ' Schülertexte'))); if (a[id]) x.appendChild(el('em', null, 'Du hast hier einen Entwurf')); k.appendChild(x); box.appendChild(k);
@@ -370,12 +384,12 @@
       b.addEventListener('click', function () { reiter(b.id.slice(2)); });
       b.addEventListener('keydown', function (e) { var z = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -9; if (z > -9) { z = T[(z + T.length) % T.length]; z.focus(); z.click(); } });
     });
-    $('#zurStart').addEventListener('click', uebersicht); $('#vNeu').addEventListener('click', function () { vorschau(); });
+    $('#zurStart').addEventListener('click', function () { uebersicht(); EditorAnsicht('waehlen'); }); $('#vNeu').addEventListener('click', function () { vorschau(); });
     $('#vGross').addEventListener('click', function () { if (document.body.classList.contains('veraltet')) vorschau(); });
     $('#bildNeu').addEventListener('click', function () { BILD = aufnehmen() || BILD; fertig(); });
     $$('[name=eArt]').forEach(function (r) { r.addEventListener('change', belegFeld); }); $('#eSenden').addEventListener('click', absenden);
     $('#eDatei').addEventListener('click', function () { Einreichen.laden(kopie(beitrag())); });
-    $('#eWeg2').addEventListener('click', function () { if (confirm('Alle deine Änderungen an diesem Tafelbild verwerfen?')) { verwerfen(); uebersicht(); } });
+    $('#eWeg2').addEventListener('click', function () { if (confirm('Alle deine Änderungen an diesem Tafelbild verwerfen?')) { verwerfen(); uebersicht(); EditorAnsicht('waehlen'); } });
   }
 
   /* ---------- Start ---------- */
@@ -388,7 +402,9 @@
   }).then(function () {
     D.alleTexte = D.texte.map(function (t) { return t.id; }); Object.keys(D.eigene).forEach(function (k) { D.eigene[k].forEach(function (t) { D.alleTexte.push(t.id); }); });
     verdrahten(); uebersicht();
-    // tafelbild-editor.html?tafelbild=<id>&text=<id> öffnet direkt, ?neu ein neues Tafelbild
+    window.TafelbildEditor = { oeffnen: oeffnen, ausBeitrag: ausBeitrag, offen: function () { return !!E; }, schliessen: uebersicht };
+    if (WARTET !== null) oeffnen(WARTET.id);   // schon geklickt, bevor die Daten da waren
+    // editor.html?tafelbild=<id>&text=<id> öffnet direkt, ?neu ein neues Tafelbild
     var q = new URLSearchParams(location.search), id = q.get('tafelbild'), x = q.get('text');
     if (q.has('neu')) oeffnen(null); else if (D.tb[id]) { oeffnen(id); if (E.texte[x] && (E.tb.schuelertexte || []).indexOf(x) >= 0) { reiter('texte'); textOeffnen(x); } }
   }).catch(function (e) { console.error(e); $('#karten').textContent = 'Daten konnten nicht geladen werden (Seite über einen Webserver öffnen): ' + e.message; });

@@ -147,11 +147,42 @@ def ebene_uebernehmen(b, hinweise, pr):
     return 'Die Ebene ist im Register eingetragen. Nach dem Merge steht sie im Menü unter „Themenebenen“.'
 
 
+AKTIONEN = {'grenze': 'Grenze verschoben', 'jahre': 'Name oder Jahre', 'entfernen': 'gehört nicht dazu', 'neu': 'neues Gebiet'}
+
+
+def jahre(g):
+    def j(x): return 'heute' if x is None else '%d v. Chr.' % -x if x < 0 else '%d n. Chr.' % x
+    return '%s bis %s' % (j(g.get('von')), j(g.get('bis')))
+
+
+def geojson(v):
+    """Gezeichnetes als GeoJSON: GitHub zeigt solche Dateien als Karte"""
+    f = []
+    for g in v.get('gebiete') or []:
+        if g.get('ring'): f.append({'type': 'Feature', 'properties': {'name': g['name'], 'zeit': jahre(g), 'aenderung': AKTIONEN[g['aktion']]}, 'geometry': {'type': 'Polygon', 'coordinates': [g['ring'] + [g['ring'][0]]]}})
+    g = v.get('geometrie')
+    if g:
+        k = g['koordinaten']; typ = {'punkt': 'Point', 'linie': 'LineString', 'flaeche': 'Polygon'}[g['typ']]
+        f.append({'type': 'Feature', 'properties': {}, 'geometry': {'type': typ, 'coordinates': [k + [k[0]]] if typ == 'Polygon' else k}})
+    return {'type': 'FeatureCollection', 'features': f} if f else None
+
+
 def ablegen(b, nr, hinweise, pr):
     z, v = b['ziel'], b['vorschlag']
     name = '%s-vorschlag-%s.json' % (datetime.date.today().isoformat(), nr)
     schreibe(pfad('beitraege', name), b, 2, '\n')
     pr += ['### Was geändert werden soll', '', zitat(z.get('name') or 'Sonstiges'), '', zitat(v['text']), '']
+    if v.get('felder'): pr += [zitat(lesbar(v['felder'])), '']
+    if v.get('gebiete'):
+        pr += ['### Gebiete', '', '| Änderung | Gebiet | bisher | neu | Beleg |', '|---|---|---|---|---|']
+        for g in v['gebiete']:
+            b0 = g.get('bisher') or {}
+            pr.append('| ' + ' | '.join(zitat(x)[2:].replace('\n', ' ') for x in (AKTIONEN[g['aktion']], g['name'], '%s: %s' % (b0.get('name', ''), jahre(b0)) if b0 else '', '' if g['aktion'] == 'entfernen' else jahre(g), g.get('beleg', ''))) + ' |')
+        pr.append('')
+    geo = geojson(v)
+    if geo:
+        karte = name[:-5] + '.geojson'; schreibe(pfad('beitraege', karte), geo, 1, '\n')
+        pr += ['Karte der neuen Grenzen: `beitraege/%s` (in „Files changed“ als Karte ansehen).' % karte, '']
     return 'Dieser Vorschlag ändert noch nichts am Globus. Er liegt als `beitraege/%s` bereit und muss von Hand umgesetzt werden.' % name
 
 

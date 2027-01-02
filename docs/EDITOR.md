@@ -4,19 +4,32 @@ Stand: 02.01.2027.
 
 ## Ziel
 
-Nutzer:innen schlagen Änderungen und neue Ebenen vor, ohne Programmierkenntnisse und ohne eigenen Server:
+Alle können Änderungen und neue Themen vorschlagen, ohne Programmierkenntnisse. Alles liegt auf **einer Seite**, `editor.html`, mit vier Ansichten:
 
-1. **Editor** (`editor.html`, `js/editor.js`): Formular und Zeichenkarte.
-2. **Beitrag** als JSON-Datei. Er wird im Browser als Entwurf gemerkt (`localStorage`).
-3. **Einreichen mit einem Klick**, ohne GitHub-Konto, sobald die Annahmestelle eingerichtet ist (Abschnitt „Annahmestelle“). Dabei entstehen ein eigener Branch, ein Commit und ein Pull Request. Ohne Annahmestelle: **Pull Request** über GitHubs Seite „Neue Datei“ mit fertigem Inhalt. Wer keine Schreibrechte hat, bekommt von GitHub automatisch eine Kopie (Fork) und einen Pull Request angeboten. Zu große Beiträge lädt man als Datei herunter und unter `beitraege/` hoch.
-4. **Prüfung:** Die CI prüft das Format (`node tools/check_beitraege.js`). Das Projektteam prüft den Inhalt nach `docs/GRUNDREGELN.md`.
-5. **Übernahme:** Tafelbilder, Schülertexte und neue Ebenen stehen schon fertig im Pull Request und sind mit dem Merge übernommen. Alles andere setzt man von Hand um (siehe `beitraege/README.md`).
+1. **Start:** Änderung vorschlagen, neues Thema, mit KI aus Daten oder Atlas. Dazu die E-Mail-Adresse datenflix@mail.de für alles, was anders nicht geht.
+2. **Was möchtest du ändern?** Ein Tafelbild oder etwas auf dem Globus bzw. im Material.
+3. **Werkstatt mit Karte** (`js/editor.js`): Reiche und Grenzen, alle übrigen Bestände, neue Themenebenen.
+4. **Tafelbild** (`js/tafelbild-editor.js`).
 
-Datenschutz: Der Editor lädt nur Dateien dieses Projekts und fragt keine Namen ab. Gesendet wird erst auf Knopfdruck, an die Annahmestelle oder mit eigenem Konto an GitHub. Die Annahmestelle speichert nichts; Cloudflare verarbeitet wie jeder Server die IP-Adresse, auch für die Begrenzung auf drei Vorschläge je Minute. Vorschläge sind öffentlich sichtbar, darauf weisen die Formulare hin. Die Content-Security-Policy gilt auch für `editor.html`.
+Ein Vorschlag ist eine JSON-Datei. Sie wird im Browser als Entwurf gemerkt (`localStorage`) und mit einem Klick eingereicht (Abschnitt „Annahmestelle“) oder, solange die nicht eingerichtet ist, über GitHubs Seite „Neue Datei“ mit eigenem Konto. Die CI prüft das Format (`node tools/check_beitraege.js`), das Projektteam den Inhalt (`docs/GRUNDREGELN.md`). Tafelbilder, Schülertexte und neue Ebenen sind mit dem Merge übernommen. Alles andere setzt man von Hand um (`beitraege/README.md`).
 
-## Tafelbild-Editor (`tafelbild-editor.html`, `js/tafelbild-editor.js`, `js/textfeld.js`)
+Datenschutz: Der Editor lädt nur Dateien dieses Projekts und fragt keine Namen ab. Gesendet wird erst auf Knopfdruck. Die Annahmestelle speichert nichts; Cloudflare verarbeitet wie jeder Server die IP-Adresse, auch für die Begrenzung auf drei Vorschläge je Minute. Vorschläge sind öffentlich sichtbar, darauf weisen die Formulare hin.
 
-Tafelbilder ansehen, bearbeiten und neu anlegen, mit ihren Schülertexten. Erreichbar von der Startseite, aus dem Karten-Editor und aus der Leseansicht (`lehrkraft.html`).
+## Was man ändern kann (`js/bestand.js`)
+
+Die Bereiche und ihre Namen stehen in `GRUPPEN` in `js/themen.js`, Dateien und Listen in `js/bestand.js`. Geladen wird ein Bestand erst, wenn jemand ihn öffnet. **Neuer Datensatz im Projekt:** in beiden Dateien einen Eintrag ergänzen, dann kann man auch dazu Vorschläge machen.
+
+## Reiche und ihre Grenzen über die Zeit
+
+- Reich wählen, Jahr mit dem Regler oder von Änderung zu Änderung einstellen (goldene Striche), Gebiet auf der Karte anklicken. Enthalten sind alle fünf Reichsdateien.
+- **Grenze verschieben:** Die bisherige Grenze erscheint ausgedünnt auf höchstens 70 Punkte. Punkte ziehen, mit einem Klick in die Grenze einfügen, mit Rechtsklick löschen. Bei mehrteiligen Gebieten gilt das für den angeklickten Teil. Soll die Grenze nur zeitweise anders verlaufen, grenzt man die Jahre ein.
+- **Name oder Jahre ändern**, **Gehört nicht dazu**, **Fehlendes Gebiet einzeichnen**. Ein Vorschlag kann beliebig viele davon enthalten.
+- Der Pull Request enthält eine Tabelle der Änderungen und eine `.geojson`-Datei, die GitHub als Karte zeigt.
+- Umsetzen: Viele Gebiete entstehen aus `build_*.py`. Die Änderung gehört dann in die Eingabe des Skripts, sonst ist sie beim nächsten Lauf weg.
+
+## Tafelbilder (`js/tafelbild-editor.js`, `js/textfeld.js`)
+
+Tafelbilder ansehen, bearbeiten und neu anlegen, mit ihren Schülertexten. Direkt: `editor.html?tafelbild=<id>&text=<id>` oder `editor.html?neu`.
 
 - **Vorschau:** der echte Globus in einem Rahmen (`app.html?tafelbild=<id>&vorschau=tafelbild`). `js/tafelbild.js` liest den Entwurf aus dem `localStorage`. Sie aktualisiert sich beim Wechsel des Reiters und über „Aktualisieren“.
 - **Stationen** (`fokuspunkte`) entstehen aus der aktuellen Ansicht der Vorschau. Niemand muss Koordinaten eingeben.
@@ -25,6 +38,16 @@ Tafelbilder ansehen, bearbeiten und neu anlegen, mit ihren Schülertexten. Errei
 - **Einreichen:** zeigt alle Änderungen, bei Texten mit Vergleich. Gesendet werden nur geänderte Felder mit altem und neuem Wert. Hat sich das Original inzwischen geändert, lehnt die Übernahme den Vorschlag ab, statt etwas zu überschreiben.
 - **Neues Tafelbild:** Das Vorschaubild entsteht aus der Vorschau. Eigene Texte liegen in `tafelbilder/<id>/texte.json`.
 - Noch nicht im Editor: Lehrerhinweise, Stundenablauf, Gruppenarbeit, Vignetten, Quellenauszüge und Kartenskizzen der Texte.
+
+## Mit KI aus Daten oder Atlas (`js/ki.js`)
+
+1. Wählen, was entstehen soll (Reich und Grenzen, Themenebene, Tafelbild, andere Änderung) und woraus (Atlasseite, Datensatz, Text).
+2. Prompt kopieren, in eine aktuelle KI einfügen und dort die Datei, das Foto oder das PDF anhängen. Der Prompt nennt Zielformat und Regeln. Für Reiche enthält er alle bisher gezeichneten Gebiete mit ids, für Karten eine Anleitung zum Einpassen über Passpunkte.
+3. Die Antwort (JSON) einfügen oder als Datei laden. Hier kommen auch fertige GeoJSON- und CSV-Dateien ohne KI hinein.
+
+Der Editor sendet nichts an eine KI. Er findet das JSON auch zwischen Text, repariert kleine Fehler, wandelt Jahresangaben wie „um 3800 v. Chr.“ um und erkennt vertauschte Koordinaten. Im Feld `_editor` stehen Anweisungen für den Editor, die nicht eingereicht werden: `{ karte: { zentrum, zoom }, jahr, pruefen: […], ausgelassen: […] }`. Die Prüfpunkte erscheinen als Checkliste.
+
+Koordinaten aus einer Atlasseite sind Näherungen. Vor dem Einreichen auf der Karte prüfen, den Atlas als Beleg nennen und keine geschützte Karte eins zu eins übernehmen.
 
 ## Annahmestelle: Vorschläge ohne GitHub-Konto
 
@@ -56,10 +79,10 @@ Läuft das Token ab, zeigt die Seite „Gerade nicht erreichbar“; die Entwürf
 - Die Prüfungen von `pruefen.yml` starten bei diesen Pull Requests eventuell erst nach einem Klick auf „Approve workflows to run“.
 - Mehrere angenommene Vorschläge können sich in `js/version.js` überschneiden. Dann den Branch mit `main` zusammenführen und `python tools/version_setzen.py` ausführen.
 
-## Bedienung
+## Bedienung der Karte
 
-- **Start:** vier Wege – Änderung vorschlagen, neue Themenebene zeichnen, mit KI aus einem Datensatz, Datei importieren. Die versteckte Seite `ort-und-zeit.html` (Ebenen aus Wikidata und FactGrid, `docs/WISSENSGRAPH.md`, nicht mehr verlinkt) übergibt ihr Ergebnis über „Im Editor weiterbearbeiten“ als Entwurf hierher. Links je Objekt (`url`, `link`) bleiben dabei erhalten.
-- **Schrittanzeige** im Kopf (Art · Inhalt · Belege · Einreichen) und ein Status („3 offen“, „✓ bereit“).
+- Die versteckte Seite `ort-und-zeit.html` (Ebenen aus Wikidata und FactGrid, `docs/WISSENSGRAPH.md`) übergibt ihr Ergebnis über „Im Editor weiterbearbeiten“ als Entwurf hierher. Links je Objekt (`url`, `link`) bleiben erhalten.
+- **Schrittanzeige** im Kopf (Inhalt · Belege · Einreichen) und ein Status („3 offen“, „✓ bereit“).
 - **Karte:**
   - Klick setzt Punkte (✎, Esc schaltet zwischen Zeichnen und Auswählen um).
   - Punkte des aktiven Objekts lassen sich ziehen; ein Rechtsklick löscht einen Punkt.
@@ -70,30 +93,7 @@ Läuft das Token ab, zeigt die Seite „Gerade nicht erreichbar“; die Entwürf
 - **Rückgängig/Wiederholen:** Strg+Z, Strg+Y (bis zu 150 Schritte).
 - **Import:** GeoJSON (Punkte, Linien, Flächen, auch Multi-Geometrien), CSV (Trenner `;` `,` Tab, Dezimalkomma, Spalten wie `name`, `lat`/`breite`, `lng`/`laenge`, `von`, `bis`, `beschreibung`, `beleg`) oder JSON-Listen.
 
-## KI-Assistent (`js/ki.js`)
-
-Für Datensätze, die man nicht von Hand zeichnen will (Fundortlisten, Tabellen aus Büchern, GeoJSON aus Forschungsprojekten):
-
-1. **Prompt erstellen:** Datensatz einfügen oder laden, Ziel wählen (neue Ebene oder Änderung), optional Thema und Wünsche. Der Editor erzeugt einen Prompt mit Zielformat, Beispiel, den Grundregeln (nichts erfinden, Länge vor Breite, v. Chr. negativ, Umstrittenes kennzeichnen, echte Belege) und dem Datensatz.
-2. **In eine KI der Wahl kopieren.** Der Editor sendet selbst nichts (Datenschutz, keine fremden Server).
-3. **Antwort einfügen:** Der Editor findet das JSON auch zwischen Text oder in Codeblöcken, repariert Kommentare, Kommas und Anführungszeichen, wandelt Jahresangaben wie „um 3800 v. Chr.“ um, ergänzt ids, erkennt eindeutig vertauschte Koordinaten und nimmt auch reines GeoJSON oder eine bloße Ebene an.
-4. **Anweisungen für den Editor** stehen im Feld `_editor` der Antwort und werden nicht eingereicht:
-
-   ```js
-   _editor: { karte: { zentrum: [lng, lat], zoom }, jahr, pruefen: ['…'], ausgelassen: ['…'] }
-   ```
-
-   Der Editor zoomt dorthin, stellt den Zeitfilter auf `jahr` und zeigt `pruefen` als Checkliste. Offene Prüfpunkte erscheinen im Status.
-5. „In den Editor übernehmen“ ersetzt den Entwurf (Strg+Z macht es rückgängig); „Nur Objekte anhängen“ ergänzt die aktuelle Ebene, etwa wenn ein großer Datensatz in Teilen verarbeitet wird.
-
-Die KI-Antwort ist ein Vorschlag wie jeder andere: Belege, Lagen und Jahre müssen von Menschen geprüft werden, bevor der Beitrag eingereicht wird.
-
-## Was man vorschlagen kann
-
-| Art | Bereiche | Ergebnis |
-|---|---|---|
-| Änderung | Gebiet, Ort oder Ereignis eines Reiches · Handelsroute, Handelsort, Gesandtschaft · Schülertext · Schriftrolle · Objekt einer Themenebene · Sonstiges | Beschreibung, optional neue Werte (Name, von, bis) und neue Geometrie. Die bisherige Geometrie ist grau gestrichelt. |
-| Neue Themenebene | beliebiges Thema (Pyramiden, Klöster, Fundorte …) | Orte, Linien und Flächen mit Jahreszahlen, Beschreibung und Beleg |
+## Neue Themenebenen ansehen
 
 Neue Ebenen lassen sich vor dem Einreichen auf dem Globus ansehen: „Auf dem Globus ansehen“ öffnet `app.html?modus=frei&vorschau=editor`. Die Vorschau kommt aus dem `localStorage` dieses Browsers, erscheint als „(Vorschau)“ und steht nicht im geteilten Zustand (Live-Sessions).
 
@@ -132,7 +132,8 @@ Register `data/ebenen/index.json`:
   belege: [{ zitat, url? }],                                // mindestens einer
   ebene?: Themenebene,                                      // bei 'neue-ebene'
   ziel?: { bereich, datei, id, name },                      // bei 'aenderung'
-  vorschlag?: { text, felder?: { name?, von?, bis? }, geometrie?: { typ, koordinaten } } }
+  vorschlag?: { text, felder?: { name?, von?, bis? }, geometrie?: { typ, koordinaten },
+                gebiete?: [{ aktion: 'grenze' | 'jahre' | 'entfernen' | 'neu', id?, datei?, name, von, bis, bisher?, teil?, ring?, beleg? }] } }
 ```
 
 Für Tafelbilder (`art: 'tafelbild'`) steht das Format oben in `js/themen.js`.
@@ -154,8 +155,7 @@ Für Tafelbilder (`art: 'tafelbild'`) steht das Format oben in `js/themen.js`.
 ## Nächste Schritte
 
 - **Lehrerhinweise und Quellenauszüge** im Tafelbild-Editor bearbeiten.
-- **Änderungen als Diff:** `vorschlag` direkt als Patch auf die Zieldatei, bei erzeugten Dateien auf die Eingabe des `build_*.py`.
+- **Grenzen automatisch übernehmen:** `gebiete` als Patch auf die Reichsdateien bzw. die Eingabe der `build_*.py`.
 - **„Korrektur vorschlagen“** auch in den Infofenstern von Reichen, Routen und Orten (bisher nur bei Themenobjekten).
 - **Schriftrollen-Bausteine** im Editor bearbeiten (Format `docs/VIGNETTEN.md`), statt sie nur zu beschreiben.
-- **Geometrie bearbeiten:** Punkte verschieben, Flächen aus vorhandenen Reichsgebieten übernehmen.
 - **Gefüllte Flächen** auf dem Globus.

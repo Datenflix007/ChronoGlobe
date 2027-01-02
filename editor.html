@@ -2,28 +2,28 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="js/csp.js?v=cbf3d5fedf"></script>
+<script src="js/csp.js?v=f17ef6fa35"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b121c">
-<title>ChronoGlobe-Editor</title>
-<meta name="description" content="Änderungen und neue Themenebenen für ChronoGlobe vorschlagen – selbst zeichnen, Dateien importieren oder mit einer KI aus einem Datensatz erzeugen. Einreichen mit einem Klick.">
+<title>Editor · ChronoGlobe</title>
+<meta name="description" content="Editor von ChronoGlobe: Änderungen an Tafelbildern, Reichen, Grenzen, Orten, Wegen und Texten vorschlagen, eigene Themen anlegen oder mit KI aus Datensatz und Atlas übernehmen.">
 <link rel="icon" href="img/icons/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/editor.css?v=cbf297cc10">
+<link rel="stylesheet" href="css/editor.css?v=0b54a39d19">
+<link rel="stylesheet" href="css/tafelbild-editor.css?v=2d031b6268">
 </head>
 <body>
 <header class="kopf">
-  <a class="marke" href="index.html" title="Startseite"><img src="img/icons/favicon.png" alt="" width="32" height="32"><span>ChronoGlobe</span></a>
-  <span class="kopf-titel">Editor</span>
+  <a class="marke" href="index.html" title="Startseite"><img src="img/icons/favicon.png" alt="" width="40" height="40"><span>ChronoGlobe</span></a>
+  <button type="button" class="kopf-titel" id="zurUebersicht">Editor</button>
   <nav class="schritte" id="schritte" aria-label="Fortschritt" hidden>
-    <button type="button" data-schritt="art"><i>1</i><span>Art</span></button>
-    <button type="button" data-schritt="inhalt"><i>2</i><span>Inhalt</span></button>
-    <button type="button" data-schritt="belege"><i>3</i><span>Belege</span></button>
-    <button type="button" data-schritt="einreichen"><i>4</i><span>Einreichen</span></button>
+    <button type="button" data-schritt="inhalt"><i>1</i><span>Inhalt</span></button>
+    <button type="button" data-schritt="belege"><i>2</i><span>Belege</span></button>
+    <button type="button" data-schritt="einreichen"><i>3</i><span>Einreichen</span></button>
   </nav>
   <div class="kopf-rechts">
-    <button type="button" id="btnUndo" class="ikon" title="Rückgängig (Strg+Z)" aria-label="Rückgängig" disabled>↶</button>
-    <button type="button" id="btnRedo" class="ikon" title="Wiederholen (Strg+Y)" aria-label="Wiederholen" disabled>↷</button>
-    <button type="button" id="btnKi" class="knopf ki-knopf" title="KI-Assistent: Prompt für einen Datensatz erzeugen und Antwort einlesen">✦ KI-Assistent</button>
+    <button type="button" id="btnUndo" class="ikon nur-karte" title="Rückgängig (Strg+Z)" aria-label="Rückgängig" disabled>↶</button>
+    <button type="button" id="btnRedo" class="ikon nur-karte" title="Wiederholen (Strg+Y)" aria-label="Wiederholen" disabled>↷</button>
+    <button type="button" id="btnKi" class="knopf ki-knopf nur-karte" title="KI-Assistent: Prompt für einen Datensatz erzeugen und Antwort einlesen">✦ Mit KI</button>
     <a class="knopf leise" href="app.html?modus=frei">Zum Globus</a>
   </div>
 </header>
@@ -32,50 +32,81 @@
 <section id="start" class="start" aria-labelledby="hStart">
   <div class="start-text">
     <h1 id="hStart">Mach den Globus <span class="verlauf">besser</span>.</h1>
-    <p>Fehler korrigieren, ein Gebiet neu zeichnen oder eine ganz neue Ebene anlegen – von Pyramiden bis zu Klöstern. Jeder Vorschlag braucht Belege und wird vom Projektteam geprüft, bevor er erscheint.</p>
+    <p>Verbessere, was dir auffällt, oder bring ein eigenes Thema ein. Jeder Vorschlag wird vom Projektteam geprüft, bevor er erscheint.</p>
   </div>
   <div class="kacheln">
-    <a class="kachel" href="tafelbild-editor.html"><b class="sym">▣</b><b>Tafelbild bearbeiten oder neu anlegen</b><span>Zeitraum, Stationen und Schülertexte mit Vorschau</span></a>
-    <button type="button" class="kachel" data-start="aenderung"><b class="sym">✎</b><b>Änderung vorschlagen</b><span>Gebiet, Ort, Route, Ereignis oder Schriftrolle korrigieren</span></button>
-    <button type="button" class="kachel" data-start="neue-ebene"><b class="sym">◈</b><b>Neue Themenebene</b><span>Orte, Linien und Flächen selbst auf der Karte zeichnen</span></button>
-    <button type="button" class="kachel ki" data-start="ki"><b class="sym">✦</b><b>Mit KI aus einem Datensatz</b><span>Prompt für eine KI deiner Wahl erzeugen, Antwort einfügen, fertig</span></button>
-    <button type="button" class="kachel" data-start="import"><b class="sym">⇪</b><b>Datei importieren</b><span>GeoJSON, CSV oder JSON mit Koordinaten</span></button>
+    <button type="button" class="kachel" data-start="waehlen"><b class="sym">✎</b><b>Änderung vorschlagen</b><span>Tafelbilder, Reiche und ihre Grenzen, Orte, Wege, Texte und alles andere</span></button>
+    <button type="button" class="kachel" data-start="tafelbild"><b class="sym">◈</b><b>Neues Thema</b><span>Ein eigenes Tafelbild mit Stationen und Schülertexten anlegen</span></button>
+    <button type="button" class="kachel ki" data-start="ki"><b class="sym">✦</b><b>Mit KI aus Daten oder Atlas</b><span>Prompt kopieren, Datensatz oder Karte anhängen, Antwort hier einfügen</span></button>
+  </div>
+  <p class="start-weiter" id="weiter" hidden><button type="button" id="weiterKnopf"></button></p>
+  <div class="post">
+    <p><b>Lieber per E-Mail?</b> Weitere Vorschläge gern an <a href="mailto:datenflix@mail.de?subject=Vorschlag%20f%C3%BCr%20ChronoGlobe">datenflix@mail.de</a>, auch mit Daten, Atlanten, Karten oder Ähnlichem im Anhang.</p>
+    <p>Du willst nur einzelne Orte, Wege oder Flächen einzeichnen? <button type="button" class="link" data-start="neue-ebene">Neue Themenebene zeichnen</button></p>
   </div>
   <p class="hint start-fuss">Dein Entwurf bleibt nur in diesem Browser. Es wird nichts hochgeladen, bis du selbst einreichst.</p>
+</section>
+
+<!-- ===== Was ändern? ===== -->
+<section id="waehlen" class="start" aria-labelledby="hWaehlen" hidden>
+  <h1 id="hWaehlen" tabindex="-1">Was möchtest du ändern?</h1>
+  <h2>Ein Tafelbild</h2>
+  <div class="te-karten" id="karten"><p class="hint">Tafelbilder werden geladen …</p></div>
+  <h2>Etwas auf dem Globus oder im Material</h2>
+  <div class="gruppen" id="gruppen"></div>
 </section>
 
 <!-- ===== Arbeitsbereich ===== -->
 <main class="raster" id="arbeit" hidden>
   <section class="spalte formular" aria-label="Beitrag bearbeiten">
-    <div class="karte" id="teilArt">
-      <div class="karte-kopf"><h2>Art des Beitrags</h2><button type="button" class="link" id="btnStart">Neu wählen</button></div>
-      <div class="segment" role="radiogroup" aria-label="Art des Beitrags">
-        <label><input type="radio" name="art" value="aenderung"><span>✎ Änderung</span></label>
-        <label><input type="radio" name="art" value="neue-ebene"><span>◈ Neue Themenebene</span></label>
-      </div>
-    </div>
+    <button type="button" class="link zurueck" id="btnStart">Zurück zur Auswahl</button>
 
     <!-- Änderung -->
     <div class="karte" id="teilAenderung" hidden>
       <h2>Was soll geändert werden?</h2>
       <label class="feld">Bereich <select id="zBereich"></select></label>
-      <p class="hint" id="zTextHinweis" hidden>Schülertexte bearbeitest du zusammen mit ihrem Tafelbild: <a id="zTextLink" href="tafelbild-editor.html">Tafelbild-Editor öffnen</a></p>
+      <div id="teilZeit" hidden>
+        <label class="feld">Reich <select id="gReich"></select></label>
+        <div class="g-zeit">
+          <button type="button" id="gVor" title="Vorige Änderung der Grenzen" aria-label="Vorige Änderung der Grenzen">‹</button>
+          <div class="g-leiste"><div id="gMarken" aria-hidden="true"></div><input type="range" id="gJahr" step="1" aria-label="Jahr"></div>
+          <button type="button" id="gNach" title="Nächste Änderung der Grenzen" aria-label="Nächste Änderung der Grenzen">›</button>
+          <output id="gJahrTxt"></output>
+        </div>
+        <p class="hint" id="gInfo" role="status"></p>
+        <div id="gGebiet" class="aktuell" hidden>
+          <h3 id="gName"></h3><p class="hint" id="gDaten"></p>
+          <div class="knoepfe eng"><button type="button" data-g="grenze">Grenze verschieben</button><button type="button" data-g="jahre">Name oder Jahre ändern</button><button type="button" data-g="entfernen" class="gefahr">Gehört nicht dazu</button></div>
+        </div>
+        <button type="button" class="klein-knopf" data-g="neu">Fehlendes Gebiet einzeichnen</button>
+        <h3 id="gTitel" hidden>Deine Änderungen</h3>
+        <div id="gListe" class="objekte"></div>
+        <div id="gForm" class="oform" hidden>
+          <label class="feld">Name <input id="gfName" type="text" maxlength="200"></label>
+          <div class="zeile" id="gfJahre"></div>
+          <label class="feld">Beleg für diese Änderung (optional) <input id="gfBeleg" type="text" placeholder="z. B. Putzger 2021, S. 32"></label>
+          <p class="hint" id="gfHilfe"></p>
+          <div class="knoepfe"><button type="button" data-geo="zurueck" id="gfPunkt">Letzten Punkt entfernen</button><button type="button" id="gfWeg" class="gefahr">Diese Änderung verwerfen</button></div>
+        </div>
+      </div>
+      <p class="hint" id="zTextHinweis" hidden>Schülertexte bearbeitest du zusammen mit ihrem Tafelbild: <button type="button" class="link" id="zTextLink">Tafelbild auswählen</button></p>
       <label class="feld" id="zObjektFeld">Objekt
         <input id="zSuche" type="search" placeholder="Suchen …" aria-label="Objekt suchen">
         <select id="zObjekt" size="6"></select>
       </label>
       <div id="zAktuell" class="aktuell" hidden></div>
-      <label class="feld">Was ist falsch, was soll stattdessen gelten? <textarea id="vText" rows="4" placeholder="z. B. Die Provinz Dakien wurde 106 n. Chr. eingerichtet."></textarea></label>
-      <fieldset class="zeile">
+      <label class="feld"><span id="vTextName">Was ist falsch, was soll stattdessen gelten?</span> <textarea id="vText" rows="4" placeholder="z. B. Die Provinz Dakien wurde 106 n. Chr. eingerichtet."></textarea></label>
+      <fieldset class="zeile" id="vWerte">
         <legend>Neue Werte (optional)</legend>
         <label class="feld">Name <input id="vName" type="text"></label>
         <label class="feld klein">von <input id="vVon" type="number" step="1" placeholder="-27"><output id="vVonTxt" class="jahr"></output></label>
         <label class="feld klein">bis <input id="vBis" type="number" step="1" placeholder="476"><output id="vBisTxt" class="jahr"></output></label>
       </fieldset>
-      <div class="geo">
+      <div class="geo" id="vGeo">
         <p class="hint">Neue Lage oder neuer Verlauf? Typ wählen und auf der Karte klicken. Die bisherige Geometrie ist grau gestrichelt.</p>
         <div class="knoepfe">
           <select id="vGeoTyp" aria-label="Typ der neuen Geometrie"><option value="">keine neue Geometrie</option><option value="punkt">Ort (Punkt)</option><option value="linie">Linie</option><option value="flaeche">Fläche</option></select>
+          <button type="button" id="vGeoAlt" hidden>Bisherige Lage zum Bearbeiten laden</button>
           <button type="button" data-geo="zurueck">Letzten Punkt entfernen</button>
           <button type="button" data-geo="leeren">Leeren</button>
         </div>
@@ -147,7 +178,7 @@
     <!-- gemeinsam -->
     <div class="karte" id="teilGemeinsam" hidden>
       <h2 id="hBelege">Belege und Begründung</h2>
-      <p class="hint">Jeder Vorschlag braucht mindestens einen Beleg: Literatur, Quelle oder Datensatz. Umstrittenes bitte als umstritten kennzeichnen.</p>
+      <p class="hint">Jeder inhaltliche Vorschlag braucht mindestens einen Beleg: Literatur, Quelle oder Datensatz. Umstrittenes bitte als umstritten kennzeichnen.</p>
       <label class="feld">Titel des Beitrags <input id="bTitel" type="text" placeholder="z. B. Dakien: Jahr der Provinzgründung korrigieren"></label>
       <label class="feld">Begründung <textarea id="bBegruendung" rows="3" placeholder="Warum ist die Änderung bzw. die Ebene richtig und sinnvoll für den Unterricht?"></textarea></label>
       <div id="bBelege" class="liste"></div>
@@ -169,12 +200,12 @@
         </div>
         <div class="koord" id="kKoord" aria-live="off"></div>
       </div>
-      <div class="zeitleiste">
+      <div class="zeitleiste" id="zeitZeile">
         <label class="haken"><input type="checkbox" id="zeitAn"> Zeitfilter</label>
         <input type="range" id="zeitJahr" min="-3500" max="2000" step="10" value="-2500" disabled aria-label="Jahr">
         <output id="zeitTxt" class="jahr">alle Jahre</output>
       </div>
-      <p class="hint zeit-hint">Mit Zeitfilter: Reiche dieses Jahres erscheinen zur Orientierung, Objekte außerhalb ihres Zeitraums werden blass.</p>
+      <p class="hint zeit-hint" id="zeitHinweis">Mit Zeitfilter: Reiche dieses Jahres erscheinen zur Orientierung, Objekte außerhalb ihres Zeitraums werden blass.</p>
     </div>
 
     <div class="karte" id="ausgabe">
@@ -189,7 +220,7 @@
       <div class="knoepfe">
         <button type="button" id="aVorschau" class="prim">Auf dem Globus ansehen</button>
         <button type="button" id="aSenden" class="prim" hidden>Vorschlag einreichen</button>
-        <a id="aGithub" class="knopf prim" target="_blank" rel="noopener">Als Pull Request auf GitHub vorschlagen</a>
+        <a id="aGithub" class="knopf prim" target="_blank" rel="noopener">Vorschlag über GitHub einreichen</a>
       </div>
       <p id="aStand" class="ok" role="status" hidden></p>
       <div class="knoepfe">
@@ -204,40 +235,173 @@
   </section>
 </main>
 
+<!-- ===== Tafelbild ===== -->
+<section id="tbArbeit" class="te-raster" aria-label="Tafelbild bearbeiten" hidden>
+  <section class="te-formular" aria-labelledby="tbName">
+    <div class="te-oben">
+      <button type="button" class="link" id="zurStart">Alle Tafelbilder</button>
+      <h1 id="tbName" tabindex="-1"></h1>
+      <p class="hint" id="stand" role="status"></p>
+    </div>
+    <div class="te-reiter" role="tablist" aria-label="Bereiche">
+      <button type="button" role="tab" id="r-grund" aria-controls="p-grund">Grundlagen</button>
+      <button type="button" role="tab" id="r-karte" aria-controls="p-karte">Zeit und Karte</button>
+      <button type="button" role="tab" id="r-stationen" aria-controls="p-stationen">Stationen</button>
+      <button type="button" role="tab" id="r-texte" aria-controls="p-texte">Schülertexte</button>
+      <button type="button" role="tab" id="r-fertig" aria-controls="p-fertig">Einreichen</button>
+    </div>
+
+    <div class="karte" role="tabpanel" id="p-grund" aria-labelledby="r-grund">
+      <label class="feld">Titel <input id="titel" type="text" maxlength="120" placeholder="Zum Beispiel: Alexander und die Perser"></label>
+      <label class="feld">Leitfrage <input id="untertitel" type="text" maxlength="160" placeholder="Zum Beispiel: Warum zog Alexander bis nach Indien?"></label>
+      <label class="feld">Worum geht es? <textarea id="beschreibung" rows="4" maxlength="800" placeholder="Ein bis zwei Sätze für die Übersicht auf der Startseite"></textarea></label>
+      <fieldset class="te-wahl"><legend>Was macht die Klasse damit?</legend>
+        <label><input type="radio" name="art" value="erkunden"> Ansehen und erkunden</label>
+        <label><input type="radio" name="art" value="interaktiv"> Darin Aufgaben bearbeiten</label>
+      </fieldset>
+      <h3>Passt zu diesen Themen im Lehrplan</h3>
+      <div id="bezuege" class="te-marken"></div>
+      <label class="feld">Thema hinzufügen <select id="bezugNeu"></select></label>
+      <label class="feld">Themenschwerpunkte, mit Komma getrennt <input id="themen" type="text" placeholder="Zum Beispiel: Reiche und Herrschaft, Handel und Austausch"></label>
+      <label class="feld">Schlagwörter für die Suche, mit Komma getrennt <input id="schlagwoerter" type="text"></label>
+    </div>
+
+    <div class="karte" role="tabpanel" id="p-karte" aria-labelledby="r-karte" hidden>
+      <div class="te-jahre" id="jahre"></div>
+      <div class="te-zeile">
+        <label class="feld">Kartenbild <select id="ansicht"><option value="sat">Satellit</option><option value="schem">Schematisch</option></select></label>
+        <label class="feld">Beginnt bei Station <select id="kamera"></select></label>
+      </div>
+      <label class="te-haken"><input type="checkbox" id="drehen"> Der Globus dreht sich am Anfang langsam</label>
+      <h3>Reiche, die am Anfang zu sehen sind</h3>
+      <div id="reiche" class="te-haken-liste"></div>
+      <h3>Ebenen</h3>
+      <div id="ebenen" class="te-ebenen"></div>
+    </div>
+
+    <div class="karte" role="tabpanel" id="p-stationen" aria-labelledby="r-stationen" hidden>
+      <p class="te-erklaer">Stationen sind die Knöpfe, mit denen du im Unterricht von Ort zu Ort springst. Drehe und zoome den Globus in der Vorschau, stelle das Jahr ein und übernimm die Ansicht.</p>
+      <ol id="stationen" class="te-stationen"></ol>
+      <button type="button" class="prim" id="stationNeu">Aktuelle Ansicht als neue Station</button>
+    </div>
+
+    <div class="karte" role="tabpanel" id="p-texte" aria-labelledby="r-texte" hidden>
+      <div id="textListe">
+        <p class="te-erklaer">Diese Texte erscheinen im Tafelbild unter „Schülertexte“.</p>
+        <ul id="texte" class="te-texte"></ul>
+        <div class="te-zeile unten">
+          <button type="button" class="prim" id="textNeu">Neuen Text schreiben</button>
+          <label class="feld" id="textDazuFeld">Vorhandenen Text einbauen <select id="textDazu"></select></label>
+        </div>
+      </div>
+      <div id="textForm" hidden>
+        <button type="button" class="link" id="textZurueck">Alle Texte dieses Tafelbilds</button>
+        <p class="te-achtung" id="textAuch" hidden></p>
+        <label class="feld">Titel <input id="tTitel" type="text" maxlength="120"></label>
+        <label class="feld">Kurz gesagt <input id="tKurz" type="text" maxlength="120" placeholder="Steht klein über dem Titel"></label>
+        <div class="te-niveaus" role="tablist" aria-label="Niveau">
+          <button type="button" role="tab" data-niveau="A">A, einfach</button>
+          <button type="button" role="tab" data-niveau="B">B, mittel</button>
+          <button type="button" role="tab" data-niveau="C">C, anspruchsvoll</button>
+        </div>
+        <div class="te-blatt">
+          <p id="tText" aria-label="Text"></p>
+          <p class="te-zaehler" id="tWorte" role="status"></p>
+        </div>
+        <p class="te-achtung" id="tWarn" role="status" hidden></p>
+        <h3>Belege</h3>
+        <p class="te-erklaer">Klicke im Text an die Stelle, die belegt werden soll. Setze dann den Beleg ein.</p>
+        <ul id="tBelege" class="te-belege"></ul>
+        <div class="te-zeile unten">
+          <label class="feld breit">Neuer Beleg <input id="tBelegNeu" type="text" maxlength="600" placeholder="Autor, Titel, Ort und Jahr, Seite"></label>
+          <button type="button" id="tBelegSetzen">In den Text setzen</button>
+        </div>
+        <h3>Worterklärungen</h3>
+        <div id="tGlossar" class="te-reihen"></div>
+        <button type="button" id="tGlossarNeu">Wort hinzufügen</button>
+        <h3>Arbeitsaufträge</h3>
+        <div id="tAuftraege" class="te-reihen"></div>
+        <button type="button" id="tAuftragNeu">Auftrag hinzufügen</button>
+      </div>
+    </div>
+
+    <div class="karte" role="tabpanel" id="p-fertig" aria-labelledby="r-fertig" hidden>
+      <div id="eForm">
+        <div id="aenderungen"></div>
+        <div class="te-bild"><img id="bild" alt="Vorschaubild für die Übersicht"><button type="button" id="bildNeu">Vorschaubild aus der aktuellen Ansicht</button></div>
+        <fieldset class="te-wahl" id="eArtFeld"><legend>Was hast du geändert?</legend>
+          <label><input type="radio" name="eArt" id="eOhne" checked> Nur die Sprache oder Einstellungen</label>
+          <label><input type="radio" name="eArt"> Auch den Inhalt</label>
+        </fieldset>
+        <label class="feld"><span id="eWarumText">Was wird dadurch besser? Ein Satz genügt.</span> <textarea id="eWarum" rows="2"></textarea></label>
+        <label class="feld" id="eBelegFeld" hidden>Worauf stützt sich die Änderung? <textarea id="eBeleg" rows="2" placeholder="Autor, Titel, Jahr, Seite"></textarea></label>
+        <label class="te-falle" aria-hidden="true">Bitte leer lassen <input id="eFalle" type="text" tabindex="-1" autocomplete="off"></label>
+        <p class="hint" id="eWeg"></p>
+        <ul class="fehler" id="eFehler" role="alert"></ul>
+        <div class="knoepfe">
+          <button type="button" class="prim" id="eSenden">Vorschlag einreichen</button>
+          <button type="button" id="eDatei">Als Datei speichern</button>
+          <button type="button" class="gefahr" id="eWeg2">Entwurf verwerfen</button>
+        </div>
+      </div>
+      <p id="eStand" class="te-dank" role="status" hidden></p>
+    </div>
+  </section>
+
+  <section class="te-vorschau" aria-label="Vorschau auf dem Globus">
+    <div class="te-vorschau-kopf"><b>Vorschau</b><span class="hint" id="vStand" role="status"></span>
+      <button type="button" id="vNeu">Aktualisieren</button><a class="knopf" id="vGross" target="_blank" rel="noopener">Groß öffnen</a></div>
+    <iframe id="vorschau" title="Vorschau des Tafelbilds auf dem Globus"></iframe>
+  </section>
+</section>
+
 <!-- ===== KI-Assistent ===== -->
 <dialog id="kiDialog" class="ki-dialog" aria-labelledby="hKi">
   <div class="dialog-kopf">
-    <h2 id="hKi">✦ KI-Assistent</h2>
+    <h2 id="hKi">✦ Mit KI aus Daten oder Atlas</h2>
     <div class="reiter" role="tablist">
-      <button type="button" role="tab" id="kiTab1" aria-selected="true" data-ki="1">1 · Prompt erstellen</button>
+      <button type="button" role="tab" id="kiTab1" aria-selected="true" data-ki="1">1 · Prompt holen</button>
       <button type="button" role="tab" id="kiTab2" aria-selected="false" data-ki="2">2 · Antwort einfügen</button>
     </div>
     <button type="button" class="ikon" id="kiZu" aria-label="Schließen">✕</button>
   </div>
   <div class="dialog-inhalt" id="kiSeite1">
-    <p class="hint">Füge deinen Datensatz ein (Tabelle, Liste, GeoJSON, Text). Daraus entsteht ein Prompt, den du in eine KI deiner Wahl kopierst. Die KI antwortet mit einer JSON-Datei samt Anweisungen für diesen Editor. <b>Der Editor selbst schickt nichts an eine KI.</b></p>
-    <div class="segment klein" role="radiogroup" aria-label="Ziel">
-      <label><input type="radio" name="kiModus" value="neue-ebene" checked><span>◈ Neue Themenebene</span></label>
-      <label><input type="radio" name="kiModus" value="aenderung"><span>✎ Änderung vorschlagen</span></label>
+    <fieldset class="ki-wahl"><legend>Was soll entstehen?</legend>
+      <label><input type="radio" name="kiModus" value="reiche"><span>Reich und Grenzen</span></label>
+      <label><input type="radio" name="kiModus" value="neue-ebene" checked><span>Themenebene</span></label>
+      <label><input type="radio" name="kiModus" value="tafelbild"><span>Neues Tafelbild</span></label>
+      <label><input type="radio" name="kiModus" value="aenderung"><span>Andere Änderung</span></label>
+    </fieldset>
+    <fieldset class="ki-wahl"><legend>Woraus?</legend>
+      <label><input type="radio" name="kiQuelle" value="karte"><span>Atlasseite oder Karte</span></label>
+      <label><input type="radio" name="kiQuelle" value="daten" checked><span>Datensatz</span></label>
+      <label><input type="radio" name="kiQuelle" value="text"><span>Buch oder Text</span></label>
+    </fieldset>
+    <label class="feld" id="kiReichFeld" hidden>Um welches Reich geht es? <select id="kiReich"><option value="">Bitte wählen</option></select></label>
+    <div class="zeile">
+      <label class="feld">Thema (optional) <input id="kiThema" type="text" placeholder="z. B. Zikkurate in Mesopotamien"></label>
+      <label class="feld">Wünsche (optional) <input id="kiWuensche" type="text" placeholder="z. B. nur vor 1000 v. Chr."></label>
     </div>
-    <label class="feld">Thema (optional) <input id="kiThema" type="text" placeholder="z. B. Zikkurate in Mesopotamien"></label>
-    <label class="feld">Datensatz
-      <textarea id="kiDaten" rows="7" placeholder="name;lat;lng;von;quelle&#10;Ur;30.963;46.103;-2100;Woolley 1939&#10;…"></textarea>
-    </label>
-    <div class="knoepfe eng"><button type="button" id="kiDatei">⇪ Datei laden</button><span class="hint" id="kiDateiInfo"></span></div>
-    <label class="feld">Zusätzliche Wünsche (optional) <textarea id="kiWuensche" rows="2" placeholder="z. B. nur Orte vor 1000 v. Chr.; Beschreibungen für Klasse 6"></textarea></label>
-    <label class="feld">Dein Prompt <textarea id="kiPrompt" rows="8" readonly></textarea></label>
+    <ol class="ki-schritte">
+      <li><b>Auftrag für die KI holen.</b> <button type="button" id="kiKopieren" class="prim">Prompt kopieren</button></li>
+      <li><b>In eine aktuelle KI einfügen</b>, zum Beispiel Claude, ChatGPT oder Gemini. <span id="kiAnhang"></span></li>
+      <li><b>Antwort zurückbringen.</b> Die KI liefert eine JSON-Datei oder einen JSON-Text. <button type="button" id="kiWeiter">Antwort einfügen</button></li>
+    </ol>
+    <details id="kiDirekt"><summary>Kleinen Datensatz gleich in den Prompt schreiben</summary>
+      <label class="feld">Datensatz <textarea id="kiDaten" rows="6" placeholder="name;lat;lng;von;quelle&#10;Ur;30.963;46.103;-2100;Woolley 1939&#10;…"></textarea></label>
+      <div class="knoepfe eng"><button type="button" id="kiDatei">Datei laden</button><span class="hint" id="kiDateiInfo"></span></div>
+    </details>
+    <details><summary>Prompt ansehen</summary>
+      <label class="feld">Dein Prompt <textarea id="kiPrompt" rows="10" readonly></textarea></label>
+      <div class="knoepfe eng"><button type="button" id="kiSpeichern">Als .txt speichern</button></div>
+    </details>
     <p class="hint" id="kiGroesse"></p>
-    <div class="knoepfe">
-      <button type="button" id="kiKopieren" class="prim">Prompt kopieren</button>
-      <button type="button" id="kiSpeichern">Als .txt speichern</button>
-      <button type="button" id="kiWeiter">Weiter: Antwort einfügen →</button>
-    </div>
+    <p class="hint">Der Editor selbst schickt nichts an eine KI. Häng nur Material an, das du dafür verwenden darfst, und keine persönlichen Daten.</p>
   </div>
   <div class="dialog-inhalt" id="kiSeite2" hidden>
-    <p class="hint">Kopiere die komplette Antwort der KI hierher – auch mit Text drumherum. Der Editor sucht das JSON, repariert kleine Fehler und zeigt, was er übernimmt.</p>
+    <p class="hint">Kopiere die ganze Antwort hierher, auch mit Text drumherum, oder lade die Datei. Fertige Daten ohne KI gehen auch: GeoJSON oder CSV mit Koordinaten.</p>
+    <div class="knoepfe eng"><button type="button" id="kiAntwortDatei">Datei laden (JSON, GeoJSON, CSV)</button></div>
     <label class="feld">Antwort der KI <textarea id="kiAntwort" rows="10" placeholder="```json&#10;{ &quot;format&quot;: &quot;chronoglobe-beitrag/1&quot;, … }&#10;```"></textarea></label>
-    <div class="knoepfe eng"><button type="button" id="kiAntwortDatei">⇪ Antwort aus Datei</button></div>
     <div id="kiErgebnis" class="ki-ergebnis" hidden></div>
     <div class="knoepfe">
       <button type="button" id="kiErsetzen" class="prim" disabled>In den Editor übernehmen</button>
@@ -249,11 +413,15 @@
 <input type="file" id="datei" accept=".json,.geojson,.csv,.tsv,.txt,application/json,text/csv,text/plain" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/version.js?v=d50b185dba"></script>
+<script src="js/version.js?v=dae03d7c7e"></script>
 <script src="vendor/d3.min.js?v=7d28c4f53c"></script>
-<script src="js/themen.js?v=d08227dc18"></script>
-<script src="js/ki.js?v=ffa9e0abb1"></script>
+<script src="js/texte.js?v=d8aa2c2894"></script>
+<script src="js/themen.js?v=f4146f2b04"></script>
+<script src="js/bestand.js?v=a66e85a5af"></script>
+<script src="js/ki.js?v=58710d8737"></script>
 <script src="js/einreichen.js?v=497dda4e06"></script>
-<script src="js/editor.js?v=4520f030a2"></script>
+<script src="js/textfeld.js?v=0660199c79"></script>
+<script src="js/editor.js?v=98ef5148fa"></script>
+<script src="js/tafelbild-editor.js?v=ce8a8fc426"></script>
 </body>
 </html>
